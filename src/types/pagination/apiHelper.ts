@@ -1,4 +1,3 @@
-// apiHelper.ts
 import type { TableRequestDto, ApiResponse } from './pagination';
 import { useAuthStore } from '@/stores/authentication/auth-store';
 

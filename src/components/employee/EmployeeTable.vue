@@ -1,48 +1,29 @@
 <template>
-  <section class="section">
-    <div class="container is-max-widescreen">
-      <div class="box">
-        <h1 class="title is-4 mb-5">Daftar Karyawan</h1>
-
-        <div class="field mb-4">
-          <div class="control">
-            <input
-              v-model="filter"
-              class="input"
-              type="text"
-              placeholder="Cari karyawan..."
-              @keyup.enter="tableRef?.requestServerInteraction()"
-            />
-          </div>
-        </div>
-
-        <!-- Perhatikan penambahan ref="tableRef" dan @request="onRequest" -->
-        <BaseTable
-          ref="tableRef"
-          v-model:pagination="pagination"
-          :columns="columns"
-          :data="employeeData"
-          :loading="loading"
-          @request="onRequest"
-        >
-          <!-- Slots Tetap Sama -->
-          <template #cell-gender="{ value }">
-            <span
-              class="tag is-light font-weight-bold"
-              :class="value === 'Male' ? 'is-info' : 'is-primary'"
-            >
-              {{ value }}
-            </span>
-          </template>
-        </BaseTable>
-      </div>
+  <section>
+    <div class="is-max-widescreen">
+      <BaseTable
+        ref="tableRef"
+        v-model:pagination="pagination"
+        :columns="columns"
+        :data="employeeData"
+        :loading="loading"
+        @request="onRequest"
+      >
+        <template #cell-gender="{ value }">
+          <span
+            class="tag is-light font-weight-bold"
+            :class="value === 'Male' ? 'is-info' : 'is-primary'"
+          >
+            {{ value }}
+          </span>
+        </template>
+      </BaseTable>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import ReusableTable from './ReusableTable.vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,8 +34,11 @@ import { Employee } from './Employee';
 import { paginationRequest } from '@/types/pagination/apiHelper'; // Contoh wrapper API Anda
 import BaseTable from '../~global/BaseTable.vue';
 
-// 1. Setup Refs
-const tableRef = ref<InstanceType<typeof ReusableTable> | null>(null);
+type BaseTableExpose = {
+  requestServerInteraction(): void;
+};
+
+const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
 const filter = ref('');
 
