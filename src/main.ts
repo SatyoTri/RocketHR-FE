@@ -5,6 +5,7 @@ import router from './router';
 import './css/app.scss';
 import setupAxios from './boot/axios';
 import registerAuthRouterGuard from './boot/auth';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const app = createApp(App);
 const pinia = createPinia();

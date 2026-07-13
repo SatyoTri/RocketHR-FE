@@ -1,8 +1,13 @@
 import { api } from '@/boot/axios';
 import router from '@/router';
 import { defineStore } from 'pinia';
-import { SignInRequestDto, SignInResponseDto, KeycloakTokenResponse } from './auth';
+import {
+  SignInRequestDto,
+  SignInResponseDto,
+  KeycloakTokenResponse,
+} from './auth';
 import { DefaultResponse } from '@/types/response';
+import axios from 'axios';
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -37,8 +42,7 @@ export const useAuthStore = defineStore('auth', {
             '; path=/';
 
           if (opts?.expires) {
-            cookie +=
-              '; expires=' + new Date(opts.expires).toUTCString();
+            cookie += '; expires=' + new Date(opts.expires).toUTCString();
           }
 
           document.cookie = cookie;
@@ -87,13 +91,9 @@ export const useAuthStore = defineStore('auth', {
     setToken(token: string) {
       const dateExpired = new Date(this.expiredAt);
 
-      this.getCookies().set(
-        this.getTokenName(),
-        token,
-        {
-          expires: dateExpired.toUTCString(),
-        }
-      );
+      this.getCookies().set(this.getTokenName(), token, {
+        expires: dateExpired.toUTCString(),
+      });
 
       this.authenticated = true;
     },
@@ -103,9 +103,7 @@ export const useAuthStore = defineStore('auth', {
       await router.push({ name: 'sign-in' });
     },
 
-    async signInSuccess(
-      dto: DefaultResponse<SignInResponseDto>
-    ) {
+    async signInSuccess(dto: DefaultResponse<SignInResponseDto>) {
       const { data } = dto;
 
       this.token = data.token;
@@ -114,26 +112,18 @@ export const useAuthStore = defineStore('auth', {
       this.setToken(this.token);
     },
 
-
     async signIn(params: SignInRequestDto) {
-      const keycloakLoginUrl =
-        import.meta.env.VITE_KEYCLOAK_LOGIN_URL;
+      const keycloakLoginUrl = import.meta.env.VITE_KEYCLOAK_LOGIN_URL;
 
       if (!keycloakLoginUrl) {
-        throw new Error(
-          'VITE_KEYCLOAK_LOGIN_URL is not defined'
-        );
+        throw new Error('VITE_KEYCLOAK_LOGIN_URL is not defined');
       }
 
-      const clientId =
-        import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '';
+      const clientId = import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '';
 
-      const clientSecret =
-        import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET || '';
+      const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET || '';
 
-      const scope =
-        import.meta.env.VITE_KEYCLOAK_SCOPE || '';
-
+      const scope = import.meta.env.VITE_KEYCLOAK_SCOPE || '';
 
       const body = new URLSearchParams();
 
@@ -150,40 +140,31 @@ export const useAuthStore = defineStore('auth', {
         body.append('client_secret', clientSecret);
       }
 
-
- 
       const response = await api.post<KeycloakTokenResponse>(
         keycloakLoginUrl,
         body,
         {
           headers: {
-            'Content-Type':
-              'application/x-www-form-urlencoded',
+            'Content-Type': 'application/x-www-form-urlencoded',
           },
         }
       );
-
 
       const dto: DefaultResponse<SignInResponseDto> = {
         code: '200',
         message: 'Login success',
         data: {
           token: response.access_token,
-          expiredAt: new Date(
-            Date.now() +
-            (response.expires_in ?? 300) * 1000
-          ),
+          expiredAt: new Date(Date.now() + (response.expires_in ?? 300) * 1000),
         },
         errors: [],
         timestamp: new Date().toISOString(),
       };
 
-
       await this.signInSuccess(dto);
 
       return dto;
     },
-
 
     showComingSoonDialog() {
       this.comingSoonDialog += 1;

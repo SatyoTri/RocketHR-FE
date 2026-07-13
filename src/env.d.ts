@@ -14,6 +14,7 @@ interface ImportMetaEnv {
   readonly VITE_KEYCLOAK_CLIENT_SECRET?: string;
   readonly VITE_KEYCLOAK_SCOPE?: string;
   readonly VITE_RECAPTCHA_SITE_KEY?: string;
+  readonly VITE_API_URL?: string;
 }
 
 interface ImportMeta {

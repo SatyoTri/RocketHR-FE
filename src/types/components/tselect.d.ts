@@ -13,6 +13,7 @@ export interface QSelectScrollOption<T = unknown> {
   mapper: (item: T) => QSelectValue<T>;
   params?: URLSearchParams | undefined;
   minSkipLength?: number;
+
   maxSkipLength?: number;
 }
 
