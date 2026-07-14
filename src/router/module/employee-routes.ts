@@ -28,6 +28,12 @@ const employeeRoutes: RouteRecordRaw[] = [
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
+        name: 'employee-create',
+        path: 'create',
+        component: EmployeeFormDetailPage,
+        meta: { ...adminPrivateMeta, moduleKey: 'employee' },
+      },
+      {
         name: 'employee-detail',
         path: ':id',
         component: EmployeeFormDetailPage,

@@ -7,7 +7,12 @@
         </div>
       </div>
 
-      <Button color="link" size="small" icon-left="fas fa-plus">
+      <Button
+        color="link"
+        size="small"
+        icon-left="fas fa-plus"
+        @click="goCreate"
+      >
         Add Employee
       </Button>
     </div>
@@ -17,6 +22,10 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
 import EmployeeTable from '@/components/employee/EmployeeTable.vue';
 import Button from '@/components/~global/Button.vue';
+
+const router = useRouter();
+const goCreate = () => router.push({ name: 'employee-create' });
 </script>
