@@ -8,6 +8,7 @@
         :data="employeeData"
         :loading="loading"
         @request="onRequest"
+        @row-click="handleDetail"
       >
         <template #cell-gender="{ value }">
           <span
@@ -33,6 +34,9 @@ import type {
 import { Employee } from './Employee';
 import { paginationRequest } from '@/types/pagination/apiHelper'; // Contoh wrapper API Anda
 import BaseTable from '../~global/BaseTable.vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -62,7 +66,8 @@ const columns: TableColumn<Employee>[] = [
   { key: 'fullNameTitle', label: 'Nama Lengkap', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
-  { key: 'gender', label: 'Gender', sortable: true, width: '120px' },
+  { key: 'gender', label: 'Gender', sortable: true },
+  { key: 'employeeId', label: 'Employee ID', sortable: true },
 ];
 
 const onRequest = async (tableProps: TableRequestDto) => {
@@ -90,6 +95,10 @@ const onRequest = async (tableProps: TableRequestDto) => {
   } finally {
     loading.value = false;
   }
+};
+
+const handleDetail = (row: Employee) => {
+  router.push(`/employee/${row.employeeId}`);
 };
 
 onMounted(() => {

@@ -1,11 +1,36 @@
-// types.ts (Tambahan)
 export interface Employee {
   employeeId: string;
-  gender: string;
-  email: string;
+  name: string;
+  applicantNo: string;
+  birthPlace: string;
+  bloodType: string;
+  birthDate: number | null;
+  familyCardNo: string;
   firstName: string | null;
+  ktpName: string;
   fullNameTitle: string;
+  gender: string;
+  hireDate: number | null;
   lastName: string | null;
+  maritalStatus: string;
+  marriedDate: string | null;
+  marriedPlace: string | null;
   middleName: string | null;
+  mobilePhone: string;
   mobilePhone1: string;
+  mobilePhone2: string | null;
+  mobilePhone3: string | null;
+  nationality: string;
+  npwpNo: string | null;
+  npwpDate: string | null;
+  nircDate: string | null;
+  nircExpirationDate: string | null;
+  nircNo: string | null;
+  officeMail: string | null;
+  email: string;
+  phone: string | null;
+  phoneExt: string | null;
+  religion: string;
+  needSync: boolean;
+  lastEducation: string;
 }

@@ -6,6 +6,7 @@ import EmployeeDashboardPage from '@/pages/Employee/DashboardPage.vue';
 import EmployeeListPage from '@/pages/Employee/ListPage.vue';
 import EmployeePositionsPage from '@/pages/Employee/PositionsPage.vue';
 import EmployeeContractsPage from '@/pages/Employee/ContractsPage.vue';
+import EmployeeFormDetailPage from '@/pages/Employee/EmployeeFormDetailPage.vue';
 
 const employeeRoutes: RouteRecordRaw[] = [
   {
@@ -24,6 +25,12 @@ const employeeRoutes: RouteRecordRaw[] = [
         name: 'employee-list',
         path: 'list',
         component: EmployeeListPage,
+        meta: { ...adminPrivateMeta, moduleKey: 'employee' },
+      },
+      {
+        name: 'employee-detail',
+        path: ':id',
+        component: EmployeeFormDetailPage,
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {

@@ -15,7 +15,11 @@ declare module '@vue/runtime-core' {
 // good idea to move this instance creation inside of the
 // "export default () => {}" function below (which runs individually
 // for each client)
-const api = axios.create();
+const API_URL = import.meta.env.VITE_API_URL;
+
+const api = axios.create({
+  baseURL: API_URL,
+});
 
 export default function setupAxios(app?: any, router?: any, store?: any) {
   const { removeToken, getTokenFromCookie } = useAuthStore(store);
@@ -32,10 +36,8 @@ export default function setupAxios(app?: any, router?: any, store?: any) {
     },
     (error) => {
       if (error.code === 'ERR_NETWORK') {
-        // error network
       } else if (error.response && error.response.status === 401) {
         removeToken();
-        // need check if from sign in / public page
         if (
           !error.response.config.url.startsWith('/api-admin/auth') &&
           !error.response.config.url.startsWith('/api-company/auth')

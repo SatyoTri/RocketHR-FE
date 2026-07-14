@@ -20,7 +20,7 @@
                   v-if="col.sortable && pagination.sortBy === col.key"
                   class="ml-2"
                 >
-                  {{ pagination.descending ? "↓" : "↑" }}
+                  {{ pagination.descending ? '↓' : '↑' }}
                 </span>
               </div>
             </th>
@@ -50,6 +50,7 @@
             v-else
             v-for="(row, rowIndex) in data.content"
             :key="rowIndex"
+            @click="emit('row-click', row)"
           >
             <td
               v-for="(col, colIndex) in columns"
@@ -61,7 +62,7 @@
                 :row="row"
                 :value="row[col.key as keyof T]"
               >
-                {{ row[col.key as keyof T] ?? "-" }}
+                {{ row[col.key as keyof T] ?? '-' }}
               </slot>
             </td>
           </tr>
@@ -84,7 +85,7 @@
                       @change="handleRowsPerPageChange"
                     >
                       <option
-                        v-for="size in [5,10,25,50]"
+                        v-for="size in [5, 10, 25, 50]"
                         :key="size"
                         :value="size"
                       >
@@ -134,13 +135,13 @@
 </template>
 
 <script setup lang="ts" generic="T">
-import { computed, PropType } from "vue";
+import { computed, PropType } from 'vue';
 import type {
   TableColumn,
   PageDto,
   PaginationDto,
   TableRequestDto,
-} from "@/types/pagination/pagination";
+} from '@/types/pagination/pagination';
 
 const props = defineProps({
   columns: {
@@ -159,13 +160,14 @@ const props = defineProps({
 });
 
 const emit = defineEmits<{
-  (e: "update:pagination", val: PaginationDto): void;
-  (e: "request", requestProps: TableRequestDto): void;
+  (e: 'update:pagination', val: PaginationDto): void;
+  (e: 'request', requestProps: TableRequestDto): void;
+  (e: 'row-click', row: T): void;
 }>();
 
 const triggerRequest = (newPagination: PaginationDto) => {
-  emit("update:pagination", newPagination);
-  emit("request", {
+  emit('update:pagination', newPagination);
+  emit('request', {
     pagination: newPagination,
   });
 };
@@ -185,9 +187,7 @@ const handleSort = (key: keyof T | string, sortable?: boolean) => {
     ...props.pagination,
     sortBy: String(key),
     descending:
-      props.pagination.sortBy === key
-        ? !props.pagination.descending
-        : false,
+      props.pagination.sortBy === key ? !props.pagination.descending : false,
     page: 1,
   });
 };
@@ -212,17 +212,12 @@ const handleRowsPerPageChange = (event: Event) => {
 const startItem = computed(() => {
   if (props.data.totalElements === 0) return 0;
 
-  return (
-    (props.pagination.page - 1) *
-      props.pagination.rowsPerPage +
-    1
-  );
+  return (props.pagination.page - 1) * props.pagination.rowsPerPage + 1;
 });
 
 const endItem = computed(() => {
   return Math.min(
-    props.pagination.page *
-      props.pagination.rowsPerPage,
+    props.pagination.page * props.pagination.rowsPerPage,
     props.data.totalElements
   );
 });
