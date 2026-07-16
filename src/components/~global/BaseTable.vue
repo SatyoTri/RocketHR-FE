@@ -77,7 +77,7 @@
 
         <tfoot>
           <tr>
-            <th :colspan="columns.length">
+            <th :colspan="totalColumns">
               <div
                 class="is-flex is-justify-content-space-between is-align-items-center"
               >

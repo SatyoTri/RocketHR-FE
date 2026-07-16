@@ -56,7 +56,10 @@ const route = useRoute();
 const router = useRouter();
 const loading = ref(false);
 const saving = ref(false);
-const isEditMode = ref(false);
+// const isEditMode = ref(false);
+const isEditMode = computed(() => {
+  return isCreateMode.value || route.path.endsWith('/edit');
+});
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const pageTitle = computed(() =>
@@ -127,8 +130,11 @@ const fetchEmployeeDetail = async (employeeId: string) => {
 };
 
 const toggleEditMode = () => {
-  if (isCreateMode.value) return;
-  isEditMode.value = !isEditMode.value;
+  if (route.path.endsWith('/edit')) {
+    router.push(`/employee/${route.params.id}`);
+  } else {
+    router.push(`/employee/${route.params.id}/edit`);
+  }
 };
 
 const handleSave = async () => {
@@ -140,7 +146,8 @@ const handleSave = async () => {
     } else {
       const employeeId = route.params.id as string;
       await api.put(`/api/hcadmin/employees/${employeeId}`, form);
-      isEditMode.value = false;
+
+      router.push(`/employee/${employeeId}`);
     }
   } catch (error) {
     console.error('Gagal menyimpan data karyawan', error);
@@ -151,7 +158,6 @@ const handleSave = async () => {
 
 onMounted(() => {
   if (isCreateMode.value) {
-    isEditMode.value = true;
     Object.assign(form, createEmptyForm());
     return;
   }

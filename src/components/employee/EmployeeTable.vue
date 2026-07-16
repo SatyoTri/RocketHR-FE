@@ -1,26 +1,5 @@
 <template>
   <section>
-    <!-- <div class="level mb-4">
-      <div class="level-left">
-        <div class="field has-addons">
-          <div class="control">
-            <input
-              class="input is-small"
-              type="text"
-              placeholder="Cari nama"
-              v-model="filter"
-              @keyup.enter="handleSearch"
-            />
-          </div>
-          <div class="control">
-            <button class="button is-info is-small" @click="handleSearch">
-              Search
-            </button>
-          </div>
-        </div>
-      </div>
-    </div> -->
-
     <div class="is-max-widescreen">
       <BaseTable
         ref="tableRef"
@@ -87,7 +66,7 @@ const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
 
 const pagination = ref<PaginationDto>({
-  sortBy: 'fullNameTitle',
+  sortBy: 'name',
   descending: false,
   page: 1,
   rowsPerPage: 10,
@@ -103,7 +82,7 @@ const employeeData = ref<PageDto<Employee>>({
 });
 
 const columns: TableColumn<Employee>[] = [
-  { key: 'fullNameTitle', label: 'Nama Lengkap', sortable: true },
+  { key: 'name', label: 'Nama Lengkap', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
   { key: 'gender', label: 'Gender', sortable: true },
@@ -111,7 +90,7 @@ const columns: TableColumn<Employee>[] = [
 ];
 
 const handleEdit = (row: Employee) => {
-  router.push(`/employee/${row.employeeId}`);
+  router.push(`/employee/${row.employeeId}/edit`);
 };
 
 const handleDelete = async (row: Employee) => {
@@ -126,9 +105,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
   const searchParams = new URLSearchParams();
-  // if (filter.value) {
-  //   searchParams.append('search', filter.value);
-  // }
+
   if (props.searchKeyword) {
     searchParams.append('search', props.searchKeyword);
   }

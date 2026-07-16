@@ -2,8 +2,15 @@
   <CollabsibleSection title="Informasi Pribadi" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        label="Nama Lengkap & Gelar"
+        label="Nama Lengkap"
         v-model="form.name"
+        :disabled="!isEditMode"
+        required
+        column-class="is-4"
+      />
+      <CompactField
+        label="Nama Lengkap & Gelar"
+        v-model="form.fullNameTitle"
         :disabled="!isEditMode"
         required
         column-class="is-4"
