@@ -14,7 +14,7 @@ export const paginationRequest = async <T>(
 
   const query = params || new URLSearchParams();
 
-  query.append('page', String(pagination.page));
+  query.append('page', String(pagination.page - 1));
   query.append('size', String(pagination.rowsPerPage));
   query.append('sortBy', pagination.sortBy);
   query.append('sortDir', pagination.descending ? 'desc' : 'asc');

@@ -7,25 +7,44 @@
         </div>
       </div>
 
-      <Button
-        color="link"
-        size="small"
-        icon-left="fas fa-plus"
-        @click="goCreate"
-      >
-        Add Employee
-      </Button>
+      <div class="level-right">
+        <div class="level-item mr-3">
+          <EmployeeSearch
+            v-model="searchKeyword"
+            @search="triggerTableSearch"
+          />
+        </div>
+        <div class="level-item">
+          <Button
+            color="link"
+            size="small"
+            icon-left="fas fa-plus"
+            @click="goCreate"
+          >
+            Add Employee
+          </Button>
+        </div>
+      </div>
     </div>
 
-    <EmployeeTable />
+    <EmployeeTable ref="tableComponentRef" :search-keyword="searchKeyword" />
   </section>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import EmployeeTable from '@/components/employee/EmployeeTable.vue';
+import EmployeeSearch from '@/components/employee/EmployeeSearch.vue';
 import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-create' });
+
+const searchKeyword = ref('');
+const tableComponentRef = ref<InstanceType<typeof EmployeeTable> | null>(null);
+
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
 </script>

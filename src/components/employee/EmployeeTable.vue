@@ -1,5 +1,26 @@
 <template>
   <section>
+    <!-- <div class="level mb-4">
+      <div class="level-left">
+        <div class="field has-addons">
+          <div class="control">
+            <input
+              class="input is-small"
+              type="text"
+              placeholder="Cari nama"
+              v-model="filter"
+              @keyup.enter="handleSearch"
+            />
+          </div>
+          <div class="control">
+            <button class="button is-info is-small" @click="handleSearch">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
     <div class="is-max-widescreen">
       <BaseTable
         ref="tableRef"
@@ -58,9 +79,12 @@ type BaseTableExpose = {
   requestServerInteraction(): void;
 };
 
+const props = defineProps<{
+  searchKeyword: string;
+}>();
+
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
-const filter = ref('');
 
 const pagination = ref<PaginationDto>({
   sortBy: 'fullNameTitle',
@@ -94,12 +118,7 @@ const handleDelete = async (row: Employee) => {
   if (
     confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.fullNameTitle}?`)
   ) {
-    // try {
-    //   await hapusKaryawanAPI(row.employeeId); // Panggil API Delete Anda di sini
-    //   tableRef.value?.requestServerInteraction(); // Refresh tabel setelah hapus
-    // } catch (error) {
-    //   console.error(error);
-    // }
+    //logic here
   }
 };
 
@@ -107,8 +126,11 @@ const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
   const searchParams = new URLSearchParams();
-  if (filter.value) {
-    searchParams.append('query', filter.value);
+  // if (filter.value) {
+  //   searchParams.append('search', filter.value);
+  // }
+  if (props.searchKeyword) {
+    searchParams.append('search', props.searchKeyword);
   }
 
   const tablePropsRequest: TableRequestDto = {
@@ -133,6 +155,15 @@ const onRequest = async (tableProps: TableRequestDto) => {
 const handleDetail = (row: Employee) => {
   router.push(`/employee/${row.employeeId}`);
 };
+
+const refreshTable = () => {
+  pagination.value.page = 1;
+  tableRef.value?.requestServerInteraction();
+};
+
+defineExpose({
+  refreshTable,
+});
 
 onMounted(() => {
   tableRef.value?.requestServerInteraction();
