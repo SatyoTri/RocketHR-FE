@@ -91,8 +91,6 @@ const handleEdit = (row: Employee) => {
 };
 
 const handleDelete = async (row: Employee) => {
-  console.log('Delete clicked for:', row.employeeId);
-
   if (
     confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.fullNameTitle}?`)
   ) {

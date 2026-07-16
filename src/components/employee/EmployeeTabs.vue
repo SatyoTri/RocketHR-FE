@@ -40,13 +40,10 @@ const allTabs = [
   { id: 'attendance', label: 'Employment' },
 ];
 
-// Gunakan computed untuk memfilter tab secara dinamis
 const visibleTabs = computed(() => {
-  // Jika sedang mode Create, hanya kembalikan tab 'Detail'
   if (props.isCreateMode) {
     return allTabs.filter((tab) => tab.id === 'detail');
   }
-  // Jika mode Edit/Detail, kembalikan semua tab
   return allTabs;
 });
 
