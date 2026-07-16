@@ -8,9 +8,9 @@
 
 <script setup lang="ts">
 import type { EmployeeFormState } from './EmployeeFormTypes';
-import EmployeeFormPersonalInfo from './EmployeeFormPersonalInfo.vue';
-import EmployeeFormContactInfo from './EmployeeFormContactInfo.vue';
-import EmployeeFormDocumentInfo from './EmployeeFormDocumentInfo.vue';
+import EmployeeFormPersonalInfo from './employee-detail/EmployeeFormPersonalInfo.vue';
+import EmployeeFormContactInfo from './employee-detail/EmployeeFormContactInfo.vue';
+import EmployeeFormDocumentInfo from './employee-detail/EmployeeFormDocumentInfo.vue';
 
 const props = defineProps<{
   form: EmployeeFormState;

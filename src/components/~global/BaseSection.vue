@@ -1,5 +1,5 @@
 <template>
-  <div class="box">
+  <div>
     <h2 class="title is-5 has-text-link border-bottom pb-2 mb-5">
       {{ title }}
     </h2>

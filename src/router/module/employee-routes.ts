@@ -2,53 +2,53 @@ import { RouteRecordRaw } from 'vue-router';
 import ModuleLayout from '@/layouts/ModuleLayout.vue';
 import { adminPrivateMeta } from '../app-type';
 
-import EmployeeDashboardPage from '@/pages/Employee/DashboardPage.vue';
-import EmployeeListPage from '@/pages/Employee/ListPage.vue';
-import EmployeePositionsPage from '@/pages/Employee/PositionsPage.vue';
-import EmployeeContractsPage from '@/pages/Employee/ContractsPage.vue';
-import EmployeeFormDetailPage from '@/pages/Employee/EmployeeFormDetailPage.vue';
-
 const employeeRoutes: RouteRecordRaw[] = [
   {
     path: '/employee',
     component: ModuleLayout,
     meta: { ...adminPrivateMeta, moduleKey: 'employee' },
     children: [
-      { path: '', redirect: '/employee/dashboard' },
+      { path: '', redirect: '/employee/list' },
       {
         name: 'employee-dashboard',
         path: 'dashboard',
-        component: EmployeeDashboardPage,
+        component: () => import('@/pages/Employee/DashboardPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
         name: 'employee-list',
         path: 'list',
-        component: EmployeeListPage,
+        component: () => import('@/pages/Employee/ListPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
         name: 'employee-create',
         path: 'create',
-        component: EmployeeFormDetailPage,
+        component: () => import('@/pages/Employee/EmployeeFormPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
         name: 'employee-detail',
         path: ':id',
-        component: EmployeeFormDetailPage,
+        component: () => import('@/pages/Employee/EmployeeFormPage.vue'),
+        meta: { ...adminPrivateMeta, moduleKey: 'employee' },
+      },
+      {
+        name: 'employee-edit',
+        path: ':id/edit',
+        component: () => import('@/pages/Employee/EmployeeFormPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
         name: 'employee-positions',
         path: 'positions',
-        component: EmployeePositionsPage,
+        component: () => import('@/pages/Employee/PositionsPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
       {
         name: 'employee-contracts',
         path: 'contracts',
-        component: EmployeeContractsPage,
+        component: () => import('@/pages/Employee/ContractsPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'employee' },
       },
     ],

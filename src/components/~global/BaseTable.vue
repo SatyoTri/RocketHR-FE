@@ -24,13 +24,14 @@
                 </span>
               </div>
             </th>
+            <th v-if="hasActions" class="has-text-centered">Aksi</th>
           </tr>
         </thead>
 
         <tbody>
           <tr v-if="loading">
             <td
-              :colspan="columns.length"
+              :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey"
             >
               Memuat data...
@@ -39,7 +40,7 @@
 
           <tr v-else-if="data.content.length === 0">
             <td
-              :colspan="columns.length"
+              :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey"
             >
               Tidak ada data ditemukan.
@@ -64,6 +65,12 @@
               >
                 {{ row[col.key as keyof T] ?? '-' }}
               </slot>
+            </td>
+
+            <td v-if="hasActions" class="has-text-centered" @click.stop>
+              <div class="buttons is-centered mb-0">
+                <slot name="actions" :row="row"></slot>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -157,6 +164,14 @@ const props = defineProps({
     type: Object as PropType<PaginationDto>,
     required: true,
   },
+  hasActions: {
+    type: Boolean,
+    default: false,
+  },
+});
+
+const totalColumns = computed(() => {
+  return props.columns.length + (props.hasActions ? 1 : 0);
 });
 
 const emit = defineEmits<{

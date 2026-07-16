@@ -7,6 +7,7 @@
         :columns="columns"
         :data="employeeData"
         :loading="loading"
+        :has-actions="true"
         @request="onRequest"
         @row-click="handleDetail"
       >
@@ -17,6 +18,21 @@
           >
             {{ value }}
           </span>
+        </template>
+
+        <template #actions="{ row }">
+          <button
+            class="button is-small is-info is-light"
+            @click="handleEdit(row)"
+          >
+            Edit
+          </button>
+          <button
+            class="button is-small is-danger is-light"
+            @click="handleDelete(row)"
+          >
+            Hapus
+          </button>
         </template>
       </BaseTable>
     </div>
@@ -32,7 +48,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { Employee } from './Employee';
-import { paginationRequest } from '@/types/pagination/apiHelper'; // Contoh wrapper API Anda
+import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
 
@@ -69,6 +85,25 @@ const columns: TableColumn<Employee>[] = [
   { key: 'gender', label: 'Gender', sortable: true },
   { key: 'employeeId', label: 'Employee ID', sortable: true },
 ];
+
+const handleEdit = (row: Employee) => {
+  router.push(`/employee/${row.employeeId}`);
+};
+
+const handleDelete = async (row: Employee) => {
+  console.log('Delete clicked for:', row.employeeId);
+
+  if (
+    confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.fullNameTitle}?`)
+  ) {
+    // try {
+    //   await hapusKaryawanAPI(row.employeeId); // Panggil API Delete Anda di sini
+    //   tableRef.value?.requestServerInteraction(); // Refresh tabel setelah hapus
+    // } catch (error) {
+    //   console.error(error);
+    // }
+  }
+};
 
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;

@@ -33,14 +33,19 @@
       <button class="button is-loading is-text is-large">Memuat data...</button>
     </div>
 
-    <EmployeeFormDetail v-else :form="form" :isEditMode="isEditMode" />
+    <EmployeeTabs
+      v-else
+      :form="form"
+      :isEditMode="isEditMode"
+      :isCreateMode="isCreateMode"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
+import EmployeeTabs from '@/components/employee/EmployeeTabs.vue';
 import Button from '@/components/~global/Button.vue';
 import type { EmployeeFormState } from '@/components/employee/EmployeeFormTypes';
 import type { Employee } from '@/components/employee/Employee';
@@ -130,11 +135,9 @@ const handleSave = async () => {
   saving.value = true;
   try {
     if (isCreateMode.value) {
-      // TODO: panggil API POST untuk create employee
       await api.post('/api/hcadmin/employees', form);
       router.push({ name: 'employee-list' });
     } else {
-      // TODO: panggil API PUT untuk update employee
       const employeeId = route.params.id as string;
       await api.put(`/api/hcadmin/employees/${employeeId}`, form);
       isEditMode.value = false;
