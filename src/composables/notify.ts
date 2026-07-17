@@ -1,22 +1,28 @@
+import { ref } from 'vue';
+
+const notifications = ref<{ id: number; type: string; message: string }[]>([]);
+let nextId = 0;
+
 export function useNotify() {
-  const notify = ({ type, message }: { type?: string; message: string }) => {
-    // Minimal notify implementation during Bulma migration.
-    // Replace with a proper toast library later.
-    if (type === 'positive' || type === 'success') {
-      // eslint-disable-next-line no-console
-      console.log('NOTIFY:', message);
-    } else {
-      // eslint-disable-next-line no-console
-      console.error('NOTIFY:', message);
-    }
-    try {
-      // also show a browser alert as fallback
-      // keep non-blocking for success messages
-      if (type !== 'positive') alert(message);
-    } catch (e) {
-      // ignore
-    }
+  const notify = ({
+    type = 'info',
+    message,
+  }: {
+    type?: string;
+    message: string;
+  }) => {
+    const id = nextId++;
+
+    notifications.value.push({ id, type, message });
+
+    setTimeout(() => {
+      removeNotify(id);
+    }, 3000);
   };
 
-  return { notify };
+  const removeNotify = (id: number) => {
+    notifications.value = notifications.value.filter((n) => n.id !== id);
+  };
+
+  return { notify, notifications, removeNotify };
 }

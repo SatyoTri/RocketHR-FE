@@ -27,11 +27,11 @@
 
 <script setup lang="ts">
 import CompactField from '@/components/~global/CompactField.vue';
-import type { EmployeeFormState } from '../EmployeeFormTypes';
 import CollabsibleSection from './CollabsibleSection.vue';
+import { Employee } from '../Employee';
 
 const props = defineProps<{
-  form: EmployeeFormState;
+  form: Employee;
   isEditMode: boolean;
 }>();
 </script>

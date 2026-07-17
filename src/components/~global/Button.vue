@@ -1,23 +1,12 @@
 <template>
   <button
+    v-bind="$attrs"
+    :type="type"
     class="button"
-    :class="[
-      `is-${color}`,
-      {
-        'is-small': size === 'small',
-        'is-medium': size === 'medium',
-        'is-large': size === 'large',
-        'is-light': light,
-        'is-outlined': outlined,
-        'is-rounded': rounded,
-        'is-loading': loading,
-        'is-fullwidth': fullwidth,
-      },
-    ]"
+    :class="buttonClasses"
     :disabled="disabled || loading"
-    @click="$emit('click', $event)"
   >
-    <span v-if="iconLeft" class="icon">
+    <span v-if="iconLeft && !loading" class="icon">
       <i :class="iconLeft"></i>
     </span>
 
@@ -25,46 +14,76 @@
       <slot />
     </span>
 
-    <span v-if="iconRight" class="icon">
+    <span v-if="iconRight && !loading" class="icon">
       <i :class="iconRight"></i>
     </span>
   </button>
 </template>
 
 <script setup lang="ts">
-defineProps({
-  color: {
-    type: String,
-    default: 'link',
-  },
+import { computed } from 'vue';
 
-  size: {
-    type: String,
-    default: '',
-  },
-
-  type: {
-    type: String,
-    default: 'button',
-  },
-
-  iconLeft: {
-    type: String,
-    default: '',
-  },
-
-  iconRight: {
-    type: String,
-    default: '',
-  },
-
-  loading: Boolean,
-  disabled: Boolean,
-  outlined: Boolean,
-  light: Boolean,
-  rounded: Boolean,
-  fullwidth: Boolean,
+defineOptions({
+  inheritAttrs: false,
 });
 
-defineEmits(['click']);
+type ButtonColor =
+  | 'primary'
+  | 'link'
+  | 'info'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'white'
+  | 'light'
+  | 'dark'
+  | 'text'
+  | 'ghost';
+
+type ButtonSize = '' | 'small' | 'medium' | 'large';
+
+type ButtonType = 'button' | 'submit' | 'reset';
+
+interface Props {
+  color?: ButtonColor;
+  size?: ButtonSize;
+  type?: ButtonType;
+  iconLeft?: string;
+  iconRight?: string;
+  loading?: boolean;
+  disabled?: boolean;
+  outlined?: boolean;
+  light?: boolean;
+  rounded?: boolean;
+  fullwidth?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  color: 'link',
+  size: '',
+  type: 'button',
+  iconLeft: '',
+  iconRight: '',
+  loading: false,
+  disabled: false,
+  outlined: false,
+  light: false,
+  rounded: false,
+  fullwidth: false,
+});
+
+const buttonClasses = computed(() => [
+  `is-${props.color}`,
+  {
+    'is-small': props.size === 'small',
+    'is-medium': props.size === 'medium',
+    'is-large': props.size === 'large',
+
+    'is-light': props.light,
+    'is-outlined': props.outlined,
+    'is-rounded': props.rounded,
+    'is-loading': props.loading,
+    'is-fullwidth': props.fullwidth,
+  },
+]);
 </script>

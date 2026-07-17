@@ -47,18 +47,24 @@ import { computed, reactive, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import EmployeeTabs from '@/components/employee/EmployeeTabs.vue';
 import Button from '@/components/~global/Button.vue';
-import type { EmployeeFormState } from '@/components/employee/EmployeeFormTypes';
 import type { Employee } from '@/components/employee/Employee';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
+
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
 
 const route = useRoute();
 const router = useRouter();
 const loading = ref(false);
 const saving = ref(false);
-// const isEditMode = ref(false);
+
+const { confirm } = useConfirmDialog();
+
+const { notify } = useNotify();
+
 const isEditMode = computed(() => {
-  return isCreateMode.value || route.path.endsWith('/edit');
+  return isCreateMode.value || route.name === 'employee-edit';
 });
 
 const isCreateMode = computed(() => route.name === 'employee-create');
@@ -66,7 +72,7 @@ const pageTitle = computed(() =>
   isCreateMode.value ? 'Create Employee' : 'Employee Detail'
 );
 
-const createEmptyForm = (): EmployeeFormState => ({
+const createEmptyForm = (): Employee => ({
   employeeId: '',
   name: '',
   applicantNo: '',
@@ -103,7 +109,7 @@ const createEmptyForm = (): EmployeeFormState => ({
   lastEducation: '',
 });
 
-const form = reactive<EmployeeFormState>(createEmptyForm());
+const form = reactive<Employee>(createEmptyForm());
 
 const formatDate = (timestamp: number | null) => {
   if (!timestamp) return null;
@@ -122,34 +128,69 @@ const fetchEmployeeDetail = async (employeeId: string) => {
       birthDate: formatDate(response.data.birthDate),
       hireDate: formatDate(response.data.hireDate),
     });
+    const result = response;
   } catch (error) {
+    notify({
+      type: 'error',
+      message: 'Gagal memuat detail karyawan. Silakan coba lagi.',
+    });
     console.error('Gagal memuat detail karyawan', error);
   } finally {
     loading.value = false;
   }
 };
 
-const toggleEditMode = () => {
-  if (route.path.endsWith('/edit')) {
-    router.push(`/employee/${route.params.id}`);
+const toggleEditMode = async () => {
+  const employeeId = route.params.id as string;
+
+  if (isEditMode.value) {
+    const isConfirmed = await confirm({
+      title: 'Discard Changes?',
+      message:
+        'Are you sure you want to cancel? Any unsaved changes will be lost.',
+      confirmText: 'Yes, Discard',
+      cancelText: 'No, Keep Editing',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    fetchEmployeeDetail(employeeId);
+    router.push({ name: 'employee-detail', params: { id: employeeId } });
   } else {
-    router.push(`/employee/${route.params.id}/edit`);
+    router.push({ name: 'employee-edit', params: { id: employeeId } });
   }
 };
 
 const handleSave = async () => {
+  const isConfirmed = await confirm({
+    title: isCreateMode.value ? 'Create Employee' : 'Save Changes',
+    message: isCreateMode.value
+      ? 'Are you sure you want to create this new employee record?'
+      : 'Are you sure you want to save these changes?',
+    confirmText: isCreateMode.value ? 'Yes, Create' : 'Yes, Save',
+    type: 'is-success',
+  });
+
+  if (!isConfirmed) return;
+
   saving.value = true;
   try {
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/employees', form);
+      notify({ type: 'success', message: 'Data karyawan berhasil dibuat!' });
       router.push({ name: 'employee-list' });
     } else {
       const employeeId = route.params.id as string;
       await api.put(`/api/hcadmin/employees/${employeeId}`, form);
-
+      notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
       router.push(`/employee/${employeeId}`);
     }
   } catch (error) {
+    notify({
+      type: 'error',
+      message: 'Gagal menyimpan data karyawan. Periksa kembali input Anda.',
+    });
     console.error('Gagal menyimpan data karyawan', error);
   } finally {
     saving.value = false;

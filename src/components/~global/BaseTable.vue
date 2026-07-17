@@ -1,7 +1,7 @@
 <template>
   <div class="box p-0">
     <div class="table-container">
-      <table class="table is-fullwidth is-hoverable is-size-7 mb-0">
+      <table class="table is-fullwidth is-hoverable is-striped is-size-7 mb-0">
         <thead>
           <tr class="has-background-light">
             <th
@@ -16,11 +16,18 @@
               <div class="is-flex is-align-items-center">
                 {{ col.label }}
 
-                <span
-                  v-if="col.sortable && pagination.sortBy === col.key"
-                  class="ml-2"
-                >
-                  {{ pagination.descending ? '↓' : '↑' }}
+                <span v-if="col.sortable" class="icon is-small ml-2">
+                  <i
+                    class="fas"
+                    :class="[
+                      pagination.sortBy === col.key
+                        ? pagination.descending
+                          ? 'fa-sort-down has-text-link'
+                          : 'fa-sort-up has-text-link'
+                        : 'fa-sort has-text-grey-light',
+                    ]"
+                  >
+                  </i>
                 </span>
               </div>
             </th>
@@ -92,7 +99,7 @@
                       @change="handleRowsPerPageChange"
                     >
                       <option
-                        v-for="size in [5, 10, 25, 50]"
+                        v-for="size in [5, 10, 25, 50, 100]"
                         :key="size"
                         :value="size"
                       >

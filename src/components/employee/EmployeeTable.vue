@@ -21,18 +21,29 @@
         </template>
 
         <template #actions="{ row }">
-          <button
-            class="button is-small is-info is-light"
-            @click="handleEdit(row)"
-          >
-            Edit
-          </button>
-          <button
-            class="button is-small is-danger is-light"
-            @click="handleDelete(row)"
-          >
-            Hapus
-          </button>
+          <div class="buttons are-small">
+            <Button
+              color="info"
+              light
+              size="small"
+              icon-left="fas fa-pen"
+              data-testid="btn-edit"
+              @click.stop="handleEdit(row)"
+            >
+              Edit
+            </Button>
+
+            <Button
+              color="danger"
+              light
+              size="small"
+              icon-left="fas fa-trash"
+              data-testid="btn-delete"
+              @click.stop="handleDelete(row)"
+            >
+              Hapus
+            </Button>
+          </div>
         </template>
       </BaseTable>
     </div>
@@ -51,6 +62,7 @@ import { Employee } from './Employee';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
+import Button from '../~global/Button.vue';
 
 const router = useRouter();
 
