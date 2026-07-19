@@ -3,5 +3,5 @@
 </template>
 
 <script setup lang="ts">
-import PlaceholderPage from '@/pages/Module/PlaceholderPage.vue';
+import PlaceholderPage from '../PlaceholderPage.vue';
 </script>
