@@ -98,7 +98,6 @@ const columns: TableColumn<Employee>[] = [
   { key: 'email', label: 'Email', sortable: true },
   { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
   { key: 'gender', label: 'Gender', sortable: true },
-  { key: 'employeeId', label: 'Employee ID', sortable: true },
 ];
 
 const handleEdit = (row: Employee) => {

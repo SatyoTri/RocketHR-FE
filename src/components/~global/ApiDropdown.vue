@@ -25,7 +25,6 @@
       style="width: 100%"
     >
       <div class="dropdown-content">
-        <!-- Input Pencarian Server-Side -->
         <div v-if="searchable" class="dropdown-item">
           <div
             class="control has-icons-left"
@@ -35,7 +34,7 @@
               v-model="searchQuery"
               class="input is-small"
               type="text"
-              placeholder="Ketik untuk mencari API..."
+              placeholder="Type to search..."
               @click.stop
             />
             <span class="icon is-small is-left">
@@ -43,6 +42,7 @@
             </span>
           </div>
         </div>
+
         <hr v-if="searchable" class="dropdown-divider" />
 
         <div style="max-height: 250px; overflow-y: auto" @scroll="handleScroll">
@@ -70,7 +70,7 @@
             v-if="!loading && options.length === 0"
             class="dropdown-item has-text-grey"
           >
-            Data tidak ditemukan
+            No data found
           </div>
         </div>
       </div>
@@ -121,8 +121,6 @@ const mappedOptions = computed(() => {
   }));
 });
 
-// Cache label agar ketika dropdown ditutup, nama yang dipilih tetap muncul
-// (meskipun options API di-reset/dikosongkan)
 const cachedLabel = ref<string | null>(null);
 
 const selectedLabel = computed(() => {
@@ -164,7 +162,6 @@ const fetchData = async () => {
     const response = await paginationRequest<any>(props.url, tablePropsRequest);
     const pageDto: PageDto<any> = response.data;
 
-    // Gabungkan jika ini dari infinite scroll, timpa jika ini dari search baru
     if (pagination.value.page === 1) {
       options.value = pageDto.content;
     } else {
@@ -179,17 +176,14 @@ const fetchData = async () => {
   }
 };
 
-// DEBOUNCE LOGIC UNTUK SEARCH
 let debounceTimer: ReturnType<typeof setTimeout>;
 
 watch(searchQuery, () => {
-  // Clear timer sebelumnya jika user masih mengetik
   clearTimeout(debounceTimer);
 
-  // Tunggu 500ms setelah user berhenti mengetik, baru hit API
   debounceTimer = setTimeout(() => {
-    options.value = []; // Reset data lama
-    pagination.value.page = 1; // Kembali ke halaman 1
+    options.value = [];
+    pagination.value.page = 1;
     isLastPage.value = false;
     fetchData();
   }, 500);

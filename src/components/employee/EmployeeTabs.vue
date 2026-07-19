@@ -26,11 +26,10 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import EmployeeFormDetail from './EmployeeFormDetail.vue';
-import type { EmployeeFormState } from './EmployeeFormTypes';
-import { useRoute } from 'vue-router';
+import { Employee } from './Employee';
 
 const props = defineProps<{
-  form: EmployeeFormState;
+  form: Employee;
   isEditMode: boolean;
   isCreateMode: boolean;
 }>();
