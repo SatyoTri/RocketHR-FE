@@ -123,7 +123,34 @@ const createEmptyForm = (): Employee => ({
   religion: '',
   needSync: false,
   lastEducation: '',
+
+  // Emergency Contact
+  emergencyContactName: null,
+  emergencyContactRelationship: null,
+  emergencyContactPhone: null,
+  emergencyContactAddress: null,
+
+  // SIM Data
+  noSimA: null,
+  simADate: null,
+  simAExpiredDate: null,
+  noSimB: null,
+  simBDate: null,
+  simBExpiredDate: null,
+  noSimC: null,
+  simCDate: null,
+  simCExpiredDate: null,
+
+  // Insurance & Others
+  bpjsTkNo: null,
+  bpjsKesehatanNo: null,
+  dplkMandiriNo: null,
+  lmsSyncDate: null,
+
+  // User & Relations
   peerIds: [],
+  photoProfile: '',
+  username: '',
 });
 
 const form = reactive<Employee>(createEmptyForm());

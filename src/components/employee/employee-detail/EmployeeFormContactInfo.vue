@@ -7,35 +7,26 @@
         v-model="form.email"
         :disabled="!isEditMode"
         required
-        column-class="is-3"
-      />
-
-      <CompactField
-        label="Work Email"
-        type="email"
-        v-model="form.officeMail"
-        :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
 
       <CompactField
         label="Home Phone"
         v-model="form.phone"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
 
       <CompactField
-        label="Hire Date"
-        type="date"
-        v-model="form.hireDate"
+        label="Phone Ext"
+        v-model="form.phoneExt"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
 
       <CompactField
-        label="Mobile Phone 1"
-        v-model="form.mobilePhone1"
+        label="Mobile Phone "
+        v-model="form.mobilePhone"
         :disabled="!isEditMode"
         required
         column-class="is-4"
