@@ -1,22 +1,25 @@
 <template>
-  <CollabsibleSection title="  Dokumen & Legalitas" :default-open="true">
+  <CollabsibleSection
+    title="Documents & Legal Information"
+    :default-open="true"
+  >
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        label="No. Kartu Keluarga (KK)"
+        label="Family Card Number"
         v-model="form.familyCardNo"
         :disabled="!isEditMode"
         column-class="is-4"
       />
 
       <CompactField
-        label="No. NPWP"
+        label="Tax Identification Number (NPWP)"
         v-model="form.npwpNo"
         :disabled="!isEditMode"
         column-class="is-4"
       />
 
       <CompactField
-        label="No. NIRC (BPJS/Ketenagakerjaan)"
+        label="NIRC Number (BPJS Employment)"
         v-model="form.nircNo"
         :disabled="!isEditMode"
         column-class="is-4"

@@ -8,17 +8,7 @@
       </div>
 
       <div class="level-right">
-        <div class="level-item mr-3" style="width: 220px">
-          <ApiDropdown
-            v-model="filterDepartmentId"
-            url="/api/hcadmin/departments"
-            label-key="name"
-            value-key="id"
-            placeholder="Semua Departemen"
-            :searchable="true"
-            @change="triggerTableSearch"
-          />
-        </div>
+        <div class="level-item mr-3" style="width: 220px"></div>
 
         <div class="level-item mr-3">
           <EmployeeSearch
@@ -49,9 +39,6 @@ import { useRouter } from 'vue-router';
 import EmployeeTable from '@/components/employee/EmployeeTable.vue';
 import EmployeeSearch from '@/components/employee/EmployeeSearch.vue';
 import Button from '@/components/~global/Button.vue';
-import ApiDropdown from '@/components/~global/ApiDropdown.vue';
-
-const filterDepartmentId = ref<number | null>(null);
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-create' });

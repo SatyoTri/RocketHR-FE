@@ -1,29 +1,45 @@
 <template>
-  <CollabsibleSection title="Informasi Pribadi" :default-open="true">
+  <CollabsibleSection title="Personal Information" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
+      <MultipleSelect
+        label="Peers (Coworkers)"
+        v-model="form.peerIds"
+        url="/api/hcadmin/employees"
+        label-key="name"
+        value-key="employeeId"
+        placeholder="Type to search employees..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :required="false"
+      />
+
       <CompactField
-        label="Nama Lengkap"
+        label="Full Name"
         v-model="form.name"
         :disabled="!isEditMode"
         required
         column-class="is-4"
       />
+
       <CompactField
-        label="Nama Lengkap & Gelar"
+        label="Full Name with Title"
         v-model="form.fullNameTitle"
         :disabled="!isEditMode"
         required
         column-class="is-4"
       />
+
       <CompactField
-        label="Nama Ktp"
+        label="Name on ID Card"
         v-model="form.ktpName"
         :disabled="!isEditMode"
         required
         column-class="is-4"
       />
+
       <CompactField
-        label="Nama Depan"
+        label="First Name"
         v-model="form.firstName"
         :disabled="!isEditMode"
         required
@@ -31,18 +47,20 @@
       />
 
       <CompactField
-        label="Nama Tengah"
+        label="Middle Name"
         v-model="form.middleName"
         :disabled="!isEditMode"
         required
         column-class="is-4"
       />
+
       <CompactField
-        label="Nama Belakang"
+        label="Last Name"
         v-model="form.lastName"
         :disabled="!isEditMode"
         column-class="is-4"
       />
+
       <CompactField
         label="Gender"
         v-model="form.gender"
@@ -51,45 +69,51 @@
       />
 
       <CompactField
-        label="Golongan Darah"
+        label="Blood Type"
         v-model="form.bloodType"
         :disabled="!isEditMode"
         placeholder="e.g. O"
         column-class="is-3"
       />
+
       <CompactField
-        label="Tempat Lahir"
+        label="Place of Birth"
         v-model="form.birthPlace"
         :disabled="!isEditMode"
         column-class="is-3"
       />
+
       <CompactField
-        label="Tanggal Lahir"
+        label="Date of Birth"
         v-model="form.birthDate"
         :disabled="!isEditMode"
         type="date"
         column-class="is-3"
       />
+
       <CompactField
-        label="Agama"
+        label="Religion"
         v-model="form.religion"
         :disabled="!isEditMode"
         column-class="is-3"
       />
+
       <CompactField
-        label="Pendidikan Terakhir"
+        label="Highest Education"
         v-model="form.lastEducation"
         :disabled="!isEditMode"
         column-class="is-3"
       />
+
       <CompactField
-        label="Status Pernikahan"
+        label="Marital Status"
         v-model="form.maritalStatus"
         :disabled="!isEditMode"
         column-class="is-3"
       />
+
       <CompactField
-        label="Kewarganegaraan"
+        label="Nationality"
         v-model="form.nationality"
         :disabled="!isEditMode"
         column-class="is-3"
@@ -103,6 +127,7 @@ import { ref } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
+import MultipleSelect from '@/components/~global/MultipleSelect.vue';
 
 const props = defineProps<{
   form: Employee;
@@ -121,6 +146,7 @@ const isOpen = ref(true);
   cursor: pointer;
   user-select: none;
 }
+
 .arrow-icon {
   font-size: 0.75rem;
   transition: transform 0.3s ease;

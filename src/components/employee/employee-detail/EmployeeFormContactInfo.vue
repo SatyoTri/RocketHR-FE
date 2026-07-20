@@ -1,8 +1,8 @@
 <template>
-  <CollabsibleSection title="Informasi Kontak" :default-open="true">
+  <CollabsibleSection title="Contact Information" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        label="Email Pribadi"
+        label="Personal Email"
         type="email"
         v-model="form.email"
         :disabled="!isEditMode"
@@ -11,7 +11,7 @@
       />
 
       <CompactField
-        label="Email Kantor"
+        label="Work Email"
         type="email"
         v-model="form.officeMail"
         :disabled="!isEditMode"
@@ -19,7 +19,7 @@
       />
 
       <CompactField
-        label="Telepon Rumah"
+        label="Home Phone"
         v-model="form.phone"
         :disabled="!isEditMode"
         column-class="is-3"
@@ -34,7 +34,7 @@
       />
 
       <CompactField
-        label="No. Handphone 1"
+        label="Mobile Phone 1"
         v-model="form.mobilePhone1"
         :disabled="!isEditMode"
         required
@@ -42,14 +42,14 @@
       />
 
       <CompactField
-        label="No. Handphone 2"
+        label="Mobile Phone 2"
         v-model="form.mobilePhone2"
         :disabled="!isEditMode"
         column-class="is-4"
       />
 
       <CompactField
-        label="No. Handphone 3"
+        label="Mobile Phone 3"
         v-model="form.mobilePhone3"
         :disabled="!isEditMode"
         column-class="is-4"

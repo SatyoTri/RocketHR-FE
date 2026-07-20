@@ -2,6 +2,7 @@
   <section>
     <div class="level mb-5">
       <div class="level-left">
+        <BackButton></BackButton>
         <div>
           <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
         </div>
@@ -18,13 +19,22 @@
           {{ isEditMode ? 'Cancel' : 'Edit' }}
         </Button>
         <Button
-          color="success"
+          color="info"
           size="small"
           icon-left="fas fa-save"
           :loading="saving"
           @click="handleSave"
         >
           {{ isCreateMode ? 'Create' : 'Save' }}
+        </Button>
+        <Button
+          color="success"
+          size="small"
+          icon-left="fas fa-save"
+          :loading="saving"
+          @click="handleSave"
+        >
+          Clone
         </Button>
       </div>
     </div>
@@ -33,19 +43,22 @@
       <button class="button is-loading is-text is-large">Memuat data...</button>
     </div>
 
-    <EmployeeTabs
-      v-else
-      :form="form"
-      :isEditMode="isEditMode"
-      :isCreateMode="isCreateMode"
-    />
+    <BaseTabs :tabs="visibleTabs" default-tab="detail">
+      <template #detail>
+        <EmployeeFormDetail :form="form" :isEditMode="isEditMode" />
+      </template>
+      <!-- 
+      <template #history>
+        <EmployeeHistory :employeeId="form.employeeId" />
+      </template> -->
+    </BaseTabs>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import EmployeeTabs from '@/components/employee/EmployeeTabs.vue';
+import BaseTabs from '@/components/~global/BaseTabs.vue';
 import Button from '@/components/~global/Button.vue';
 import type { Employee } from '@/components/employee/Employee';
 import { api } from '@/boot/axios';
@@ -53,6 +66,9 @@ import { DefaultResponse } from '@/types/response';
 
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
+import BackButton from '@/components/~global/BackButton.vue';
+import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
+import { watch } from 'vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -107,6 +123,7 @@ const createEmptyForm = (): Employee => ({
   religion: '',
   needSync: false,
   lastEducation: '',
+  peerIds: [],
 });
 
 const form = reactive<Employee>(createEmptyForm());
@@ -128,13 +145,12 @@ const fetchEmployeeDetail = async (employeeId: string) => {
       birthDate: formatDate(response.data.birthDate),
       hireDate: formatDate(response.data.hireDate),
     });
-    const result = response;
+    // const result = response;
   } catch (error) {
     notify({
       type: 'error',
       message: 'Gagal memuat detail karyawan. Silakan coba lagi.',
     });
-    console.error('Gagal memuat detail karyawan', error);
   } finally {
     loading.value = false;
   }
@@ -196,6 +212,26 @@ const handleSave = async () => {
     saving.value = false;
   }
 };
+
+const allTabs = [
+  { id: 'detail', label: 'Detail' },
+  { id: 'history', label: 'History' },
+  { id: 'attendance', label: 'Employment' },
+];
+
+const currentTab = ref((route.query.tab as string) || 'detail');
+
+watch(currentTab, (newTab) => {
+  router.replace({ query: { ...route.query, tab: newTab } });
+});
+
+const visibleTabs = computed(() => {
+  if (isCreateMode.value) {
+    return allTabs.filter((tab) => tab.id === 'detail');
+  }
+
+  return allTabs;
+});
 
 onMounted(() => {
   if (isCreateMode.value) {

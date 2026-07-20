@@ -33,4 +33,5 @@ export interface Employee {
   religion: string;
   needSync: boolean;
   lastEducation: string;
+  peerIds: number[];
 }

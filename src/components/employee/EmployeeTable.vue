@@ -94,7 +94,7 @@ const employeeData = ref<PageDto<Employee>>({
 });
 
 const columns: TableColumn<Employee>[] = [
-  { key: 'name', label: 'Nama Lengkap', sortable: true },
+  { key: 'name', label: 'Full Name', sortable: true },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
   { key: 'gender', label: 'Gender', sortable: true },

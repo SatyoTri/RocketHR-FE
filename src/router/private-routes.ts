@@ -13,12 +13,12 @@ const privateRoute: RouteRecordRaw[] = [
         component: () => import('@/pages/Menu/MenuPage.vue'),
         meta: { ...adminPrivateMeta },
       },
-      {
-        name: 'profile',
-        path: 'profile',
-        component: () => import('@/pages/Profile/ProfilePage.vue'),
-        meta: { ...adminPrivateMeta },
-      },
+      // {
+      //   name: 'profile',
+      //   path: 'profile',
+      //   component: () => import('@/pages/Profile/ProfilePage.vue'),
+      //   meta: { ...adminPrivateMeta },
+      // },
     ],
   },
 ];

@@ -1,0 +1,296 @@
+<template>
+  <div class="column" :class="columnClass">
+    <div class="field compact-field">
+      <label v-if="label" class="label compact-label">
+        {{ label }}
+        <span v-if="required" class="has-text-danger">*</span>
+      </label>
+
+      <div class="control">
+        <div
+          class="dropdown"
+          :class="{ 'is-active': isOpen }"
+          ref="dropdownRef"
+          style="width: 100%"
+        >
+          <div class="dropdown-trigger" style="width: 100%">
+            <div
+              class="input compact-input multi-trigger"
+              :class="{ 'is-disabled': disabled, 'is-focused': isOpen }"
+              @click="handleToggle"
+            >
+              <span
+                v-if="!modelValue || modelValue.length === 0"
+                class="has-text-grey"
+              >
+                {{ placeholder || 'Select options...' }}
+              </span>
+
+              <span
+                v-for="val in modelValue"
+                :key="val"
+                class="tag is-light compact-tag"
+              >
+                {{ getLabel(val) }}
+                <button
+                  v-if="!disabled"
+                  class="delete is-small"
+                  @click.stop="removeOption(val)"
+                ></button>
+              </span>
+
+              <span class="icon is-small has-text-grey chevron-icon">
+                <i class="fas fa-angle-down"></i>
+              </span>
+            </div>
+          </div>
+
+          <div class="dropdown-menu" style="width: 100%; z-index: 50">
+            <div class="dropdown-content compact-dropdown-content">
+              <div v-if="searchable" class="dropdown-item">
+                <div
+                  class="control has-icons-left"
+                  :class="{ 'is-loading': loading }"
+                >
+                  <input
+                    v-model="searchQuery"
+                    class="input compact-input"
+                    type="text"
+                    placeholder="Search..."
+                    @click.stop
+                  />
+                  <span class="icon is-small is-left"
+                    ><i class="fas fa-search"></i
+                  ></span>
+                </div>
+              </div>
+
+              <hr
+                v-if="searchable"
+                class="dropdown-divider"
+                style="margin: 0.2rem 0"
+              />
+
+              <div
+                style="max-height: 250px; overflow-y: auto"
+                @scroll="handleScroll"
+              >
+                <a
+                  v-for="option in mappedOptions"
+                  :key="option.value"
+                  href="#"
+                  class="dropdown-item compact-dropdown-item"
+                  :class="{ 'has-background-light': isSelected(option.value) }"
+                  @click.prevent="toggleOption(option)"
+                >
+                  <span>{{ option.label }}</span>
+                  <span
+                    class="icon is-small has-text-grey"
+                    v-if="isSelected(option.value)"
+                  >
+                    <i class="fas fa-check"></i>
+                  </span>
+                </a>
+
+                <div
+                  v-if="loading && options.length > 0"
+                  class="dropdown-item has-text-centered"
+                >
+                  <span class="icon is-small has-text-grey"
+                    ><i class="fas fa-circle-notch fa-spin"></i
+                  ></span>
+                </div>
+                <div
+                  v-if="!loading && options.length === 0"
+                  class="dropdown-item has-text-grey"
+                  style="font-size: 0.8rem"
+                >
+                  No data found
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
+
+const props = defineProps<{
+  label?: string;
+  modelValue: (string | number)[];
+  url: string;
+  labelKey: string;
+  valueKey: string;
+  placeholder?: string;
+  searchable?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  columnClass?: string;
+}>();
+
+const emit = defineEmits(['update:modelValue', 'change']);
+
+const {
+  isOpen,
+  dropdownRef,
+  options,
+  loading,
+  searchQuery,
+  toggleDropdown,
+  handleScroll,
+} = usePaginatedSelect(props.url, props.labelKey);
+
+const selectedOriginals = ref<any[]>([]);
+
+const mappedOptions = computed(() => {
+  return options.value.map((item) => ({
+    label: item[props.labelKey],
+    value: item[props.valueKey],
+    original: item,
+  }));
+});
+
+const isSelected = (val: string | number) => {
+  return props.modelValue.includes(val);
+};
+
+const handleToggle = () => {
+  if (props.disabled) return;
+  toggleDropdown();
+};
+
+const getLabel = (val: string | number) => {
+  const cached = selectedOriginals.value.find(
+    (orig) => orig[props.valueKey] === val
+  );
+  if (cached) return cached[props.labelKey];
+
+  const loaded = mappedOptions.value.find((opt) => opt.value === val);
+  if (loaded) {
+    return loaded.label;
+  }
+
+  return val;
+};
+
+const removeOption = (val: string | number) => {
+  if (props.disabled) return;
+
+  const currentValues = [...props.modelValue];
+  const index = currentValues.indexOf(val);
+
+  if (index !== -1) {
+    currentValues.splice(index, 1);
+
+    const newSelectedOriginals = selectedOriginals.value.filter(
+      (item) => item[props.valueKey] !== val
+    );
+    selectedOriginals.value = newSelectedOriginals;
+
+    emit('update:modelValue', currentValues);
+    emit('change', newSelectedOriginals);
+  }
+};
+
+const toggleOption = (option: any) => {
+  const currentValues = [...props.modelValue];
+  const index = currentValues.indexOf(option.value);
+  let newSelectedOriginals = [...selectedOriginals.value];
+
+  if (index === -1) {
+    currentValues.push(option.value);
+    newSelectedOriginals.push(option.original);
+  } else {
+    currentValues.splice(index, 1);
+    newSelectedOriginals = newSelectedOriginals.filter(
+      (item) => item[props.valueKey] !== option.value
+    );
+  }
+
+  selectedOriginals.value = newSelectedOriginals;
+  emit('update:modelValue', currentValues);
+  emit('change', newSelectedOriginals);
+};
+</script>
+
+<style scoped>
+.compact-field {
+  margin-bottom: 0.4rem;
+}
+
+.compact-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #000000;
+  margin-bottom: 0.25rem;
+}
+
+.compact-input {
+  min-height: 32px;
+  font-size: 0.8rem;
+  padding: 0 0.65rem;
+  border-radius: 4px;
+}
+
+.compact-input:focus,
+.compact-input.is-focused {
+  border-color: #0176d3;
+  box-shadow: 0 0 0 1px #0176d3;
+  outline: none;
+}
+
+.multi-trigger {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-right: 28px;
+  cursor: pointer;
+  position: relative;
+  background-color: #fff;
+  border: 1px solid #dbdbdb;
+}
+
+.multi-trigger.is-disabled {
+  background-color: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #7a7a7a;
+  cursor: not-allowed;
+}
+
+.compact-tag {
+  font-size: 0.7rem;
+  height: 20px;
+  margin-bottom: 0;
+}
+
+.chevron-icon {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #a0aec0;
+}
+
+.compact-dropdown-content {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.compact-dropdown-item {
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.375rem 1rem;
+}
+</style>
