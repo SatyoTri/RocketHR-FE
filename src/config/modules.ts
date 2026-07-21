@@ -34,15 +34,54 @@ export const MODULE_CONFIG: ModuleConfig[] = [
         to: '/employee/dashboard',
       },
       { label: 'Employee List', icon: 'fas fa-list', to: '/employee/list' },
-      {
-        label: 'Positions',
-        icon: 'fas fa-briefcase',
-        to: '/employee/positions',
-      },
+      // {
+      //   label: 'Positions',
+      //   icon: 'fas fa-briefcase',
+      //   to: '/employee/positions',
+      // },
       {
         label: 'Contracts',
         icon: 'fas fa-file-contract',
         to: '/employee/contracts',
+      },
+    ],
+  },
+  {
+    key: 'settings',
+    title: 'Settings',
+    description: 'Role Based Access Control',
+    icon: 'fas fa-cog',
+    basePath: '/settings',
+    sidebar: [
+      {
+        label: 'Role',
+        icon: 'fas fa-user-tag',
+        to: '/settings/role',
+      },
+      {
+        label: 'Permission',
+        icon: 'fas fa-key',
+        to: '/permission/list',
+      },
+      {
+        label: 'User Role',
+        icon: 'fas fa-user-shield',
+        to: '/user-role/list',
+      },
+      {
+        label: 'Menu Access',
+        icon: 'fas fa-list-check',
+        to: '/menu-access/list',
+      },
+      {
+        label: 'Module',
+        icon: 'fas fa-cubes',
+        to: '/module/list',
+      },
+      {
+        label: 'Audit Log',
+        icon: 'fas fa-clipboard-list',
+        to: '/audit-log/list',
       },
     ],
   },
