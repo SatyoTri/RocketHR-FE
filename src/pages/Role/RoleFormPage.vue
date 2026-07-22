@@ -52,7 +52,7 @@ import { useRoute, useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 
-import type { Role } from '@/components/role/role';
+import type { Role, RolePermission } from '@/components/role/role';
 import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';
 
@@ -91,11 +91,16 @@ const fetchRoleDetail = async (roleId: string) => {
   loading.value = true;
 
   try {
-    const { data } = await api.get<DefaultResponse<Role>>(
-      `/api/hcadmin/roles/${roleId}`
-    );
+    const [roleResponse, permissionResponse] = await Promise.all([
+      api.get<DefaultResponse<Role>>(`/api/hcadmin/roles/${roleId}`),
+      api.get<DefaultResponse<RolePermission[]>>(
+        `/api/hcadmin/role-permissions/role/${roleId}`
+      ),
+    ]);
 
-    Object.assign(form, data);
+    Object.assign(form, roleResponse.data);
+
+    form.permissionIds = permissionResponse.data.map((x) => x.permissionId);
   } catch (error) {
     notify({
       type: 'error',
@@ -164,8 +169,6 @@ const handleSave = async () => {
 
       const newRoleId = response.data.id;
 
-      console.log(response);
-
       if (newRoleId) {
         await api.post('/api/hcadmin/role-permissions', {
           roleId: newRoleId,
@@ -187,8 +190,8 @@ const handleSave = async () => {
       await api.put(`/api/hcadmin/roles/${roleId}`, {
         name: form.name,
       });
-      await api.post('/api/hcadmin/role-permissions', {
-        roleId: roleId,
+      await api.put(`/api/hcadmin/role-permissions/${roleId}`, {
+        // roleId: roleId,
         permissionIds: form.permissionIds,
       });
 

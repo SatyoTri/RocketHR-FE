@@ -99,7 +99,7 @@ const columns: TableColumn<Role>[] = [
 
 const handleEdit = (row: Role) => {
   router.push({
-    name: 'role-detail',
+    name: 'role-edit',
     params: {
       id: row.id,
     },

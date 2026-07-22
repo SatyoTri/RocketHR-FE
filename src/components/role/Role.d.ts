@@ -1,7 +1,7 @@
 export interface Role {
   id: string;
   name: string;
-  permissionIds: [];
+  permissionIds: string[];
 }
 
 export interface Permission {
@@ -25,4 +25,9 @@ export interface Menu {
 export interface ModuleData {
   module: string;
   menus: Menu[];
+}
+export interface RolePermission {
+  id: string;
+  roleId: string;
+  permissionId: string;
 }
