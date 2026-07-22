@@ -61,7 +61,7 @@ export const MODULE_CONFIG: ModuleConfig[] = [
       {
         label: 'Permission',
         icon: 'fas fa-key',
-        to: '/permission/list',
+        to: '/settings/role-permission',
       },
       {
         label: 'User Role',

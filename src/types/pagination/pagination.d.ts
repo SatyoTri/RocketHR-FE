@@ -3,6 +3,7 @@ export interface TableColumn<T = any> {
   label: string;
   width?: string;
   sortable?: boolean;
+  field?: (row: T) => any;
 }
 
 export interface PageDto<T> {

@@ -52,7 +52,7 @@ import { useRoute, useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 
-import type { Role } from '@/components/role/Role';
+import type { Role } from '@/components/role/role';
 import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';
 
@@ -82,6 +82,7 @@ const pageTitle = computed(() => {
 const createEmptyForm = (): Role => ({
   id: '',
   name: '',
+  permissionIds: [],
 });
 
 const form = reactive<Role>(createEmptyForm());
@@ -156,11 +157,25 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/roles', form);
+      const response = await api.post<DefaultResponse<Role>>(
+        '/api/hcadmin/roles',
+        form
+      );
+
+      const newRoleId = response.data.id;
+
+      console.log(response);
+
+      if (newRoleId) {
+        await api.post('/api/hcadmin/role-permissions', {
+          roleId: newRoleId,
+          permissionIds: form.permissionIds,
+        });
+      }
 
       notify({
         type: 'success',
-        message: 'Role berhasil dibuat.',
+        message: 'Role dan permissions berhasil dibuat.',
       });
 
       router.push({
@@ -169,11 +184,17 @@ const handleSave = async () => {
     } else {
       const roleId = route.params.id as string;
 
-      await api.put(`/api/hcadmin/roles/${roleId}`, form);
+      await api.put(`/api/hcadmin/roles/${roleId}`, {
+        name: form.name,
+      });
+      await api.post('/api/hcadmin/role-permissions', {
+        roleId: roleId,
+        permissionIds: form.permissionIds,
+      });
 
       notify({
         type: 'success',
-        message: 'Role berhasil diperbarui.',
+        message: 'Role dan permissions berhasil diperbarui.',
       });
 
       router.push({
@@ -186,7 +207,7 @@ const handleSave = async () => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal menyimpan data role.',
+      message: 'Gagal menyimpan data role dan permissions.',
     });
 
     console.error(error);

@@ -1,66 +1,102 @@
 <template>
-  <div class="dropdown" :class="{ 'is-active': isOpen }" ref="dropdownRef">
-    <div class="dropdown-trigger">
-      <button
-        class="button is-fullwidth"
-        :class="{
-          'is-loading': loading && options.length === 0 && !searchQuery,
-        }"
-        style="justify-content: space-between"
-        @click="toggleDropdown"
-      >
-        <span>{{ displayLabel }}</span>
-        <span class="icon is-small"><i class="fas fa-angle-down"></i></span>
-      </button>
-    </div>
+  <div class="column" :class="columnClass">
+    <div class="field compact-field">
+      <label v-if="label" class="label compact-label">
+        {{ label }}
+        <span v-if="required" class="has-text-danger">*</span>
+      </label>
 
-    <div class="dropdown-menu" style="width: 100%">
-      <div class="dropdown-content">
-        <div v-if="searchable" class="dropdown-item">
-          <div
-            class="control has-icons-left"
-            :class="{ 'is-loading': loading }"
-          >
-            <input
-              v-model="searchQuery"
-              class="input is-small"
-              type="text"
-              placeholder="Search..."
-              @click.stop
-            />
-            <span class="icon is-small is-left"
-              ><i class="fas fa-search"></i
-            ></span>
+      <div class="control">
+        <div
+          class="dropdown"
+          :class="{ 'is-active': isOpen }"
+          ref="dropdownRef"
+          style="width: 100%"
+        >
+          <div class="dropdown-trigger" style="width: 100%">
+            <div
+              class="input compact-input single-trigger"
+              :class="{ 'is-disabled': disabled, 'is-focused': isOpen }"
+              @click="handleToggle"
+            >
+              <span :class="{ 'has-text-grey': !modelValue }">
+                {{ displayLabel }}
+              </span>
+
+              <span class="icon is-small has-text-grey chevron-icon">
+                <i class="fas fa-angle-down"></i>
+              </span>
+            </div>
           </div>
-        </div>
 
-        <hr v-if="searchable" class="dropdown-divider" />
+          <div class="dropdown-menu" style="width: 100%; z-index: 50">
+            <div class="dropdown-content compact-dropdown-content">
+              <div v-if="searchable" class="dropdown-item">
+                <div
+                  class="control has-icons-left"
+                  :class="{ 'is-loading': loading }"
+                >
+                  <input
+                    v-model="searchQuery"
+                    class="input compact-input"
+                    type="text"
+                    placeholder="Search..."
+                    @click.stop
+                  />
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-search"></i>
+                  </span>
+                </div>
+              </div>
 
-        <div style="max-height: 250px; overflow-y: auto" @scroll="handleScroll">
-          <a
-            v-for="option in mappedOptions"
-            :key="option.value"
-            href="#"
-            class="dropdown-item"
-            :class="{ 'is-active': option.value === modelValue }"
-            @click.prevent="selectOption(option)"
-          >
-            {{ option.label }}
-          </a>
+              <hr
+                v-if="searchable"
+                class="dropdown-divider"
+                style="margin: 0.2rem 0"
+              />
 
-          <div
-            v-if="loading && options.length > 0"
-            class="dropdown-item has-text-centered"
-          >
-            <span class="icon is-small has-text-grey"
-              ><i class="fas fa-circle-notch fa-spin"></i
-            ></span>
-          </div>
-          <div
-            v-if="!loading && options.length === 0"
-            class="dropdown-item has-text-grey"
-          >
-            No data found
+              <div
+                style="max-height: 250px; overflow-y: auto"
+                @scroll="handleScroll"
+              >
+                <a
+                  v-for="option in mappedOptions"
+                  :key="option.value"
+                  href="#"
+                  class="dropdown-item compact-dropdown-item"
+                  :class="{
+                    'has-background-light': option.value === modelValue,
+                  }"
+                  @click.prevent="selectOption(option)"
+                >
+                  <span>{{ option.label }}</span>
+
+                  <span
+                    v-if="option.value === modelValue"
+                    class="icon is-small has-text-grey"
+                  >
+                    <i class="fas fa-check"></i>
+                  </span>
+                </a>
+
+                <div
+                  v-if="loading && options.length > 0"
+                  class="dropdown-item has-text-centered"
+                >
+                  <span class="icon is-small has-text-grey">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                  </span>
+                </div>
+
+                <div
+                  v-if="!loading && options.length === 0"
+                  class="dropdown-item has-text-grey"
+                  style="font-size: 0.8rem"
+                >
+                  No data found
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -73,13 +109,22 @@ import { computed, ref } from 'vue';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
+  label?: string;
   modelValue: string | number | null;
   url: string;
   labelKey: string;
   valueKey: string;
   placeholder?: string;
   searchable?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  columnClass?: string;
 }>();
+
+const handleToggle = () => {
+  if (props.disabled) return;
+  toggleDropdown();
+};
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
@@ -120,3 +165,70 @@ const selectOption = (option: any) => {
   closeDropdown();
 };
 </script>
+
+<style scoped>
+.compact-field {
+  margin-bottom: 0.4rem;
+}
+
+.compact-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 0.25rem;
+}
+
+.compact-input {
+  min-height: 32px;
+  font-size: 0.8rem;
+  padding: 0 0.65rem;
+  border-radius: 4px;
+}
+
+.compact-input:focus,
+.compact-input.is-focused {
+  border-color: #0176d3;
+  box-shadow: 0 0 0 1px #0176d3;
+  outline: none;
+}
+
+.single-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  padding-right: 2rem;
+}
+
+.single-trigger.is-disabled {
+  background: #f5f5f5;
+  border-color: #f5f5f5;
+  color: #7a7a7a;
+  cursor: not-allowed;
+}
+
+.chevron-icon {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #a0aec0;
+}
+
+.compact-dropdown-content {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.compact-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 0.375rem 1rem;
+}
+</style>

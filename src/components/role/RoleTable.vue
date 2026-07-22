@@ -58,12 +58,11 @@ import type {
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import { Role } from './Role';
+import { Role } from './role';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
 import Button from '../~global/Button.vue';
-import { formToJSON } from 'axios';
 
 const router = useRouter();
 

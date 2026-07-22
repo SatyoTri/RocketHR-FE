@@ -68,9 +68,9 @@
               <slot
                 :name="`cell-${String(col.key)}`"
                 :row="row"
-                :value="row[col.key as keyof T]"
+                :value="getCellValue(row, col)"
               >
-                {{ row[col.key as keyof T] ?? '-' }}
+                {{ getCellValue(row, col) ?? '-' }}
               </slot>
             </td>
 
@@ -243,6 +243,10 @@ const endItem = computed(() => {
     props.data.totalElements
   );
 });
+
+const getCellValue = (row: T, col: TableColumn<T>) => {
+  return col.field ? col.field(row) : row[col.key as keyof T];
+};
 </script>
 
 <style scoped>
