@@ -1,0 +1,24 @@
+import type { ModuleConfig } from './types';
+
+export const employeeModule: ModuleConfig = {
+  key: 'employee',
+  title: 'Employee',
+  description: 'Manage employee data',
+  icon: 'fas fa-users',
+  basePath: '/employee',
+  permission: 'employee.employee-list.view',
+  sidebar: [
+    {
+      label: 'Dashboard',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employee/dashboard',
+      permission: 'employee.employee-list.view',
+    },
+    {
+      label: 'Employee List',
+      icon: 'fas fa-list',
+      to: '/employee/list',
+      permission: 'employee.employee-list.view',
+    },
+  ],
+};

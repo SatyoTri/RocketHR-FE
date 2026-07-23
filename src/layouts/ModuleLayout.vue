@@ -11,14 +11,20 @@
       />
 
       <main class="module-content">
-        <router-view />
+        <div v-if="userStore.loadingPermission" class="permission-loading">
+          <span class="icon is-large">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+          </span>
+        </div>
+
+        <router-view v-else />
       </main>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 import NavbarModule from '@/components/~global/NavbarModule.vue';
@@ -28,31 +34,18 @@ import { getModuleByKey } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
 
 const userStore = useUserStore();
-
-onMounted(async () => {
-  if (userStore.permissions.length === 0) {
-    await userStore.loadMyPermission();
-  }
-});
-
 const route = useRoute();
 
 const moduleConfig = computed(() => {
   const key = route.meta.moduleKey as string | undefined;
-
   return key ? getModuleByKey(key) : undefined;
 });
 
 const accessibleSidebar = computed(() => {
-  if (!moduleConfig.value) {
-    return [];
-  }
+  if (!moduleConfig.value) return [];
 
   return moduleConfig.value.sidebar.filter((item) => {
-    if (!item.permission) {
-      return true;
-    }
-
+    if (!item.permission) return true;
     return userStore.hasPermission(item.permission);
   });
 });
@@ -83,5 +76,13 @@ const toggleSidebar = () => {
   overflow-y: auto;
   padding: 28px 32px;
   min-height: calc(100vh - 52px);
+}
+
+.permission-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #aaa;
 }
 </style>

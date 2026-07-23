@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { useUserStore } from '@/stores/user/user-store';
+import { usePermission } from '@/composables/permission';
 import { computed } from 'vue';
 
 defineOptions({
@@ -90,11 +90,7 @@ const buttonClasses = computed(() => [
   },
 ]);
 
-const permission = useUserStore();
+const { hasPermission } = usePermission();
 
-const canAccess = computed(() => {
-  if (!props.permission) return true;
-
-  return permission.hasPermission(props.permission);
-});
+const canAccess = computed(() => hasPermission(props.permission));
 </script>

@@ -7,7 +7,8 @@ import { useAppStore } from '../app/app-store';
 export const useUserStore = defineStore('user', {
   state: () => ({
     user: null as UserDto | null,
-    loadingPermission: true,
+    loadingPermission: false,
+    permissionsLoaded: false,
     showProfileDialog: false,
     permissions: [] as string[],
   }),
@@ -17,7 +18,8 @@ export const useUserStore = defineStore('user', {
     getPermissions: (state) => state.permissions,
 
     hasPermission: (state) => {
-      return (permission: string) => {
+      return (permission?: string) => {
+        if (!permission) return true;
         return state.permissions.includes(permission);
       };
     },
@@ -65,10 +67,12 @@ export const useUserStore = defineStore('user', {
         const { data } = response;
 
         this.permissions = data.map((permission) => permission.code);
+        this.permissionsLoaded = true;
       } catch (error) {
         console.error('Failed load permission', error);
-
         this.permissions = [];
+        // Tetap tandai loaded agar tidak infinite retry
+        this.permissionsLoaded = true;
       } finally {
         this.loadingPermission = false;
       }

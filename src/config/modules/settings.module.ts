@@ -1,0 +1,24 @@
+import type { ModuleConfig } from './types';
+
+export const settingsModule: ModuleConfig = {
+  key: 'settings',
+  title: 'Settings',
+  description: 'Role Based Access Control',
+  icon: 'fas fa-cog',
+  basePath: '/settings',
+  permission: 'settings.role-list.view',
+  sidebar: [
+    {
+      label: 'Role',
+      icon: 'fas fa-user-tag',
+      to: '/settings/role',
+      permission: 'settings.role-list.view',
+    },
+    {
+      label: 'User Role',
+      icon: 'fas fa-user-shield',
+      to: '/settings/user-role',
+      permission: 'settings.user-role-list.view',
+    },
+  ],
+};
