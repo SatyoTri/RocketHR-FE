@@ -15,10 +15,10 @@ import { useUserStore } from '@/stores/user/user-store';
 import { onMounted } from 'vue';
 import NavbarComponent from '@/components/~global/NavbarComponent.vue';
 
-const { loadMyProfile } = useUserStore();
+const { loadMyProfile, loadMyPermission } = useUserStore();
 
 onMounted(() => {
-  loadMyProfile();
+  loadMyPermission();
 });
 </script>
 

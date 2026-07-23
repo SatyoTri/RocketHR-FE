@@ -1,7 +1,7 @@
 export interface Role {
   id: string;
   name: string;
-  permissionIds: string[];
+  permissionIds?: string[];
 }
 
 export interface Permission {

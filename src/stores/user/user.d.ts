@@ -1,3 +1,5 @@
+import { Employee } from '@/components/employee/Employee';
+
 export interface UserDto {
   id: string;
   email: string;
@@ -12,4 +14,10 @@ export interface UserDto {
   address?: string;
   birthDate?: string;
   joinDate?: string;
+  employee?: Employee;
+}
+
+export interface PermissionDto {
+  id: string;
+  code: string;
 }

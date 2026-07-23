@@ -33,11 +33,12 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
-import { MODULE_CONFIG } from '@/config/modules';
+import { computed } from 'vue';
+import { getAccessibleModules } from '@/config/modules';
 
 const router = useRouter();
 
-const modules = MODULE_CONFIG;
+const modules = computed(() => getAccessibleModules());
 
 const goTo = (path: string) => {
   router.push(path);

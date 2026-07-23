@@ -7,7 +7,7 @@ import {
   KeycloakTokenResponse,
 } from './auth';
 import { DefaultResponse } from '@/types/response';
-import axios from 'axios';
+import { useUserStore } from '../user/user-store';
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -99,6 +99,11 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async signOut() {
+      const userStore = useUserStore();
+
+      userStore.permissions = [];
+      userStore.user = null;
+
       this.removeToken();
       await router.push({ name: 'sign-in' });
     },
@@ -110,6 +115,11 @@ export const useAuthStore = defineStore('auth', {
       this.expiredAt = data.expiredAt;
 
       this.setToken(this.token);
+
+      const userStore = useUserStore();
+
+      // await userStore.loadMyProfile();
+      await userStore.loadMyPermission();
     },
 
     async signIn(params: SignInRequestDto) {

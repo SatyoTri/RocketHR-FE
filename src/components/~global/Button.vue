@@ -5,6 +5,7 @@
     class="button"
     :class="buttonClasses"
     :disabled="disabled || loading"
+    v-if="canAccess"
   >
     <span v-if="iconLeft && !loading" class="icon">
       <i :class="iconLeft"></i>
@@ -21,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import { useUserStore } from '@/stores/user/user-store';
 import { computed } from 'vue';
 
 defineOptions({
@@ -56,6 +58,7 @@ interface Props {
   light?: boolean;
   rounded?: boolean;
   fullwidth?: boolean;
+  permission?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -86,4 +89,12 @@ const buttonClasses = computed(() => [
     'is-fullwidth': props.fullwidth,
   },
 ]);
+
+const permission = useUserStore();
+
+const canAccess = computed(() => {
+  if (!props.permission) return true;
+
+  return permission.hasPermission(props.permission);
+});
 </script>

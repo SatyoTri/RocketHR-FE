@@ -36,6 +36,30 @@ const settingsRoutes: RouteRecordRaw[] = [
         component: () => import('@/pages/role/RoleFormPage.vue'),
         meta: { ...adminPrivateMeta, moduleKey: 'settings' },
       },
+      {
+        name: 'user-role-list',
+        path: 'user-role',
+        component: () => import('@/pages/user-role/UserRoleListPage.vue'),
+        meta: { ...adminPrivateMeta, moduleKey: 'settings' },
+      },
+      {
+        name: 'user-role-create',
+        path: 'user-role',
+        component: () => import('@/pages/user-role/UserRoleFormPage.vue'),
+        meta: { ...adminPrivateMeta, moduleKey: 'settings' },
+      },
+      {
+        name: 'user-role-edit',
+        path: 'user-role/:id/edit',
+        component: () => import('@/pages/user-role/UserRoleFormPage.vue'),
+        meta: { ...adminPrivateMeta, moduleKey: 'settings' },
+      },
+      {
+        name: 'user-role-detail',
+        path: 'user-role/:id',
+        component: () => import('@/pages/user-role/UserRoleFormPage.vue'),
+        meta: { ...adminPrivateMeta, moduleKey: 'settings' },
+      },
       // {
       //   name: 'role-permission-list',
       //   path: 'role-permission',

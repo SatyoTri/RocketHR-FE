@@ -6,7 +6,7 @@
       <SidebarModule
         :module-title="moduleConfig?.title ?? 'Module'"
         :module-icon="moduleConfig?.icon ?? 'fas fa-th'"
-        :items="moduleConfig?.sidebar ?? []"
+        :items="accessibleSidebar"
         :is-open="isSidebarOpen"
       />
 
@@ -18,17 +18,43 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
+
 import NavbarModule from '@/components/~global/NavbarModule.vue';
 import SidebarModule from '@/components/~global/SidebarModule.vue';
+
 import { getModuleByKey } from '@/config/modules';
+import { useUserStore } from '@/stores/user/user-store';
+
+const userStore = useUserStore();
+
+onMounted(async () => {
+  if (userStore.permissions.length === 0) {
+    await userStore.loadMyPermission();
+  }
+});
 
 const route = useRoute();
 
 const moduleConfig = computed(() => {
   const key = route.meta.moduleKey as string | undefined;
+
   return key ? getModuleByKey(key) : undefined;
+});
+
+const accessibleSidebar = computed(() => {
+  if (!moduleConfig.value) {
+    return [];
+  }
+
+  return moduleConfig.value.sidebar.filter((item) => {
+    if (!item.permission) {
+      return true;
+    }
+
+    return userStore.hasPermission(item.permission);
+  });
 });
 
 const isSidebarOpen = ref(true);

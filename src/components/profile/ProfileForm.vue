@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="box is-max-desktop mx-auto">
     <section class="section">
       <div class="level">
@@ -257,4 +257,4 @@ const handleSave = async () => {
     notify({ type: 'negative', message: 'Failed to update profile' });
   }
 };
-</script>
+</script> -->

@@ -20,7 +20,7 @@ const appTypeHomeRoutes = {
 };
 
 const appTypePrefixApiUrl = {
-  [AppType.ADMIN]: '/api/',
+  [AppType.ADMIN]: '/api/hcadmin/',
 };
 
 export {

@@ -119,14 +119,19 @@ const props = defineProps<{
   disabled?: boolean;
   required?: boolean;
   columnClass?: string;
+  initialLabel?: string;
 }>();
+
+const emit = defineEmits(['update:modelValue', 'change']);
 
 const handleToggle = () => {
   if (props.disabled) return;
   toggleDropdown();
 };
 
-const emit = defineEmits(['update:modelValue', 'change']);
+const getNestedValue = (object: any, path: string) => {
+  return path.split('.').reduce((value, key) => value?.[key], object);
+};
 
 const {
   isOpen,
@@ -142,9 +147,11 @@ const {
 const cachedLabel = ref<string | null>(null);
 
 const mappedOptions = computed(() => {
-  return options.value.map((item) => ({
-    label: item[props.labelKey],
-    value: item[props.valueKey],
+  return options.value.map((item: any) => ({
+    label: getNestedValue(item, props.labelKey) ?? '-',
+
+    value: getNestedValue(item, props.valueKey),
+
     original: item,
   }));
 });
@@ -153,15 +160,22 @@ const displayLabel = computed(() => {
   const selected = mappedOptions.value.find(
     (opt) => opt.value === props.modelValue
   );
-  if (selected) cachedLabel.value = selected.label;
-  return selected
-    ? selected.label
-    : cachedLabel.value || props.placeholder || 'Select...';
+
+  if (selected) {
+    cachedLabel.value = selected.label;
+    return selected.label;
+  }
+
+  return (
+    cachedLabel.value ?? props.initialLabel ?? props.placeholder ?? 'Select...'
+  );
 });
 
 const selectOption = (option: any) => {
   emit('update:modelValue', option.value);
+
   emit('change', option.original);
+
   closeDropdown();
 };
 </script>

@@ -29,6 +29,7 @@
               icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
+              permission="settings.role-list.edit"
             >
               Edit
             </Button>
@@ -40,6 +41,7 @@
               icon-left="fas fa-trash"
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
+              permission="settings.role-list.delete"
             >
               Hapus
             </Button>
