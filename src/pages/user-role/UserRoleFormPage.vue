@@ -91,6 +91,7 @@ const createEmptyForm = (): UserRole => ({
   id: '',
   userId: '',
   roleId: '',
+  roleIds: [],
 });
 
 const form = reactive<UserRole>(createEmptyForm());
@@ -104,6 +105,8 @@ const fetchUserRoleDetail = async (id: string) => {
     );
 
     Object.assign(form, response.data);
+
+    form.roleIds = response.data.roles?.map((r) => r.id) ?? [];
   } catch (error) {
     notify({
       type: 'error',

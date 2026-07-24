@@ -16,14 +16,17 @@
           <div class="dropdown-trigger" style="width: 100%">
             <div
               class="input compact-input multi-trigger"
-              :class="{ 'is-disabled': disabled, 'is-focused': isOpen }"
+              :class="{
+                'is-disabled': disabled,
+                'is-focused': isOpen,
+              }"
               @click="handleToggle"
             >
               <span
                 v-if="!modelValue || modelValue.length === 0"
                 class="has-text-grey"
               >
-                {{ placeholder || 'Select options...' }}
+                {{ placeholder ?? 'Select...' }}
               </span>
 
               <span
@@ -32,6 +35,7 @@
                 class="tag is-light compact-tag"
               >
                 {{ getLabel(val) }}
+
                 <button
                   v-if="!disabled"
                   class="delete is-small"
@@ -59,9 +63,10 @@
                     placeholder="Search..."
                     @click.stop
                   />
-                  <span class="icon is-small is-left"
-                    ><i class="fas fa-search"></i
-                  ></span>
+
+                  <span class="icon is-small is-left">
+                    <i class="fas fa-search"></i>
+                  </span>
                 </div>
               </div>
 
@@ -80,13 +85,18 @@
                   :key="option.value"
                   href="#"
                   class="dropdown-item compact-dropdown-item"
-                  :class="{ 'has-background-light': isSelected(option.value) }"
+                  :class="{
+                    'has-background-light': isSelected(option.value),
+                  }"
                   @click.prevent="toggleOption(option)"
                 >
-                  <span>{{ option.label }}</span>
+                  <span>
+                    {{ option.label }}
+                  </span>
+
                   <span
-                    class="icon is-small has-text-grey"
                     v-if="isSelected(option.value)"
+                    class="icon is-small has-text-grey"
                   >
                     <i class="fas fa-check"></i>
                   </span>
@@ -96,10 +106,11 @@
                   v-if="loading && options.length > 0"
                   class="dropdown-item has-text-centered"
                 >
-                  <span class="icon is-small has-text-grey"
-                    ><i class="fas fa-circle-notch fa-spin"></i
-                  ></span>
+                  <span class="icon is-small has-text-grey">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                  </span>
                 </div>
+
                 <div
                   v-if="!loading && options.length === 0"
                   class="dropdown-item has-text-grey"
@@ -117,20 +128,32 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
   label?: string;
+
   modelValue: (string | number)[];
+
   url: string;
+
   labelKey: string;
+
   valueKey: string;
+
   placeholder?: string;
+
   searchable?: boolean;
+
   disabled?: boolean;
+
   required?: boolean;
+
   columnClass?: string;
+
+  initialOptions?: any[];
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
@@ -147,10 +170,36 @@ const {
 
 const selectedOriginals = ref<any[]>([]);
 
+const cachedLabels = ref<Record<string | number, string>>({});
+
+/**
+ * Simpan label awal dari edit form
+ */
+const initializeLabels = (items?: any[]) => {
+  if (!items) return;
+
+  items.forEach((item) => {
+    cachedLabels.value[item[props.valueKey]] = item[props.labelKey];
+  });
+};
+
+watch(
+  () => props.initialOptions,
+  (value) => {
+    initializeLabels(value);
+  },
+  {
+    immediate: true,
+    deep: true,
+  }
+);
+
 const mappedOptions = computed(() => {
-  return options.value.map((item) => ({
+  return options.value.map((item: any) => ({
     label: item[props.labelKey],
+
     value: item[props.valueKey],
+
     original: item,
   }));
 });
@@ -161,17 +210,22 @@ const isSelected = (val: string | number) => {
 
 const handleToggle = () => {
   if (props.disabled) return;
+
   toggleDropdown();
 };
 
 const getLabel = (val: string | number) => {
-  const cached = selectedOriginals.value.find(
-    (orig) => orig[props.valueKey] === val
-  );
-  if (cached) return cached[props.labelKey];
+  // dari initial options / cache
+  if (cachedLabels.value[val]) {
+    return cachedLabels.value[val];
+  }
 
+  // dari data dropdown
   const loaded = mappedOptions.value.find((opt) => opt.value === val);
+
   if (loaded) {
+    cachedLabels.value[val] = loaded.label;
+
     return loaded.label;
   }
 
@@ -182,39 +236,48 @@ const removeOption = (val: string | number) => {
   if (props.disabled) return;
 
   const currentValues = [...props.modelValue];
+
   const index = currentValues.indexOf(val);
 
   if (index !== -1) {
     currentValues.splice(index, 1);
 
-    const newSelectedOriginals = selectedOriginals.value.filter(
+    selectedOriginals.value = selectedOriginals.value.filter(
       (item) => item[props.valueKey] !== val
     );
-    selectedOriginals.value = newSelectedOriginals;
 
     emit('update:modelValue', currentValues);
-    emit('change', newSelectedOriginals);
+
+    emit('change', selectedOriginals.value);
   }
 };
 
 const toggleOption = (option: any) => {
   const currentValues = [...props.modelValue];
+
   const index = currentValues.indexOf(option.value);
-  let newSelectedOriginals = [...selectedOriginals.value];
+
+  let originals = [...selectedOriginals.value];
 
   if (index === -1) {
     currentValues.push(option.value);
-    newSelectedOriginals.push(option.original);
+
+    originals.push(option.original);
+
+    cachedLabels.value[option.value] = option.label;
   } else {
     currentValues.splice(index, 1);
-    newSelectedOriginals = newSelectedOriginals.filter(
+
+    originals = originals.filter(
       (item) => item[props.valueKey] !== option.value
     );
   }
 
-  selectedOriginals.value = newSelectedOriginals;
+  selectedOriginals.value = originals;
+
   emit('update:modelValue', currentValues);
-  emit('change', newSelectedOriginals);
+
+  emit('change', originals);
 };
 </script>
 
@@ -226,7 +289,7 @@ const toggleOption = (option: any) => {
 .compact-label {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #000000;
+  color: #000;
   margin-bottom: 0.25rem;
 }
 
@@ -255,12 +318,12 @@ const toggleOption = (option: any) => {
   padding-right: 28px;
   cursor: pointer;
   position: relative;
-  background-color: #fff;
+  background: #fff;
   border: 1px solid #dbdbdb;
 }
 
 .multi-trigger.is-disabled {
-  background-color: #f5f5f5;
+  background: #f5f5f5;
   border-color: #f5f5f5;
   color: #7a7a7a;
   cursor: not-allowed;
@@ -269,7 +332,6 @@ const toggleOption = (option: any) => {
 .compact-tag {
   font-size: 0.7rem;
   height: 20px;
-  margin-bottom: 0;
 }
 
 .chevron-icon {

@@ -1,5 +1,6 @@
 <template>
-  <div class="column" :class="columnClass">
+  <!-- Menambahkan v-if="canAccess" pada elemen root -->
+  <div v-if="canAccess" class="column" :class="columnClass">
     <div class="field compact-field">
       <label class="label compact-label">
         {{ label }}
@@ -21,18 +22,26 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{
+import { computed } from 'vue';
+import { usePermission } from '@/composables/permission';
+
+const props = defineProps<{
   label: string;
   modelValue?: string | number | null;
   type?: string;
   disabled?: boolean;
   required?: boolean;
   columnClass?: string;
+  permission?: string;
 }>();
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
 }>();
+
+const { hasPermission } = usePermission();
+
+const canAccess = computed(() => hasPermission(props.permission));
 
 function updateValue(event: Event) {
   const target = event.target as HTMLInputElement;

@@ -65,6 +65,9 @@ import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
 import Button from '../~global/Button.vue';
+import { useNotify } from '@/composables/notify';
+import { api } from '@/boot/axios';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 const router = useRouter();
 
@@ -108,9 +111,38 @@ const handleEdit = (row: Role) => {
   });
 };
 
+const { confirm } = useConfirmDialog();
+const { notify } = useNotify();
+
 const handleDelete = async (row: Role) => {
-  if (confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.name}?`)) {
-    //logic here
+  const isConfirmed = await confirm({
+    title: 'Delete User Role',
+    message: 'Are you sure you want to delete this user role?',
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) {
+    return;
+  }
+
+  try {
+    await api.delete(`/api/hcadmin/roles/${row.id}`);
+
+    notify({
+      type: 'success',
+      message: 'role berhasil dihapus.',
+    });
+
+    refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'role.',
+    });
+
+    console.error(error);
   }
 };
 

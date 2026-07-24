@@ -7,4 +7,6 @@ export interface UserRole {
   role?: Role;
   userId: string;
   user?: UserDto;
+  roleIds: string[];
+  roles?: Role[];
 }

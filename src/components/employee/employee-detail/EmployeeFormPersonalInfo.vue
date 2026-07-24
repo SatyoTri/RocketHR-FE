@@ -21,6 +21,7 @@
         :disabled="!isEditMode"
         required
         column-class="is-12"
+        permission="settings.user-role-list.view"
       />
 
       <MultipleSelect

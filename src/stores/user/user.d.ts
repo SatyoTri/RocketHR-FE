@@ -15,6 +15,7 @@ export interface UserDto {
   birthDate?: string;
   joinDate?: string;
   employee?: Employee;
+  username?: string;
 }
 
 export interface PermissionDto {

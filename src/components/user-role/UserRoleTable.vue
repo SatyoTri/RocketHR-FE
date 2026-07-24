@@ -11,13 +11,17 @@
         @request="onRequest"
         @row-click="handleDetail"
       >
-        <template #cell-gender="{ value }">
-          <span
-            class="tag is-light font-weight-bold"
-            :class="value === 'Male' ? 'is-info' : 'is-primary'"
-          >
-            {{ value }}
-          </span>
+        <template #cell-roles="{ row }">
+          <div class="tags" v-if="row.roles && row.roles.length > 0">
+            <span
+              v-for="role in row.roles"
+              :key="role.id"
+              class="tag is-info is-light font-weight-bold"
+            >
+              {{ role.name }}
+            </span>
+          </div>
+          <span v-else class="has-text-grey-light">-</span>
         </template>
 
         <template #actions="{ row }">
@@ -65,6 +69,9 @@ import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
 import Button from '../~global/Button.vue';
 import { UserRole } from './user-role';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
+import { api } from '@/boot/axios';
 
 const router = useRouter();
 
@@ -103,10 +110,16 @@ const columns: TableColumn<UserRole>[] = [
     field: (row) => row.user?.employee?.name,
   },
   {
-    key: 'role',
+    key: 'nip',
+    label: 'NIP',
+    sortable: true,
+    field: (row) => row.user?.username,
+  },
+  {
+    key: 'roles',
     label: 'Role Name',
     sortable: true,
-    field: (row) => row.role?.name,
+    // field: (row) => row.role?.name,
   },
 ];
 
@@ -119,9 +132,38 @@ const handleEdit = (row: UserRole) => {
   });
 };
 
+const { confirm } = useConfirmDialog();
+const { notify } = useNotify();
+
 const handleDelete = async (row: UserRole) => {
-  if (confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.userId}?`)) {
-    //logic here
+  const isConfirmed = await confirm({
+    title: 'Delete User Role',
+    message: 'Are you sure you want to delete this user role?',
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) {
+    return;
+  }
+
+  try {
+    await api.delete(`/api/hcadmin/userroles/${row.id}`);
+
+    notify({
+      type: 'success',
+      message: 'role berhasil dihapus.',
+    });
+
+    refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'role.',
+    });
+
+    console.error(error);
   }
 };
 
