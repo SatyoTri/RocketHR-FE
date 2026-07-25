@@ -6,7 +6,7 @@ export const settingsModule: ModuleConfig = {
   description: 'Role Based Access Control',
   icon: 'fas fa-cog',
   basePath: '/settings',
-  permission: 'settings.role-list.view',
+  // permission: 'settings.role-list.view',
   sidebar: [
     {
       label: 'Role',

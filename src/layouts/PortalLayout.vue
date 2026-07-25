@@ -18,7 +18,6 @@ import NavbarComponent from '@/components/~global/NavbarComponent.vue';
 const userStore = useUserStore();
 
 onMounted(() => {
-  // Load profile jika belum ada (permission sudah di-load saat login / router guard)
   if (!userStore.user) {
     userStore.loadMyProfile();
   }

@@ -11,7 +11,6 @@ const employeeRoutes: RouteRecordRaw[] = [
       moduleKey: 'employee',
     },
     children: [
-      { path: '', redirect: '/employee/list' },
       {
         name: 'employee-dashboard',
         path: 'dashboard',

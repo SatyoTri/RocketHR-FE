@@ -25,8 +25,8 @@ export function getAccessibleModules(): ModuleConfig[] {
 
   return MODULE_REGISTRY.map((module) => ({
     ...module,
-    sidebar: module.sidebar.filter((item: ModuleMenuItem) =>
-      hasPermission(item.permission)
+    sidebar: module.sidebar.filter(
+      (item) => !item.permission || hasPermission(item.permission)
     ),
-  })).filter((module) => hasPermission(module.permission));
+  })).filter((module) => module.sidebar.length > 0);
 }

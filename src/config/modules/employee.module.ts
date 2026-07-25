@@ -6,7 +6,7 @@ export const employeeModule: ModuleConfig = {
   description: 'Manage employee data',
   icon: 'fas fa-users',
   basePath: '/employee',
-  permission: 'employee.employee-list.view',
+  // permission: 'employee.employee-list.view',
   sidebar: [
     {
       label: 'Dashboard',

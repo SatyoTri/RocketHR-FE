@@ -42,12 +42,11 @@ const moduleConfig = computed(() => {
 });
 
 const accessibleSidebar = computed(() => {
-  if (!moduleConfig.value) return [];
-
-  return moduleConfig.value.sidebar.filter((item) => {
-    if (!item.permission) return true;
-    return userStore.hasPermission(item.permission);
-  });
+  return (
+    moduleConfig.value?.sidebar.filter(
+      (item) => !item.permission || userStore.hasPermission(item.permission)
+    ) ?? []
+  );
 });
 
 const isSidebarOpen = ref(true);
