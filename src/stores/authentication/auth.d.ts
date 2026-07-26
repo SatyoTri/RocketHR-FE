@@ -5,6 +5,7 @@ export interface SignInRequestDto {
 
 export interface SignInResponseDto {
   token: string;
+  refreshToken: string;
   expiredAt: Date;
 }
 
@@ -17,7 +18,8 @@ export interface SignUpRequestDto {
 export interface KeycloakTokenResponse {
   access_token: string;
   expires_in?: number;
-  refresh_token?: string;
+  refresh_token: string;
   token_type?: string;
   scope?: string;
+  refresh_expires_in: number;
 }

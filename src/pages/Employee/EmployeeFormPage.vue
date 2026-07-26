@@ -43,22 +43,25 @@
       <button class="button is-loading is-text is-large">Memuat data...</button>
     </div>
 
-    <BaseTabs :tabs="visibleTabs" default-tab="detail">
-      <template #detail>
-        <EmployeeFormDetail :form="form" :isEditMode="isEditMode" />
-      </template>
-      <!-- 
-      <template #history>
-        <EmployeeHistory :employeeId="form.employeeId" />
-      </template> -->
-    </BaseTabs>
+    <BaseTabs
+      v-if="!isCreateMode"
+      :tabs="visibleTabs"
+      :active-tab="currentTab"
+      @change="changeTab"
+    />
+
+    <template v-if="isCreateMode">
+      <EmployeeFormDetail :form="form" :isEditMode="true" />
+    </template>
+
+    <RouterView v-else :form="form" :isEditMode="isEditMode" />
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, ref, onMounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import BaseTabs from '@/components/~global/BaseTabs.vue';
+import { RouterView, useRoute, useRouter } from 'vue-router';
+import BaseTabs, { TabItem } from '@/components/~global/BaseTabs.vue';
 import Button from '@/components/~global/Button.vue';
 import type { Employee } from '@/components/employee/Employee';
 import { api } from '@/boot/axios';
@@ -68,7 +71,6 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import BackButton from '@/components/~global/BackButton.vue';
 import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
-import { watch } from 'vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -241,19 +243,42 @@ const handleSave = async () => {
 };
 
 const allTabs = [
-  { id: 'detail', label: 'Detail' },
-  { id: 'history', label: 'History' },
-  { id: 'attendance', label: 'Employment' },
+  {
+    id: 'detail',
+    label: 'Detail',
+    route: 'employee-detail',
+  },
+  {
+    id: 'history',
+    label: 'History',
+    route: 'employee-history',
+  },
+  {
+    id: 'employment',
+    label: 'Employment',
+    route: 'employee-employment',
+  },
 ];
 
-const currentTab = ref((route.query.tab as string) || 'detail');
+const currentTab = computed(() => {
+  switch (route.name) {
+    case 'employee-history':
+      return 'history';
 
-watch(currentTab, (newTab) => {
-  router.replace({ query: { ...route.query, tab: newTab } });
+    case 'employee-employment':
+      return 'employment';
+
+    default:
+      return 'detail';
+  }
 });
 
+const changeTab = (tab: TabItem) => {
+  router.push({ name: tab.route, params: { id: route.params.id } });
+};
+
 const visibleTabs = computed(() => {
-  if (isCreateMode.value) {
+  if (isCreateMode.value || isEditMode.value) {
     return allTabs.filter((tab) => tab.id === 'detail');
   }
 

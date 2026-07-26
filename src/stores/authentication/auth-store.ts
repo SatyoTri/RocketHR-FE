@@ -15,12 +15,14 @@ export const useAuthStore = defineStore('auth', {
     authenticated: false,
     expiredAt: new Date(),
     comingSoonDialog: 0,
+    refreshToken: '',
   }),
 
   getters: {
     getComingSoonDialog: (state) => state.comingSoonDialog,
     getToken: (state) => state.token,
     isAuthenticated: (state) => state.authenticated,
+    getRefreshToken: (state) => state.refreshToken,
   },
 
   actions: {
@@ -108,13 +110,74 @@ export const useAuthStore = defineStore('auth', {
       await router.push({ name: 'sign-in' });
     },
 
+    getRefreshTokenName() {
+      return 'admin-refresh-token';
+    },
+
+    setRefreshToken(token: string) {
+      this.getCookies().set(this.getRefreshTokenName(), token, {
+        expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString(),
+      });
+    },
+
+    getRefreshTokenFromCookie() {
+      return this.getCookies().get(this.getRefreshTokenName());
+    },
+
+    async refreshAccessToken() {
+      const refreshToken = this.getRefreshTokenFromCookie();
+
+      if (!refreshToken) {
+        await this.signOut();
+        return;
+      }
+
+      const body = new URLSearchParams();
+
+      body.append('grant_type', 'refresh_token');
+      body.append('client_id', import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '');
+      body.append('refresh_token', refreshToken);
+
+      const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET;
+
+      if (clientSecret) {
+        body.append('client_secret', clientSecret);
+      }
+
+      const response = await api.post<KeycloakTokenResponse>(
+        import.meta.env.VITE_KEYCLOAK_LOGIN_URL || '',
+        body,
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        }
+      );
+
+      this.token = response.access_token;
+      this.refreshToken = response.refresh_token;
+
+      this.expiredAt = new Date(
+        Date.now() + (response.expires_in ?? 300) * 1000
+      );
+
+      this.setToken(this.token);
+      this.setRefreshToken(this.refreshToken);
+    },
+
+    showComingSoonDialog() {
+      this.comingSoonDialog += 1;
+    },
+
     async signInSuccess(dto: DefaultResponse<SignInResponseDto>) {
       const { data } = dto;
 
       this.token = data.token;
+      this.refreshToken = data.refreshToken;
       this.expiredAt = data.expiredAt;
 
       this.setToken(this.token);
+      this.setRefreshToken(this.refreshToken);
 
       const userStore = useUserStore();
 
@@ -165,6 +228,7 @@ export const useAuthStore = defineStore('auth', {
         message: 'Login success',
         data: {
           token: response.access_token,
+          refreshToken: response.refresh_token,
           expiredAt: new Date(Date.now() + (response.expires_in ?? 300) * 1000),
         },
         errors: [],
@@ -174,10 +238,6 @@ export const useAuthStore = defineStore('auth', {
       await this.signInSuccess(dto);
 
       return dto;
-    },
-
-    showComingSoonDialog() {
-      this.comingSoonDialog += 1;
     },
   },
 });
