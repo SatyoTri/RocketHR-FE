@@ -24,7 +24,7 @@
         permission="settings.user-role-list.view"
       />
 
-      <MultipleSelect
+      <!-- <MultipleSelect
         label="Peers (Coworkers)"
         v-model="form.peerIds"
         url="/api/hcadmin/employees"
@@ -35,7 +35,7 @@
         :searchable="true"
         :disabled="!isEditMode"
         :required="false"
-      />
+      /> -->
 
       <CompactField
         label="Full Name"

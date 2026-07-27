@@ -13,6 +13,11 @@ const publicRoutes: RouteRecordRaw[] = [
         component: () => import('@/pages/authentication/SignInPage.vue'),
         meta: { ...adminPublicMeta },
       },
+    ],
+  },
+  {
+    path: '',
+    children: [
       {
         name: 'forbidden',
         path: 'forbidden',

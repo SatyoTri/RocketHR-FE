@@ -20,5 +20,11 @@ export const employeeModule: ModuleConfig = {
       to: '/employee/list',
       permission: 'employee.employee-list.view',
     },
+    {
+      label: 'Education',
+      icon: 'fas fa-graduation-cap',
+      to: '/employee/education/',
+      permission: 'employee.employee-list.view',
+    },
   ],
 };

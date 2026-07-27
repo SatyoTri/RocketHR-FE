@@ -111,7 +111,7 @@ import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 const props = defineProps<{
   label?: string;
   modelValue: string | number | null;
-  url: string;
+  url?: string;
   labelKey: string;
   valueKey: string;
   placeholder?: string;
@@ -120,6 +120,7 @@ const props = defineProps<{
   required?: boolean;
   columnClass?: string;
   initialLabel?: string;
+  options?: any[];
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
@@ -133,25 +134,29 @@ const getNestedValue = (object: any, path: string) => {
   return path.split('.').reduce((value, key) => value?.[key], object);
 };
 
+const apiOptions = ref<any[]>([]);
+const loading = ref(false);
+const searchQuery = ref('');
+
 const {
   isOpen,
   dropdownRef,
-  options,
-  loading,
-  searchQuery,
+  options: apiOptionsData,
   toggleDropdown,
   closeDropdown,
   handleScroll,
-} = usePaginatedSelect(props.url, props.labelKey);
+} = usePaginatedSelect(props.url ?? '', props.labelKey);
+
+const options = computed(() => {
+  return props.options ?? apiOptionsData.value;
+});
 
 const cachedLabel = ref<string | null>(null);
 
 const mappedOptions = computed(() => {
   return options.value.map((item: any) => ({
-    label: getNestedValue(item, props.labelKey) ?? '-',
-
+    label: getNestedValue(item, props.labelKey),
     value: getNestedValue(item, props.valueKey),
-
     original: item,
   }));
 });

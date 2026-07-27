@@ -93,6 +93,42 @@ const employeeRoutes: RouteRecordRaw[] = [
           },
         ],
       },
+      {
+        name: 'employee-education',
+        path: 'education',
+        component: () =>
+          import('@/pages/employee/education/EducationTablePage.vue'),
+        meta: {
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'employee-education-detail',
+        path: 'education/:id',
+        component: () =>
+          import('@/pages/employee/education/EducationFormPage.vue'),
+        meta: {
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'employee-education-edit',
+        path: 'education/:id',
+        component: () =>
+          import('@/pages/employee/education/EducationFormPage.vue'),
+        meta: {
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'employee-education-create',
+        path: 'education',
+        component: () =>
+          import('@/pages/employee/education/EducationFormPage.vue'),
+        meta: {
+          moduleKey: 'employee',
+        },
+      },
     ],
   },
 ];
