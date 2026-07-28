@@ -1,0 +1,127 @@
+<template>
+  <div class="columns is-multiline is-variable is-1">
+    <SingleSelect
+      label="Employee"
+      v-model="form.employeeId"
+      url="/api/hcadmin/employees"
+      label-key="name"
+      value-key="employeeId"
+      placeholder="Type to search employees..."
+      column-class="is-12"
+      :searchable="true"
+      :disabled="!isEditMode || !isCreateMode"
+      :required="false"
+      :initial-label="form.employeeName"
+    />
+
+    <CompactField
+      label="Address"
+      v-model="form.address"
+      :disabled="!isEditMode"
+      required
+      column-class="is-12"
+    />
+
+    <Dropdown
+      label="Address Type"
+      v-model="form.type"
+      :options="addressTypeOptions"
+      label-key="label"
+      value-key="value"
+      :disabled="!isEditMode"
+      required
+      column-class="is-6"
+      :initial-label="form.type"
+    />
+
+    <Dropdown
+      label="Stay Status"
+      v-model="form.stayStatus"
+      :options="stayStatusOptions"
+      label-key="label"
+      value-key="value"
+      :disabled="!isEditMode"
+      column-class="is-6"
+      :initial-label="form.stayStatus"
+    />
+
+    <CompactField
+      label="Country"
+      v-model="form.country"
+      :disabled="!isEditMode"
+      column-class="is-4"
+    />
+
+    <CompactField
+      label="Province"
+      v-model="form.province"
+      :disabled="!isEditMode"
+      column-class="is-4"
+    />
+
+    <CompactField
+      label="City"
+      v-model="form.city"
+      :disabled="!isEditMode"
+      column-class="is-4"
+    />
+
+    <CompactField
+      label="Zip Code"
+      v-model="form.zipCode"
+      :disabled="!isEditMode"
+      column-class="is-4"
+    />
+
+    <CompactField
+      label="Phone"
+      v-model="form.phone"
+      :disabled="!isEditMode"
+      column-class="is-4"
+    />
+
+    <Dropdown
+      label="Primary Address"
+      v-model="form.primaryFlag"
+      :options="primaryFlagOptions"
+      label-key="label"
+      value-key="value"
+      :disabled="!isEditMode"
+      column-class="is-4"
+      :initial-label="form.primaryFlag"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import CompactField from '@/components/~global/CompactField.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
+import type { Address } from './address';
+import { AddressType, PrimaryFlag, StayStatus } from './address';
+
+defineProps<{
+  form: Address;
+  isEditMode: boolean;
+  isCreateMode: boolean;
+}>();
+
+const addressTypeOptions = Object.values(AddressType).map((value) => ({
+  label: value,
+  value,
+}));
+
+const stayStatusOptions = Object.values(StayStatus).map((value) => ({
+  label: value,
+  value,
+}));
+
+const primaryFlagOptions = Object.entries(PrimaryFlag).map(
+  ([label, value]) => ({
+    label,
+    value,
+  })
+);
+</script>
+
+<style scoped></style>

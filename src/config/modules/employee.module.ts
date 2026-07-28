@@ -26,5 +26,11 @@ export const employeeModule: ModuleConfig = {
       to: '/employee/education/',
       permission: 'employee.employee-list.view',
     },
+    {
+      label: 'Address',
+      icon: 'fas fa-address-book',
+      to: '/employee/address/',
+      permission: 'employee.employee-list.view',
+    },
   ],
 };

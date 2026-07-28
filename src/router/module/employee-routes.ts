@@ -10,7 +10,6 @@ const employeeRoutes: RouteRecordRaw[] = [
       ...adminPermissionMeta('employee.employee-list.view'),
       moduleKey: 'employee',
     },
-
     children: [
       {
         name: 'employee-dashboard',
@@ -21,7 +20,6 @@ const employeeRoutes: RouteRecordRaw[] = [
           moduleKey: 'employee',
         },
       },
-
       {
         name: 'employee-list',
         path: 'list',
@@ -35,7 +33,7 @@ const employeeRoutes: RouteRecordRaw[] = [
       {
         name: 'employee-create',
         path: 'create',
-        component: () => import('@/pages/employee/EmployeeFormPage.vue'),
+        component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
         meta: {
           ...adminPermissionMeta('employee.employee-list.create'),
           moduleKey: 'employee',
@@ -44,7 +42,7 @@ const employeeRoutes: RouteRecordRaw[] = [
 
       {
         path: ':id',
-        component: () => import('@/pages/employee/EmployeeFormPage.vue'),
+        component: () => import('@/pages/employee/EmployeeTabs.vue'),
         meta: {
           ...adminPermissionMeta('employee.employee-list.view'),
           moduleKey: 'employee',
@@ -61,26 +59,6 @@ const employeeRoutes: RouteRecordRaw[] = [
               moduleKey: 'employee',
             },
           },
-
-          {
-            name: 'employee-history',
-            path: 'history',
-            component: () => import('@/pages/employee/ContractsPage.vue'),
-            meta: {
-              ...adminPermissionMeta('employee.employee-list.history'),
-              moduleKey: 'employee',
-            },
-          },
-
-          {
-            name: 'employee-employment',
-            path: 'employment',
-            component: () => import('@/pages/employee/PositionsPage.vue'),
-            meta: {
-              ...adminPermissionMeta('employee.employee-list.view'),
-              moduleKey: 'employee',
-            },
-          },
           {
             name: 'employee-edit',
             path: 'edit',
@@ -88,6 +66,26 @@ const employeeRoutes: RouteRecordRaw[] = [
               import('@/pages/employee/EmployeeFormDetailPage.vue'),
             meta: {
               ...adminPermissionMeta('employee.employee-list.edit'),
+              moduleKey: 'employee',
+            },
+          },
+          {
+            name: 'education-employee',
+            path: 'education',
+            component: () =>
+              import('@/pages/employee/education/EmployeeEducationTable.vue'),
+            meta: {
+              // ...adminPermissionMeta('employee.employee-list.history'),
+              moduleKey: 'employee',
+            },
+          },
+          {
+            name: 'employee-address',
+            path: 'address',
+            component: () =>
+              import('@/pages/employee/address/EmployeeAddressListPage.vue'),
+            meta: {
+              // ...adminPermissionMeta('employee.employee-list.history'),
               moduleKey: 'employee',
             },
           },
@@ -122,10 +120,56 @@ const employeeRoutes: RouteRecordRaw[] = [
       },
       {
         name: 'employee-education-create',
-        path: 'education',
+        path: 'education/create',
         component: () =>
           import('@/pages/employee/education/EducationFormPage.vue'),
         meta: {
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'education-employee-create',
+        path: 'education/:id/create',
+        component: () =>
+          import('@/pages/employee/education/EmployeeEducationFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'address-list',
+        path: 'address',
+        component: () => import('@/pages/employee/address/AddressListPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'address-create',
+        path: 'address/create',
+        component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'address-detail',
+        path: 'address/:id',
+        component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'address-edit',
+        path: 'address/:id/edit',
+        component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
           moduleKey: 'employee',
         },
       },

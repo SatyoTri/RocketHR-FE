@@ -21,7 +21,8 @@
       required
       column-class="is-6"
     />
-    <SingleSelect
+
+    <Dropdown
       label="Education Type"
       v-model="form.educationType"
       :options="educationTypeOptions"
@@ -32,7 +33,6 @@
       column-class="is-6"
       :initial-label="form.educationType"
     />
-
     <CompactField
       label="Faculty"
       v-model="form.faculty"
@@ -124,11 +124,12 @@
 import CompactField from '@/components/~global/CompactField.vue';
 import { EducationType, EducationDto } from './education';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
 
 defineProps<{
   form: EducationDto;
   isEditMode: boolean;
-  isCreateMode: boolean; // Tambahkan props isCreateMode di sini
+  isCreateMode: boolean;
 }>();
 
 const educationTypeOptions = Object.values(EducationType).map((item) => ({

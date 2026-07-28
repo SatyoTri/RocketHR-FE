@@ -1,34 +1,47 @@
 <template>
   <div>
-    <div class="level mb-4">
+    <div class="level mb-5">
       <div class="level-left">
-        <BackButton v-if="isCreateMode"></BackButton>
-        <div v-if="isCreateMode">
-          <h1 class="title is-4 mb-1">Create Education</h1>
+        <BackButton></BackButton>
+        <div>
+          <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
         </div>
       </div>
 
       <div class="level-right">
-        <Button
-          v-if="!isCreateMode"
-          color="link"
-          size="small"
-          icon-left="fas fa-edit"
-          @click="toggleEditMode"
-        >
-          {{ isEditMode ? 'Cancel' : 'Edit' }}
-        </Button>
+        <div class="is-flex" style="gap: 5px">
+          <Button
+            v-if="!isCreateMode"
+            color="link"
+            size="small"
+            icon-left="fas fa-edit"
+            @click="toggleEditMode"
+          >
+            {{ isEditMode ? 'Cancel' : 'Edit' }}
+          </Button>
 
-        <Button
-          v-if="isEditMode"
-          color="info"
-          size="small"
-          icon-left="fas fa-save"
-          :loading="saving"
-          @click="handleSave"
-        >
-          {{ isCreateMode ? 'Create' : 'Save' }}
-        </Button>
+          <Button
+            v-if="isEditMode"
+            color="info"
+            size="small"
+            icon-left="fas fa-save"
+            :loading="saving"
+            @click="handleSave"
+          >
+            {{ isCreateMode ? 'Create' : 'Save' }}
+          </Button>
+
+          <Button
+            v-if="!isEditMode"
+            color="success"
+            size="small"
+            icon-left="fas fa-copy"
+            :loading="saving"
+            @click="handleClone"
+          >
+            Clone
+          </Button>
+        </div>
       </div>
     </div>
 
@@ -40,7 +53,7 @@
       v-else
       :form="form"
       :isEditMode="isEditMode"
-      :is-create-mode="true"
+      :is-create-mode="isCreateMode"
     />
   </div>
 </template>
@@ -51,10 +64,7 @@ import { useRoute, useRouter } from 'vue-router';
 import EducationFormDetail from '@/components/employee/education/EducationForm.vue';
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
-import {
-  EducationType,
-  type EducationDto,
-} from '@/components/employee/education/education';
+import { type EducationDto } from '@/components/employee/education/education';
 import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';
 
@@ -70,6 +80,11 @@ const saving = ref(false);
 const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
 
+const pageTitle = computed(() => {
+  if (isCreateMode.value) return 'Create Education';
+  return isEditMode.value ? 'Edit Education' : 'Education Detail';
+});
+
 const isCreateMode = computed(() => route.name === 'employee-education-create');
 const isEditMode = computed(
   () => isCreateMode.value || route.name === 'employee-education-edit'
@@ -84,7 +99,7 @@ const createEmptyForm = (): EducationDto => ({
   extId: '',
   uuid: '',
   employeeNo: 0,
-  employeeId: route.query.employeeId ? String(route.query.employeeId) : '', // Jika dipanggil dari detail employee
+  employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
   fullName: '',
   institutionName: '',
   educationType: '',
@@ -152,10 +167,7 @@ const toggleEditMode = async () => {
     if (!isConfirmed) return;
 
     fetchEducationDetail(educationId);
-    router.push({
-      name: 'employee-education-detail',
-      params: { id: educationId },
-    });
+    router.back();
   } else {
     router.push({
       name: 'employee-education-edit',
@@ -195,10 +207,7 @@ const handleSave = async () => {
       await api.put(`/api/hcadmin/educations/${educationId}`, form);
       notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
 
-      router.push({
-        name: 'employee-education-detail',
-        params: { id: educationId },
-      });
+      router.back();
     }
   } catch (error) {
     notify({
@@ -209,6 +218,22 @@ const handleSave = async () => {
   } finally {
     saving.value = false;
   }
+};
+
+const handleClone = async () => {
+  const clonedData = {
+    ...form,
+  };
+
+  notify({
+    type: 'info',
+    message: 'Membuka form pembuatan dengan data yang disalin...',
+  });
+
+  router.push({
+    name: 'employee-education-create',
+    state: { clonedData: JSON.stringify(clonedData) },
+  });
 };
 
 onMounted(() => {
