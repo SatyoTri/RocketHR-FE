@@ -186,14 +186,14 @@ const handleSave = async () => {
 
       if (form.employeeId) {
         router.push({
-          name: 'employee-address',
+          name: 'address-list',
           params: {
             id: form.employeeId,
           },
         });
       } else {
         router.push({
-          name: 'employee-address',
+          name: 'address-list',
         });
       }
     } else {

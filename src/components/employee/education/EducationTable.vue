@@ -89,9 +89,10 @@ const educationData = ref<PageDto<EducationDto>>({
 });
 
 const columns: TableColumn<EducationDto>[] = [
-  { key: 'fullName', label: 'Full Name', sortable: true },
-  { key: 'faculty', label: 'Faculty', sortable: true },
-  { key: 'major', label: 'Major', sortable: true },
+  { key: 'educationCode', label: 'Education No', sortable: false },
+  { key: 'fullName', label: 'Full Name', sortable: false },
+  { key: 'faculty', label: 'Faculty', sortable: false },
+  { key: 'major', label: 'Major', sortable: false },
 ];
 
 const handleEdit = (row: EducationDto) => {

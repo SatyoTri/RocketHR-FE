@@ -89,11 +89,11 @@ const addressData = ref<PageDto<Address>>({
 });
 
 const columns: TableColumn<Address>[] = [
-  { key: '', label: 'Address No', sortable: true },
-  { key: 'employeeName', label: 'Employee Name', sortable: true },
-  { key: 'address', label: 'Address', sortable: true },
+  { key: 'addressCode', label: 'Address No', sortable: false },
+  { key: 'employeeName', label: 'Employee Name', sortable: false },
+  { key: 'address', label: 'Address', sortable: false },
   { key: 'primaryFlag', label: 'Address Status', sortable: false },
-  { key: 'type', label: 'Address Type', sortable: true },
+  { key: 'type', label: 'Address Type', sortable: false },
   { key: 'phone', label: 'Phone', sortable: false },
   { key: 'zipCode', label: 'Portal Code', sortable: false },
 ];
