@@ -1,0 +1,37 @@
+import type { TabItem } from '@/components/~global/BaseTabs.vue';
+
+/**
+ * Defines the complete configuration for a detail page with tabs.
+ *
+ * This is the single source of truth for any entity detail page
+ * that uses the tab pattern (Employee, Asset, Payroll, etc.).
+ */
+export interface DetailTabsConfig {
+  /** Unique key to identify this config (e.g. 'employee', 'asset') */
+  key: string;
+
+  /** Page title shown in the header */
+  title: string;
+
+  /** Fallback route for the back button */
+  backRoute: string;
+
+  /** Route name suffixes used to detect create/edit modes */
+  routeNames: {
+    /** Route name for the detail/view mode (e.g. 'employee-detail') */
+    detail: string;
+    /** Route name for edit mode (e.g. 'employee-edit') */
+    edit?: string;
+    /** Route name for create mode (e.g. 'employee-create') */
+    create?: string;
+  };
+
+  /** Tab definitions */
+  tabs: TabItem[];
+
+  /**
+   * Optional: route names where tabs should be hidden
+   * (defaults to hide on create & edit modes)
+   */
+  hideTabsOnRoutes?: string[];
+}

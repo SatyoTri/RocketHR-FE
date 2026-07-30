@@ -1,0 +1,159 @@
+<template>
+  <section>
+    <div class="level mb-5">
+      <div class="level-left">
+        <BackButton :fallback-route="config.backRoute" />
+
+        <div>
+          <h1 class="title is-4 mb-1">
+            {{ pageTitle }}
+          </h1>
+        </div>
+      </div>
+
+      <div class="level-right">
+        <div class="is-flex" style="gap: 5px">
+          <Button
+            v-if="actions.create"
+            color="link"
+            size="small"
+            icon-left="fas fa-plus"
+            @click="actions.create()"
+          >
+            Create
+          </Button>
+
+          <Button
+            v-if="actions.edit"
+            color="link"
+            size="small"
+            icon-left="fas fa-edit"
+            @click="actions.edit()"
+          >
+            {{ isEditMode ? 'Cancel' : 'Edit' }}
+          </Button>
+
+          <Button
+            v-if="actions.save && (isEditMode || isCreateMode)"
+            color="info"
+            size="small"
+            icon-left="fas fa-save"
+            @click="actions.save()"
+          >
+            {{ isCreateMode ? 'Create' : 'Save' }}
+          </Button>
+
+          <Button
+            v-if="actions.clone && !isEditMode && !isCreateMode"
+            color="success"
+            size="small"
+            icon-left="fas fa-copy"
+            @click="actions.clone()"
+          >
+            Clone
+          </Button>
+
+          <Button
+            v-if="actions.delete"
+            color="danger"
+            size="small"
+            icon-left="fas fa-trash"
+            @click="actions.delete()"
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <BaseTabs
+      v-if="showTabs"
+      :tabs="config.tabs"
+      :active-tab="currentTab"
+      @change="changeTab"
+    />
+
+    <RouterView v-slot="{ Component }">
+      <component :is="Component" ref="childRef" />
+    </RouterView>
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { RouterView, useRoute, useRouter } from 'vue-router';
+
+import Button from '@/components/~global/Button.vue';
+import BaseTabs, { type TabItem } from '@/components/~global/BaseTabs.vue';
+import BackButton from '@/components/~global/BackButton.vue';
+
+import type { DetailTabsConfig } from '@/config/detail-tabs/types';
+import { useChildActions } from '@/composables/useChildActions';
+
+const props = defineProps<{
+  config: DetailTabsConfig;
+}>();
+
+const route = useRoute();
+const router = useRouter();
+
+// --- Child actions ---
+const childRef = ref<any>(null);
+const { actions } = useChildActions(childRef);
+
+// --- Mode detection ---
+const isCreateMode = computed(
+  () =>
+    !!props.config.routeNames.create &&
+    route.name === props.config.routeNames.create
+);
+const isEditMode = computed(
+  () =>
+    !!props.config.routeNames.edit &&
+    route.name === props.config.routeNames.edit
+);
+
+// --- Tabs visibility ---
+const hiddenRoutes = computed(() => {
+  if (props.config.hideTabsOnRoutes) {
+    return props.config.hideTabsOnRoutes;
+  }
+
+  // Default: hide tabs on edit and create routes
+  const routes: string[] = [];
+  if (props.config.routeNames.edit) routes.push(props.config.routeNames.edit);
+  if (props.config.routeNames.create)
+    routes.push(props.config.routeNames.create);
+  return routes;
+});
+
+const showTabs = computed(() => {
+  return !hiddenRoutes.value.includes(route.name as string);
+});
+
+// --- Active tab ---
+const currentTab = computed(() => {
+  return (
+    props.config.tabs.find((tab) => tab.route === route.name)?.id ??
+    props.config.tabs[0]?.id ??
+    ''
+  );
+});
+
+// --- Tab navigation ---
+const changeTab = (tab: TabItem) => {
+  if (!tab.route || tab.route === route.name) return;
+
+  router.push({
+    name: tab.route,
+    params: route.params,
+  });
+};
+
+// --- Page title ---
+const pageTitle = computed(() => {
+  if (isCreateMode.value) return `Create ${props.config.title}`;
+  if (isEditMode.value) return `Edit ${props.config.title}`;
+  return `${props.config.title} Detail`;
+});
+</script>

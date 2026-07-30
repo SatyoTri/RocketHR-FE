@@ -1,6 +1,6 @@
 <template>
   <section>
-    <div class="tabs is-boxed mb-5">
+    <div class="tabs is-boxed mb-5" ref="tabsContainerRef">
       <ul>
         <li
           v-for="tab in tabs"
@@ -8,7 +8,12 @@
           :class="{ 'is-active': activeTab === tab.id }"
           @click="handleClick(tab)"
         >
-          <a>{{ tab.label }}</a>
+          <a>
+            <span v-if="tab.icon" class="icon is-small">
+              <i :class="tab.icon"></i>
+            </span>
+            <span>{{ tab.label }}</span>
+          </a>
         </li>
       </ul>
     </div>
@@ -20,6 +25,8 @@ export interface TabItem {
   id: string;
   label: string;
   route?: string;
+  icon?: string;
+  badge?: string | number;
 }
 
 const props = defineProps<{
