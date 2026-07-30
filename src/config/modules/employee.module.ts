@@ -32,5 +32,11 @@ export const employeeModule: ModuleConfig = {
       to: '/employee/address/',
       permission: 'employee.employee-list.view',
     },
+    {
+      label: 'Family',
+      icon: 'fas fa-house-user',
+      to: '/employee/family/',
+      permission: 'employee.employee-list.view',
+    },
   ],
 };

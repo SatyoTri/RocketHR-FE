@@ -101,7 +101,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps<{
-  modelValue: string | number | null;
+  modelValue: string | number | null | undefined;
   options: any[];
   label?: string;
   labelKey?: string;

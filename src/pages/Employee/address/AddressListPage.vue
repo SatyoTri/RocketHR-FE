@@ -3,7 +3,7 @@
     <div class="level mb-5">
       <div class="level-left">
         <div>
-          <h1 class="title is-4 mb-1">Role List</h1>
+          <h1 class="title is-4 mb-1">Address List</h1>
         </div>
       </div>
 

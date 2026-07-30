@@ -173,6 +173,42 @@ const employeeRoutes: RouteRecordRaw[] = [
           moduleKey: 'employee',
         },
       },
+      {
+        name: 'family',
+        path: 'family',
+        component: () => import('@/pages/employee/family/FamilyList.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'family-detail',
+        path: 'family/:id',
+        component: () => import('@/pages/employee/family/FamilyForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'family-edit',
+        path: 'family/:id/edit',
+        component: () => import('@/pages/employee/family/FamilyForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'family-create',
+        path: 'family/create',
+        component: () => import('@/pages/employee/family/FamilyForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
     ],
   },
 ];
