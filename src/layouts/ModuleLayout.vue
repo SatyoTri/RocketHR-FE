@@ -30,7 +30,7 @@ import { useRoute } from 'vue-router';
 import NavbarModule from '@/components/~global/NavbarModule.vue';
 import SidebarModule from '@/components/~global/SidebarModule.vue';
 
-import { getModuleByKey } from '@/config/modules';
+import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
 
 const userStore = useUserStore();
@@ -41,12 +41,34 @@ const moduleConfig = computed(() => {
   return key ? getModuleByKey(key) : undefined;
 });
 
+const filterMenyByPermission = (items: ModuleMenuItem[]) : ModuleMenuItem[] => {
+  return items
+    .filter((item) => !item.permission || userStore.hasPermission(item.permission))
+    .map((item) => {
+      if (item.children && item.children.length > 0) {
+        return {
+          ...item,
+          children: filterMenyByPermission(item.children),
+        };
+      }
+      return item;
+    })
+    .filter((item) => {
+      if (item.children && !item.to) {
+        return item.children.length > 0;
+      }
+      
+      return true;
+    });
+}
+
 const accessibleSidebar = computed(() => {
-  return (
-    moduleConfig.value?.sidebar.filter(
-      (item) => !item.permission || userStore.hasPermission(item.permission)
-    ) ?? []
-  );
+  console.log('=== DEBUG SIDEBAR ===');
+  console.log('1. Current Route Meta moduleKey:', route.meta.moduleKey);
+  console.log('2. Module Config Result:', moduleConfig.value);
+  console.log('3. Raw Sidebar Data:', moduleConfig.value?.sidebar);
+  if (!moduleConfig.value?.sidebar) return [];
+  return filterMenyByPermission(moduleConfig.value.sidebar);
 });
 
 const isSidebarOpen = ref(true);
