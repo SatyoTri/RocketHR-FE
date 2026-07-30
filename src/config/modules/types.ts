@@ -3,6 +3,7 @@ export interface ModuleMenuItem {
   icon: string;
   to: string;
   permission?: string;
+  children?: ModuleMenuItem[];
 }
 
 export interface ModuleConfig {

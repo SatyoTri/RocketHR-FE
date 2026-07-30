@@ -21,26 +21,19 @@
     </div>
 
     <ul>
-      <li v-for="item in items" :key="item.to" class="mb-1">
-        <RouterLink
-          :to="item.to"
-          class="is-flex is-align-items-center py-2 transition-all has-text-weight-light has-text-black menu-item-link"
-          active-class="is-active"
-          exact-active-class="is-active"
-          :title="item.label"
-        >
-          <span class="icon">
-            <i :class="item.icon"></i>
-          </span>
-          <span class="ml-3 nav-item-label is-size-7">{{ item.label }}</span>
-        </RouterLink>
-      </li>
+      <SidebarTree
+        v-for="item in items"
+        :key="item.to || item.label"
+        :item="item"
+        :is-sidebar-open="isOpen"
+      />
     </ul>
   </aside>
 </template>
 
 <script setup lang="ts">
 import type { ModuleMenuItem } from '@/config/modules';
+import SidebarTree from "./SidebarTree.vue";
 
 interface Props {
   moduleTitle: string;
