@@ -41,9 +41,11 @@ const moduleConfig = computed(() => {
   return key ? getModuleByKey(key) : undefined;
 });
 
-const filterMenyByPermission = (items: ModuleMenuItem[]) : ModuleMenuItem[] => {
+const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
   return items
-    .filter((item) => !item.permission || userStore.hasPermission(item.permission))
+    .filter(
+      (item) => !item.permission || userStore.hasPermission(item.permission)
+    )
     .map((item) => {
       if (item.children && item.children.length > 0) {
         return {
@@ -57,16 +59,12 @@ const filterMenyByPermission = (items: ModuleMenuItem[]) : ModuleMenuItem[] => {
       if (item.children && !item.to) {
         return item.children.length > 0;
       }
-      
+
       return true;
     });
-}
+};
 
 const accessibleSidebar = computed(() => {
-  console.log('=== DEBUG SIDEBAR ===');
-  console.log('1. Current Route Meta moduleKey:', route.meta.moduleKey);
-  console.log('2. Module Config Result:', moduleConfig.value);
-  console.log('3. Raw Sidebar Data:', moduleConfig.value?.sidebar);
   if (!moduleConfig.value?.sidebar) return [];
   return filterMenyByPermission(moduleConfig.value.sidebar);
 });

@@ -103,7 +103,7 @@ const handleSave = async () => {
 
     if (form.employeeId) {
       router.push({
-        name: 'employee-education',
+        name: 'education-employee',
         params: { id: form.employeeId },
       });
     } else {

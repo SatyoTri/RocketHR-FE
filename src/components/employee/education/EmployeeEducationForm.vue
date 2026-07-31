@@ -67,29 +67,43 @@
       column-class="is-4"
     />
 
-    <CompactField
+    <Dropdown
       label="Start Month"
       v-model="form.startMonth"
+      :options="monthOptions"
+      label-key="label"
+      value-key="value"
       :disabled="!isEditMode"
       column-class="is-3"
+      :initial-label="form.startMonth"
     />
-    <CompactField
+
+    <Dropdown
       label="Start Year"
       v-model="form.startYear"
+      :options="yearOptions"
+      label-key="label"
       :disabled="!isEditMode"
-      column-class="is-3"
+      value-key="value"
     />
-    <CompactField
+
+    <Dropdown
       label="End Month"
       v-model="form.endMonth"
+      :options="monthOptions"
+      label-key="label"
+      value-key="value"
       :disabled="!isEditMode"
       column-class="is-3"
     />
-    <CompactField
+
+    <Dropdown
       label="End Year"
       v-model="form.endYear"
+      :options="yearOptions"
+      label-key="label"
       :disabled="!isEditMode"
-      column-class="is-3"
+      value-key="value"
     />
 
     <CompactField
@@ -173,6 +187,32 @@ const educationTypeOptions = Object.values(EducationType).map((item) => ({
   value: item,
   label: String(item).replace(/_/g, ' '),
 }));
+
+const currentYear = new Date().getFullYear();
+
+const yearOptions = Array.from({ length: 50 }, (_, i) => {
+  const year = currentYear - i;
+
+  return {
+    value: year,
+    label: String(year),
+  };
+});
+
+const monthOptions = [
+  { value: 1, label: 'January' },
+  { value: 2, label: 'February' },
+  { value: 3, label: 'March' },
+  { value: 4, label: 'April' },
+  { value: 5, label: 'May' },
+  { value: 6, label: 'June' },
+  { value: 7, label: 'July' },
+  { value: 8, label: 'August' },
+  { value: 9, label: 'September' },
+  { value: 10, label: 'October' },
+  { value: 11, label: 'November' },
+  { value: 12, label: 'December' },
+];
 </script>
 
 <style scoped></style>

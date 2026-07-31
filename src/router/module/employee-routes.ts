@@ -209,6 +209,126 @@ const employeeRoutes: RouteRecordRaw[] = [
           moduleKey: 'employee',
         },
       },
+      {
+        name: 'work-experience',
+        path: 'experience',
+        component: () =>
+          import('@/pages/employee/work-experience/WorkExperienceListPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'work-experience-create',
+        path: 'experience/create',
+        component: () =>
+          import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'work-experience-edit',
+        path: 'experience/:id/edit',
+        component: () =>
+          import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'work-experience-detail',
+        path: 'experience/:id',
+        component: () =>
+          import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'training',
+        path: 'training',
+        component: () =>
+          import('@/pages/employee/training/TrainingListPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'training-create',
+        path: 'training/create',
+        component: () =>
+          import('@/pages/employee/training/TrainingFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'training-edit',
+        path: 'training/:id/edit',
+        component: () =>
+          import('@/pages/employee/training/TrainingFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'training-detail',
+        path: 'training/:id/detail',
+        component: () =>
+          import('@/pages/employee/training/TrainingFormPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'certification',
+        path: 'certification',
+        component: () =>
+          import('@/pages/employee/certification/CertificationListPage.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'certification-create',
+        path: 'certification/create',
+        component: () =>
+          import('@/pages/employee/certification/CertificationForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'certification-edit',
+        path: 'certification/:id/edit',
+        component: () =>
+          import('@/pages/employee/certification/CertificationForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
+      {
+        name: 'certification-detail',
+        path: 'certification/:id',
+        component: () =>
+          import('@/pages/employee/certification/CertificationForm.vue'),
+        meta: {
+          // ...adminPermissionMeta('employee.employee-list.history'),
+          moduleKey: 'employee',
+        },
+      },
     ],
   },
 ];
