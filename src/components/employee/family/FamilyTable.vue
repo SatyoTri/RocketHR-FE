@@ -42,155 +42,48 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import type {
-  TableColumn,
-  PageDto,
-  PaginationDto,
-  TableRequestDto,
-} from '@/types/pagination/pagination';
-
-import { paginationRequest } from '@/types/pagination/apiHelper';
+import { watch } from 'vue';
+import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
-import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
-import { api } from '@/boot/axios';
-import { FamilyDto } from './family';
-
-const router = useRouter();
-
-type BaseTableExpose = {
-  requestServerInteraction(): void;
-};
+import { useFamilyTablePage } from '@/composables/employee/family/useFamilyTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
   employeeId?: string;
 }>();
 
-const tableRef = ref<BaseTableExpose | null>(null);
-const loading = ref(false);
+const route = useRoute();
 
-const pagination = ref<PaginationDto>({
-  sortBy: 'createdDate',
-  descending: true,
-  page: 1,
-  rowsPerPage: 10,
-});
-
-const familyData = ref<PageDto<FamilyDto>>({
-  content: [],
-  pageNumber: 1,
-  pageSize: 10,
-  totalElements: 0,
-  totalPages: 0,
-  last: false,
-});
-
-const columns: TableColumn<FamilyDto>[] = [
-  { key: 'name', label: 'Family Name', sortable: false },
-  { key: 'employeeName', label: 'Employee Name', sortable: false },
-  { key: 'relationship', label: 'Relationship', sortable: false },
-  { key: 'username', label: 'Employee No', sortable: false },
-];
-
-const handleEdit = (row: FamilyDto) => {
-  router.push({
-    name: 'family-edit',
-    params: {
-      id: row.id,
-    },
-  });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: FamilyDto) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Family Record',
-    message: `Are you sure you want to delete family record for ${row.name}?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/families/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Data keluarga berhasil dihapus.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Gagal menghapus data keluarga.',
-    });
-
-    console.error(error);
-  }
-};
-
-const onRequest = async (tableProps: TableRequestDto) => {
-  loading.value = true;
-
-  const searchParams = new URLSearchParams();
-
-  if (props.searchKeyword) {
-    searchParams.append('search', props.searchKeyword);
-  }
-
-  if (props.employeeId) {
-    searchParams.append('employeeId', props.employeeId);
-  }
-
-  const tablePropsRequest: TableRequestDto = {
-    ...tableProps,
-    params: searchParams,
-  };
-
-  try {
-    const response = await paginationRequest<FamilyDto>(
-      '/api/hcadmin/families',
-      tablePropsRequest
-    );
-
-    familyData.value = response.data;
-  } catch (error) {
-    console.error('Gagal mengambil data keluarga', error);
-  } finally {
-    loading.value = false;
-  }
-};
-
-const handleDetail = (row: FamilyDto) => {
-  router.push({
-    name: 'family-detail',
-    params: {
-      id: row.id,
-    },
-  });
-};
-
-const refreshTable = () => {
-  pagination.value.page = 1;
-  tableRef.value?.requestServerInteraction();
-};
-
-defineExpose({
+const {
+  tableRef,
+  loading,
+  pagination,
+  familyData,
+  columns,
+  searchKeyword,
+  handleEdit,
+  handleDelete,
+  onRequest,
+  handleDetail,
   refreshTable,
+} = useFamilyTablePage({
+  listRouteName: 'family',
+  detailRouteName: 'family-detail',
+  editRouteName: 'family-edit',
+  apiPath:
+    route.params.id && typeof route.params.id === 'string'
+      ? `/api/hcadmin/families/employee/${route.params.id}`
+      : '/api/hcadmin/families',
 });
 
-onMounted(() => {
-  tableRef.value?.requestServerInteraction();
-});
+watch(
+  () => props.searchKeyword,
+  (value) => {
+    searchKeyword.value = value;
+  },
+  { immediate: true }
+);
+
+defineExpose({ refreshTable });
 </script>

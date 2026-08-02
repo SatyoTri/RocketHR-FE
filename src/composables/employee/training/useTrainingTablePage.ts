@@ -1,0 +1,139 @@
+import { onMounted, ref } from 'vue';
+import type {
+  TableColumn,
+  PageDto,
+  PaginationDto,
+  TableRequestDto,
+} from '@/types/pagination/pagination';
+import { paginationRequest } from '@/types/pagination/apiHelper';
+import { useRouter } from 'vue-router';
+import { useNotify } from '@/composables/notify';
+import { api } from '@/boot/axios';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import type { TrainingDto } from '@/components/employee/training/training';
+
+type BaseTableExpose = { requestServerInteraction(): void };
+
+type TrainingTablePageOptions = {
+  listRouteName: string;
+  detailRouteName: string;
+  editRouteName: string;
+  apiPath: string;
+  defaultColumns?: TableColumn<TrainingDto>[];
+  searchKeyword?: string;
+};
+
+export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
+  const router = useRouter();
+  const { confirm } = useConfirmDialog();
+  const { notify } = useNotify();
+
+  const tableRef = ref<BaseTableExpose | null>(null);
+  const loading = ref(false);
+  const searchKeyword = ref(options.searchKeyword ?? '');
+
+  const pagination = ref<PaginationDto>({
+    sortBy: 'createdDate',
+    descending: true,
+    page: 1,
+    rowsPerPage: 10,
+  });
+
+  const trainingData = ref<PageDto<TrainingDto>>({
+    content: [],
+    pageNumber: 1,
+    pageSize: 10,
+    totalElements: 0,
+    totalPages: 0,
+    last: false,
+  });
+
+  const columns = options.defaultColumns ?? [
+    { key: 'trainingCode', label: 'Training Cde', sortable: false },
+    { key: 'trainingCourse', label: 'Training Course', sortable: true },
+    { key: 'trainingInstitution', label: 'Institution', sortable: true },
+    { key: 'employeeName', label: 'Employee Name', sortable: false },
+  ];
+
+  const handleEdit = (row: TrainingDto) => {
+    router.push({ name: options.editRouteName, params: { id: row.id } });
+  };
+
+  const handleDelete = async (row: TrainingDto) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Training',
+      message: `Are you sure you want to delete "${row.trainingCourse}"?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/trainings/${row.id}`);
+      notify({ type: 'success', message: 'Data training berhasil dihapus.' });
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Gagal menghapus data training.',
+      });
+      console.error(error);
+    }
+  };
+
+  const onRequest = async (tableProps: TableRequestDto) => {
+    loading.value = true;
+
+    const searchParams = new URLSearchParams();
+
+    if (searchKeyword.value) {
+      searchParams.append('search', searchKeyword.value);
+    }
+
+    const tablePropsRequest: TableRequestDto = {
+      ...tableProps,
+      params: searchParams,
+    };
+
+    try {
+      const response = await paginationRequest<TrainingDto>(
+        options.apiPath,
+        tablePropsRequest
+      );
+      trainingData.value = response.data;
+    } catch (error) {
+      console.error('Gagal mengambil data training', error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const handleDetail = (row: TrainingDto) => {
+    router.push({ name: options.detailRouteName, params: { id: row.id } });
+  };
+
+  const refreshTable = () => {
+    pagination.value.page = 1;
+    tableRef.value?.requestServerInteraction();
+  };
+
+  onMounted(() => {
+    tableRef.value?.requestServerInteraction();
+  });
+
+  return {
+    tableRef,
+    loading,
+    pagination,
+    trainingData,
+    columns,
+    searchKeyword,
+    handleEdit,
+    handleDelete,
+    onRequest,
+    handleDetail,
+    refreshTable,
+  };
+};

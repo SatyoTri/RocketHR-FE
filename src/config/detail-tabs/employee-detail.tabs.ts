@@ -30,5 +30,29 @@ export const employeeDetailTabs: DetailTabsConfig = {
       route: 'employee-address',
       icon: 'fas fa-location-dot',
     },
+    {
+      id: 'certification',
+      label: 'Certification',
+      route: 'employee-certification',
+      icon: 'fas fa-certificate',
+    },
+    {
+      id: 'family',
+      label: 'Family',
+      route: 'employee-family',
+      icon: 'fas fa-users',
+    },
+    {
+      id: 'training',
+      label: 'Training',
+      route: 'employee-training',
+      icon: 'fas fa-chalkboard-teacher',
+    },
+    {
+      id: 'work-experience',
+      label: 'Work Experience',
+      route: 'employee-work-experience',
+      icon: 'fas fa-briefcase',
+    },
   ],
 };

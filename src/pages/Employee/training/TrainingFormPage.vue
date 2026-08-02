@@ -59,215 +59,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, onMounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-
 import TrainingForm from '@/components/employee/training/TrainingForm.vue';
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
+import { useTrainingFormPage } from '@/composables/employee/training/useTrainingFormPage';
 
-import type { TrainingDto } from '@/components/employee/training/training';
-
-import { api } from '@/boot/axios';
-import type { DefaultResponse } from '@/types/response';
-
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
-import { useNotify } from '@/composables/notify';
-
-const route = useRoute();
-const router = useRouter();
-
-const loading = ref(false);
-const saving = ref(false);
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const isCreateMode = computed(() => route.name === 'training-create');
-
-const isEditMode = computed(
-  () => isCreateMode.value || route.name === 'training-edit'
-);
-
-const pageTitle = computed(() => {
-  if (isCreateMode.value) {
-    return 'Create Training';
-  }
-
-  return isEditMode.value ? 'Edit Training' : 'Training Detail';
-});
-
-const createEmptyForm = (): TrainingDto => ({
-  id: '',
-
-  employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
-
-  employeeName: '',
-
-  trainingCourse: '',
-
-  trainingInstitution: '',
-
-  startDate: '',
-
-  endDate: '',
-
-  createdDate: '',
-
-  modifiedDate: '',
-});
-
-const form = reactive<TrainingDto>(createEmptyForm());
-
-const fetchTrainingDetail = async (id: string) => {
-  loading.value = true;
-
-  try {
-    const response = await api.get<DefaultResponse<TrainingDto>>(
-      `/api/hcadmin/trainings/${id}`
-    );
-
-    Object.assign(form, response.data);
-  } catch (error) {
-    notify({
-      type: 'error',
-      message: 'Gagal memuat detail training. Silakan coba lagi.',
-    });
-  } finally {
-    loading.value = false;
-  }
-};
-
-const toggleEditMode = async () => {
-  const id = route.params.id as string;
-
-  if (isEditMode.value) {
-    const isConfirmed = await confirm({
-      title: 'Discard Changes?',
-
-      message:
-        'Are you sure you want to cancel? Any unsaved changes will be lost.',
-
-      confirmText: 'Yes, Discard',
-
-      cancelText: 'No, Keep Editing',
-
-      type: 'is-danger',
-    });
-
-    if (!isConfirmed) return;
-
-    fetchTrainingDetail(id);
-
-    router.back();
-  } else {
-    router.push({
-      name: 'training-edit',
-
-      params: {
-        id,
-      },
-    });
-  }
-};
-
-const handleSave = async () => {
-  const isConfirmed = await confirm({
-    title: isCreateMode.value ? 'Create Training' : 'Save Changes',
-
-    message: isCreateMode.value
-      ? 'Are you sure you want to create this new training record?'
-      : 'Are you sure you want to save these changes?',
-
-    confirmText: isCreateMode.value ? 'Yes, Create' : 'Yes, Save',
-
-    type: 'is-success',
-  });
-
-  if (!isConfirmed) return;
-
-  saving.value = true;
-
-  try {
-    if (isCreateMode.value) {
-      await api.post('/api/hcadmin/trainings', form);
-
-      notify({
-        type: 'success',
-
-        message: 'Data training berhasil dibuat!',
-      });
-
-      if (form.employeeId) {
-        router.push({
-          name: 'training',
-
-          params: {
-            id: form.employeeId,
-          },
-        });
-      } else {
-        router.push({
-          name: 'training',
-        });
-      }
-    } else {
-      const id = route.params.id as string;
-
-      await api.put(`/api/hcadmin/trainings/${id}`, form);
-
-      notify({
-        type: 'success',
-
-        message: 'Perubahan berhasil disimpan!',
-      });
-
-      router.back();
-    }
-  } catch (error) {
-    notify({
-      type: 'error',
-
-      message: 'Gagal menyimpan data training. Periksa kembali input Anda.',
-    });
-
-    console.error('Gagal menyimpan training', error);
-  } finally {
-    saving.value = false;
-  }
-};
-
-const handleClone = async () => {
-  const clonedData = {
-    ...form,
-  };
-
-  notify({
-    type: 'info',
-
-    message: 'Membuka form pembuatan dengan data yang disalin...',
-  });
-
-  router.push({
-    name: 'training-create',
-
-    state: {
-      clonedData: JSON.stringify(clonedData),
-    },
-  });
-};
-
-onMounted(() => {
-  if (isCreateMode.value) {
-    Object.assign(form, createEmptyForm());
-
-    return;
-  }
-
-  const id = route.params.id as string | undefined;
-
-  if (id) {
-    fetchTrainingDetail(id);
-  }
+const {
+  loading,
+  saving,
+  pageTitle,
+  isCreateMode,
+  isEditMode,
+  form,
+  toggleEditMode,
+  handleSave,
+  handleClone,
+} = useTrainingFormPage({
+  createRouteName: 'training-create',
+  editRouteName: 'training-edit',
+  listRouteName: 'training',
 });
 </script>

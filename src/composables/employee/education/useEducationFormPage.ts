@@ -1,0 +1,244 @@
+import { computed, onMounted, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { api } from '@/boot/axios';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
+import type { EducationDto } from '@/components/employee/education/education';
+import type { DefaultResponse } from '@/types/response';
+
+type EducationFormPageOptions = {
+  createRouteName: string;
+  editRouteName: string;
+  listRouteName: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  if (Array.isArray(value) && value.length > 0) {
+    return value[0];
+  }
+
+  return '';
+};
+
+export const useEducationFormPage = (options: EducationFormPageOptions) => {
+  const route = useRoute();
+  const router = useRouter();
+  const loading = ref(false);
+  const saving = ref(false);
+
+  const { confirm } = useConfirmDialog();
+  const { notify } = useNotify();
+
+  const isCreateMode = computed(() => route.name === options.createRouteName);
+
+  const isEditMode = computed(
+    () => isCreateMode.value || route.name === options.editRouteName
+  );
+
+  const isLocked = computed(() => {
+    return !!route.params.employeeId || !!route.query.employeeId;
+  });
+
+  const pageTitle = computed(() => {
+    if (isCreateMode.value) {
+      return 'Create Education';
+    }
+
+    return isEditMode.value ? 'Edit Education' : 'Education Detail';
+  });
+
+  const createEmptyForm = (): EducationDto => ({
+    id: '',
+    createdDate: '',
+    modifiedDate: '',
+    createdBy: '',
+    modifiedBy: '',
+    extId: '',
+    uuid: '',
+    employeeNo: 0,
+    employeeId:
+      getRouteValue(route.params.id as string | string[] | undefined) ||
+      getRouteValue(route.query.employeeId as string | string[] | undefined) ||
+      '',
+    fullName: '',
+    institutionName: '',
+    educationType: '',
+    faculty: '',
+    major: '',
+    country: '',
+    stateOrProvince: '',
+    city: '',
+    startYear: '',
+    startMonth: '',
+    endYear: '',
+    endMonth: '',
+    gpaScale: '',
+    gpa: '',
+    skillAbility: '',
+    specialization: '',
+    certificationNo: '',
+    certificateDate: '',
+    desertationTitle: '',
+    bdefault: 'false',
+    syncDate: '',
+  });
+
+  const form = reactive<EducationDto>(createEmptyForm());
+
+  const formatDate = (timestamp: number | string | null) => {
+    if (!timestamp) {
+      return '';
+    }
+
+    return new Date(timestamp).toISOString().split('T')[0];
+  };
+
+  const fetchEducationDetail = async (educationId: string) => {
+    loading.value = true;
+
+    try {
+      const response = await api.get<DefaultResponse<EducationDto>>(
+        `/api/hcadmin/educations/${educationId}`
+      );
+
+      Object.assign(form, {
+        ...response.data,
+        certificateDate: formatDate(
+          response.data.certificateDate as number | string | null
+        ),
+      });
+    } catch (error) {
+      notify({
+        type: 'error',
+        message: 'Gagal memuat detail edukasi. Silakan coba lagi.',
+      });
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const toggleEditMode = async () => {
+    const educationId = route.params.id as string | undefined;
+
+    if (isEditMode.value) {
+      const isConfirmed = await confirm({
+        title: 'Discard Changes?',
+        message:
+          'Are you sure you want to cancel? Any unsaved changes will be lost.',
+        confirmText: 'Yes, Discard',
+        cancelText: 'No, Keep Editing',
+        type: 'is-danger',
+      });
+
+      if (!isConfirmed) {
+        return;
+      }
+
+      if (educationId) {
+        void fetchEducationDetail(educationId);
+      }
+
+      router.back();
+    } else {
+      if (educationId) {
+        router.push({
+          name: options.editRouteName,
+          params: { id: educationId },
+        });
+      }
+    }
+  };
+
+  const handleSave = async () => {
+    const isConfirmed = await confirm({
+      title: isCreateMode.value ? 'Create Education' : 'Save Changes',
+      message: isCreateMode.value
+        ? 'Are you sure you want to create this new education record?'
+        : 'Are you sure you want to save these changes?',
+      confirmText: isCreateMode.value ? 'Yes, Create' : 'Yes, Save',
+      type: 'is-success',
+    });
+
+    if (!isConfirmed) {
+      return;
+    }
+
+    saving.value = true;
+
+    try {
+      if (isCreateMode.value) {
+        await api.post('/api/hcadmin/educations', form);
+        notify({ type: 'success', message: 'Data edukasi berhasil dibuat!' });
+
+        const targetParams = form.employeeId
+          ? { id: form.employeeId }
+          : undefined;
+
+        router.push({
+          name: options.listRouteName,
+          ...(targetParams ? { params: targetParams } : {}),
+        });
+      } else {
+        const educationId = route.params.id as string;
+        await api.put(`/api/hcadmin/educations/${educationId}`, form);
+        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+
+        router.back();
+      }
+    } catch (error) {
+      notify({
+        type: 'error',
+        message: 'Gagal menyimpan data edukasi. Periksa kembali input Anda.',
+      });
+      console.error('Gagal menyimpan data edukasi', error);
+    } finally {
+      saving.value = false;
+    }
+  };
+
+  const handleClone = () => {
+    const clonedData = {
+      ...form,
+    };
+
+    notify({
+      type: 'info',
+      message: 'Membuka form pembuatan dengan data yang disalin...',
+    });
+
+    router.push({
+      name: options.createRouteName,
+      state: { clonedData: JSON.stringify(clonedData) },
+    });
+  };
+
+  onMounted(() => {
+    if (isCreateMode.value) {
+      Object.assign(form, createEmptyForm());
+      return;
+    }
+
+    const educationId = route.params.id as string | undefined;
+
+    if (educationId) {
+      void fetchEducationDetail(educationId);
+    }
+  });
+
+  return {
+    loading,
+    saving,
+    pageTitle,
+    isCreateMode,
+    isEditMode,
+    isLocked,
+    form,
+    toggleEditMode,
+    handleSave,
+    handleClone,
+  };
+};

@@ -9,7 +9,7 @@
       placeholder="Type to search employees..."
       column-class="is-12"
       :searchable="true"
-      :disabled="!isEditMode || !isCreateMode"
+      :disabled="isEmployeeSelectDisabled"
       :required="false"
       :initial-label="form.fullName"
     />
@@ -136,16 +136,27 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import { EducationType, EducationDto } from './education';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 
-defineProps<{
-  form: EducationDto;
-  isEditMode: boolean;
-  isCreateMode: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    form: EducationDto;
+    isEditMode: boolean;
+    isCreateMode: boolean;
+    employeeSelectDisabled?: boolean;
+  }>(),
+  {
+    employeeSelectDisabled: false,
+  }
+);
+
+const isEmployeeSelectDisabled = computed(
+  () => props.employeeSelectDisabled || !props.isEditMode || !props.isCreateMode
+);
 
 const currentYear = new Date().getFullYear();
 

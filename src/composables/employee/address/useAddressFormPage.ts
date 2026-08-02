@@ -1,0 +1,181 @@
+import { computed, onMounted, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { api } from '@/boot/axios';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
+import type { DefaultResponse } from '@/types/response';
+import type { Address } from '@/components/employee/address/address';
+
+type AddressFormPageOptions = {
+  createRouteName: string;
+  editRouteName: string;
+  listRouteName: string;
+};
+
+export const useAddressFormPage = (options: AddressFormPageOptions) => {
+  const route = useRoute();
+  const router = useRouter();
+  const loading = ref(false);
+  const saving = ref(false);
+
+  const { confirm } = useConfirmDialog();
+  const { notify } = useNotify();
+
+  const isCreateMode = computed(() => route.name === options.createRouteName);
+  const isEditMode = computed(
+    () => isCreateMode.value || route.name === options.editRouteName
+  );
+
+  const pageTitle = computed(() => {
+    if (isCreateMode.value) return 'Create Address';
+    return isEditMode.value ? 'Edit Address' : 'Address Detail';
+  });
+
+  const createEmptyForm = (): Address => ({
+    id: '',
+    createdDate: undefined,
+    modifiedDate: undefined,
+    createdBy: '',
+    modifiedBy: '',
+    extId: '',
+    uuid: '',
+    address: '',
+    type: '',
+    stayStatus: '',
+    city: '',
+    phone: '',
+    country: '',
+    employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
+    province: '',
+    zipCode: '',
+    primaryFlag: 'N',
+    employeeName: '',
+  });
+
+  const form = reactive<Address>(createEmptyForm());
+
+  const fetchAddressDetail = async (addressId: string) => {
+    loading.value = true;
+
+    try {
+      const response = await api.get<DefaultResponse<Address>>(
+        `/api/hcadmin/addresses/${addressId}`
+      );
+      Object.assign(form, response.data);
+    } catch (error) {
+      notify({
+        type: 'error',
+        message: 'Gagal memuat detail alamat. Silakan coba lagi.',
+      });
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const toggleEditMode = async () => {
+    const addressId = route.params.id as string | undefined;
+
+    if (!addressId) return;
+
+    if (isEditMode.value) {
+      const isConfirmed = await confirm({
+        title: 'Discard Changes?',
+        message:
+          'Are you sure you want to cancel? Any unsaved changes will be lost.',
+        confirmText: 'Yes, Discard',
+        cancelText: 'No, Keep Editing',
+        type: 'is-danger',
+      });
+
+      if (!isConfirmed) return;
+
+      void fetchAddressDetail(addressId);
+      router.back();
+    } else {
+      router.push({
+        name: options.editRouteName,
+        params: { id: addressId },
+      });
+    }
+  };
+
+  const handleSave = async () => {
+    const isConfirmed = await confirm({
+      title: isCreateMode.value ? 'Create Address' : 'Save Changes',
+      message: isCreateMode.value
+        ? 'Are you sure you want to create this new address record?'
+        : 'Are you sure you want to save these changes?',
+      confirmText: isCreateMode.value ? 'Yes, Create' : 'Yes, Save',
+      type: 'is-success',
+    });
+
+    if (!isConfirmed) return;
+
+    saving.value = true;
+
+    try {
+      if (isCreateMode.value) {
+        await api.post('/api/hcadmin/addresses', form);
+        notify({ type: 'success', message: 'Data alamat berhasil dibuat!' });
+
+        if (form.employeeId) {
+          router.push({
+            name: options.listRouteName,
+            params: { id: form.employeeId },
+          });
+        } else {
+          router.push({ name: options.listRouteName });
+        }
+      } else {
+        const addressId = route.params.id as string;
+        await api.put(`/api/hcadmin/addresses/${addressId}`, form);
+        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        router.back();
+      }
+    } catch (error) {
+      notify({
+        type: 'error',
+        message: 'Gagal menyimpan data alamat. Periksa kembali input Anda.',
+      });
+      console.error('Gagal menyimpan data alamat', error);
+    } finally {
+      saving.value = false;
+    }
+  };
+
+  const handleClone = () => {
+    notify({
+      type: 'info',
+      message: 'Membuka form pembuatan dengan data yang disalin...',
+    });
+
+    router.push({
+      name: options.createRouteName,
+      state: { clonedData: JSON.stringify({ ...form }) },
+    });
+  };
+
+  onMounted(() => {
+    if (isCreateMode.value) {
+      Object.assign(form, createEmptyForm());
+      return;
+    }
+
+    const addressId = route.params.id as string | undefined;
+    if (addressId) {
+      void fetchAddressDetail(addressId);
+    }
+  });
+
+  return {
+    loading,
+    saving,
+    pageTitle,
+    isCreateMode,
+    isEditMode,
+    form,
+    toggleEditMode,
+    handleSave,
+    handleClone,
+  };
+};

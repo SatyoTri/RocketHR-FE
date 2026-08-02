@@ -1,0 +1,180 @@
+import { computed, onMounted, reactive, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+import { api } from '@/boot/axios';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
+import type { DefaultResponse } from '@/types/response';
+import type { CertificationDto } from '@/components/employee/certification/certification';
+
+type CertificationFormPageOptions = {
+  createRouteName: string;
+  editRouteName: string;
+  listRouteName: string;
+};
+
+export const useCertificationFormPage = (
+  options: CertificationFormPageOptions
+) => {
+  const route = useRoute();
+  const router = useRouter();
+  const loading = ref(false);
+  const saving = ref(false);
+
+  const { confirm } = useConfirmDialog();
+  const { notify } = useNotify();
+
+  const isCreateMode = computed(() => route.name === options.createRouteName);
+  const isEditMode = computed(
+    () => isCreateMode.value || route.name === options.editRouteName
+  );
+
+  const pageTitle = computed(() => {
+    if (isCreateMode.value) return 'Create Certification';
+    return isEditMode.value ? 'Edit Certification' : 'Certification Detail';
+  });
+
+  const createEmptyForm = (): CertificationDto => ({
+    id: '',
+    employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
+    employeeName: '',
+    username: '',
+    name: '',
+    date: '',
+    description: '',
+    filePath: '',
+    expired: '',
+    no: '',
+    type: '',
+    principle: '',
+    createdDate: '',
+    modifiedDate: '',
+  });
+
+  const form = reactive<CertificationDto>(createEmptyForm());
+
+  const fetchCertificationDetail = async (id: string) => {
+    loading.value = true;
+
+    try {
+      const response = await api.get<DefaultResponse<CertificationDto>>(
+        `/api/hcadmin/certifications/${id}`
+      );
+      Object.assign(form, response.data);
+    } catch (error) {
+      notify({
+        type: 'error',
+        message: 'Gagal memuat detail sertifikasi. Silakan coba lagi.',
+      });
+    } finally {
+      loading.value = false;
+    }
+  };
+
+  const toggleEditMode = async () => {
+    const id = route.params.id as string | undefined;
+
+    if (!id) return;
+
+    if (isEditMode.value) {
+      const isConfirmed = await confirm({
+        title: 'Discard Changes?',
+        message:
+          'Are you sure you want to cancel? Any unsaved changes will be lost.',
+        confirmText: 'Yes, Discard',
+        cancelText: 'No, Keep Editing',
+        type: 'is-danger',
+      });
+
+      if (!isConfirmed) return;
+
+      void fetchCertificationDetail(id);
+      router.back();
+    } else {
+      router.push({ name: options.editRouteName, params: { id } });
+    }
+  };
+
+  const handleSave = async () => {
+    const isConfirmed = await confirm({
+      title: isCreateMode.value ? 'Create Certification' : 'Save Changes',
+      message: isCreateMode.value
+        ? 'Are you sure you want to create this new certification record?'
+        : 'Are you sure you want to save these changes?',
+      confirmText: isCreateMode.value ? 'Yes, Create' : 'Yes, Save',
+      type: 'is-success',
+    });
+
+    if (!isConfirmed) return;
+
+    saving.value = true;
+
+    try {
+      if (isCreateMode.value) {
+        await api.post('/api/hcadmin/certifications', form);
+        notify({
+          type: 'success',
+          message: 'Data sertifikasi berhasil dibuat!',
+        });
+
+        if (form.employeeId) {
+          router.push({
+            name: options.listRouteName,
+            params: { id: form.employeeId },
+          });
+        } else {
+          router.push({ name: options.listRouteName });
+        }
+      } else {
+        const id = route.params.id as string;
+        await api.put(`/api/hcadmin/certifications/${id}`, form);
+        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        router.back();
+      }
+    } catch (error) {
+      notify({
+        type: 'error',
+        message:
+          'Gagal menyimpan data sertifikasi. Periksa kembali input Anda.',
+      });
+      console.error('Gagal menyimpan certification', error);
+    } finally {
+      saving.value = false;
+    }
+  };
+
+  const handleClone = () => {
+    notify({
+      type: 'info',
+      message: 'Membuka form pembuatan dengan data yang disalin...',
+    });
+
+    router.push({
+      name: options.createRouteName,
+      state: { clonedData: JSON.stringify({ ...form }) },
+    });
+  };
+
+  onMounted(() => {
+    if (isCreateMode.value) {
+      Object.assign(form, createEmptyForm());
+      return;
+    }
+
+    const id = route.params.id as string | undefined;
+    if (id) {
+      void fetchCertificationDetail(id);
+    }
+  });
+
+  return {
+    loading,
+    saving,
+    pageTitle,
+    isCreateMode,
+    isEditMode,
+    form,
+    toggleEditMode,
+    handleSave,
+    handleClone,
+  };
+};
