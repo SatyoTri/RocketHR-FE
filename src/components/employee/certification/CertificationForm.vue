@@ -9,9 +9,9 @@
       placeholder="Type to search employees..."
       column-class="is-12"
       :searchable="true"
-      :disabled="!isEditMode || !isCreateMode"
+      :disabled="!isEditMode || isLocked"
       :required="false"
-      :initial-label="form.employeeId"
+      :initial-label="form.employeeName"
     />
 
     <CompactField
@@ -88,6 +88,7 @@ defineProps<{
   form: CertificationDto;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isLocked?: boolean;
 }>();
 </script>
 

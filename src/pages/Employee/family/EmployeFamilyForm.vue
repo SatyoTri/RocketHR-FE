@@ -1,0 +1,84 @@
+<template>
+  <div>
+    <div class="level mb-5">
+      <div class="level-left">
+        <BackButton></BackButton>
+        <div>
+          <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
+        </div>
+      </div>
+
+      <div class="level-right">
+        <div class="is-flex" style="gap: 5px">
+          <Button
+            v-if="!isCreateMode"
+            color="link"
+            size="small"
+            icon-left="fas fa-edit"
+            @click="toggleEditMode"
+          >
+            {{ isEditMode ? 'Cancel' : 'Edit' }}
+          </Button>
+
+          <Button
+            v-if="isEditMode"
+            color="info"
+            size="small"
+            icon-left="fas fa-save"
+            :loading="saving"
+            @click="handleSave"
+          >
+            {{ isCreateMode ? 'Create' : 'Save' }}
+          </Button>
+
+          <Button
+            v-if="!isEditMode"
+            color="success"
+            size="small"
+            icon-left="fas fa-copy"
+            :loading="saving"
+            @click="handleClone"
+          >
+            Clone
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="loading" class="has-text-centered py-6">
+      <button class="button is-loading is-text is-large">Memuat data...</button>
+    </div>
+
+    <FamilyFormDetail
+      v-else
+      :form="form"
+      :isEditMode="isEditMode"
+      :is-create-mode="isCreateMode"
+      :is-locked="isLocked"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import FamilyFormDetail from '@/components/employee/family/FamilyForm.vue';
+import Button from '@/components/~global/Button.vue';
+import BackButton from '@/components/~global/BackButton.vue';
+import { useFamilyFormPage } from '@/composables/employee/family/useFamilyFormPage';
+
+const {
+  loading,
+  saving,
+  pageTitle,
+  isCreateMode,
+  isEditMode,
+  isLocked,
+  form,
+  toggleEditMode,
+  handleSave,
+  handleClone,
+} = useFamilyFormPage({
+  createRouteName: 'employee-family-create',
+  editRouteName: 'family-edit',
+  listRouteName: 'family',
+});
+</script>

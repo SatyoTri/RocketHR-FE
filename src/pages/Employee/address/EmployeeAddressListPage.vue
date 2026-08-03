@@ -1,22 +1,28 @@
 <template>
   <section>
-    <EmployeeAddress ref="tablecomponentRef" :search-keyword="searchKeyword" />
+    <AddressTable
+      ref="tablecomponentRef"
+      :employee-id="employeeId"
+      :search-keyword="searchKeyword"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import EmployeeAddress from '@/components/employee/address/EmployeeAddress.vue';
+import AddressTable from '@/components/employee/address/AddressTable.vue';
 
 const router = useRouter();
 const route = useRoute();
 
+const employeeId = route.params.id as string;
+
 const goCreate = () => {
   router.push({
-    name: 'address-create',
-    query: {
-      employeeId: route.params.id as string,
+    name: 'employee-address-create',
+    params: {
+      id: employeeId,
     },
   });
 };

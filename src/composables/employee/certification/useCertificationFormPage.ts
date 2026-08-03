@@ -19,6 +19,7 @@ export const useCertificationFormPage = (
   const router = useRouter();
   const loading = ref(false);
   const saving = ref(false);
+  const isLocked = ref(false);
 
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
@@ -35,7 +36,7 @@ export const useCertificationFormPage = (
 
   const createEmptyForm = (): CertificationDto => ({
     id: '',
-    employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
+    employeeId: route.params.id ? String(route.params.id) : '',
     employeeName: '',
     username: '',
     name: '',
@@ -67,6 +68,17 @@ export const useCertificationFormPage = (
       });
     } finally {
       loading.value = false;
+    }
+  };
+
+  const fetchEmployeeName = async (employeeId: string) => {
+    try {
+      const response = await api.get<DefaultResponse<{ name: string }>>(
+        `/api/hcadmin/employees/${employeeId}`
+      );
+      form.employeeName = response.data.name;
+    } catch (error) {
+      console.error('Gagal memuat nama employee', error);
     }
   };
 
@@ -154,9 +166,13 @@ export const useCertificationFormPage = (
     });
   };
 
-  onMounted(() => {
+  onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
+      if (route.params.id) {
+        isLocked.value = true;
+        await fetchEmployeeName(String(route.params.id));
+      }
       return;
     }
 
@@ -172,6 +188,7 @@ export const useCertificationFormPage = (
     pageTitle,
     isCreateMode,
     isEditMode,
+    isLocked,
     form,
     toggleEditMode,
     handleSave,

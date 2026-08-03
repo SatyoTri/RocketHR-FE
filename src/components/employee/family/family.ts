@@ -1,6 +1,7 @@
 export interface FamilyDto {
   id: string;
   employeeId: string;
+  employeeName?: string;
   name: string;
   relationship?: FamilyRelationshipEnum;
   gender?: GenderEnum;

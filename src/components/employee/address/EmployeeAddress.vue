@@ -1,4 +1,5 @@
 <template>
+  <!-- <template>
   <section>
     <div class="is-max-widescreen">
       <BaseTable
@@ -76,6 +77,7 @@ const {
       ? `/api/hcadmin/addresses/employee/${route.params.id}`
       : '/api/hcadmin/addresses',
   defaultColumns: [
+    { key: 'addressCode', label: 'Address No', sortable: false },
     { key: 'address', label: 'Address', sortable: true },
     { key: 'city', label: 'City', sortable: true },
     { key: 'province', label: 'Province', sortable: true },
@@ -93,4 +95,5 @@ watch(
 );
 
 defineExpose({ refreshTable });
-</script>
+</script> -->
+</template>

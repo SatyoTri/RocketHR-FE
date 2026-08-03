@@ -1,6 +1,10 @@
 <template>
   <section>
-    <TrainingTable ref="tablecomponentRef" :search-keyword="searchKeyword" />
+    <TrainingTable
+      ref="tablecomponentRef"
+      :search-keyword="searchKeyword"
+      :employee-id="employeeId"
+    />
   </section>
 </template>
 
@@ -12,11 +16,12 @@ import TrainingTable from '@/components/employee/training/TrainingTable.vue';
 const router = useRouter();
 const route = useRoute();
 
+const employeeId = route.params.id as string;
 const goCreate = () => {
   router.push({
-    name: 'training-create',
-    query: {
-      employeeId: route.params.id as string,
+    name: 'employee-training-create',
+    params: {
+      id: employeeId,
     },
   });
 };

@@ -2,6 +2,7 @@
   <section>
     <CertificationTable
       ref="tablecomponentRef"
+      :employee-id="employeeId"
       :search-keyword="searchKeyword"
     />
   </section>
@@ -15,11 +16,12 @@ import CertificationTable from '@/components/employee/certification/Certificatio
 const router = useRouter();
 const route = useRoute();
 
+const employeeId = route.params.id as string;
 const goCreate = () => {
   router.push({
-    name: 'certification-create',
-    query: {
-      employeeId: route.params.id as string,
+    name: 'employee-certification-create',
+    params: {
+      id: employeeId,
     },
   });
 };

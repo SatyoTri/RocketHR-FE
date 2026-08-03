@@ -14,9 +14,9 @@ const route = useRoute();
 
 const goCreate = () => {
   router.push({
-    name: 'family-create',
-    query: {
-      employeeId: route.params.id as string,
+    name: 'employee-family-create',
+    params: {
+      id: route.params.id as string,
     },
   });
 };

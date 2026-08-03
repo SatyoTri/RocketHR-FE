@@ -15,30 +15,35 @@ type FamilyFormPageOptions = {
 export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
   const route = useRoute();
   const router = useRouter();
+
   const loading = ref(false);
   const saving = ref(false);
+  const isLocked = ref(false);
 
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
 
   const isCreateMode = computed(() => route.name === options.createRouteName);
+
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Family';
+
     return isEditMode.value ? 'Edit Family' : 'Family Detail';
   });
 
   const formatDate = (timestamp: number | string | null) => {
     if (!timestamp) return '';
+
     return new Date(timestamp).toISOString().split('T')[0];
   };
 
   const createEmptyForm = (): FamilyDto => ({
     id: '',
-    employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
+    employeeId: route.params.id ? String(route.params.id) : '',
     name: '',
     relationship: undefined,
     gender: undefined,
@@ -71,6 +76,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
       const response = await api.get<DefaultResponse<FamilyDto>>(
         `/api/hcadmin/families/${familyId}`
       );
+
       Object.assign(form, {
         ...response.data,
         birthDate: formatDate(
@@ -90,6 +96,18 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
       });
     } finally {
       loading.value = false;
+    }
+  };
+
+  const fetchEmployeeName = async (employeeId: string) => {
+    try {
+      const response = await api.get<DefaultResponse<{ name: string }>>(
+        `/api/hcadmin/employees/${employeeId}`
+      );
+
+      form.employeeName = response.data.name;
+    } catch (error) {
+      console.error('Gagal memuat nama employee', error);
     }
   };
 
@@ -113,7 +131,10 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
       void fetchFamilyDetail(familyId);
       router.back();
     } else {
-      router.push({ name: options.editRouteName, params: { id: familyId } });
+      router.push({
+        name: options.editRouteName,
+        params: { id: familyId },
+      });
     }
   };
 
@@ -134,7 +155,11 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     try {
       if (isCreateMode.value) {
         await api.post('/api/hcadmin/families', form);
-        notify({ type: 'success', message: 'Data keluarga berhasil dibuat!' });
+
+        notify({
+          type: 'success',
+          message: 'Data keluarga berhasil dibuat!',
+        });
 
         if (form.employeeId) {
           router.push({
@@ -142,12 +167,20 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
             params: { id: form.employeeId },
           });
         } else {
-          router.push({ name: options.listRouteName });
+          router.push({
+            name: options.listRouteName,
+          });
         }
       } else {
         const familyId = route.params.id as string;
+
         await api.put(`/api/hcadmin/families/${familyId}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+
+        notify({
+          type: 'success',
+          message: 'Perubahan berhasil disimpan!',
+        });
+
         router.back();
       }
     } catch (error) {
@@ -155,6 +188,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
         type: 'error',
         message: 'Gagal menyimpan data keluarga. Periksa kembali input Anda.',
       });
+
       console.error('Gagal menyimpan data keluarga', error);
     } finally {
       saving.value = false;
@@ -169,17 +203,26 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
     router.push({
       name: options.createRouteName,
-      state: { clonedData: JSON.stringify({ ...form }) },
+      state: {
+        clonedData: JSON.stringify({ ...form }),
+      },
     });
   };
 
-  onMounted(() => {
+  onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
+
+      if (route.params.id) {
+        isLocked.value = true;
+        await fetchEmployeeName(String(route.params.id));
+      }
+
       return;
     }
 
     const familyId = route.params.id as string | undefined;
+
     if (familyId) {
       void fetchFamilyDetail(familyId);
     }
@@ -191,6 +234,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     pageTitle,
     isCreateMode,
     isEditMode,
+    isLocked,
     form,
     toggleEditMode,
     handleSave,

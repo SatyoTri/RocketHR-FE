@@ -17,6 +17,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
   const router = useRouter();
   const loading = ref(false);
   const saving = ref(false);
+  const isLocked = ref(false);
 
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
@@ -45,7 +46,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     city: '',
     phone: '',
     country: '',
-    employeeId: route.query.employeeId ? String(route.query.employeeId) : '',
+    employeeId: route.params.id ? String(route.params.id) : '',
     province: '',
     zipCode: '',
     primaryFlag: 'N',
@@ -69,6 +70,17 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
       });
     } finally {
       loading.value = false;
+    }
+  };
+
+  const fetchEmployeeName = async (employeeId: string) => {
+    try {
+      const response = await api.get<DefaultResponse<{ name: string }>>(
+        `/api/hcadmin/employees/${employeeId}`
+      );
+      form.employeeName = response.data.name;
+    } catch (error) {
+      console.error('Gagal memuat nama employee', error);
     }
   };
 
@@ -155,9 +167,13 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     });
   };
 
-  onMounted(() => {
+  onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
+      if (route.params.id) {
+        isLocked.value = true;
+        await fetchEmployeeName(String(route.params.id));
+      }
       return;
     }
 
@@ -173,6 +189,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     pageTitle,
     isCreateMode,
     isEditMode,
+    isLocked,
     form,
     toggleEditMode,
     handleSave,

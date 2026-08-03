@@ -43,6 +43,7 @@
 
 <script setup lang="ts">
 import { watch } from 'vue';
+import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useAddressTablePage } from '@/composables/employee/address/useAddressTablePage';
@@ -51,6 +52,8 @@ const props = defineProps<{
   searchKeyword: string;
   employeeId?: string;
 }>();
+
+const route = useRoute();
 
 const {
   tableRef,
@@ -65,10 +68,13 @@ const {
   handleDetail,
   refreshTable,
 } = useAddressTablePage({
-  listRouteName: 'address-list',
+  listRouteName: 'employee-address',
   detailRouteName: 'address-detail',
   editRouteName: 'address-edit',
-  apiPath: '/api/hcadmin/addresses',
+  apiPath:
+    route.params.id && typeof route.params.id === 'string'
+      ? `/api/hcadmin/addresses/employee/${route.params.id}`
+      : '/api/hcadmin/addresses',
 });
 
 watch(
@@ -79,7 +85,5 @@ watch(
   { immediate: true }
 );
 
-defineExpose({
-  refreshTable,
-});
+defineExpose({ refreshTable });
 </script>

@@ -9,7 +9,7 @@
       placeholder="Type to search employees..."
       column-class="is-12"
       :searchable="true"
-      :disabled="!isEditMode || !isCreateMode"
+      :disabled="!isEditMode || !isCreateMode || isLocked"
       :required="false"
       :initial-label="form.employeeName"
     />
@@ -104,6 +104,7 @@ defineProps<{
   form: Address;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isLocked?: boolean;
 }>();
 
 const addressTypeOptions = Object.values(AddressType).map((value) => ({
