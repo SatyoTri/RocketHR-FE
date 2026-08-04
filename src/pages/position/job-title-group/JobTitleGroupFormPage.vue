@@ -55,12 +55,17 @@
       <button class="button is-loading is-text is-large">Memuat data...</button>
     </div>
 
-    <JobTitleGroupForm
-      v-else
-      :form="form"
-      :is-edit-mode="isEditMode"
-      :is-create-mode="isCreateMode"
-    />
+    <div v-else>
+      <JobTitleGroupForm
+        :form="form"
+        :is-edit-mode="isEditMode"
+        :is-create-mode="isCreateMode"
+      />
+
+      <div v-if="!isCreateMode && form.id" class="mt-6">
+        <JobTitleListPage :search-keyword="''" :job-title-group-id="form.id" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -78,7 +83,9 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { DefaultResponse } from '@/types/response';
 
 import JobTitleGroupForm from '@/components/position/job-title-group/JobTitleGroupForm.vue';
+import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
 import { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
+import JobTitleListPage from '../job-title/JobTitleListPage.vue';
 
 const route = useRoute();
 const router = useRouter();

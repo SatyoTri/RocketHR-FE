@@ -12,6 +12,19 @@
       <div class="compact-field">
         <label class="label compact-label">Permissions</label>
 
+        <!-- Select All -->
+        <!-- <div class="field mb-2">
+          <label class="checkbox compact-checkbox">
+            <input
+              type="checkbox"
+              v-model="selectAll"
+              @change="toggleSelectAll"
+              :disabled="!isEditMode"
+            />
+            <strong>Select All</strong>
+          </label>
+        </div> -->
+
         <div v-if="isLoading" class="has-text-grey compact-text">
           Loading permissions...
         </div>
@@ -25,6 +38,20 @@
             class="compact-collapsible-wrapper"
           >
             <div class="compact-box-inner">
+              <!-- Select All Module -->
+              <div class="field mb-2">
+                <label class="checkbox compact-checkbox">
+                  <input
+                    type="checkbox"
+                    :checked="isModuleSelected(mod)"
+                    @change="toggleModule(mod)"
+                    :disabled="!isEditMode"
+                  />
+
+                  <strong>Select All {{ mod.module }}</strong>
+                </label>
+              </div>
+
               <div
                 v-for="menu in mod.menus"
                 :key="menu.menu"
@@ -49,6 +76,7 @@
                         v-model="form.permissionIds"
                         :disabled="!isEditMode"
                       />
+
                       {{ perm.name }}
                     </label>
                   </div>
@@ -64,13 +92,14 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+
 import CompactField from '@/components/~global/CompactField.vue';
-import { Role } from './role';
-import { api } from '@/boot/axios';
-import { ModuleApiResponse, ModuleData } from './role';
 import CollabsibleSection from '../employee/employee-detail/CollabsibleSection.vue';
 
-defineProps<{
+import { Role, ModuleApiResponse, ModuleData } from './role';
+import { api } from '@/boot/axios';
+
+const { form, isEditMode } = defineProps<{
   form: Role;
   isEditMode: boolean;
 }>();
@@ -78,8 +107,33 @@ defineProps<{
 const permissionModules = ref<ModuleData[]>([]);
 const isLoading = ref(false);
 
+const getModulePermissionIds = (mod: ModuleData) => {
+  return mod.menus.flatMap((menu) =>
+    menu.permissions.map((permission) => permission.id)
+  );
+};
+
+const isModuleSelected = (mod: ModuleData) => {
+  const ids = getModulePermissionIds(mod);
+
+  return ids.every((id) => form.permissionIds?.includes(id));
+};
+
+const toggleModule = (mod: ModuleData) => {
+  const ids = getModulePermissionIds(mod);
+
+  const selected = isModuleSelected(mod);
+
+  if (selected) {
+    form.permissionIds = form.permissionIds?.filter((id) => !ids.includes(id));
+  } else {
+    form.permissionIds = [...new Set([...(form.permissionIds ?? []), ...ids])];
+  }
+};
+
 const fetchPermissions = async () => {
   isLoading.value = true;
+
   try {
     const result = (await api.get(
       '/api/hcadmin/permissions'

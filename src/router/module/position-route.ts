@@ -7,7 +7,7 @@ const positionRoutes: RouteRecordRaw[] = [
     path: '/position',
     component: ModuleLayout,
     meta: {
-      ...adminPermissionMeta('settings.role-list.view'),
+      // ...adminPermissionMeta('settings.role-list.view'),
       ...adminPrivateMeta,
       moduleKey: 'position',
     },
@@ -18,7 +18,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupListPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title-group.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -29,7 +29,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title-group.create'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -40,7 +40,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title-group.edit'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -51,7 +51,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title-group.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -62,7 +62,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleListPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -73,7 +73,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title.create'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -84,7 +84,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
@@ -95,7 +95,7 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPermissionMeta('position.job-title.edit'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },

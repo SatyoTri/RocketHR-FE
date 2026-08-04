@@ -24,13 +24,36 @@ export function getModuleByKey(key: string): ModuleConfig | undefined {
   return MODULE_REGISTRY.find((m) => m.key === key);
 }
 
+function filterMenu(
+  menus: ModuleMenuItem[],
+  hasPermission: (permission: string) => boolean
+): ModuleMenuItem[] {
+  return menus.reduce<ModuleMenuItem[]>((result, menu) => {
+    const current = { ...menu };
+
+    if (current.children?.length) {
+      current.children = filterMenu(current.children, hasPermission);
+
+      if (current.children.length > 0) {
+        result.push(current);
+      }
+
+      return result;
+    }
+
+    if (!current.permission || hasPermission(current.permission)) {
+      result.push(current);
+    }
+
+    return result;
+  }, []);
+}
+
 export function getAccessibleModules(): ModuleConfig[] {
   const { hasPermission } = usePermission();
 
   return MODULE_REGISTRY.map((module) => ({
     ...module,
-    sidebar: module.sidebar.filter(
-      (item) => !item.permission || hasPermission(item.permission)
-    ),
+    sidebar: filterMenu(module.sidebar, hasPermission),
   })).filter((module) => module.sidebar.length > 0);
 }
