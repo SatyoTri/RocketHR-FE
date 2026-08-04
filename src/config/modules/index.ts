@@ -4,6 +4,7 @@ import { usePermission } from '@/composables/permission';
 import { employeeModule } from './employee.module';
 import { settingsModule } from './settings.module';
 import { employmentModule } from './employement.module';
+import { positionModule } from './position.module';
 
 export type { ModuleConfig, ModuleMenuItem };
 
@@ -11,6 +12,7 @@ const MODULE_REGISTRY: ModuleConfig[] = [
   employeeModule,
   settingsModule,
   employmentModule,
+  positionModule,
   // tambahkan module baru di sini ↓
 ];
 

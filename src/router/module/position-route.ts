@@ -1,0 +1,107 @@
+import { RouteRecordRaw } from 'vue-router';
+import ModuleLayout from '@/layouts/ModuleLayout.vue';
+import { adminPermissionMeta, adminPrivateMeta } from '../app-type';
+
+const positionRoutes: RouteRecordRaw[] = [
+  {
+    path: '/position',
+    component: ModuleLayout,
+    meta: {
+      ...adminPermissionMeta('settings.role-list.view'),
+      ...adminPrivateMeta,
+      moduleKey: 'position',
+    },
+    children: [
+      {
+        name: 'job-title-group',
+        path: 'job-title-group',
+        component: () =>
+          import('@/pages/position/job-title-group/JobTitleGroupListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-group-create',
+        path: 'job-title-group/create',
+        component: () =>
+          import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-group-edit',
+        path: 'job-title-group/:id/edit',
+        component: () =>
+          import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-group-detail',
+        path: 'job-title-group/:id',
+        component: () =>
+          import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title',
+        path: 'job-title',
+        component: () =>
+          import('@/pages/position/job-title/JobTitleListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-create',
+        path: 'job-title/create',
+        component: () =>
+          import('@/pages/position/job-title/JobTitleFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-detail',
+        path: 'job-title/:id',
+        component: () =>
+          import('@/pages/position/job-title/JobTitleFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-title-edit',
+        path: 'job-title/:id/edit',
+        component: () =>
+          import('@/pages/position/job-title/JobTitleFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+    ],
+  },
+];
+
+export { positionRoutes };
