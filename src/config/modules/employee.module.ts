@@ -24,19 +24,19 @@ export const employeeModule: ModuleConfig = {
       label: 'Education',
       icon: 'fas fa-graduation-cap',
       to: '/employee/education/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.education.view',
     },
     {
       label: 'Address',
       icon: 'fas fa-address-book',
       to: '/employee/address/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.address.view',
     },
     {
       label: 'Family',
       icon: 'fas fa-house-user',
       to: '/employee/family/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.family.view',
       // children: [
       //   {
       //     label: 'Family',
@@ -50,19 +50,19 @@ export const employeeModule: ModuleConfig = {
       label: 'Work Experience',
       icon: 'fas  fa-briefcase',
       to: '/employee/experience/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.work-experience.view',
     },
     {
       label: 'Training',
       icon: 'fas  fa-chalkboard-teacher',
       to: '/employee/training/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.training.view',
     },
     {
       label: 'Certification',
       icon: 'fas fa-certificate',
       to: '/employee/certification/',
-      permission: 'employee.employee-list.view',
+      permission: 'employee.training.view',
     },
   ],
 };

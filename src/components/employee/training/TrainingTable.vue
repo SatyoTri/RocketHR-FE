@@ -19,6 +19,7 @@
               size="small"
               icon-left="fas fa-pen"
               @click.stop="handleEdit(row)"
+              permission="employee.training.edit"
             >
               Edit
             </Button>
@@ -29,6 +30,7 @@
               size="small"
               icon-left="fas fa-trash"
               @click.stop="handleDelete(row)"
+              permission="employee.training.delete"
             >
               Hapus
             </Button>

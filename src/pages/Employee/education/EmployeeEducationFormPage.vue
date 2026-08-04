@@ -16,6 +16,7 @@
             icon-left="fas fa-save"
             :loading="saving"
             @click="handleSave"
+            permission="employee.education.create"
           >
             Create
           </Button>

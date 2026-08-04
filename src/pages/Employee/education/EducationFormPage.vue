@@ -16,6 +16,7 @@
             size="small"
             icon-left="fas fa-edit"
             @click="toggleEditMode"
+            permission="employee.education.edit"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
@@ -27,6 +28,11 @@
             icon-left="fas fa-save"
             :loading="saving"
             @click="handleSave"
+            :permission="
+              isCreateMode
+                ? 'employee.education.create'
+                : 'employee.education.edit'
+            "
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
@@ -38,6 +44,7 @@
             icon-left="fas fa-copy"
             :loading="saving"
             @click="handleClone"
+            permission="employee.education.clone"
           >
             Clone
           </Button>

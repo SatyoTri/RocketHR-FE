@@ -25,7 +25,11 @@ const searchKeyword = ref('');
 
 defineExpose({
   actions: {
-    create: goCreate,
+    create: {
+      visible: true,
+      permission: 'employee.family.create',
+      execute: goCreate,
+    },
   },
 });
 </script>

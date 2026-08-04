@@ -14,51 +14,51 @@
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
-            v-if="actions.create"
             color="link"
             size="small"
             icon-left="fas fa-plus"
-            @click="actions.create()"
+            v-if="canShow(actions.create)"
+            @click="actions.create?.execute()"
           >
             Create
           </Button>
 
           <Button
-            v-if="actions.edit"
             color="link"
             size="small"
             icon-left="fas fa-edit"
-            @click="actions.edit()"
+            v-if="canShow(actions.edit)"
+            @click="actions.edit?.execute()"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
 
           <Button
-            v-if="actions.save && (isEditMode || isCreateMode)"
+            v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
             color="info"
             size="small"
             icon-left="fas fa-save"
-            @click="actions.save()"
+            @click="actions.save?.execute()"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
 
           <Button
-            v-if="actions.clone && !isEditMode && !isCreateMode"
+            v-if="canShow(actions.clone) && !isEditMode && !isCreateMode"
             color="success"
             size="small"
             icon-left="fas fa-copy"
-            @click="actions.clone()"
+            @click="actions.clone?.execute()"
           >
             Clone
           </Button>
 
           <Button
-            v-if="actions.delete"
+            v-if="canShow(actions.delete)"
             color="danger"
             size="small"
             icon-left="fas fa-trash"
-            @click="actions.delete()"
+            @click="actions.delete?.execute()"
           >
             Delete
           </Button>
@@ -84,11 +84,12 @@ import { computed, ref } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 
 import Button from '@/components/~global/Button.vue';
-import BaseTabs, { type TabItem } from '@/components/~global/BaseTabs.vue';
+import BaseTabs from '@/components/~global/BaseTabs.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 
-import type { DetailTabsConfig } from '@/config/detail-tabs/types';
-import { useChildActions } from '@/composables/useChildActions';
+import type { DetailTabsConfig, TabItem } from '@/config/detail-tabs/types';
+import { PageAction, useChildActions } from '@/composables/useChildActions';
+import { usePermission } from '@/composables/permission';
 
 const props = defineProps<{
   config: DetailTabsConfig;
@@ -96,6 +97,14 @@ const props = defineProps<{
 
 const route = useRoute();
 const router = useRouter();
+
+const { hasPermission } = usePermission();
+
+const canShow = (action?: PageAction) => {
+  if (!action) return false;
+
+  return action.visible && hasPermission(action.permission);
+};
 
 // --- Child actions ---
 const childRef = ref<any>(null);

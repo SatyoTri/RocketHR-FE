@@ -22,6 +22,7 @@
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"
+            permission="employee.address.create"
           >
             Add Address
           </Button>

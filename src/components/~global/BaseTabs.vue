@@ -21,15 +21,9 @@
 </template>
 
 <script setup lang="ts">
-export interface TabItem {
-  id: string;
-  label: string;
-  route?: string;
-  icon?: string;
-  badge?: string | number;
-}
+import { TabItem } from '@/config/detail-tabs/types';
 
-const props = defineProps<{
+defineProps<{
   tabs: TabItem[];
   defaultTab?: string;
   activeTab?: string;

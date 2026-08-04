@@ -16,6 +16,11 @@
             size="small"
             icon-left="fas fa-edit"
             @click="toggleEditMode"
+            :permission="
+              isCreateMode
+                ? 'employee.work-experience.create'
+                : 'employee.work-experience.edit'
+            "
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
@@ -27,6 +32,7 @@
             icon-left="fas fa-save"
             :loading="saving"
             @click="handleSave"
+            permission="employee.work-experience.create"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
@@ -38,6 +44,7 @@
             icon-left="fas fa-copy"
             :loading="saving"
             @click="handleClone"
+            permission="employee.work-experience.clone"
           >
             Clone
           </Button>

@@ -259,9 +259,20 @@ const handleClone = async () => {
 
 defineExpose({
   actions: {
-    edit: toggleEditMode,
-    save: handleSave,
-    clone: handleClone,
+    edit: {
+      visible: true,
+      permission: 'employee.employee-list.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'employee.employee-list.clone',
+      execute: handleClone,
+    },
   },
 });
 

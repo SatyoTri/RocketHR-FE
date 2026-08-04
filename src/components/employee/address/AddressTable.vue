@@ -20,6 +20,7 @@
               icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
+              permission="employee.address.edit"
             >
               Edit
             </Button>
@@ -31,6 +32,7 @@
               icon-left="fas fa-trash"
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
+              permission="employee.address.delete"
             >
               Hapus
             </Button>

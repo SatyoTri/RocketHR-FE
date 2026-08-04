@@ -15,6 +15,7 @@
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"
+            permission="employee.family.create"
           >
             Add Family
           </Button>

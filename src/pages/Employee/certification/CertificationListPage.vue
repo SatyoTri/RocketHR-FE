@@ -15,6 +15,7 @@
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"
+            permission="employee.certification.create"
           >
             Add Certification
           </Button>

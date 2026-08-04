@@ -1,5 +1,10 @@
-import type { TabItem } from '@/components/~global/BaseTabs.vue';
-
+export interface TabItem {
+  id: string;
+  label: string;
+  route?: string;
+  icon?: string;
+  badge?: string | number;
+}
 /**
  * Defines the complete configuration for a detail page with tabs.
  *

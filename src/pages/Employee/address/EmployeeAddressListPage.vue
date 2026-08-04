@@ -12,6 +12,7 @@
 import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import AddressTable from '@/components/employee/address/AddressTable.vue';
+import { usePermission } from '@/composables/permission';
 
 const router = useRouter();
 const route = useRoute();
@@ -28,10 +29,13 @@ const goCreate = () => {
 };
 
 const searchKeyword = ref('');
-
 defineExpose({
   actions: {
-    create: goCreate,
+    create: {
+      visible: true,
+      permission: 'employee.address.create',
+      execute: goCreate,
+    },
   },
 });
 </script>

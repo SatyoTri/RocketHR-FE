@@ -30,7 +30,11 @@ const searchKeyword = ref('');
 
 defineExpose({
   actions: {
-    create: goCreate,
+    create: {
+      visible: true,
+      permission: 'employee.certification.create',
+      execute: goCreate,
+    },
   },
 });
 </script>
