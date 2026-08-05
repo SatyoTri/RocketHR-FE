@@ -78,6 +78,7 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword: string;
   jobTitleGroupId?: string;
+  jobFamilyId?: string;
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -101,6 +102,12 @@ const roleData = ref<PageDto<JobTitleDto>>({
 
 const columns: TableColumn<JobTitleDto>[] = [
   { key: 'name', label: 'Full Name', sortable: true },
+  { key: 'jobFamilyName', label: 'Job Family Name', sortable: false },
+  { key: 'startDate', label: 'Start Date', sortable: true },
+  { key: 'endDate', label: 'End Date', sortable: true },
+  { key: 'responsibility', label: 'Responsibility', sortable: true },
+  { key: 'mainFunction', label: 'Main Function', sortable: true },
+  { key: 'contractMonth', label: 'Contract Month', sortable: true },
 ];
 
 const handleEdit = (row: JobTitleDto) => {
@@ -157,7 +164,10 @@ const onRequest = async (tableProps: TableRequestDto) => {
   }
 
   if (props.jobTitleGroupId) {
-    searchParams.append('jobTitleGroupId.equals', props.jobTitleGroupId);
+    searchParams.append('jobTitleGroupId', props.jobTitleGroupId);
+  }
+  if (props.jobFamilyId) {
+    searchParams.append('jobFamilyId', props.jobFamilyId);
   }
 
   const tablePropsRequest: TableRequestDto = {

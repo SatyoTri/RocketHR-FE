@@ -19,9 +19,28 @@ export const positionModule: ModuleConfig = {
           permission: 'position.job-title-group.view',
         },
         {
+          label: 'Job Family',
+          icon: 'fas fa-tachometer-alt',
+          to: '/position/job-family',
+          permission: 'position.job-family.view',
+        },
+        {
           label: 'Job Title',
           icon: 'fas fa-tachometer-alt',
           to: '/position/job-title',
+          permission: 'position.job-title.view',
+        },
+      ],
+    },
+    {
+      label: 'Master Organization',
+      icon: 'fas fa-tachometer-alt',
+      to: '/position/organization',
+      children: [
+        {
+          label: 'Organization Group',
+          icon: 'fas fa-tachometer-alt',
+          to: '/position/organization-group',
           permission: 'position.job-title.view',
         },
       ],

@@ -89,7 +89,11 @@ const { confirm } = useConfirmDialog();
 const loading = ref(false);
 const saving = ref(false);
 
-const isCreateMode = computed(() => route.name === 'job-title-create');
+const isCreateMode = computed(
+  () =>
+    route.name === 'job-title-create' ||
+    route.name === 'detail-job-title-create'
+);
 
 const isEditMode = computed(
   () => isCreateMode.value || route.name === 'job-title-edit'
@@ -106,6 +110,14 @@ const createEmptyForm = (): JobTitleDto => ({
   startDate: '',
   endDate: '',
   description: '',
+  flagIncentive: '',
+  contractMonth: 0,
+  criteriaPerformance: '',
+  flagOvertime: 0,
+  jobFamilyId: '',
+  jobTitleGroup: '',
+  mainFunction: '',
+  responsibility: '',
 });
 
 const form = reactive<JobTitleDto>(createEmptyForm());
@@ -175,9 +187,7 @@ const handleSave = async () => {
         message: 'Job Title berhasil dibuat.',
       });
 
-      router.push({
-        name: 'job-title',
-      });
+      router.back();
     } else {
       const id = route.params.id as string;
 
@@ -221,11 +231,35 @@ const handleClone = () => {
   });
 };
 
-onMounted(() => {
+import type { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
+import { JobFamily } from '@/components/position/job-family/job-family';
+
+onMounted(async () => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
 
     const cloned = history.state?.clonedData;
+
+    const jobTitleGroupId = route.query.jobTitleGroupId as string;
+    const jobFamilyId = route.query.jobFamilyId as string;
+
+    if (jobTitleGroupId) {
+      const response = await api.get<DefaultResponse<JobTitleGroup>>(
+        `/api/hcadmin/job-title-groups/${jobTitleGroupId}`
+      );
+
+      form.jobTitleGroup = response.data.id;
+      form.jobTitleGroupName = response.data.name;
+    }
+
+    if (jobFamilyId) {
+      const response = await api.get<DefaultResponse<JobFamily>>(
+        `/api/hcadmin/job-families/${jobFamilyId}`
+      );
+
+      form.jobFamilyId = response.data.id;
+      form.jobFamilyName = response.data.name;
+    }
 
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));

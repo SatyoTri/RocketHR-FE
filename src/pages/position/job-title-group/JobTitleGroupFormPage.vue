@@ -63,7 +63,25 @@
       />
 
       <div v-if="!isCreateMode && form.id" class="mt-6">
-        <JobTitleListPage :search-keyword="''" :job-title-group-id="form.id" />
+        <div class="level mb-4">
+          <div class="level-left">
+            <h2 class="title is-5 mb-0">Job Title List</h2>
+          </div>
+
+          <div class="level-right">
+            <Button
+              color="link"
+              size="small"
+              icon-left="fas fa-plus"
+              @click="goCreateJobTitle"
+              permission="position.job-title.create"
+            >
+              Add Job Title
+            </Button>
+          </div>
+        </div>
+
+        <JobTitleTable :search-keyword="''" :job-title-group-id="form.id" />
       </div>
     </div>
   </div>
@@ -83,9 +101,8 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { DefaultResponse } from '@/types/response';
 
 import JobTitleGroupForm from '@/components/position/job-title-group/JobTitleGroupForm.vue';
-import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
 import { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
-import JobTitleListPage from '../job-title/JobTitleListPage.vue';
+import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -95,6 +112,15 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const saving = ref(false);
+
+const goCreateJobTitle = () => {
+  router.push({
+    name: 'job-title-create',
+    query: {
+      jobTitleGroupId: form.id,
+    },
+  });
+};
 
 const isCreateMode = computed(() => route.name === 'job-title-group-create');
 
@@ -183,9 +209,7 @@ const handleSave = async () => {
         message: 'Job Title Group berhasil dibuat.',
       });
 
-      router.push({
-        name: 'job-title-group',
-      });
+      router.back();
     } else {
       const id = route.params.id as string;
 

@@ -16,7 +16,7 @@
       column-class="is-6"
     />
 
-    <CompactField
+    <CompactTextArea
       label="Description"
       v-model="form.description"
       :disabled="!isEditMode"
@@ -28,6 +28,7 @@
 <script setup lang="ts">
 import CompactField from '@/components/~global/CompactField.vue';
 import type { JobTitleGroup } from './job-title-group';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 
 defineProps<{
   form: JobTitleGroup;

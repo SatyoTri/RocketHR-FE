@@ -10,18 +10,13 @@
       <div class="level-right">
         <div class="level-item mr-3" style="width: 220px"></div>
 
-        <!-- <div class="level-item mr-3"> -->
-        <!-- <EmployeeSearch
-            v-model="searchKeyword"
-            @search="triggerTableSearch"
-          />
-        </div> -->
         <div class="level-item">
           <Button
             color="link"
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"
+            permission="position.job-title-group.create"
           >
             Add Job Title Group
           </Button>

@@ -56,6 +56,8 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+
+      /// JOB TITLE
       {
         name: 'job-title',
         path: 'job-title',
@@ -96,6 +98,64 @@ const positionRoutes: RouteRecordRaw[] = [
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('position.job-title.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'detail-job-title-create',
+        path: 'job-title/:id/create',
+        component: () =>
+          import('@/pages/position/job-title/JobTitleFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.job-title.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+
+      //JOB FAMILY
+
+      {
+        name: 'job-family',
+        path: 'job-family',
+        component: () =>
+          import('@/pages/position/job-family/JobFamilyListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.job-family.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-family-edit',
+        path: 'job-family/:id/edit',
+        component: () =>
+          import('@/pages/position/job-family/JobFamilyFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.job-family.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-family-create',
+        path: 'job-family/create',
+        component: () =>
+          import('@/pages/position/job-family/JobFamilyFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.job-family.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'job-family-detail',
+        path: 'job-family/:id',
+        component: () =>
+          import('@/pages/position/job-family/JobFamilyFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.job-family.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },

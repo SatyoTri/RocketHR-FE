@@ -39,6 +39,13 @@ export function usePaginatedSelect(url: string, defaultSortBy: string) {
       const response = await paginationRequest<any>(url, tablePropsReq);
       const pageDto: PageDto<any> = response.data;
 
+      if (
+        !pageDto.content ||
+        pageDto.content.length < pagination.value.rowsPerPage
+      ) {
+        isLastPage.value = true;
+      }
+
       if (pagination.value.page === 1) {
         options.value = pageDto.content;
       } else {

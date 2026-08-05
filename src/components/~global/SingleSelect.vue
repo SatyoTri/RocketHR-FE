@@ -1,3 +1,4 @@
+```vue
 <template>
   <div class="column" :class="columnClass">
     <div class="field compact-field">
@@ -43,17 +44,14 @@
                     placeholder="Search..."
                     @click.stop
                   />
+
                   <span class="icon is-small is-left">
                     <i class="fas fa-search"></i>
                   </span>
                 </div>
               </div>
 
-              <hr
-                v-if="searchable"
-                class="dropdown-divider"
-                style="margin: 0.2rem 0"
-              />
+              <hr v-if="searchable" class="dropdown-divider" />
 
               <div
                 style="max-height: 250px; overflow-y: auto"
@@ -79,19 +77,13 @@
                   </span>
                 </a>
 
-                <div
-                  v-if="loading && options.length > 0"
-                  class="dropdown-item has-text-centered"
-                >
-                  <span class="icon is-small has-text-grey">
-                    <i class="fas fa-circle-notch fa-spin"></i>
-                  </span>
+                <div v-if="loading" class="dropdown-item has-text-centered">
+                  <i class="fas fa-circle-notch fa-spin"></i>
                 </div>
 
                 <div
-                  v-if="!loading && options.length === 0"
+                  v-if="!loading && mappedOptions.length === 0"
                   class="dropdown-item has-text-grey"
-                  style="font-size: 0.8rem"
                 >
                   No data found
                 </div>
@@ -125,8 +117,20 @@ const props = defineProps<{
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
+const {
+  isOpen,
+  dropdownRef,
+  options: apiOptionsData,
+  loading,
+  searchQuery,
+  toggleDropdown,
+  closeDropdown,
+  handleScroll,
+} = usePaginatedSelect(props.url ?? '', props.labelKey);
+
 const handleToggle = () => {
   if (props.disabled) return;
+
   toggleDropdown();
 };
 
@@ -134,24 +138,9 @@ const getNestedValue = (object: any, path: string) => {
   return path.split('.').reduce((value, key) => value?.[key], object);
 };
 
-const apiOptions = ref<any[]>([]);
-const loading = ref(false);
-const searchQuery = ref('');
-
-const {
-  isOpen,
-  dropdownRef,
-  options: apiOptionsData,
-  toggleDropdown,
-  closeDropdown,
-  handleScroll,
-} = usePaginatedSelect(props.url ?? '', props.labelKey);
-
 const options = computed(() => {
   return props.options ?? apiOptionsData.value;
 });
-
-const cachedLabel = ref<string | null>(null);
 
 const mappedOptions = computed(() => {
   return options.value.map((item: any) => ({
@@ -160,6 +149,8 @@ const mappedOptions = computed(() => {
     original: item,
   }));
 });
+
+const cachedLabel = ref<string | null>(null);
 
 const displayLabel = computed(() => {
   const selected = mappedOptions.value.find(
@@ -182,6 +173,8 @@ const selectOption = (option: any) => {
   emit('change', option.original);
 
   closeDropdown();
+
+  searchQuery.value = '';
 };
 </script>
 
@@ -204,50 +197,46 @@ const selectOption = (option: any) => {
   border-radius: 4px;
 }
 
-.compact-input:focus,
-.compact-input.is-focused {
-  border-color: #0176d3;
-  box-shadow: 0 0 0 1px #0176d3;
-  outline: none;
-}
-
 .single-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   cursor: pointer;
+
   position: relative;
+
   background: #fff;
+
   border: 1px solid #dbdbdb;
-  padding-right: 2rem;
 }
 
 .single-trigger.is-disabled {
   background: #f5f5f5;
-  border-color: #f5f5f5;
   color: #7a7a7a;
+
   cursor: not-allowed;
 }
 
 .chevron-icon {
   position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #a0aec0;
-}
 
-.compact-dropdown-content {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  right: 0.5rem;
+
+  top: 50%;
+
+  transform: translateY(-50%);
 }
 
 .compact-dropdown-item {
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
+
   font-size: 0.8rem;
+
   padding: 0.375rem 1rem;
 }
 </style>

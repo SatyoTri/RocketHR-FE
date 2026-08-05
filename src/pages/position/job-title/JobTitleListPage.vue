@@ -15,6 +15,7 @@
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"
+            permission="position.job-title.create"
           >
             Add Job Title
           </Button>
@@ -22,7 +23,11 @@
       </div>
     </div>
 
-    <JobTitleTable ref="tableComponentRef" :search-keyword="searchKeyword" />
+    <JobTitleTable
+      ref="tableComponentRef"
+      :search-keyword="searchKeyword"
+      :job-title-group-id="jobTitleGroupId"
+    />
   </section>
 </template>
 
@@ -31,6 +36,10 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
+
+defineProps<{
+  jobTitleGroupId: string;
+}>();
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'job-title-create' });
