@@ -102,20 +102,7 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
-      {
-        name: 'detail-job-title-create',
-        path: 'job-title/:id/create',
-        component: () =>
-          import('@/pages/position/job-title/JobTitleFormPage.vue'),
-        meta: {
-          ...adminPermissionMeta('position.job-title.create'),
-          ...adminPrivateMeta,
-          moduleKey: 'position',
-        },
-      },
-
       //JOB FAMILY
-
       {
         name: 'job-family',
         path: 'job-family',
@@ -156,6 +143,114 @@ const positionRoutes: RouteRecordRaw[] = [
           import('@/pages/position/job-family/JobFamilyFormPage.vue'),
         meta: {
           ...adminPermissionMeta('position.job-family.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      //organization-group
+      {
+        name: 'organization-group',
+        path: 'organization-group',
+        component: () =>
+          import(
+            '@/pages/position/organization-group/OrganizationGruopListPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.organization-group.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization-group-detail',
+        path: 'organization-group/:id',
+        component: () =>
+          import(
+            '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.organization-group.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization-group-create',
+        path: 'organization-group/create',
+        component: () =>
+          import(
+            '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.organization-group.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization-group-edit',
+        path: 'organization-group/:id/edit',
+        component: () =>
+          import(
+            '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.organization-group.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization',
+        path: 'organization',
+        component: () =>
+          import('@/pages/position/organization/OrganizationListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'tax-location',
+        path: 'tax-location',
+        component: () =>
+          import('@/pages/position/tax-location/TaxLocationListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'tax-location-create',
+        path: 'tax-location/create',
+        component: () =>
+          import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'tax-location-edit',
+        path: 'tax-location/:id/edit',
+        component: () =>
+          import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'tax-location-detail',
+        path: 'tax-location/:id',
+        component: () =>
+          import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
           ...adminPrivateMeta,
           moduleKey: 'position',
         },
