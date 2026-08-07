@@ -55,6 +55,12 @@ export const positionModule: ModuleConfig = {
           to: '/position/tax-location',
           permission: 'position.organization.view',
         },
+        {
+          label: 'Company',
+          icon: 'fas fa-building',
+          to: '/position/company',
+          permission: 'position.company.view',
+        },
       ],
     },
   ],

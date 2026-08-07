@@ -54,6 +54,7 @@
       :searchable="true"
       :disabled="!isEditMode"
       :required="false"
+      :initial-label="form.employmentName"
     />
 
     <CompactField
@@ -81,32 +82,39 @@
       :searchable="true"
       :disabled="!isEditMode"
       :required="false"
+      @update:modelValue="handleCountryChange"
+      :initial-label="form.countryName"
     />
 
     <SingleSelect
+      :key="`state-${form.countryId || 'empty'}`"
       label="State"
       v-model="form.stateId"
-      url="/api/hcadmin/states"
+      :url="`/api/hcadmin/states?countryId=${form.countryId}`"
       label-key="name"
       value-key="id"
       placeholder="Select state..."
       column-class="is-4"
       :searchable="true"
-      :disabled="!isEditMode"
+      :disabled="!isEditMode || !form.countryId"
       :required="false"
+      @update:modelValue="handleStateChange"
+      :initial-label="form.stateName"
     />
 
     <SingleSelect
+      :key="`city-${form.stateId || 'empty'}`"
       label="City"
       v-model="form.cityId"
-      url="/api/hcadmin/cities"
+      :url="`/api/hcadmin/cities?stateId=${form.stateId}`"
       label-key="name"
       value-key="id"
       placeholder="Select city..."
       column-class="is-4"
       :searchable="true"
-      :disabled="!isEditMode"
+      :disabled="!isEditMode || !form.stateId"
       :required="false"
+      :initial-label="form.cityName"
     />
 
     <CompactField
@@ -136,10 +144,19 @@
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { TaxLocation } from './tax-location';
-
-defineProps<{
+const props = defineProps<{
   form: TaxLocation;
   isEditMode: boolean;
   isCreateMode: boolean;
 }>();
+
+const handleCountryChange = () => {
+  props.form.stateId = null;
+  props.form.cityId = null;
+};
+
+// Reset form di bawahnya jika State diganti
+const handleStateChange = () => {
+  props.form.cityId = null;
+};
 </script>

@@ -19,7 +19,11 @@ export const paginationRequest = async <T>(
   query.append('sortBy', pagination.sortBy);
   query.append('sortDir', pagination.descending ? 'desc' : 'asc');
 
-  const fullUrl = `${API_URL}${endpoint}?${query.toString()}`;
+  const fullUrl = new URL(`${API_URL}${endpoint}`);
+
+  query.forEach((value, key) => {
+    fullUrl.searchParams.set(key, value);
+  });
 
   const token = getTokenFromCookie();
 

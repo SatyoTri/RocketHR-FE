@@ -15,4 +15,9 @@ export interface TaxLocation {
   zipCode: string;
   phone: string;
   locationFax: string;
+
+  countryName?: string;
+  stateName?: string;
+  cityName?: string;
+  employmentName?: string;
 }

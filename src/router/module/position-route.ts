@@ -255,6 +255,46 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'company',
+        path: 'company',
+        component: () => import('@/pages/position/company/CompanyListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.company.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'company-create',
+        path: 'company/create',
+        component: () => import('@/pages/position/company/CompanyForm.vue'),
+        meta: {
+          ...adminPermissionMeta('position.company.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'company-edit',
+        path: 'company/:id/edit',
+        component: () => import('@/pages/position/company/CompanyForm.vue'),
+        meta: {
+          ...adminPermissionMeta('position.company.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'company-detail',
+        path: 'company/:id',
+        component: () => import('@/pages/position/company/CompanyForm.vue'),
+        meta: {
+          ...adminPermissionMeta('position.company.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];

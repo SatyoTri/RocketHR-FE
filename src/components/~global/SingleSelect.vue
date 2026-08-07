@@ -103,7 +103,7 @@ import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 const props = defineProps<{
   label?: string;
   modelValue: string | number | null;
-  url?: string;
+  url?: string | null;
   labelKey: string;
   valueKey: string;
   placeholder?: string;

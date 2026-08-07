@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 import type { ModuleMenuItem } from '@/config/modules';
-import SidebarTree from "./SidebarTree.vue";
+import SidebarTree from './SidebarTree.vue';
 
 interface Props {
   moduleTitle: string;
