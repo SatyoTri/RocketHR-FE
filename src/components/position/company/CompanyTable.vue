@@ -34,7 +34,7 @@
               @click.stop="handleDelete(row)"
               permission="position.company.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
@@ -127,7 +127,7 @@ const handleDelete = async (row: Company) => {
 
     notify({
       type: 'success',
-      message: 'Company berhasil dihapus.',
+      message: 'Company deleted successfully.',
     });
 
     refreshTable();
@@ -163,7 +163,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     companyData.value = response.data;
   } catch (error) {
-    console.error('Gagal mengambil data', error);
+    console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }

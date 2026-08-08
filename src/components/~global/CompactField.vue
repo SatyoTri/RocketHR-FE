@@ -1,28 +1,32 @@
 <template>
-  <!-- Menambahkan v-if="canAccess" pada elemen root -->
   <div v-if="canAccess" class="column" :class="columnClass">
     <div class="field compact-field">
       <label class="label compact-label">
         {{ label }}
-        <span v-if="required" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
       </label>
 
       <div class="control">
         <input
           class="input compact-input"
+          :class="{ 'is-danger': errorMessage }"
           :type="type"
           :value="modelValue"
           :disabled="disabled"
-          :required="required"
           @input="updateValue"
+          @blur="validate"
         />
+
+        <p v-if="errorMessage" class="help is-danger">
+          {{ errorMessage }}
+        </p>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { usePermission } from '@/composables/permission';
 
 const props = defineProps<{
@@ -30,9 +34,9 @@ const props = defineProps<{
   modelValue?: string | number | null;
   type?: string;
   disabled?: boolean;
-  required?: boolean;
   columnClass?: string;
   permission?: string;
+  rules?: Array<(val: any) => boolean | string>;
 }>();
 
 const emit = defineEmits<{
@@ -40,13 +44,47 @@ const emit = defineEmits<{
 }>();
 
 const { hasPermission } = usePermission();
+const errorMessage = ref<string>('');
 
 const canAccess = computed(() => hasPermission(props.permission));
+
+const isRequiredIndicator = computed(() => {
+  if (!props.rules || props.rules.length === 0) return false;
+
+  for (const rule of props.rules) {
+    const testResult = rule(null);
+    if (typeof testResult === 'string') {
+      return true;
+    }
+  }
+  return false;
+});
+
+const validate = (): boolean => {
+  if (props.rules && props.rules.length > 0) {
+    for (const rule of props.rules) {
+      const result = rule(props.modelValue);
+      if (typeof result === 'string') {
+        errorMessage.value = result;
+        return false;
+      }
+    }
+  }
+
+  errorMessage.value = '';
+  return true;
+};
 
 function updateValue(event: Event) {
   const target = event.target as HTMLInputElement;
   emit('update:modelValue', target.value);
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
 }
+
+defineExpose({ validate });
 </script>
 
 <style scoped>
@@ -72,5 +110,9 @@ function updateValue(event: Event) {
 .compact-input:focus {
   border-color: #0176d3;
   box-shadow: 0 0 0 1px #0176d3;
+}
+
+.compact-input.is-danger {
+  border-color: #f14668;
 }
 </style>

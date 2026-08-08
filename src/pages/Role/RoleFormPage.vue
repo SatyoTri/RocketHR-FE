@@ -40,7 +40,7 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
     <RoleForm :form="form" :is-edit-mode="isEditMode"></RoleForm>
   </section>
@@ -104,7 +104,7 @@ const fetchRoleDetail = async (roleId: string) => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal memuat detail role.',
+      message: 'Failed to load detail role.',
     });
   } finally {
     loading.value = false;
@@ -178,7 +178,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Role dan permissions berhasil dibuat.',
+        message: 'Role dan permissions created successfully.',
       });
 
       router.push({
@@ -197,7 +197,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Role dan permissions berhasil diperbarui.',
+        message: 'Role dan permissions updated successfully.',
       });
 
       router.push({
@@ -210,7 +210,7 @@ const handleSave = async () => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal menyimpan data role dan permissions.',
+      message: 'Failed to save data role dan permissions.',
     });
 
     console.error(error);

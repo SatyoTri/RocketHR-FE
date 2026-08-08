@@ -50,7 +50,7 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
 
     <CompanyForm
@@ -147,7 +147,7 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Gagal memuat data Company.',
+      message: 'Failed to load data Company.',
     });
   } finally {
     loading.value = false;
@@ -173,7 +173,10 @@ const toggleEditMode = async () => {
     cultureLogoFile.value = null;
 
     fetchDetail(id);
-    router.back();
+    router.push({
+      name: 'company-edit',
+      params: { id },
+    });
   } else {
     router.push({
       name: 'company-edit',
@@ -219,7 +222,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Company berhasil dibuat.',
+        message: 'Company created successfully.',
       });
 
       router.back();
@@ -234,7 +237,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Perubahan berhasil disimpan.',
+        message: 'Changes saved successfully.',
       });
 
       router.back();
@@ -242,7 +245,7 @@ const handleSave = async () => {
   } catch (e: any) {
     notify({
       type: 'error',
-      message: e.response?.data?.message || 'Gagal menyimpan data.',
+      message: e.message || 'Failed to save data.',
     });
     console.error(e);
   } finally {

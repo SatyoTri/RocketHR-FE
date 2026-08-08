@@ -71,7 +71,6 @@ export const useUserStore = defineStore('user', {
       } catch (error) {
         console.error('Failed load permission', error);
         this.permissions = [];
-        // Tetap tandai loaded agar tidak infinite retry
         this.permissionsLoaded = true;
       } finally {
         this.loadingPermission = false;

@@ -57,7 +57,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail training. Silakan coba lagi.',
+        message: 'Failed to load training details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -72,7 +72,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
 
       form.employeeName = response.data.name;
     } catch (error) {
-      console.error('Gagal memuat nama employee', error);
+      console.error('Failed to load employee', error);
     }
   };
 
@@ -117,28 +117,28 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
     try {
       if (isCreateMode.value) {
         await api.post('/api/hcadmin/trainings', form);
-        notify({ type: 'success', message: 'Data training berhasil dibuat!' });
+        notify({
+          type: 'success',
+          message: 'Training data created successfully!',
+        });
 
         if (form.employeeId) {
-          router.push({
-            name: options.listRouteName,
-            params: { id: form.employeeId },
-          });
+          router.back();
         } else {
           router.push({ name: options.listRouteName });
         }
       } else {
         const id = route.params.id as string;
         await api.put(`/api/hcadmin/trainings/${id}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal menyimpan data training. Periksa kembali input Anda.',
+        message: 'Failed to save training data. Please check your input.',
       });
-      console.error('Gagal menyimpan training', error);
+      console.error('Failed to save training', error);
     } finally {
       saving.value = false;
     }
@@ -147,7 +147,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
   const handleClone = () => {
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

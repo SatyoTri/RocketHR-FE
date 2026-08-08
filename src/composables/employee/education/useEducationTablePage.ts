@@ -2,7 +2,6 @@ import { onMounted, ref } from 'vue';
 import type {
   TableColumn,
   PageDto,
-  PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
@@ -21,7 +20,7 @@ type EducationTablePageOptions = {
   detailRouteName: string;
   editRouteName: string;
   apiPath: string;
-  defaultColumns?: TableColumn<EducationDto>[];
+  defaultColumns?: TableColumn[];
 };
 
 export const useEducationTablePage = (options: EducationTablePageOptions) => {
@@ -33,14 +32,14 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const loading = ref(false);
   const searchKeyword = ref('');
 
-  const pagination = ref<PaginationDto>({
+  const pagination = ref({
     sortBy: 'createdDate',
     descending: true,
     page: 1,
     rowsPerPage: 10,
   });
 
-  const educationData = ref<PageDto<EducationDto>>({
+  const educationData = ref<PageDto>({
     content: [],
     pageNumber: 1,
     pageSize: 10,
@@ -50,23 +49,41 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   });
 
   const columns = options.defaultColumns ?? [
-    { key: 'educationCode', label: 'Education No', sortable: false },
-    { key: 'fullName', label: 'Full Name', sortable: false },
-    { key: 'faculty', label: 'Faculty', sortable: false },
-    { key: 'major', label: 'Major', sortable: false },
+    {
+      key: 'educationCode',
+      label: 'Education No',
+      sortable: false,
+    },
+    {
+      key: 'fullName',
+      label: 'Full Name',
+      sortable: false,
+    },
+    {
+      key: 'faculty',
+      label: 'Faculty',
+      sortable: false,
+    },
+    {
+      key: 'major',
+      label: 'Major',
+      sortable: false,
+    },
   ];
 
   const handleEdit = (row: EducationDto) => {
     router.push({
       name: options.editRouteName,
-      params: { id: row.id },
+      params: {
+        id: row.id,
+      },
     });
   };
 
   const handleDelete = async (row: EducationDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Education Record',
-      message: `Are you sure you want to delete education record for ${row.fullName}?`,
+      message: `Are you sure you want to delete the education record for ${row.fullName}?`,
       confirmText: 'Yes, Delete',
       cancelText: 'Cancel',
       type: 'is-danger',
@@ -81,15 +98,16 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
       notify({
         type: 'success',
-        message: 'Data edukasi berhasil dihapus.',
+        message: 'Education record has been successfully deleted.',
       });
 
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data edukasi.',
+        message: error.message || 'Failed to delete education record.',
       });
+
       console.error(error);
     }
   };
@@ -116,7 +134,7 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
       educationData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data', error);
+      console.error('Failed to fetch education data.', error);
     } finally {
       loading.value = false;
     }
@@ -125,7 +143,9 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const handleDetail = (row: EducationDto) => {
     router.push({
       name: options.detailRouteName,
-      params: { id: row.id },
+      params: {
+        id: row.id,
+      },
     });
   };
 

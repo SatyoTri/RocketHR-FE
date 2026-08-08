@@ -66,7 +66,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail alamat. Silakan coba lagi.',
+        message: 'Failed to load address details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -80,7 +80,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
       );
       form.employeeName = response.data.name;
     } catch (error) {
-      console.error('Gagal memuat nama employee', error);
+      console.error('Failed to load nama employee', error);
     }
   };
 
@@ -128,28 +128,28 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     try {
       if (isCreateMode.value) {
         await api.post('/api/hcadmin/addresses', form);
-        notify({ type: 'success', message: 'Data alamat berhasil dibuat!' });
+        notify({
+          type: 'success',
+          message: 'Address data created successfully!',
+        });
 
         if (form.employeeId) {
-          router.push({
-            name: options.listRouteName,
-            params: { id: form.employeeId },
-          });
+          router.back();
         } else {
           router.push({ name: options.listRouteName });
         }
       } else {
         const addressId = route.params.id as string;
         await api.put(`/api/hcadmin/addresses/${addressId}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal menyimpan data alamat. Periksa kembali input Anda.',
+        message: 'Failed to save address data. Please check your input.',
       });
-      console.error('Gagal menyimpan data alamat', error);
+      console.error('Failed to save address data', error);
     } finally {
       saving.value = false;
     }
@@ -158,7 +158,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
   const handleClone = () => {
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

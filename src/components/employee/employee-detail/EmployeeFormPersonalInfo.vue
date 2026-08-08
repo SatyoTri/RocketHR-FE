@@ -19,37 +19,23 @@
         label="Employee No"
         v-model="form.username"
         :disabled="!isEditMode"
-        required
         column-class="is-12"
         permission="settings.user-role-list.view"
       />
 
-      <!-- <MultipleSelect
-        label="Peers (Coworkers)"
-        v-model="form.peerIds"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="employeeId"
-        placeholder="Type to search employees..."
-        column-class="is-12"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :required="false"
-      /> -->
-
       <CompactField
+        :ref="setFieldRef"
         label="Full Name"
         v-model="form.name"
         :disabled="!isEditMode"
-        required
         column-class="is-4"
+        :rules="[requiredValidator]"
       />
 
       <CompactField
         label="Full Name with Title"
         v-model="form.fullNameTitle"
         :disabled="!isEditMode"
-        required
         column-class="is-4"
       />
 
@@ -57,7 +43,6 @@
         label="Name on ID Card"
         v-model="form.ktpName"
         :disabled="!isEditMode"
-        required
         column-class="is-4"
       />
 
@@ -65,7 +50,6 @@
         label="First Name"
         v-model="form.firstName"
         :disabled="!isEditMode"
-        required
         column-class="is-4"
       />
 
@@ -73,7 +57,6 @@
         label="Middle Name"
         v-model="form.middleName"
         :disabled="!isEditMode"
-        required
         column-class="is-4"
       />
 
@@ -85,10 +68,12 @@
       />
 
       <CompactField
+        :ref="setFieldRef"
         label="Gender"
         v-model="form.gender"
         :disabled="!isEditMode"
         column-class="is-3"
+        :rules="[requiredValidator]"
       />
 
       <CompactField
@@ -107,11 +92,13 @@
       />
 
       <CompactField
+        :ref="setFieldRef"
         label="Date of Birth"
         v-model="form.birthDate"
         :disabled="!isEditMode"
         type="date"
         column-class="is-3"
+        :rules="[requiredValidator]"
       />
       <CompactField
         label="Age"
@@ -156,14 +143,39 @@ import { ref, computed } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
-import MultipleSelect from '@/components/~global/MultipleSelect.vue';
+import useValidation from '@/composables/validation';
 
 const props = defineProps<{
   form: Employee;
   isEditMode: boolean;
 }>();
 
-const isOpen = ref(true);
+const { required: requiredValidator } = useValidation();
+
+const fieldRefs = ref<any[]>([]);
+
+const setFieldRef = (el: any) => {
+  if (el && !fieldRefs.value.includes(el)) {
+    fieldRefs.value.push(el);
+  }
+};
+
+const validateForm = (): boolean => {
+  let isFormValid = true;
+
+  fieldRefs.value.forEach((fieldComponent) => {
+    if (fieldComponent && typeof fieldComponent.validate === 'function') {
+      const isFieldValid = fieldComponent.validate();
+      if (!isFieldValid) {
+        isFormValid = false;
+      }
+    }
+  });
+
+  return isFormValid;
+};
+
+defineExpose({ validateForm });
 
 const calculatedAge = computed({
   get() {
@@ -210,7 +222,7 @@ const calculatedAge = computed({
 .profile-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Agar gambar proporsional dan tidak gepeng */
+  object-fit: cover;
 }
 
 .profile-photo-placeholder {
@@ -219,7 +231,6 @@ const calculatedAge = computed({
   font-weight: 500;
 }
 
-/* Komponen styling lama */
 .border-bottom {
   border-bottom: 1px solid #e5e7eb;
 }

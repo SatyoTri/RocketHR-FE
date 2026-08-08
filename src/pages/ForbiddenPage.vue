@@ -7,7 +7,7 @@
       <h1 class="forbidden-code">403</h1>
       <h2 class="forbidden-title">Akses Ditolak</h2>
       <p class="forbidden-desc">
-        Anda tidak memiliki izin untuk mengakses halaman ini. Silakan hubungi
+        You do not have permission to access this page. Please contact
         administrator jika Anda merasa ini adalah kesalahan.
       </p>
       <div class="forbidden-actions">
@@ -17,7 +17,7 @@
         </button>
         <button class="btn-back" @click="goBack">
           <i class="fas fa-arrow-left"></i>
-          Kembali
+          Back
         </button>
       </div>
     </div>

@@ -1,10 +1,11 @@
 <template>
   <div>
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
 
     <EmployeeFormDetail
+      ref="employeeFormDetailRef"
       v-else
       :form="form"
       :isEditMode="isEditMode || isCreateMode"
@@ -30,6 +31,7 @@ const { notify } = useNotify();
 
 const loading = ref(false);
 const saving = ref(false);
+const employeeFormDetailRef = ref<any>(null);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
@@ -150,7 +152,7 @@ const fetchEmployeeDetail = async (employeeId: string) => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal memuat detail karyawan.',
+      message: 'Failed to load employee details.',
     });
   } finally {
     loading.value = false;
@@ -191,6 +193,17 @@ const toggleEditMode = async () => {
 };
 
 const handleSave = async () => {
+  if (
+    employeeFormDetailRef.value?.validateForm &&
+    !employeeFormDetailRef.value.validateForm()
+  ) {
+    notify({
+      type: 'danger',
+      message: 'Please fill in all required fields.',
+    });
+    return;
+  }
+
   const confirmed = await confirm({
     title: isCreateMode.value ? 'Create Employee' : 'Save Changes',
     message: isCreateMode.value
@@ -210,7 +223,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Data karyawan berhasil dibuat!',
+        message: 'Employee data created successfully!',
       });
 
       router.push({
@@ -223,7 +236,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Perubahan berhasil disimpan!',
+        message: 'Changes saved successfully!',
       });
 
       router.push({
@@ -248,7 +261,7 @@ const handleClone = async () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form pembuatan dengan data yang disalin...',
+    message: 'Opening creation form with copied data...',
   });
 
   router.push({

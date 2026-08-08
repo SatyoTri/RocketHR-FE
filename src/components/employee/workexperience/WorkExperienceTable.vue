@@ -34,7 +34,7 @@
               @click.stop="handleDelete(row)"
               permission="employee.work-experience.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>

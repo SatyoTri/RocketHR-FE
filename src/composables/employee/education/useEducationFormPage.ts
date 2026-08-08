@@ -114,7 +114,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail edukasi. Silakan coba lagi.',
+        message: 'Failed to load education details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -172,7 +172,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     try {
       if (isCreateMode.value) {
         await api.post('/api/hcadmin/educations', form);
-        notify({ type: 'success', message: 'Data edukasi berhasil dibuat!' });
+        notify({ type: 'success', message: 'Education data created successfully!' });
 
         const targetParams = form.employeeId
           ? { id: form.employeeId }
@@ -185,16 +185,16 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
       } else {
         const educationId = route.params.id as string;
         await api.put(`/api/hcadmin/educations/${educationId}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        notify({ type: 'success', message: 'Changes saved successfully!' });
 
         router.back();
       }
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal menyimpan data edukasi. Periksa kembali input Anda.',
+        message: 'Failed to save education data. Please check your input.',
       });
-      console.error('Gagal menyimpan data edukasi', error);
+      console.error('Failed to save education data', error);
     } finally {
       saving.value = false;
     }
@@ -207,7 +207,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
 
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

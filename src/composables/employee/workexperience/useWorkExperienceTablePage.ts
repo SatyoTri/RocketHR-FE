@@ -78,13 +78,13 @@ export const useWorkExperienceTablePage = (
       await api.delete(`/api/hcadmin/workexperiences/${row.id}`);
       notify({
         type: 'success',
-        message: 'Data pengalaman kerja berhasil dihapus.',
+        message: 'Work experience data deleted successfully.',
       });
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data pengalaman kerja.',
+        message: error.message || 'Failed to delete work experience data.',
       });
       console.error(error);
     }
@@ -111,7 +111,7 @@ export const useWorkExperienceTablePage = (
       );
       workExperienceData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data pengalaman kerja', error);
+      console.error('Failed to fetch work experience data', error);
     } finally {
       loading.value = false;
     }

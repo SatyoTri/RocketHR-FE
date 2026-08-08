@@ -92,7 +92,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail keluarga. Silakan coba lagi.',
+        message: 'Failed to load family details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -107,7 +107,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
       form.employeeName = response.data.name;
     } catch (error) {
-      console.error('Gagal memuat nama employee', error);
+      console.error('Failed to load nama employee', error);
     }
   };
 
@@ -158,14 +158,11 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
         notify({
           type: 'success',
-          message: 'Data keluarga berhasil dibuat!',
+          message: 'Family data created successfully!',
         });
 
         if (form.employeeId) {
-          router.push({
-            name: options.listRouteName,
-            params: { id: form.employeeId },
-          });
+          router.back();
         } else {
           router.push({
             name: options.listRouteName,
@@ -178,7 +175,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
         notify({
           type: 'success',
-          message: 'Perubahan berhasil disimpan!',
+          message: 'Changes saved successfully!',
         });
 
         router.back();
@@ -186,10 +183,10 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal menyimpan data keluarga. Periksa kembali input Anda.',
+        message: 'Failed to save family data. Please check your input.',
       });
 
-      console.error('Gagal menyimpan data keluarga', error);
+      console.error('Failed to save family data', error);
     } finally {
       saving.value = false;
     }
@@ -198,7 +195,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
   const handleClone = () => {
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

@@ -13,7 +13,7 @@ const MODULE_REGISTRY: ModuleConfig[] = [
   settingsModule,
   employmentModule,
   positionModule,
-  // tambahkan module baru di sini ↓
+  // add new module here ↓
 ];
 
 export function getAllModules(): ModuleConfig[] {

@@ -34,7 +34,7 @@
               @click.stop="handleDelete(row)"
               permission="position.tax-location.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
@@ -127,7 +127,7 @@ const handleDelete = async (row: TaxLocation) => {
 
     notify({
       type: 'success',
-      message: 'Tax Location berhasil dihapus.',
+      message: 'Tax Location deleted successfully.',
     });
 
     refreshTable();
@@ -163,7 +163,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     taxLocationData.value = response.data;
   } catch (error) {
-    console.error('Gagal mengambil data', error);
+    console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }

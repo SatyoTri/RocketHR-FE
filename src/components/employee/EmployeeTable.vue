@@ -41,7 +41,7 @@
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
@@ -106,7 +106,7 @@ const handleEdit = (row: Employee) => {
 
 const handleDelete = async (row: Employee) => {
   if (
-    confirm(`Apakah Anda yakin ingin menghapus karyawan ${row.fullNameTitle}?`)
+    confirm(`Are you sure you want to delete employee ${row.fullNameTitle}?`)
   ) {
     //logic here
   }
@@ -134,7 +134,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     employeeData.value = response.data;
   } catch (error) {
-    console.error('Gagal mengambil data', error);
+    console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }

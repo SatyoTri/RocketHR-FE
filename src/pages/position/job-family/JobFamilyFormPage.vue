@@ -52,7 +52,7 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
 
     <div v-else>
@@ -153,7 +153,7 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Gagal memuat data Job Family.',
+      message: 'Failed to load data Job Family.',
     });
   } finally {
     loading.value = false;
@@ -203,7 +203,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Job Family berhasil dibuat.',
+        message: 'Job Family created successfully.',
       });
 
       router.push({
@@ -216,7 +216,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Perubahan berhasil disimpan.',
+        message: 'Changes saved successfully.',
       });
 
       router.back();
@@ -224,7 +224,7 @@ const handleSave = async () => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Gagal menyimpan data.',
+      message: 'Failed to save data.',
     });
 
     console.error(e);

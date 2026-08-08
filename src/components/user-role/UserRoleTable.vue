@@ -47,7 +47,7 @@
               @click.stop="handleDelete(row)"
               permission="settings.user-role-list.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
@@ -153,7 +153,7 @@ const handleDelete = async (row: UserRole) => {
 
     notify({
       type: 'success',
-      message: 'role berhasil dihapus.',
+      message: 'Role deleted successfully.',
     });
 
     refreshTable();
@@ -189,7 +189,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     userRoleData.value = response.data;
   } catch (error) {
-    console.error('Gagal mengambil data', error);
+    console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }

@@ -64,7 +64,7 @@ export const useCertificationFormPage = (
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail sertifikasi. Silakan coba lagi.',
+        message: 'Failed to load certification details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -78,7 +78,7 @@ export const useCertificationFormPage = (
       );
       form.employeeName = response.data.name;
     } catch (error) {
-      console.error('Gagal memuat nama employee', error);
+      console.error('Failed to load nama employee', error);
     }
   };
 
@@ -125,30 +125,26 @@ export const useCertificationFormPage = (
         await api.post('/api/hcadmin/certifications', form);
         notify({
           type: 'success',
-          message: 'Data sertifikasi berhasil dibuat!',
+          message: 'Certification data created successfully!',
         });
 
         if (form.employeeId) {
-          router.push({
-            name: options.listRouteName,
-            params: { id: form.employeeId },
-          });
+          router.back();
         } else {
           router.push({ name: options.listRouteName });
         }
       } else {
         const id = route.params.id as string;
         await api.put(`/api/hcadmin/certifications/${id}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
     } catch (error) {
       notify({
         type: 'error',
-        message:
-          'Gagal menyimpan data sertifikasi. Periksa kembali input Anda.',
+        message: 'Failed to save certification data. Please check your input.',
       });
-      console.error('Gagal menyimpan certification', error);
+      console.error('Failed to save certification', error);
     } finally {
       saving.value = false;
     }
@@ -157,7 +153,7 @@ export const useCertificationFormPage = (
   const handleClone = () => {
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

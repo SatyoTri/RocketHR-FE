@@ -40,7 +40,7 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
     <UserRoleForm :form="form" :is-edit-mode="isEditMode"></UserRoleForm>
   </section>
@@ -110,7 +110,7 @@ const fetchUserRoleDetail = async (id: string) => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal memuat detail user role.',
+      message: 'Failed to load detail user role.',
     });
 
     console.error(error);
@@ -181,7 +181,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'User role berhasil dibuat.',
+        message: 'User role created successfully.',
       });
 
       router.push({
@@ -194,7 +194,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'User role berhasil diperbarui.',
+        message: 'User role updated successfully.',
       });
 
       router.push({
@@ -207,7 +207,7 @@ const handleSave = async () => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal menyimpan user role.',
+      message: 'Failed to save user role.',
     });
 
     console.error(error);
@@ -238,7 +238,7 @@ const handleClone = async () => {
 
     notify({
       type: 'success',
-      message: 'User role berhasil di-clone.',
+      message: 'User role cloned successfully.',
     });
 
     router.push({
@@ -247,7 +247,7 @@ const handleClone = async () => {
   } catch (error) {
     notify({
       type: 'error',
-      message: 'Gagal clone user role.',
+      message: 'Failed to clone user role.',
     });
 
     console.error(error);

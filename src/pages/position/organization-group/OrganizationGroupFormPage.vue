@@ -52,7 +52,7 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Memuat data...</button>
+      <button class="button is-loading is-text is-large">Loading data...</button>
     </div>
 
     <OrganizationGroupForm
@@ -124,7 +124,7 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Gagal memuat data Organization Group.',
+      message: 'Failed to load data Organization Group.',
     });
   } finally {
     loading.value = false;
@@ -176,7 +176,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Organization Group berhasil dibuat.',
+        message: 'Organization Group created successfully.',
       });
 
       router.back();
@@ -187,7 +187,7 @@ const handleSave = async () => {
 
       notify({
         type: 'success',
-        message: 'Perubahan berhasil disimpan.',
+        message: 'Changes saved successfully.',
       });
 
       router.back();
@@ -195,7 +195,7 @@ const handleSave = async () => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Gagal menyimpan data.',
+      message: 'Failed to save data.',
     });
 
     console.error(e);

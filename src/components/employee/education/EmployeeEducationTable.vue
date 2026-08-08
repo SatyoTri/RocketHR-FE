@@ -32,7 +32,7 @@
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>

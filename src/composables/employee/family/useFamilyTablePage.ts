@@ -72,12 +72,12 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
 
     try {
       await api.delete(`/api/hcadmin/families/${row.id}`);
-      notify({ type: 'success', message: 'Data keluarga berhasil dihapus.' });
+      notify({ type: 'success', message: 'Family data deleted successfully.' });
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data keluarga.',
+        message: error.message || 'Failed to delete family data.',
       });
       console.error(error);
     }
@@ -104,7 +104,7 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
       );
       familyData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data keluarga', error);
+      console.error('Failed to fetch family data', error);
     } finally {
       loading.value = false;
     }

@@ -65,7 +65,7 @@ export const useWorkExperienceFormPage = (
     } catch (error) {
       notify({
         type: 'error',
-        message: 'Gagal memuat detail pengalaman kerja. Silakan coba lagi.',
+        message: 'Failed to load work experience details. Please try again.',
       });
     } finally {
       loading.value = false;
@@ -80,7 +80,7 @@ export const useWorkExperienceFormPage = (
 
       form.employeeName = response.data.name;
     } catch (error) {
-      console.error('Gagal memuat nama employee', error);
+      console.error('Failed to load nama employee', error);
     }
   };
 
@@ -127,30 +127,27 @@ export const useWorkExperienceFormPage = (
         await api.post('/api/hcadmin/workexperiences', form);
         notify({
           type: 'success',
-          message: 'Data pengalaman kerja berhasil dibuat!',
+          message: 'Work experience data created successfully!',
         });
 
         if (form.employeeId) {
-          router.push({
-            name: options.listRouteName,
-            params: { id: form.employeeId },
-          });
+          router.back();
         } else {
           router.push({ name: options.listRouteName });
         }
       } else {
         const id = route.params.id as string;
         await api.put(`/api/hcadmin/workexperiences/${id}`, form);
-        notify({ type: 'success', message: 'Perubahan berhasil disimpan!' });
+        notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
     } catch (error) {
       notify({
         type: 'error',
         message:
-          'Gagal menyimpan data pengalaman kerja. Periksa kembali input Anda.',
+          'Failed to save work experience data. Please check your input.',
       });
-      console.error('Gagal menyimpan work experience', error);
+      console.error('Failed to save work experience', error);
     } finally {
       saving.value = false;
     }
@@ -159,7 +156,7 @@ export const useWorkExperienceFormPage = (
   const handleClone = () => {
     notify({
       type: 'info',
-      message: 'Membuka form pembuatan dengan data yang disalin...',
+      message: 'Opening creation form with copied data...',
     });
 
     router.push({

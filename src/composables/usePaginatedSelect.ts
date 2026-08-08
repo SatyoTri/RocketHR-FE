@@ -52,7 +52,7 @@ export function usePaginatedSelect(url: string, defaultSortBy: string) {
         options.value = [...options.value, ...pageDto.content];
       }
     } catch (err) {
-      console.error('Gagal mengambil data dropdown', err);
+      console.error('Failed to fetch dropdown data', err);
     } finally {
       loading.value = false;
     }

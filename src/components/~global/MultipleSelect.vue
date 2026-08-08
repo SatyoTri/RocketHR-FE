@@ -173,7 +173,7 @@ const selectedOriginals = ref<any[]>([]);
 const cachedLabels = ref<Record<string | number, string>>({});
 
 /**
- * Simpan label awal dari edit form
+ * Save initial label from edit form
  */
 const initializeLabels = (items?: any[]) => {
   if (!items) return;

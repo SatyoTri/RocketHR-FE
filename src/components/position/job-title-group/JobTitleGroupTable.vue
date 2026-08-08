@@ -43,7 +43,7 @@
               @click.stop="handleDelete(row)"
               permission="position.job-title-group.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
@@ -132,7 +132,7 @@ const handleDelete = async (row: JobTitleGroup) => {
 
     notify({
       type: 'success',
-      message: 'Job Title Group berhasil dihapus.',
+      message: 'Job Title Group deleted successfully.',
     });
 
     refreshTable();
@@ -168,7 +168,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     roleData.value = response.data;
   } catch (error) {
-    console.error('Gagal mengambil data', error);
+    console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }

@@ -75,12 +75,12 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
 
     try {
       await api.delete(`/api/hcadmin/addresses/${row.id}`);
-      notify({ type: 'success', message: 'Data alamat berhasil dihapus.' });
+      notify({ type: 'success', message: 'Address data deleted successfully.' });
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data alamat.',
+        message: error.message || 'Failed to delete address data.',
       });
       console.error(error);
     }
@@ -107,7 +107,7 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
       );
       addressData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data alamat', error);
+      console.error('Failed to fetch address data', error);
     } finally {
       loading.value = false;
     }

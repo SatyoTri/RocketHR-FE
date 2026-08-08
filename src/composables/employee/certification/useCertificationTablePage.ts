@@ -78,13 +78,13 @@ export const useCertificationTablePage = (
       await api.delete(`/api/hcadmin/certifications/${row.id}`);
       notify({
         type: 'success',
-        message: 'Data sertifikasi berhasil dihapus.',
+        message: 'Certification data deleted successfully.',
       });
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data sertifikasi.',
+        message: error.message || 'Failed to delete certification data.',
       });
       console.error(error);
     }
@@ -111,7 +111,7 @@ export const useCertificationTablePage = (
       );
       certificationData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data certification', error);
+      console.error('Failed to fetch certification data', error);
     } finally {
       loading.value = false;
     }

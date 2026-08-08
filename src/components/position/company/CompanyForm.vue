@@ -1,5 +1,18 @@
 <template>
   <div class="columns is-multiline is-variable is-1">
+    <ImageUploader
+      label="Company Logo"
+      :image-url="companyLogoUrl ?? undefined"
+      :disabled="!isEditMode"
+      @update:modelValue="onCompanyLogoChange"
+    />
+
+    <ImageUploader
+      label="Culture Logo"
+      :image-url="cultureLogoUrl ?? undefined"
+      :disabled="!isEditMode"
+      @update:modelValue="onCultureLogoChange"
+    />
     <!-- ==================== BASIC INFO ==================== -->
     <CompactField
       label="Company Code"
@@ -52,8 +65,6 @@
       column-class="is-6"
     />
 
-    <!-- Catatan: Jika CompactField mendukung type="date", Anda bisa menambahkannya. 
-           Jika tidak, biarkan sebagai text biasa atau gunakan DatePicker Component Anda -->
     <CompactField
       label="Start Date"
       v-model="form.companyStartDate"
@@ -70,7 +81,6 @@
       column-class="is-6"
     />
 
-    <!-- ==================== CONTACT & ADDRESS ==================== -->
     <CompactField
       label="Company Email"
       v-model="form.companyEmail"
@@ -114,7 +124,6 @@
       :initial-label="form.companyCountry?.name"
     />
 
-    <!-- Karena Company Entity tidak memiliki stateId, relasi langsung turun ke City -->
     <SingleSelect
       :key="`city-${form.companyCountryId || 'empty'}`"
       label="City"
@@ -137,7 +146,6 @@
       column-class="is-4"
     />
 
-    <!-- ==================== BANK & TAX ==================== -->
     <SingleSelect
       label="Bank"
       v-model="form.bankId"
@@ -180,7 +188,6 @@
       column-class="is-12"
     />
 
-    <!-- ==================== VISION & MISSION ==================== -->
     <CompactField
       label="Company Vision"
       v-model="form.companyVision"
@@ -208,91 +215,19 @@
       :disabled="!isEditMode"
       column-class="is-12"
     />
-    <!-- ==================== LOGOS ==================== -->
-    <div class="column is-6">
-      <label class="label is-small">Company Logo</label>
-
-      <!-- Preview Gambar (Dari server atau dari file yang baru di-browse) -->
-      <div class="mb-2">
-        <img
-          v-if="companyLogoPreview || form.companyLogo"
-          :src="companyLogoPreview || form.companyLogo"
-          alt="Company Logo"
-          style="
-            max-height: 120px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            padding: 4px;
-          "
-        />
-        <div v-else class="has-text-grey is-size-7 mb-2">No logo uploaded</div>
-      </div>
-
-      <!-- Input File -->
-      <div class="file is-small has-name is-fullwidth" v-if="isEditMode">
-        <label class="file-label">
-          <input
-            class="file-input"
-            type="file"
-            accept="image/png, image/jpeg, image/webp, image/svg+xml"
-            @change="onCompanyLogoChange"
-          />
-          <span class="file-cta">
-            <span class="file-icon"><i class="fas fa-upload"></i></span>
-            <span class="file-label">Choose image...</span>
-          </span>
-          <span class="file-name">{{
-            companyLogoFileName || 'No file uploaded'
-          }}</span>
-        </label>
-      </div>
-    </div>
-
-    <div class="column is-6">
-      <label class="label is-small">Culture Logo</label>
-
-      <div class="mb-2">
-        <img
-          v-if="cultureLogoPreview || form.cultureLogo"
-          :src="cultureLogoPreview || form.cultureLogo"
-          alt="Culture Logo"
-          style="
-            max-height: 120px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            padding: 4px;
-          "
-        />
-        <div v-else class="has-text-grey is-size-7 mb-2">
-          No culture logo uploaded
-        </div>
-      </div>
-
-      <div class="file is-small has-name is-fullwidth" v-if="isEditMode">
-        <label class="file-label">
-          <input
-            class="file-input"
-            type="file"
-            accept="image/png, image/jpeg, image/webp, image/svg+xml"
-            @change="onCultureLogoChange"
-          />
-          <span class="file-cta">
-            <span class="file-icon"><i class="fas fa-upload"></i></span>
-            <span class="file-label">Choose image...</span>
-          </span>
-          <span class="file-name">{{
-            cultureLogoFileName || 'No file uploaded'
-          }}</span>
-        </label>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { ref, watch, onBeforeUnmount } from 'vue';
+
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
+
 import type { Company } from './company';
+
+import { useStorage } from '@/composables/useStorage';
+import ImageUploader from '@/components/~global/ImageUploader.vue';
 
 const props = defineProps<{
   form: Company;
@@ -300,52 +235,110 @@ const props = defineProps<{
   isCreateMode: boolean;
 }>();
 
-const handleCountryChange = () => {
-  props.form.companyCityId;
-};
-
-import { ref } from 'vue';
-
 const emit = defineEmits<{
   (e: 'update:company-logo', file: File | null): void;
   (e: 'update:culture-logo', file: File | null): void;
 }>();
 
-const companyLogoFileName = ref<string>('');
-const companyLogoPreview = ref<string | null>(null);
+const { getStorageImage } = useStorage();
 
-const cultureLogoFileName = ref<string>('');
-const cultureLogoPreview = ref<string | null>(null);
+const companyLogoFileName = ref('');
 
-const onCompanyLogoChange = (event: Event) => {
-  const target = event.target as HTMLInputElement;
-  if (target.files && target.files.length > 0) {
-    const file = target.files[0];
-    companyLogoFileName.value = file.name;
+const cultureLogoFileName = ref('');
 
-    companyLogoPreview.value = URL.createObjectURL(file);
+const companyLogoUrl = ref<string | null>(null);
 
-    emit('update:company-logo', file);
-  } else {
-    companyLogoFileName.value = '';
-    companyLogoPreview.value = null;
-    emit('update:company-logo', null);
+const cultureLogoUrl = ref<string | null>(null);
+
+let companyObjectUrl: string | null = null;
+
+let cultureObjectUrl: string | null = null;
+
+watch(
+  () => props.form.companyLogo,
+  async (value) => {
+    if (!value) {
+      companyLogoUrl.value = null;
+      return;
+    }
+
+    const url = await getStorageImage(value);
+
+    if (url) {
+      companyLogoUrl.value = url;
+    }
+  },
+  {
+    immediate: true,
   }
+);
+
+watch(
+  () => props.form.cultureLogo,
+  async (value) => {
+    if (!value) {
+      cultureLogoUrl.value = null;
+      return;
+    }
+
+    const url = await getStorageImage(value);
+
+    if (url) {
+      cultureLogoUrl.value = url;
+    }
+  },
+  {
+    immediate: true,
+  }
+);
+
+const onCompanyLogoChange = (file: File | null) => {
+  if (!file) {
+    return;
+  }
+
+  companyLogoFileName.value = file.name;
+
+  if (companyObjectUrl) {
+    URL.revokeObjectURL(companyObjectUrl);
+  }
+
+  companyObjectUrl = URL.createObjectURL(file);
+
+  companyLogoUrl.value = companyObjectUrl;
+
+  emit('update:company-logo', file);
 };
 
-const onCultureLogoChange = (event: Event) => {
-  const target = event.target as HTMLInputElement;
-  if (target.files && target.files.length > 0) {
-    const file = target.files[0];
-    cultureLogoFileName.value = file.name;
-
-    cultureLogoPreview.value = URL.createObjectURL(file);
-
-    emit('update:culture-logo', file);
-  } else {
-    cultureLogoFileName.value = '';
-    cultureLogoPreview.value = null;
-    emit('update:culture-logo', null);
+const onCultureLogoChange = (file: File | null) => {
+  if (!file) {
+    return;
   }
+
+  cultureLogoFileName.value = file.name;
+
+  if (cultureObjectUrl) {
+    URL.revokeObjectURL(cultureObjectUrl);
+  }
+
+  cultureObjectUrl = URL.createObjectURL(file);
+
+  cultureLogoUrl.value = cultureObjectUrl;
+
+  emit('update:culture-logo', file);
+};
+
+onBeforeUnmount(() => {
+  if (companyObjectUrl) {
+    URL.revokeObjectURL(companyObjectUrl);
+  }
+
+  if (cultureObjectUrl) {
+    URL.revokeObjectURL(cultureObjectUrl);
+  }
+});
+
+const handleCountryChange = () => {
+  props.form.companyCityId = null;
 };
 </script>

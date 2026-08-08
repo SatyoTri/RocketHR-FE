@@ -72,12 +72,12 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
 
     try {
       await api.delete(`/api/hcadmin/trainings/${row.id}`);
-      notify({ type: 'success', message: 'Data training berhasil dihapus.' });
+      notify({ type: 'success', message: 'Training data deleted successfully.' });
       refreshTable();
     } catch (error: any) {
       notify({
         type: 'error',
-        message: error.message || 'Gagal menghapus data training.',
+        message: error.message || 'Failed to delete training data.',
       });
       console.error(error);
     }
@@ -104,7 +104,7 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
       );
       trainingData.value = response.data;
     } catch (error) {
-      console.error('Gagal mengambil data training', error);
+      console.error('Failed to fetch training data', error);
     } finally {
       loading.value = false;
     }

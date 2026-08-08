@@ -21,7 +21,11 @@
       </div>
     </div>
 
-    <EmployeeFormDetail :form="form" :is-edit-mode="true" />
+    <EmployeeFormDetail
+      ref="employeeFormDetailRef"
+      :form="form"
+      :is-edit-mode="true"
+    />
   </section>
 </template>
 
@@ -42,6 +46,7 @@ import { useNotify } from '@/composables/notify';
 const router = useRouter();
 
 const saving = ref(false);
+const employeeFormDetailRef = ref<any>(null);
 
 const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
@@ -134,6 +139,17 @@ const createEmptyForm = (): Employee => ({
 const form = reactive<Employee>(createEmptyForm());
 
 const handleSave = async () => {
+  if (
+    employeeFormDetailRef.value?.validateForm &&
+    !employeeFormDetailRef.value.validateForm()
+  ) {
+    notify({
+      type: 'danger',
+      message: 'Please fill in all required fields.',
+    });
+    return;
+  }
+
   const isConfirmed = await confirm({
     title: 'Create Employee',
     message: 'Are you sure you want to create this new employee record?',
@@ -150,16 +166,17 @@ const handleSave = async () => {
 
     notify({
       type: 'success',
-      message: 'Data karyawan berhasil dibuat!',
+      message: 'Employee data created successfully!',
     });
 
     router.push({
       name: 'employee-list',
     });
   } catch (error) {
+    const err = error as Error;
     notify({
       type: 'error',
-      message: 'Gagal membuat data karyawan baru.',
+      message: err.message || 'Failed to create new employee data.',
     });
     console.error(error);
   } finally {

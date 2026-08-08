@@ -5,7 +5,7 @@
         <input
           class="input is-small"
           type="text"
-          placeholder="Cari nama karyawan..."
+          placeholder="Search employee name..."
           :value="modelValue"
           @input="updateValue"
           @keyup.enter="handleSearch"

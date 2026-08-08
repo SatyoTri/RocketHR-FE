@@ -31,7 +31,7 @@
                 </span>
               </div>
             </th>
-            <th v-if="hasActions" class="has-text-centered">Aksi</th>
+            <th v-if="hasActions" class="has-text-centered">Actions</th>
           </tr>
         </thead>
 
@@ -41,7 +41,7 @@
               :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey"
             >
-              Memuat data...
+              Loading data...
             </td>
           </tr>
 
@@ -50,7 +50,7 @@
               :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey"
             >
-              Tidak ada data ditemukan.
+              No data ditemukan.
             </td>
           </tr>
 

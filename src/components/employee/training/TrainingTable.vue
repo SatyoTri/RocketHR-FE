@@ -32,7 +32,7 @@
               @click.stop="handleDelete(row)"
               permission="employee.training.delete"
             >
-              Hapus
+              Delete
             </Button>
           </div>
         </template>
