@@ -13,6 +13,7 @@
         :disabled="isEmployeeSelectDisabled"
         :rules="[required]"
         :initial-label="form.fullName"
+        redirect-route-name="employee-detail"
       />
 
       <CompactField

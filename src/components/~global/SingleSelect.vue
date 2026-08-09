@@ -24,7 +24,17 @@
               @click="handleToggle"
             >
               <span :class="{ 'has-text-grey': !modelValue }">
-                {{ displayLabel }}
+                <a
+                  v-if="disabled && redirectRouteName && modelValue"
+                  class="has-text-grey has-text-weight-medium is-underlined"
+                  @click.stop="handleRedirect"
+                >
+                  {{ displayLabel }}
+                </a>
+
+                <span v-else>
+                  {{ displayLabel }}
+                </span>
               </span>
 
               <span class="icon is-small has-text-grey chevron-icon">
@@ -32,6 +42,8 @@
               </span>
             </div>
           </div>
+
+          <!-- Sisa template tetap sama -->
 
           <div class="dropdown-menu" style="width: 100%; z-index: 50">
             <div class="dropdown-content compact-dropdown-content">
@@ -110,6 +122,7 @@ import {
   watch,
   nextTick,
 } from 'vue';
+import { useRouter } from 'vue-router'; // <-- TAMBAHKAN IMPORT INI
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
@@ -125,11 +138,13 @@ const props = defineProps<{
   columnClass?: string;
   initialLabel?: string;
   options?: any[];
+  redirectRouteName?: string; // <-- TAMBAHKAN PROP INI
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
 const errorMessage = ref<string>('');
+const router = useRouter(); // <-- INISIALISASI ROUTER
 
 // Pengecekan otomatis untuk menampilkan bintang merah (*)
 const isRequiredIndicator = computed(() => {
@@ -190,7 +205,15 @@ watch(isOpen, async (newVal, oldVal) => {
     validate();
   }
 });
-// --------------------------------------------------------
+
+const handleRedirect = () => {
+  if (props.redirectRouteName && props.modelValue) {
+    router.push({
+      name: props.redirectRouteName,
+      params: { id: String(props.modelValue) },
+    });
+  }
+};
 
 const handleToggle = () => {
   if (props.disabled) return;

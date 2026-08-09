@@ -22,7 +22,6 @@
       </div>
     </div>
 
-    <!-- <RoleTable ref="tableComponentRef" :search-keyword="searchKeyword" /> -->
     <EducationTable ref="tablecomponentRef" :search-keyword="searchKeyword" />
   </section>
 </template>

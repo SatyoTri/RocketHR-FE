@@ -10,7 +10,6 @@
 
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
-          <!-- Edit / Cancel Button -->
           <Button
             v-if="!isCreateMode"
             color="link"
@@ -19,10 +18,9 @@
             @click="toggleEditMode"
             permission="employee.education.edit"
           >
-            {{ isEditMode ? 'Cancel' : 'Edit' }}dcvxcvvxvxcxcvcxv
+            {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
 
-          <!-- Create / Save Button -->
           <Button
             v-if="isEditMode"
             color="info"
@@ -40,7 +38,6 @@
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
 
-          <!-- Clone Button -->
           <Button
             v-if="!isEditMode"
             color="success"
@@ -56,13 +53,11 @@
       </div>
     </div>
 
-    <!-- Loading State -->
     <div v-if="loading" class="has-text-centered py-6">
       <button class="button is-loading is-text is-large">
         Loading data...
       </button>
     </div>
-
     <!-- Form Detail Component -->
     <EducationFormDetail
       v-else

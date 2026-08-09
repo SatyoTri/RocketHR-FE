@@ -19,6 +19,7 @@ type BaseTableExpose = {
 type EducationTablePageOptions = {
   listRouteName: string;
   detailRouteName: string;
+  employeeDetailRouteName?: string;
   editRouteName: string;
   apiPath: string;
   defaultColumns?: TableColumn<EducationDto>[];
@@ -51,7 +52,17 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
   const columns = options.defaultColumns ?? [
     { key: 'educationCode', label: 'Education No', sortable: false },
-    { key: 'fullName', label: 'Full Name', sortable: false },
+    {
+      key: 'fullName',
+      label: 'Full Name',
+      sortable: false,
+      ...(options.employeeDetailRouteName && {
+        redirect: {
+          routeName: options.employeeDetailRouteName,
+          idField: 'employeeId',
+        },
+      }),
+    },
     { key: 'faculty', label: 'Faculty', sortable: false },
     { key: 'major', label: 'Major', sortable: false },
   ];

@@ -4,6 +4,12 @@ export interface TableColumn<T = any> {
   width?: string;
   sortable?: boolean;
   field?: (row: T) => any;
+
+  onClick?: (row: T) => void;
+  redirect?: {
+    routeName: string;
+    idField: keyof T | string;
+  };
 }
 
 export interface PageDto<T> {

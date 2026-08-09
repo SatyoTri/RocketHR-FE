@@ -3,7 +3,6 @@
     <div class="field compact-field">
       <label class="label compact-label">
         {{ label }}
-        <!-- 1. Gunakan isRequiredIndicator -->
         <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
       </label>
 
@@ -17,9 +16,7 @@
           @input="updateValue"
           @blur="validate"
         ></textarea>
-        <!-- 2. Tambahkan event @blur="validate" dan class dinamis is-danger -->
 
-        <!-- 3. Tampilkan pesan error jika ada -->
         <p v-if="errorMessage" class="help is-danger">
           {{ errorMessage }}
         </p>
@@ -61,7 +58,6 @@ const isRequiredIndicator = computed(() => {
 });
 
 const validate = (): boolean => {
-  // Opsional: jika field disabled, anggap saja valid
   if (props.disabled) return true;
 
   if (props.rules && props.rules.length > 0) {
@@ -100,13 +96,11 @@ function updateValue(event: Event) {
   const target = event.target as HTMLTextAreaElement;
   emit('update:modelValue', target.value);
 
-  // 7. Hapus pesan error secara instan saat user mulai mengetik ulang
   if (errorMessage.value) {
     errorMessage.value = '';
   }
 }
 
-// 8. Expose validate agar bisa dipanggil oleh AppForm
 defineExpose({ validate });
 </script>
 

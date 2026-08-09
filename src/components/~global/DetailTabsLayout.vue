@@ -106,11 +106,9 @@ const canShow = (action?: PageAction) => {
   return action.visible && hasPermission(action.permission);
 };
 
-// --- Child actions ---
 const childRef = ref<any>(null);
 const { actions } = useChildActions(childRef);
 
-// --- Mode detection ---
 const isCreateMode = computed(
   () =>
     !!props.config.routeNames.create &&
@@ -122,13 +120,11 @@ const isEditMode = computed(
     route.name === props.config.routeNames.edit
 );
 
-// --- Tabs visibility ---
 const hiddenRoutes = computed(() => {
   if (props.config.hideTabsOnRoutes) {
     return props.config.hideTabsOnRoutes;
   }
 
-  // Default: hide tabs on edit and create routes
   const routes: string[] = [];
   if (props.config.routeNames.edit) routes.push(props.config.routeNames.edit);
   if (props.config.routeNames.create)

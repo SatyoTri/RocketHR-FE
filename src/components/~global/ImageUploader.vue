@@ -50,7 +50,6 @@ const onFileChange = (event: Event) => {
         {{ label }}
       </label>
 
-      <!-- Preview -->
       <div class="image-preview mb-2">
         <img v-if="previewUrl" :src="previewUrl" alt="preview" />
 
@@ -59,7 +58,6 @@ const onFileChange = (event: Event) => {
         </span>
       </div>
 
-      <!-- Input -->
       <div v-if="!disabled" class="file is-small has-name is-fullwidth">
         <label class="file-label">
           <input

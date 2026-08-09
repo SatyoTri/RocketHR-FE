@@ -73,6 +73,7 @@ const {
   listRouteName: 'employee-education',
   detailRouteName: 'employee-education-detail',
   editRouteName: 'employee-education-edit',
+  employeeDetailRouteName: 'employee-detail',
   apiPath:
     route.name === 'education-employee' && route.params.id
       ? `/api/hcadmin/educations/employee/${route.params.id}`

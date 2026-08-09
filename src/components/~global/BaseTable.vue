@@ -15,7 +15,6 @@
             >
               <div class="is-flex is-align-items-center">
                 {{ col.label }}
-
                 <span v-if="col.sortable" class="icon is-small ml-2">
                   <i
                     class="fas"
@@ -50,7 +49,7 @@
               :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey"
             >
-              No data ditemukan.
+              No data found.
             </td>
           </tr>
 
@@ -70,7 +69,25 @@
                 :row="row"
                 :value="getCellValue(row, col)"
               >
-                {{ getCellValue(row, col) ?? '-' }}
+                <a
+                  v-if="col.redirect"
+                  class="has-text-black has-text-weight-medium is-underlined"
+                  @click.stop="handleRedirect(col, row)"
+                >
+                  {{ getCellValue(row, col) ?? '-' }}
+                </a>
+
+                <a
+                  v-else-if="col.onClick"
+                  class="has-text-link has-text-weight-medium"
+                  @click.stop="col.onClick(row)"
+                >
+                  {{ getCellValue(row, col) ?? '-' }}
+                </a>
+
+                <span v-else>
+                  {{ getCellValue(row, col) ?? '-' }}
+                </span>
               </slot>
             </td>
 
@@ -92,7 +109,6 @@
                   class="is-flex is-align-items-center is-size-7 has-text-grey"
                 >
                   <span class="mr-2">Rows per page</span>
-
                   <div class="select is-small mr-4">
                     <select
                       :value="pagination.rowsPerPage"
@@ -107,17 +123,11 @@
                       </option>
                     </select>
                   </div>
-
                   <span>
-                    Showing
-                    {{ startItem }}
-                    -
-                    {{ endItem }}
-                    of
+                    Showing {{ startItem }} - {{ endItem }} of
                     {{ data.totalElements }}
                   </span>
                 </div>
-
                 <div class="buttons has-addons">
                   <button
                     class="button is-small"
@@ -126,11 +136,9 @@
                   >
                     Previous
                   </button>
-
                   <button class="button is-small is-static">
                     {{ pagination.page }}
                   </button>
-
                   <button
                     class="button is-small"
                     :disabled="data.last || loading"
@@ -156,30 +164,19 @@ import type {
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
+import { useRouter } from 'vue-router';
 
 const props = defineProps({
-  columns: {
-    type: Array as PropType<TableColumn<T>[]>,
-    required: true,
-  },
-  data: {
-    type: Object as PropType<PageDto<T>>,
-    required: true,
-  },
+  columns: { type: Array as PropType<TableColumn<T>[]>, required: true },
+  data: { type: Object as PropType<PageDto<T>>, required: true },
   loading: Boolean,
-  pagination: {
-    type: Object as PropType<PaginationDto>,
-    required: true,
-  },
-  hasActions: {
-    type: Boolean,
-    default: false,
-  },
+  pagination: { type: Object as PropType<PaginationDto>, required: true },
+  hasActions: { type: Boolean, default: false },
 });
 
-const totalColumns = computed(() => {
-  return props.columns.length + (props.hasActions ? 1 : 0);
-});
+const totalColumns = computed(
+  () => props.columns.length + (props.hasActions ? 1 : 0)
+);
 
 const emit = defineEmits<{
   (e: 'update:pagination', val: PaginationDto): void;
@@ -189,22 +186,14 @@ const emit = defineEmits<{
 
 const triggerRequest = (newPagination: PaginationDto) => {
   emit('update:pagination', newPagination);
-  emit('request', {
-    pagination: newPagination,
-  });
+  emit('request', { pagination: newPagination });
 };
 
-const requestServerInteraction = () => {
-  triggerRequest(props.pagination);
-};
-
-defineExpose({
-  requestServerInteraction,
-});
+const requestServerInteraction = () => triggerRequest(props.pagination);
+defineExpose({ requestServerInteraction });
 
 const handleSort = (key: keyof T | string, sortable?: boolean) => {
   if (!sortable) return;
-
   triggerRequest({
     ...props.pagination,
     sortBy: String(key),
@@ -215,15 +204,11 @@ const handleSort = (key: keyof T | string, sortable?: boolean) => {
 };
 
 const handlePageChange = (page: number) => {
-  triggerRequest({
-    ...props.pagination,
-    page,
-  });
+  triggerRequest({ ...props.pagination, page });
 };
 
 const handleRowsPerPageChange = (event: Event) => {
   const target = event.target as HTMLSelectElement;
-
   triggerRequest({
     ...props.pagination,
     rowsPerPage: Number(target.value),
@@ -233,16 +218,26 @@ const handleRowsPerPageChange = (event: Event) => {
 
 const startItem = computed(() => {
   if (props.data.totalElements === 0) return 0;
-
   return (props.pagination.page - 1) * props.pagination.rowsPerPage + 1;
 });
 
-const endItem = computed(() => {
-  return Math.min(
+const endItem = computed(() =>
+  Math.min(
     props.pagination.page * props.pagination.rowsPerPage,
     props.data.totalElements
-  );
-});
+  )
+);
+
+const router = useRouter();
+
+const handleRedirect = (col: TableColumn<T>, row: T) => {
+  if (col.redirect && col.redirect.routeName) {
+    router.push({
+      name: col.redirect.routeName,
+      params: { id: String(row[col.redirect.idField as keyof T]) },
+    });
+  }
+};
 
 const getCellValue = (row: T, col: TableColumn<T>) => {
   return col.field ? col.field(row) : row[col.key as keyof T];
@@ -254,18 +249,15 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   font-weight: 600;
   color: #4a4a4a;
 }
-
 .table tbody td {
   color: #363636;
   vertical-align: middle;
 }
-
 .table tfoot th {
   border-top: 1px solid #dbdbdb;
   font-weight: normal;
   background: white;
 }
-
 .table tbody tr:hover {
   background: #fafafa;
 }
