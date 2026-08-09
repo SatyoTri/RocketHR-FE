@@ -31,12 +31,6 @@ export const employeeDetailTabs: DetailTabsConfig = {
       icon: 'fas fa-location-dot',
     },
     {
-      id: 'certification',
-      label: 'Certification',
-      route: 'employee-certification',
-      icon: 'fas fa-certificate',
-    },
-    {
       id: 'family',
       label: 'Family',
       route: 'employee-family',
@@ -53,6 +47,12 @@ export const employeeDetailTabs: DetailTabsConfig = {
       label: 'Work Experience',
       route: 'employee-work-experience',
       icon: 'fas fa-briefcase',
+    },
+    {
+      id: 'certification',
+      label: 'Certification',
+      route: 'employee-certification',
+      icon: 'fas fa-certificate',
     },
   ],
 };

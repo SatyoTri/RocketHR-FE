@@ -27,7 +27,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="address-form"
             :permission="
               isCreateMode ? 'employee.address.create' : 'employee.address.edit'
             "
@@ -51,12 +52,15 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <AddressFormDetail
       v-else
       :form="form"
+      @submit="handleSave"
       :is-edit-mode="isEditMode"
       :is-create-mode="isCreateMode"
       :is-locked="isLocked"

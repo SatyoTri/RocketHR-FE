@@ -3,7 +3,7 @@
     <div class="field compact-field">
       <label v-if="label" class="label compact-label">
         {{ label }}
-        <span v-if="required" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
       </label>
 
       <div class="control">
@@ -19,6 +19,7 @@
               :class="{
                 'is-focused': isOpen,
                 'is-disabled': disabled,
+                'is-danger': errorMessage,
               }"
               @click="handleToggle"
             >
@@ -93,12 +94,13 @@
           </div>
         </div>
       </div>
+      <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted, inject } from 'vue';
 
 const props = defineProps<{
   modelValue: string | number | null | undefined;
@@ -109,11 +111,45 @@ const props = defineProps<{
   placeholder?: string;
   searchable?: boolean;
   columnClass?: string;
-  required?: boolean;
   disabled?: boolean;
+  rules?: Array<(val: any) => boolean | string>;
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
+
+const errorMessage = ref<string>('');
+
+const isRequiredIndicator = computed(() => {
+  if (!props.rules || props.rules.length === 0) return false;
+
+  for (const rule of props.rules) {
+    const testResult = rule(null);
+    if (typeof testResult === 'string') {
+      return true;
+    }
+  }
+  return false;
+});
+
+const validate = (): boolean => {
+  if (props.rules && props.rules.length > 0) {
+    for (const rule of props.rules) {
+      const result = rule(props.modelValue);
+      if (typeof result === 'string') {
+        errorMessage.value = result;
+        return false;
+      }
+    }
+  }
+
+  errorMessage.value = '';
+  return true;
+};
+
+const formContext = inject<{
+  registerField: (fn: () => boolean) => void;
+  unregisterField: (fn: () => boolean) => void;
+} | null>('formContext', null);
 
 const defaultLabelKey = computed(() => props.labelKey || 'label');
 const defaultValueKey = computed(() => props.valueKey || 'value');
@@ -149,16 +185,20 @@ const selectedLabel = computed(() => {
 });
 
 const toggleDropdown = () => {
+  const wasOpen = isOpen.value;
   isOpen.value = !isOpen.value;
 
   if (!isOpen.value) {
     searchQuery.value = '';
+
+    if (wasOpen) {
+      validate();
+    }
   }
 };
 
 const handleToggle = () => {
   if (props.disabled) return;
-
   toggleDropdown();
 };
 
@@ -168,54 +208,68 @@ const selectOption = (option: any) => {
 
   isOpen.value = false;
   searchQuery.value = '';
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
 };
 
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
-    isOpen.value = false;
-    searchQuery.value = '';
+    // --- PERBAIKAN 2: Jika dropdown sedang terbuka lalu klik diluar, jalankan validasi (simulasi blur) ---
+    if (isOpen.value) {
+      isOpen.value = false;
+      searchQuery.value = '';
+      validate();
+    }
   }
 };
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside);
+
+  if (formContext) {
+    formContext.registerField(validate);
+  }
 });
 
 onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside);
+
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
 });
+
+defineExpose({ validate });
 </script>
 
 <style scoped>
+/* Style sama seperti sebelumnya */
 .dropdown {
   width: 100%;
 }
-
 .compact-field {
   margin-bottom: 0.4rem;
 }
-
 .compact-label {
   font-size: 0.72rem;
   font-weight: 600;
   color: #000;
   margin-bottom: 0.25rem;
 }
-
 .compact-input {
   min-height: 32px;
   font-size: 0.8rem;
   padding: 0 0.65rem;
   border-radius: 4px;
 }
-
 .compact-input:focus,
 .compact-input.is-focused {
   border-color: #0176d3;
   box-shadow: 0 0 0 1px #0176d3;
   outline: none;
 }
-
 .single-trigger {
   display: flex;
   align-items: center;
@@ -228,14 +282,15 @@ onUnmounted(() => {
   min-height: 32px;
   user-select: none;
 }
-
 .single-trigger.is-disabled {
   background: #f5f5f5;
   border-color: #f5f5f5;
   color: #7a7a7a;
   cursor: not-allowed;
 }
-
+.single-trigger.is-danger {
+  border-color: #f14668;
+}
 .chevron-icon {
   position: absolute;
   right: 0.5rem;
@@ -244,12 +299,10 @@ onUnmounted(() => {
   pointer-events: none;
   color: #a0aec0;
 }
-
 .compact-dropdown-content {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
-
 .compact-dropdown-item {
   display: flex;
   justify-content: space-between;
@@ -257,7 +310,6 @@ onUnmounted(() => {
   font-size: 0.8rem;
   padding: 0.375rem 1rem;
 }
-
 .compact-dropdown-item:hover {
   background: #f5f5f5;
 }

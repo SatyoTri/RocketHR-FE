@@ -11,23 +11,61 @@
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
+            v-if="!isCreateMode"
+            color="link"
+            size="small"
+            icon-left="fas fa-edit"
+            @click="toggleEditMode"
+            permission="employee.education.edit"
+          >
+            {{ isEditMode ? 'Cancel' : 'Edit' }}
+          </Button>
+
+          <Button
+            v-if="isEditMode"
             color="info"
             size="small"
             icon-left="fas fa-save"
+            type="submit"
+            form="education-form"
             :loading="saving"
-            @click="handleSave"
-            permission="employee.education.create"
+            :permission="
+              isCreateMode
+                ? 'employee.education.create'
+                : 'employee.education.edit'
+            "
           >
-            Create
+            {{ isCreateMode ? 'Create' : 'Save' }}
+          </Button>
+
+          <Button
+            v-if="!isEditMode"
+            color="success"
+            size="small"
+            icon-left="fas fa-copy"
+            :loading="saving"
+            @click="handleClone"
+            permission="employee.education.clone"
+          >
+            Clone
           </Button>
         </div>
       </div>
     </div>
 
-    <EmployeeEducationForm
+    <div v-if="loading" class="has-text-centered py-6">
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
+    </div>
+
+    <EducationForm
+      v-else
+      @submit="handleSave"
       :form="form"
-      :is-edit-mode="isEditMode"
+      :isEditMode="isEditMode"
       :is-create-mode="isCreateMode"
+      :is-locked="isLocked"
     />
   </div>
 </template>
@@ -35,13 +73,23 @@
 <script setup lang="ts">
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
-import EmployeeEducationForm from '@/components/employee/education/EmployeeEducationForm.vue';
 import { useEducationFormPage } from '@/composables/employee/education/useEducationFormPage';
+import EducationForm from '@/components/employee/education/EducationForm.vue';
 
-const { pageTitle, saving, isCreateMode, isEditMode, form, handleSave } =
-  useEducationFormPage({
-    createRouteName: 'education-employee-create',
-    editRouteName: 'employee-education-edit',
-    listRouteName: 'education-employee',
-  });
+const {
+  loading,
+  saving,
+  pageTitle,
+  isCreateMode,
+  isEditMode,
+  isLocked,
+  form,
+  toggleEditMode,
+  handleSave,
+  handleClone,
+} = useEducationFormPage({
+  createRouteName: 'education-employee-create',
+  editRouteName: 'employee-education-edit',
+  listRouteName: 'education-employee',
+});
 </script>

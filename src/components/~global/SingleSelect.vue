@@ -1,10 +1,9 @@
-```vue
 <template>
   <div class="column" :class="columnClass">
     <div class="field compact-field">
       <label v-if="label" class="label compact-label">
         {{ label }}
-        <span v-if="required" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
       </label>
 
       <div class="control">
@@ -17,7 +16,11 @@
           <div class="dropdown-trigger" style="width: 100%">
             <div
               class="input compact-input single-trigger"
-              :class="{ 'is-disabled': disabled, 'is-focused': isOpen }"
+              :class="{
+                'is-disabled': disabled,
+                'is-focused': isOpen,
+                'is-danger': errorMessage,
+              }"
               @click="handleToggle"
             >
               <span :class="{ 'has-text-grey': !modelValue }">
@@ -92,12 +95,21 @@
           </div>
         </div>
       </div>
+      <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import {
+  computed,
+  ref,
+  inject,
+  onMounted,
+  onBeforeUnmount,
+  watch,
+  nextTick,
+} from 'vue';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
@@ -109,7 +121,7 @@ const props = defineProps<{
   placeholder?: string;
   searchable?: boolean;
   disabled?: boolean;
-  required?: boolean;
+  rules?: Array<(val: any) => boolean | string>;
   columnClass?: string;
   initialLabel?: string;
   options?: any[];
@@ -117,9 +129,53 @@ const props = defineProps<{
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
+const errorMessage = ref<string>('');
+
+// Pengecekan otomatis untuk menampilkan bintang merah (*)
+const isRequiredIndicator = computed(() => {
+  if (!props.rules || props.rules.length === 0) return false;
+  for (const rule of props.rules) {
+    const testResult = rule(null);
+    if (typeof testResult === 'string') return true;
+  }
+  return false;
+});
+
+const validate = (): boolean => {
+  if (props.disabled) return true;
+
+  if (props.rules && props.rules.length > 0) {
+    for (const rule of props.rules) {
+      const result = rule(props.modelValue);
+      if (typeof result === 'string') {
+        errorMessage.value = result;
+        return false;
+      }
+    }
+  }
+  errorMessage.value = '';
+  return true;
+};
+
+const formContext = inject<{
+  registerField: (fn: () => boolean) => void;
+  unregisterField: (fn: () => boolean) => void;
+} | null>('formContext', null);
+
+onMounted(() => {
+  if (formContext) {
+    formContext.registerField(validate);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
+});
+
 const {
   isOpen,
-  dropdownRef,
   options: apiOptionsData,
   loading,
   searchQuery,
@@ -128,9 +184,16 @@ const {
   handleScroll,
 } = usePaginatedSelect(props.url ?? '', props.labelKey);
 
+watch(isOpen, async (newVal, oldVal) => {
+  if (oldVal === true && newVal === false) {
+    await nextTick();
+    validate();
+  }
+});
+// --------------------------------------------------------
+
 const handleToggle = () => {
   if (props.disabled) return;
-
   toggleDropdown();
 };
 
@@ -169,13 +232,17 @@ const displayLabel = computed(() => {
 
 const selectOption = (option: any) => {
   emit('update:modelValue', option.value);
-
   emit('change', option.original);
 
   closeDropdown();
-
   searchQuery.value = '';
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
 };
+
+defineExpose({ validate });
 </script>
 
 <style scoped>
@@ -201,42 +268,34 @@ const selectOption = (option: any) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   cursor: pointer;
-
   position: relative;
-
   background: #fff;
-
   border: 1px solid #dbdbdb;
 }
 
 .single-trigger.is-disabled {
   background: #f5f5f5;
   color: #7a7a7a;
-
   cursor: not-allowed;
+}
+
+.single-trigger.is-danger {
+  border-color: #f14668;
 }
 
 .chevron-icon {
   position: absolute;
-
   right: 0.5rem;
-
   top: 50%;
-
   transform: translateY(-50%);
 }
 
 .compact-dropdown-item {
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   font-size: 0.8rem;
-
   padding: 0.375rem 1rem;
 }
 </style>

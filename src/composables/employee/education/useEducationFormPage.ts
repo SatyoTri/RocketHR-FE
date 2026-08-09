@@ -39,9 +39,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     () => isCreateMode.value || route.name === options.editRouteName
   );
 
-  const isLocked = computed(() => {
-    return !!route.params.employeeId || !!route.query.employeeId;
-  });
+  const isLocked = ref(false);
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) {
@@ -172,7 +170,10 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     try {
       if (isCreateMode.value) {
         await api.post('/api/hcadmin/educations', form);
-        notify({ type: 'success', message: 'Education data created successfully!' });
+        notify({
+          type: 'success',
+          message: 'Education data created successfully!',
+        });
 
         const targetParams = form.employeeId
           ? { id: form.employeeId }
@@ -216,9 +217,24 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     });
   };
 
-  onMounted(() => {
+  const fetchEmployeeName = async (employeeId: string) => {
+    try {
+      const response = await api.get<DefaultResponse<{ name: string }>>(
+        `/api/hcadmin/employees/${employeeId}`
+      );
+      form.fullName = response.data.name;
+    } catch (error) {
+      console.error('Failed to load nama employee', error);
+    }
+  };
+
+  onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
+      if (route.params.id) {
+        isLocked.value = true;
+        await fetchEmployeeName(String(route.params.id));
+      }
       return;
     }
 

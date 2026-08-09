@@ -3,22 +3,22 @@
     <div class="field compact-field">
       <label v-if="label" class="label compact-label">
         {{ label }}
-        <span v-if="required" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
       </label>
 
       <div class="control">
         <div
           class="dropdown"
           :class="{ 'is-active': isOpen }"
-          ref="dropdownRef"
           style="width: 100%"
         >
-          <div class="dropdown-trigger" style="width: 100%">
+          <div class="dropdown-trigger" ref="dropdownRef" style="width: 100%">
             <div
               class="input compact-input multi-trigger"
               :class="{
                 'is-disabled': disabled,
                 'is-focused': isOpen,
+                'is-danger': errorMessage,
               }"
               @click="handleToggle"
             >
@@ -123,40 +123,85 @@
           </div>
         </div>
       </div>
+      <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-
+import {
+  computed,
+  ref,
+  watch,
+  inject,
+  onMounted,
+  onBeforeUnmount,
+  nextTick,
+} from 'vue';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
   label?: string;
-
   modelValue: (string | number)[];
-
   url: string;
-
   labelKey: string;
-
   valueKey: string;
-
   placeholder?: string;
-
   searchable?: boolean;
-
   disabled?: boolean;
-
-  required?: boolean;
-
+  rules?: Array<(val: any) => boolean | string>;
   columnClass?: string;
-
   initialOptions?: any[];
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
+
+const errorMessage = ref<string>('');
+
+const isRequiredIndicator = computed(() => {
+  if (!props.rules || props.rules.length === 0) return false;
+  for (const rule of props.rules) {
+    const testResult = rule([]);
+    if (typeof testResult === 'string') return true;
+  }
+  return false;
+});
+
+const validate = (): boolean => {
+  if (props.disabled) return true;
+
+  if (props.rules && props.rules.length > 0) {
+    for (const rule of props.rules) {
+      const result = rule(props.modelValue);
+      if (typeof result === 'string') {
+        errorMessage.value = result;
+        return false;
+      }
+    }
+  }
+  errorMessage.value = '';
+  return true;
+};
+
+// Integrasi dengan AppForm
+const formContext = inject<{
+  registerField: (fn: () => boolean) => void;
+  unregisterField: (fn: () => boolean) => void;
+} | null>('formContext', null);
+
+onMounted(() => {
+  if (formContext) {
+    formContext.registerField(validate);
+  }
+});
+
+onBeforeUnmount(() => {
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
+});
+
+defineExpose({ validate });
 
 const {
   isOpen,
@@ -168,16 +213,18 @@ const {
   handleScroll,
 } = usePaginatedSelect(props.url, props.labelKey);
 
-const selectedOriginals = ref<any[]>([]);
+watch(isOpen, async (newVal, oldVal) => {
+  if (oldVal === true && newVal === false) {
+    await nextTick();
+    validate();
+  }
+});
 
+const selectedOriginals = ref<any[]>([]);
 const cachedLabels = ref<Record<string | number, string>>({});
 
-/**
- * Save initial label from edit form
- */
 const initializeLabels = (items?: any[]) => {
   if (!items) return;
-
   items.forEach((item) => {
     cachedLabels.value[item[props.valueKey]] = item[props.labelKey];
   });
@@ -188,18 +235,13 @@ watch(
   (value) => {
     initializeLabels(value);
   },
-  {
-    immediate: true,
-    deep: true,
-  }
+  { immediate: true, deep: true }
 );
 
 const mappedOptions = computed(() => {
   return options.value.map((item: any) => ({
     label: item[props.labelKey],
-
     value: item[props.valueKey],
-
     original: item,
   }));
 });
@@ -210,64 +252,52 @@ const isSelected = (val: string | number) => {
 
 const handleToggle = () => {
   if (props.disabled) return;
-
   toggleDropdown();
 };
 
 const getLabel = (val: string | number) => {
-  // dari initial options / cache
   if (cachedLabels.value[val]) {
     return cachedLabels.value[val];
   }
-
-  // dari data dropdown
   const loaded = mappedOptions.value.find((opt) => opt.value === val);
-
   if (loaded) {
     cachedLabels.value[val] = loaded.label;
-
     return loaded.label;
   }
-
   return val;
 };
 
-const removeOption = (val: string | number) => {
+const removeOption = async (val: string | number) => {
   if (props.disabled) return;
 
   const currentValues = [...props.modelValue];
-
   const index = currentValues.indexOf(val);
 
   if (index !== -1) {
     currentValues.splice(index, 1);
-
     selectedOriginals.value = selectedOriginals.value.filter(
       (item) => item[props.valueKey] !== val
     );
 
     emit('update:modelValue', currentValues);
-
     emit('change', selectedOriginals.value);
+
+    await nextTick();
+    validate();
   }
 };
 
 const toggleOption = (option: any) => {
   const currentValues = [...props.modelValue];
-
   const index = currentValues.indexOf(option.value);
-
   let originals = [...selectedOriginals.value];
 
   if (index === -1) {
     currentValues.push(option.value);
-
     originals.push(option.original);
-
     cachedLabels.value[option.value] = option.label;
   } else {
     currentValues.splice(index, 1);
-
     originals = originals.filter(
       (item) => item[props.valueKey] !== option.value
     );
@@ -276,8 +306,11 @@ const toggleOption = (option: any) => {
   selectedOriginals.value = originals;
 
   emit('update:modelValue', currentValues);
-
   emit('change', originals);
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
 };
 </script>
 
@@ -327,6 +360,11 @@ const toggleOption = (option: any) => {
   border-color: #f5f5f5;
   color: #7a7a7a;
   cursor: not-allowed;
+}
+
+/* 9. Tambahkan border merah saat error */
+.multi-trigger.is-danger {
+  border-color: #f14668;
 }
 
 .compact-tag {

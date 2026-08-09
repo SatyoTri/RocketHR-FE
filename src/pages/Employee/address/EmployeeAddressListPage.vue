@@ -12,7 +12,6 @@
 import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import AddressTable from '@/components/employee/address/AddressTable.vue';
-import { usePermission } from '@/composables/permission';
 
 const router = useRouter();
 const route = useRoute();

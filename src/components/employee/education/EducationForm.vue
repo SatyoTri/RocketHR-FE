@@ -1,152 +1,167 @@
 <template>
-  <div class="columns is-multiline is-variable is-1">
-    <SingleSelect
-      label="Employee"
-      v-model="form.employeeId"
-      url="/api/hcadmin/employees"
-      label-key="name"
-      value-key="employeeId"
-      placeholder="Type to search employees..."
-      column-class="is-12"
-      :searchable="true"
-      :disabled="isEmployeeSelectDisabled"
-      :required="false"
-      :initial-label="form.fullName"
-    />
+  <AppForm id="education-form" @submit="$emit('submit')">
+    <div class="columns is-multiline is-variable is-1">
+      <SingleSelect
+        label="Employee"
+        v-model="form.employeeId"
+        url="/api/hcadmin/employees"
+        label-key="name"
+        value-key="employeeId"
+        placeholder="Type to search employees..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="isEmployeeSelectDisabled"
+        :rules="[required]"
+        :initial-label="form.fullName"
+      />
 
-    <CompactField
-      label="Institution Name"
-      v-model="form.institutionName"
-      :disabled="!isEditMode"
-      required
-      column-class="is-6"
-    />
+      <CompactField
+        label="Institution Name"
+        v-model="form.institutionName"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Education Type"
-      v-model="form.educationType"
-      :options="educationTypeOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      required
-      column-class="is-6"
-      :initial-label="form.educationType"
-    />
+      <Dropdown
+        label="Education Type"
+        v-model="form.educationType"
+        :options="educationTypeOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+        :initial-label="form.educationType"
+      />
 
-    <CompactField
-      label="Faculty"
-      v-model="form.faculty"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
-    <CompactField
-      label="Major"
-      v-model="form.major"
-      :disabled="!isEditMode"
-      required
-      column-class="is-6"
-    />
+      <CompactField
+        label="Faculty"
+        v-model="form.faculty"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="Country"
-      v-model="form.country"
-      :disabled="!isEditMode"
-      column-class="is-4"
-    />
-    <CompactField
-      label="State/Province"
-      v-model="form.stateOrProvince"
-      :disabled="!isEditMode"
-      column-class="is-4"
-    />
-    <CompactField
-      label="City"
-      v-model="form.city"
-      :disabled="!isEditMode"
-      column-class="is-4"
-    />
+      <CompactField
+        label="Major"
+        v-model="form.major"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Start Month"
-      v-model="form.startMonth"
-      :options="monthOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-3"
-      :initial-label="form.startMonth"
-    />
+      <CompactField
+        label="Country"
+        v-model="form.country"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
 
-    <Dropdown
-      label="Start Year"
-      v-model="form.startYear"
-      :options="yearOptions"
-      label-key="label"
-      :disabled="!isEditMode"
-      value-key="value"
-    />
+      <CompactField
+        label="State/Province"
+        v-model="form.stateOrProvince"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
 
-    <Dropdown
-      label="End Month"
-      v-model="form.endMonth"
-      :options="monthOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-3"
-    />
+      <CompactField
+        label="City"
+        v-model="form.city"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
 
-    <Dropdown
-      label="End Year"
-      v-model="form.endYear"
-      :options="yearOptions"
-      label-key="label"
-      :disabled="!isEditMode"
-      value-key="value"
-    />
+      <Dropdown
+        label="Start Month"
+        v-model="form.startMonth"
+        :options="monthOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-3"
+        :initial-label="form.startMonth"
+      />
 
-    <CompactField
-      label="GPA Scale"
-      v-model="form.gpaScale"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
-    <CompactField
-      label="GPA"
-      v-model="form.gpa"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <Dropdown
+        label="Start Year"
+        v-model="form.startYear"
+        :options="yearOptions"
+        label-key="label"
+        :disabled="!isEditMode"
+        value-key="value"
+      />
 
-    <CompactField
-      label="Certification No"
-      v-model="form.certificationNo"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
-    <CompactField
-      label="Certificate Date"
-      v-model="form.certificateDate"
-      type="date"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
-  </div>
+      <Dropdown
+        label="End Month"
+        v-model="form.endMonth"
+        :options="monthOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+
+      <Dropdown
+        label="End Year"
+        v-model="form.endYear"
+        :options="yearOptions"
+        label-key="label"
+        :disabled="!isEditMode"
+        value-key="value"
+      />
+
+      <CompactField
+        label="GPA Scale"
+        v-model="form.gpaScale"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="GPA"
+        v-model="form.gpa"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Certification No"
+        v-model="form.certificationNo"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Certificate Date"
+        v-model="form.certificateDate"
+        type="date"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+    </div>
+  </AppForm>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
-import { EducationType, EducationDto } from './education';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
+import AppForm from '@/components/~global/AppForm.vue';
+import { EducationType, EducationDto } from './education';
+import useValidation from '@/composables/validation';
+import { api } from '@/boot/axios';
+import { DefaultResponse } from '@/types/response';
+import { Employee } from '../Employee';
+import { useRoute } from 'vue-router';
 
 const props = withDefaults(
   defineProps<{
     form: EducationDto;
     isEditMode: boolean;
     isCreateMode: boolean;
+    isLocked?: boolean;
     employeeSelectDisabled?: boolean;
   }>(),
   {
@@ -154,15 +169,22 @@ const props = withDefaults(
   }
 );
 
+defineEmits(['submit']);
+
+const { required } = useValidation();
+
 const isEmployeeSelectDisabled = computed(
-  () => props.employeeSelectDisabled || !props.isEditMode || !props.isCreateMode
+  () =>
+    props.employeeSelectDisabled ||
+    !props.isEditMode ||
+    !props.isCreateMode ||
+    props.isLocked
 );
 
 const currentYear = new Date().getFullYear();
 
 const yearOptions = Array.from({ length: 50 }, (_, i) => {
   const year = currentYear - i;
-
   return {
     value: year,
     label: String(year),
@@ -188,6 +210,33 @@ const educationTypeOptions = Object.values(EducationType).map((item) => ({
   value: item,
   label: String(item).replace(/_/g, ' '),
 }));
+
+const route = useRoute();
+
+const employeeIdFromUrl = computed(() => route.params.id as string);
+
+const getEmployeeDetail = async () => {
+  if (!employeeIdFromUrl.value) {
+    return;
+  }
+
+  try {
+    const response = await api.get<DefaultResponse<Employee>>(
+      `/api/hcadmin/employees/${employeeIdFromUrl.value}`
+    );
+
+    props.form.employeeId = employeeIdFromUrl.value;
+    props.form.fullName = response.data.name;
+  } catch (error) {
+    console.error('Failed get employee detail', error);
+  }
+};
+
+onMounted(() => {
+  if (props.isCreateMode && employeeIdFromUrl.value) {
+    void getEmployeeDetail();
+  }
+});
 </script>
 
 <style scoped></style>

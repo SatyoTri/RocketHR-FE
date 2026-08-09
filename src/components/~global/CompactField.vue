@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, inject, onMounted, onUnmounted } from 'vue';
 import { usePermission } from '@/composables/permission';
 
 const props = defineProps<{
@@ -60,7 +60,14 @@ const isRequiredIndicator = computed(() => {
   return false;
 });
 
+const formContext = inject<{
+  registerField: (fn: () => boolean) => void;
+  unregisterField: (fn: () => boolean) => void;
+} | null>('formContext', null);
+
 const validate = (): boolean => {
+  if (!canAccess.value) return true;
+
   if (props.rules && props.rules.length > 0) {
     for (const rule of props.rules) {
       const result = rule(props.modelValue);
@@ -83,6 +90,18 @@ function updateValue(event: Event) {
     errorMessage.value = '';
   }
 }
+
+onMounted(() => {
+  if (formContext) {
+    formContext.registerField(validate);
+  }
+});
+
+onUnmounted(() => {
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
+});
 
 defineExpose({ validate });
 </script>
