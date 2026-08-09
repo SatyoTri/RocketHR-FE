@@ -31,7 +31,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="work-experience-form"
             permission="employee.work-experience.create"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
@@ -53,13 +54,16 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <WorkExperienceForm
       v-else
       :form="form"
       :isEditMode="isEditMode"
+      @submit="handleSave"
       :is-create-mode="isCreateMode"
       :is-locked="isLocked"
     />
@@ -72,6 +76,7 @@ import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 
 import { useWorkExperienceFormPage } from '@/composables/employee/workexperience/useWorkExperienceFormPage';
+import AppForm from '@/components/~global/AppForm.vue';
 
 const {
   loading,

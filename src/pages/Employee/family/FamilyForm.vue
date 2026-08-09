@@ -27,7 +27,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="family-form"
             permission="employee.family.create"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
@@ -49,7 +50,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <FamilyFormDetail
@@ -57,6 +60,7 @@
       :form="form"
       :isEditMode="isEditMode"
       :is-create-mode="isCreateMode"
+      @submit="handleSave"
     />
   </div>
 </template>

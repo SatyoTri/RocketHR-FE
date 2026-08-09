@@ -1,198 +1,202 @@
 <template>
-  <div class="columns is-multiline is-variable is-1">
-    <SingleSelect
-      label="Employee"
-      v-model="form.employeeId"
-      url="/api/hcadmin/employees"
-      label-key="name"
-      value-key="employeeId"
-      placeholder="Type to search employees..."
-      column-class="is-12"
-      :searchable="true"
-      :disabled="!isEditMode || !isCreateMode || isLocked"
-      :required="false"
-      :initial-label="form.employeeName"
-    />
+  <AppForm id="family-form" @submit="$emit('submit')">
+    <div class="columns is-multiline is-variable is-1">
+      <SingleSelect
+        label="Employee"
+        v-model="form.employeeId"
+        url="/api/hcadmin/employees"
+        label-key="name"
+        value-key="employeeId"
+        placeholder="Type to search employees..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="!isEditMode || !isCreateMode || isLocked"
+        :required="false"
+        :initial-label="form.employeeName"
+        :rules="[required]"
+      />
 
-    <CompactField
-      label="Name"
-      v-model="form.name"
-      :disabled="!isEditMode"
-      required
-      column-class="is-6"
-    />
+      <CompactField
+        label="Name"
+        v-model="form.name"
+        :disabled="!isEditMode"
+        required
+        column-class="is-6"
+        :rules="[required]"
+      />
 
-    <Dropdown
-      label="Relationship"
-      v-model="form.relationship"
-      :options="relationshipOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      required
-      column-class="is-6"
-      :initial-label="form.relationship"
-    />
+      <Dropdown
+        label="Relationship"
+        v-model="form.relationship"
+        :options="relationshipOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        required
+        column-class="is-6"
+        :initial-label="form.relationship"
+      />
 
-    <Dropdown
-      label="Gender"
-      v-model="form.gender"
-      :options="genderOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-6"
-      :initial-label="form.gender"
-    />
+      <Dropdown
+        label="Gender"
+        v-model="form.gender"
+        :options="genderOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        :initial-label="form.gender"
+      />
 
-    <CompactField
-      label="Birth Date"
-      v-model="form.birthDate"
-      :disabled="!isEditMode"
-      type="date"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Birth Date"
+        v-model="form.birthDate"
+        :disabled="!isEditMode"
+        type="date"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="Birth Place"
-      v-model="form.birthPlace"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Birth Place"
+        v-model="form.birthPlace"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Marital Status"
-      v-model="form.maritalStatus"
-      :options="maritalStatusOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-6"
-      :initial-label="form.maritalStatus"
-    />
+      <Dropdown
+        label="Marital Status"
+        v-model="form.maritalStatus"
+        :options="maritalStatusOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        :initial-label="form.maritalStatus"
+      />
 
-    <CompactField
-      label="Married Date"
-      v-model="form.marriedDate"
-      type="date"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Married Date"
+        v-model="form.marriedDate"
+        type="date"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="Dependent No"
-      v-model="form.dependentNo"
-      type="number"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Dependent No"
+        v-model="form.dependentNo"
+        type="number"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Covered"
-      v-model="form.isCovered"
-      :options="booleanOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <Dropdown
+        label="Covered"
+        v-model="form.isCovered"
+        :options="booleanOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Alive Status"
-      v-model="form.aliveStatus"
-      :options="aliveStatusOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-6"
-      :initial-label="form.aliveStatus"
-    />
+      <Dropdown
+        label="Alive Status"
+        v-model="form.aliveStatus"
+        :options="aliveStatusOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        :initial-label="form.aliveStatus"
+      />
 
-    <CompactField
-      label="Decease Date"
-      v-model="form.deceaseDate"
-      type="date"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Decease Date"
+        v-model="form.deceaseDate"
+        type="date"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <Dropdown
-      label="Nationality"
-      v-model="form.nationality"
-      :options="nationalityOptions"
-      label-key="label"
-      value-key="value"
-      :disabled="!isEditMode"
-      column-class="is-6"
-      :initial-label="form.nationality"
-    />
+      <Dropdown
+        label="Nationality"
+        v-model="form.nationality"
+        :options="nationalityOptions"
+        label-key="label"
+        value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        :initial-label="form.nationality"
+      />
 
-    <Dropdown
-      label="Blood Type"
-      v-model="form.bloodType"
-      :options="bloodTypeOptions"
-      :disabled="!isEditMode"
-      column-class="is-6"
-      :initial-label="form.bloodType"
-    />
+      <Dropdown
+        label="Blood Type"
+        v-model="form.bloodType"
+        :options="bloodTypeOptions"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        :initial-label="form.bloodType"
+      />
 
-    <CompactField
-      label="Occupation"
-      v-model="form.occupation"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Occupation"
+        v-model="form.occupation"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="NIK"
-      v-model="form.nik"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="NIK"
+        v-model="form.nik"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="Family Card No"
-      v-model="form.familyCardNo"
-      :disabled="!isEditMode"
-      column-class="is-6"
-    />
+      <CompactField
+        label="Family Card No"
+        v-model="form.familyCardNo"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
 
-    <CompactField
-      label="Address"
-      v-model="form.address"
-      :disabled="!isEditMode"
-      column-class="is-12"
-    />
+      <CompactField
+        label="Address"
+        v-model="form.address"
+        :disabled="!isEditMode"
+        column-class="is-12"
+      />
 
-    <CompactField
-      label="City"
-      v-model="form.city"
-      :disabled="!isEditMode"
-      column-class="is-3"
-    />
+      <CompactField
+        label="City"
+        v-model="form.city"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
 
-    <CompactField
-      label="Zip Code"
-      v-model="form.zipCode"
-      :disabled="!isEditMode"
-      column-class="is-3"
-    />
+      <CompactField
+        label="Zip Code"
+        v-model="form.zipCode"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
 
-    <CompactField
-      label="Phone"
-      v-model="form.phone"
-      :disabled="!isEditMode"
-      column-class="is-3"
-    />
+      <CompactField
+        label="Phone"
+        v-model="form.phone"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
 
-    <CompactField
-      label="Email"
-      v-model="form.email"
-      type="email"
-      :disabled="!isEditMode"
-      column-class="is-3"
-    />
-  </div>
+      <CompactField
+        label="Email"
+        v-model="form.email"
+        type="email"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+    </div>
+  </AppForm>
 </template>
 
 <script setup lang="ts">
@@ -209,6 +213,8 @@ import {
   NationalityEnum,
   BloodTypeEnum,
 } from './family';
+import AppForm from '@/components/~global/AppForm.vue';
+import useValidation from '@/composables/validation';
 
 defineProps<{
   form: FamilyDto;
@@ -216,6 +222,10 @@ defineProps<{
   isCreateMode: boolean;
   isLocked?: boolean;
 }>();
+
+defineEmits(['submit']);
+
+const { required } = useValidation();
 
 const relationshipOptions = Object.values(FamilyRelationshipEnum).map(
   (item) => ({

@@ -26,7 +26,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="training-form"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
@@ -46,7 +47,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <TrainingForm
@@ -55,6 +58,7 @@
       :isEditMode="isEditMode"
       :is-create-mode="isCreateMode"
       :is-locked="isLocked"
+      @submit="handleSave"
     />
   </div>
 </template>
