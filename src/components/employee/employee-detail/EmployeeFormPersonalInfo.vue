@@ -149,8 +149,6 @@ const props = defineProps<{
 
 const { required } = useValidation();
 
-const fieldRefs = ref<any[]>([]);
-
 const calculatedAge = computed({
   get() {
     if (!props.form.birthDate) return '';
