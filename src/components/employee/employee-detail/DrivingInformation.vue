@@ -69,7 +69,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';

@@ -91,9 +91,53 @@ const organizationData = ref<PageDto<Organization>>({
 
 const columns: TableColumn<Organization>[] = [
   { key: 'name', label: 'Organization Name', sortable: true },
-  { key: 'organizationLevelCode', label: 'Level Code', sortable: true },
-  { key: 'organizationType', label: 'Type', sortable: true },
-  { key: 'organizationStructureName', label: 'Structure Name', sortable: true },
+  { key: 'organizationCode', label: 'Organization ID', sortable: false },
+  {
+    key: 'organizationParentName',
+    label: 'Organization Parent Name',
+    sortable: false,
+  },
+  {
+    key: 'startDate',
+    label: 'Start Date',
+    sortable: false,
+  },
+  {
+    key: 'endDate',
+    label: 'Start Date',
+    sortable: false,
+  },
+  {
+    key: 'organizationGroupName',
+    label: 'Organization Group',
+    sortable: false,
+  },
+  {
+    key: 'workUnit',
+    label: 'Work Unit',
+    sortable: false,
+  },
+  {
+    key: 'costCenterName',
+    label: 'Cost Center Name',
+    sortable: false,
+  },
+  { key: 'organizationLevel', label: 'Organization Level', sortable: true },
+  {
+    key: 'organizationLevelCode',
+    label: 'Organization Level Code',
+    sortable: true,
+  },
+  {
+    key: 'organizationOrder',
+    label: 'Organization Order',
+    sortable: true,
+  },
+  {
+    key: 'companyName',
+    label: 'Company Name',
+    sortable: true,
+  },
 ];
 
 const handleEdit = (row: Organization) => {

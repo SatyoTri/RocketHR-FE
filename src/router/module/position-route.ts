@@ -212,6 +212,39 @@ const positionRoutes: RouteRecordRaw[] = [
         },
       },
       {
+        name: 'organization-detail',
+        path: 'organization/:id',
+        component: () =>
+          import('@/pages/position/organization/OrganizationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization-create',
+        path: 'organization/create',
+        component: () =>
+          import('@/pages/position/organization/OrganizationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'organization-edit',
+        path: 'organization/:id/edit',
+        component: () =>
+          import('@/pages/position/organization/OrganizationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
         name: 'tax-location',
         path: 'tax-location',
         component: () =>
@@ -289,6 +322,50 @@ const positionRoutes: RouteRecordRaw[] = [
         name: 'company-detail',
         path: 'company/:id',
         component: () => import('@/pages/position/company/CompanyForm.vue'),
+        meta: {
+          ...adminPermissionMeta('position.company.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'cost-center',
+        path: 'cost-center',
+        component: () =>
+          import('@/pages/position/cost-center/CostCenterListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.cost-center.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'cost-center-create',
+        path: 'cost-center/create',
+        component: () =>
+          import('@/pages/position/cost-center/CostCenterFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.cost-center.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'cost-center-detail',
+        path: 'cost-center/:id',
+        component: () =>
+          import('@/pages/position/cost-center/CostCenterFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.cost-center.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'cost-center-edit',
+        path: 'cost-center/:id/edit',
+        component: () =>
+          import('@/pages/position/cost-center/CostCenterFormPage.vue'),
         meta: {
           ...adminPermissionMeta('position.company.view'),
           ...adminPrivateMeta,

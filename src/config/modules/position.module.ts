@@ -20,7 +20,7 @@ export const positionModule: ModuleConfig = {
         },
         {
           label: 'Job Family',
-          icon: 'fas fa-project-diagram',
+          icon: 'fas fa-folder-tree',
           to: '/position/job-family',
           permission: 'position.job-family.view',
         },
@@ -34,12 +34,12 @@ export const positionModule: ModuleConfig = {
     },
     {
       label: 'Master Organization',
-      icon: 'fas fa-building',
+      icon: 'fas fa-sitemap',
       to: '/position/organization-group',
       children: [
         {
           label: 'Organization Group',
-          icon: 'fas fa-sitemap',
+          icon: 'fas fa-network-wired',
           to: '/position/organization-group',
           permission: 'position.organization-group.view',
         },
@@ -51,15 +51,21 @@ export const positionModule: ModuleConfig = {
         },
         {
           label: 'Tax Location',
-          icon: 'fas fa-building',
+          icon: 'fas fa-location-dot',
           to: '/position/tax-location',
-          permission: 'position.organization.view',
+          permission: 'position.tax-location.view',
         },
         {
           label: 'Company',
-          icon: 'fas fa-building',
+          icon: 'fas fa-city',
           to: '/position/company',
           permission: 'position.company.view',
+        },
+        {
+          label: 'Cost Center',
+          icon: 'fas fa-coins',
+          to: '/position/cost-center',
+          permission: 'position.cost-center.view',
         },
       ],
     },
