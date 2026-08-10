@@ -109,7 +109,7 @@ const columns: TableColumn<JobTitleDto>[] = [
     sortable: false,
     redirect: {
       routeName: 'job-family-detail',
-      idField: 'jobFamilyId',
+      params: 'jobFamilyId',
     },
   },
   {

@@ -59,7 +59,7 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
       ...(options.employeeDetailRouteName && {
         redirect: {
           routeName: options.employeeDetailRouteName,
-          idField: 'employeeId',
+          params: 'employeeId',
         },
       }),
     },

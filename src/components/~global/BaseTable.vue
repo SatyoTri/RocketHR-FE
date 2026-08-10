@@ -231,12 +231,21 @@ const endItem = computed(() =>
 const router = useRouter();
 
 const handleRedirect = (col: TableColumn<T>, row: T) => {
-  if (col.redirect && col.redirect.routeName) {
-    router.push({
-      name: col.redirect.routeName,
-      params: { id: String(row[col.redirect.idField as keyof T]) },
-    });
-  }
+  if (!col.redirect) return;
+
+  const { routeName, params } = col.redirect;
+
+  const routeParams =
+    typeof params === 'function'
+      ? params(row)
+      : {
+          id: String(row[params as keyof T]),
+        };
+
+  router.push({
+    name: routeName,
+    params: routeParams,
+  });
 };
 
 const getCellValue = (row: T, col: TableColumn<T>) => {

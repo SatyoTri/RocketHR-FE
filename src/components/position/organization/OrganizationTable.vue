@@ -59,6 +59,7 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
 
@@ -96,21 +97,37 @@ const columns: TableColumn<Organization>[] = [
     key: 'organizationParentName',
     label: 'Organization Parent Name',
     sortable: false,
+    field: (row) => row.organizationParent?.name || '-',
+    redirect: {
+      routeName: 'organization-detail',
+      params: (row) => ({
+        id: row.organizationParent?.id,
+      }),
+    },
   },
   {
     key: 'startDate',
     label: 'Start Date',
     sortable: false,
+    field: (row) => useDateFormat(row.startDate, 'DD MMMM YYYY'),
   },
   {
     key: 'endDate',
-    label: 'Start Date',
+    label: 'End Date',
     sortable: false,
+    field: (row) => useDateFormat(row.endDate, 'DD MMMM YYYY'),
   },
   {
     key: 'organizationGroupName',
     label: 'Organization Group',
     sortable: false,
+    field: (row) => row.organizationGroup?.name || '-',
+    redirect: {
+      routeName: 'organization-group-detail',
+      params: (row) => ({
+        id: row.organizationGroup?.id,
+      }),
+    },
   },
   {
     key: 'workUnit',
@@ -121,6 +138,13 @@ const columns: TableColumn<Organization>[] = [
     key: 'costCenterName',
     label: 'Cost Center Name',
     sortable: false,
+    field: (row) => row.costCenter?.name || '-',
+    redirect: {
+      routeName: 'cost-center-detail',
+      params: (row) => ({
+        id: row.costCenter?.id,
+      }),
+    },
   },
   { key: 'organizationLevel', label: 'Organization Level', sortable: true },
   {
@@ -137,6 +161,13 @@ const columns: TableColumn<Organization>[] = [
     key: 'companyName',
     label: 'Company Name',
     sortable: true,
+    field: (row) => row.company?.name || '-',
+    redirect: {
+      routeName: 'company-detail',
+      params: (row) => ({
+        id: row.company?.id,
+      }),
+    },
   },
 ];
 

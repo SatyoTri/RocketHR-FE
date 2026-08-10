@@ -8,7 +8,7 @@ export interface TableColumn<T = any> {
   onClick?: (row: T) => void;
   redirect?: {
     routeName: string;
-    idField: keyof T | string;
+    params: keyof T | string | ((row: T) => Record<string, any>);
   };
 }
 

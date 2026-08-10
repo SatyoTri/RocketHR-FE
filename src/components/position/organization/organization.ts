@@ -31,6 +31,8 @@ export interface Organization {
   organizationOrder: string;
   organizationParentId: string | null;
 
+  organizationParent?: Organization;
+
   organizationCode: string;
   workUnit: string;
 }
