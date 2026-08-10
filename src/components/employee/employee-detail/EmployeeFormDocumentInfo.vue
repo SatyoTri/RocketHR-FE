@@ -7,7 +7,7 @@
         :disabled="!isEditMode"
         column-class="is-3"
       />
-      <CompactField
+      <DatePicker
         label="NIK Date"
         v-model="form.nircDate"
         :disabled="!isEditMode"
@@ -51,6 +51,7 @@
 import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 const props = defineProps<{
   form: Employee;

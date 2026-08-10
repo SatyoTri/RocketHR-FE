@@ -1,4 +1,3 @@
-<!-- AppForm.vue -->
 <template>
   <form :id="id" @submit.prevent="handleSubmit">
     <slot></slot>
@@ -19,11 +18,6 @@ const unregisterField = (fn: () => boolean) =>
 provide('formContext', { registerField, unregisterField });
 
 const handleSubmit = () => {
-  console.log(
-    'Jumlah field yang terdaftar untuk validasi:',
-    validateFunctions.value.size
-  );
-
   let isFormValid = true;
   validateFunctions.value.forEach((validateFn) => {
     const res = validateFn();

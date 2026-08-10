@@ -24,12 +24,11 @@
       />
 
       <CompactField
-        :ref="setFieldRef"
         label="Full Name"
         v-model="form.name"
         :disabled="!isEditMode"
         column-class="is-4"
-        :rules="[requiredValidator]"
+        :rules="[required]"
       />
 
       <CompactField
@@ -68,12 +67,11 @@
       />
 
       <CompactField
-        :ref="setFieldRef"
         label="Gender"
         v-model="form.gender"
         :disabled="!isEditMode"
         column-class="is-3"
-        :rules="[requiredValidator]"
+        :rules="[required]"
       />
 
       <CompactField
@@ -91,14 +89,12 @@
         column-class="is-3"
       />
 
-      <CompactField
-        :ref="setFieldRef"
+      <DatePicker
         label="Date of Birth"
         v-model="form.birthDate"
         :disabled="!isEditMode"
-        type="date"
         column-class="is-3"
-        :rules="[requiredValidator]"
+        :rules="[required]"
       />
       <CompactField
         label="Age"
@@ -144,38 +140,16 @@ import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import useValidation from '@/composables/validation';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 const props = defineProps<{
   form: Employee;
   isEditMode: boolean;
 }>();
 
-const { required: requiredValidator } = useValidation();
+const { required } = useValidation();
 
 const fieldRefs = ref<any[]>([]);
-
-const setFieldRef = (el: any) => {
-  if (el && !fieldRefs.value.includes(el)) {
-    fieldRefs.value.push(el);
-  }
-};
-
-const validateForm = (): boolean => {
-  let isFormValid = true;
-
-  fieldRefs.value.forEach((fieldComponent) => {
-    if (fieldComponent && typeof fieldComponent.validate === 'function') {
-      const isFieldValid = fieldComponent.validate();
-      if (!isFieldValid) {
-        isFormValid = false;
-      }
-    }
-  });
-
-  return isFormValid;
-};
-
-defineExpose({ validateForm });
 
 const calculatedAge = computed({
   get() {

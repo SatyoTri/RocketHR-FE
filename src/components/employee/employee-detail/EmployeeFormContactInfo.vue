@@ -2,12 +2,11 @@
   <CollabsibleSection title="Contact Information" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        :ref="setFieldRef"
         label="Personal Email"
         type="email"
         v-model="form.email"
         :disabled="!isEditMode"
-        :rules="[requiredValidator]"
+        :rules="[required]"
         column-class="is-4"
       />
 
@@ -26,11 +25,10 @@
       />
 
       <CompactField
-        :ref="setFieldRef"
         label="Mobile Phone "
         v-model="form.mobilePhone"
         :disabled="!isEditMode"
-        :rules="[requiredValidator]"
+        :rules="[required]"
         column-class="is-4"
       />
 
@@ -63,32 +61,7 @@ defineProps<{
   isEditMode: boolean;
 }>();
 
-const { required: requiredValidator } = useValidation();
-
-const fieldRefs = ref<any[]>([]);
-
-const setFieldRef = (el: any) => {
-  if (el && !fieldRefs.value.includes(el)) {
-    fieldRefs.value.push(el);
-  }
-};
-
-const validateForm = (): boolean => {
-  let isFormValid = true;
-
-  fieldRefs.value.forEach((fieldComponent) => {
-    if (fieldComponent && typeof fieldComponent.validate === 'function') {
-      const isFieldValid = fieldComponent.validate();
-      if (!isFieldValid) {
-        isFormValid = false;
-      }
-    }
-  });
-
-  return isFormValid;
-};
-
-defineExpose({ validateForm });
+const { required } = useValidation();
 </script>
 
 <style scoped>

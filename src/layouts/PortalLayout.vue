@@ -19,7 +19,7 @@ const userStore = useUserStore();
 
 onMounted(() => {
   if (!userStore.user) {
-    userStore.loadMyProfile();
+    // userStore.loadMyProfile();
   }
 });
 </script>

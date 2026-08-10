@@ -9,6 +9,13 @@
 
       <div class="level-right">
         <div class="level-item mr-3" style="width: 220px"></div>
+        <div class="level-item mr-3">
+          <SearchInput
+            v-model="searchKeyword"
+            @search="triggerTableSearch"
+            placeholder="Search Job Title..."
+          />
+        </div>
         <div class="level-item">
           <Button
             color="link"
@@ -36,6 +43,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
 
 defineProps<{
   jobTitleGroupId: string;
@@ -45,4 +53,9 @@ const router = useRouter();
 const goCreate = () => router.push({ name: 'job-title-create' });
 
 const searchKeyword = ref('');
+
+const tableComponentRef = ref<InstanceType<typeof JobTitleTable> | null>(null);
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
 </script>

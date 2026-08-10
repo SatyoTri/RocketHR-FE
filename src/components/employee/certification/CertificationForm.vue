@@ -46,16 +46,14 @@
         column-class="is-6"
       />
 
-      <CompactField
+      <DatePicker
         label="Certification Date"
         v-model="form.date"
-        type="date"
         :disabled="!isEditMode"
-        required
         column-class="is-6"
       />
 
-      <CompactField
+      <DatePicker
         label="Expired Date"
         v-model="form.expired"
         type="date"
@@ -87,6 +85,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { CertificationDto } from './certification';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 const { required } = useValidation();
 

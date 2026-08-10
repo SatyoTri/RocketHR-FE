@@ -7,7 +7,7 @@
         :disabled="!isEditMode"
         column-class="is-4"
       />
-      <CompactField
+      <DatePicker
         label="Hire Date"
         type="date"
         v-model="form.hireDate"
@@ -29,6 +29,7 @@ import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import { computed } from 'vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 const props = defineProps<{
   form: Employee;

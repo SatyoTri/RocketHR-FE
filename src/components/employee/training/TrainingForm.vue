@@ -31,19 +31,17 @@
         column-class="is-6"
       />
 
-      <CompactField
+      <DatePicker
         label="Start Date"
         v-model="form.startDate"
-        type="date"
         :disabled="!isEditMode"
         required
         column-class="is-6"
       />
 
-      <CompactField
+      <DatePicker
         label="End Date"
         v-model="form.endDate"
-        type="date"
         :disabled="!isEditMode"
         required
         column-class="is-6"
@@ -58,6 +56,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 
 import type { TrainingDto } from './training';
 import AppForm from '@/components/~global/AppForm.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 defineProps<{
   form: TrainingDto;

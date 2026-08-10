@@ -27,7 +27,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="job-title-form"
             :permission="
               isCreateMode
                 ? 'position.job-title.create'
@@ -52,7 +53,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <JobTitleForm
@@ -60,6 +63,7 @@
       :form="form"
       :is-edit-mode="isEditMode"
       :is-create-mode="isCreateMode"
+      @submit="handleSave"
     />
   </div>
 </template>
@@ -79,6 +83,7 @@ import type { DefaultResponse } from '@/types/response';
 
 import JobTitleForm from '@/components/position/job-title/JobTitleForm.vue';
 import type { JobTitleDto } from '@/components/position/job-title/JobTitle';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const route = useRoute();
 const router = useRouter();

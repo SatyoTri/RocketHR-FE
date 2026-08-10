@@ -1,13 +1,16 @@
 <template>
   <div>
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <EmployeeFormDetail
       ref="employeeFormDetailRef"
       v-else
       :form="form"
+      @submit="handleSave"
       :isEditMode="isEditMode || isCreateMode"
     />
   </div>
@@ -146,7 +149,6 @@ const fetchEmployeeDetail = async (employeeId: string) => {
       ...response.data,
 
       birthDate: formatDate(response.data.birthDate),
-
       hireDate: formatDate(response.data.hireDate),
     });
   } catch (error) {
@@ -192,18 +194,19 @@ const toggleEditMode = async () => {
   }
 };
 
-const handleSave = async () => {
-  if (
-    employeeFormDetailRef.value?.validateForm &&
-    !employeeFormDetailRef.value.validateForm()
-  ) {
-    notify({
-      type: 'danger',
-      message: 'Please fill in all required fields.',
-    });
-    return;
+const triggerSubmit = () => {
+  const formEl = document.getElementById('employee-form') as HTMLFormElement;
+  if (formEl) {
+    // requestSubmit() akan menjalankan validasi HTML5.
+    // Jika ada error (misal required kosong), proses berhenti & input merah.
+    // Jika valid, dia akan otomatis memicu event @submit.
+    formEl.requestSubmit();
+  } else {
+    console.error("Form with id 'employee-form' not found");
   }
+};
 
+const handleSave = async () => {
   const confirmed = await confirm({
     title: isCreateMode.value ? 'Create Employee' : 'Save Changes',
     message: isCreateMode.value
@@ -279,7 +282,7 @@ defineExpose({
     },
     save: {
       visible: true,
-      execute: handleSave,
+      execute: triggerSubmit,
     },
     clone: {
       visible: true,

@@ -68,6 +68,7 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
 
@@ -102,9 +103,28 @@ const roleData = ref<PageDto<JobTitleDto>>({
 
 const columns: TableColumn<JobTitleDto>[] = [
   { key: 'name', label: 'Full Name', sortable: true },
-  { key: 'jobFamilyName', label: 'Job Family Name', sortable: false },
-  { key: 'startDate', label: 'Start Date', sortable: true },
-  { key: 'endDate', label: 'End Date', sortable: true },
+  {
+    key: 'jobFamilyName',
+    label: 'Job Family Name',
+    sortable: false,
+    redirect: {
+      routeName: 'job-family-detail',
+      idField: 'jobFamilyId',
+    },
+  },
+  {
+    key: 'startDate',
+    label: 'Start Date',
+    sortable: true,
+    field: (row) => useDateFormat(row.startDate, 'DD/MM/YYYY'),
+  },
+
+  {
+    key: 'endDate',
+    label: 'End Date',
+    sortable: true,
+    field: (row) => useDateFormat(row.endDate, 'DD/MM/YYYY'),
+  },
   { key: 'responsibility', label: 'Responsibility', sortable: true },
   { key: 'mainFunction', label: 'Main Function', sortable: true },
   { key: 'contractMonth', label: 'Contract Month', sortable: true },

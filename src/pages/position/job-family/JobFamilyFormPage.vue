@@ -27,7 +27,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="job-family-form"
             :permission="
               isCreateMode
                 ? 'position.job-family.create'
@@ -52,7 +53,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <div v-else>
@@ -60,6 +63,7 @@
         :form="form"
         :is-edit-mode="isEditMode"
         :is-create-mode="isCreateMode"
+        @submit="handleSave"
       />
 
       <div v-if="!isCreateMode && form.id" class="mt-6">

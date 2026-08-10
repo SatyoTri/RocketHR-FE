@@ -14,7 +14,8 @@
           size="small"
           icon-left="fas fa-save"
           :loading="saving"
-          @click="handleSave"
+          type="submit"
+          form="employee-form"
         >
           Create
         </Button>
@@ -23,6 +24,7 @@
 
     <EmployeeFormDetail
       ref="employeeFormDetailRef"
+      @submit="handleSave"
       :form="form"
       :is-edit-mode="true"
     />
@@ -139,17 +141,6 @@ const createEmptyForm = (): Employee => ({
 const form = reactive<Employee>(createEmptyForm());
 
 const handleSave = async () => {
-  if (
-    employeeFormDetailRef.value?.validateForm &&
-    !employeeFormDetailRef.value.validateForm()
-  ) {
-    notify({
-      type: 'danger',
-      message: 'Please fill in all required fields.',
-    });
-    return;
-  }
-
   const isConfirmed = await confirm({
     title: 'Create Employee',
     message: 'Are you sure you want to create this new employee record?',

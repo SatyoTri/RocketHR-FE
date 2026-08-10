@@ -58,7 +58,6 @@
         Loading data...
       </button>
     </div>
-    <!-- Form Detail Component -->
     <EducationFormDetail
       v-else
       @submit="handleSave"

@@ -27,7 +27,7 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            tyoe="submit"
+            type="submit"
             form="work-experience-form"
             :permission="
               isCreateMode

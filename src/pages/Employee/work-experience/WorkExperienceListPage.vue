@@ -17,7 +17,7 @@
             @click="goCreate"
             permission="employee.work-experience.create"
           >
-            Add Family
+            Add Work Experience
           </Button>
         </div>
       </div>

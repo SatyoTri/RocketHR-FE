@@ -27,7 +27,8 @@
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
-            @click="handleSave"
+            type="submit"
+            form="company-form"
             :permission="
               isCreateMode ? 'position.company.create' : 'position.company.edit'
             "
@@ -50,7 +51,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
 
     <CompanyForm
@@ -58,6 +61,7 @@
       :form="form"
       :is-edit-mode="isEditMode"
       :is-create-mode="isCreateMode"
+      @submit="handleSave"
       @update:company-logo="(file) => (companyLogoFile = file)"
       @update:culture-logo="(file) => (cultureLogoFile = file)"
     />

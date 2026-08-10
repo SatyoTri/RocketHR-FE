@@ -48,7 +48,7 @@
         :initial-label="form.gender"
       />
 
-      <CompactField
+      <DatePicker
         label="Birth Date"
         v-model="form.birthDate"
         :disabled="!isEditMode"
@@ -74,10 +74,9 @@
         :initial-label="form.maritalStatus"
       />
 
-      <CompactField
+      <DatePicker
         label="Married Date"
         v-model="form.marriedDate"
-        type="date"
         :disabled="!isEditMode"
         column-class="is-6"
       />
@@ -215,6 +214,7 @@ import {
 } from './family';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 defineProps<{
   form: FamilyDto;
