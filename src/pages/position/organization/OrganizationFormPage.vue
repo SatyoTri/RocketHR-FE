@@ -123,6 +123,8 @@ const createEmptyForm = (): Organization => ({
   organizationStructureVersion: '',
   organizationOrder: '',
   organizationParentId: null,
+  workUnit: '',
+  organizationCode: '',
 });
 
 const form = reactive<Organization>(createEmptyForm());

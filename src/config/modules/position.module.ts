@@ -44,12 +44,6 @@ export const positionModule: ModuleConfig = {
           permission: 'position.organization-group.view',
         },
         {
-          label: 'Organization',
-          icon: 'fas fa-building',
-          to: '/position/organization',
-          permission: 'position.organization.view',
-        },
-        {
           label: 'Tax Location',
           icon: 'fas fa-location-dot',
           to: '/position/tax-location',
@@ -66,6 +60,49 @@ export const positionModule: ModuleConfig = {
           icon: 'fas fa-coins',
           to: '/position/cost-center',
           permission: 'position.cost-center.view',
+        },
+        {
+          label: 'Organization',
+          icon: 'fas fa-building',
+          to: '/position/organization',
+          permission: 'position.organization.view',
+        },
+      ],
+    },
+    {
+      label: 'Master Work Location',
+      icon: 'fas fa-sitemap',
+      to: '/position/organization-group',
+      children: [
+        {
+          label: 'Position Group',
+          icon: 'fas fa-network-wired',
+          to: '/position/position-group',
+          permission: 'position.position-group.view',
+        },
+        {
+          label: 'Group Location',
+          icon: 'fas fa-network-wired',
+          to: '/position/group-location',
+          permission: 'position.group-location.view',
+        },
+        {
+          label: 'Attendance Group',
+          icon: 'fas fa-network-wired',
+          to: '/position/attendance-group',
+          permission: 'position.attendance-group.view',
+        },
+        {
+          label: 'Regional',
+          icon: 'fas fa-network-wired',
+          to: '/position/regional',
+          permission: 'position.regional.view',
+        },
+        {
+          label: 'Branch Class',
+          icon: 'fas fa-network-wired',
+          to: '/position/branch-class',
+          permission: 'position.branch-class.view',
         },
       ],
     },

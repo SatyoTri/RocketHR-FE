@@ -372,6 +372,234 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'position-group',
+        path: 'position-group',
+        component: () =>
+          import('@/pages/position/positiongroup/PositionGroupListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position-group.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-group-create',
+        path: 'position-group/create',
+        component: () =>
+          import('@/pages/position/positiongroup/PositionGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position-group.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-group-detail',
+        path: 'position-group/:id',
+        component: () =>
+          import('@/pages/position/positiongroup/PositionGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position-group.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-group-edit',
+        path: 'position-group/:id/edit',
+        component: () =>
+          import('@/pages/position/positiongroup/PositionGroupFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position-group.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'group-location',
+        path: 'group-location',
+        component: () =>
+          import('@/pages/position/group-position/GroupPositionListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.group-location.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'group-location-create',
+        path: 'group-location/create',
+        component: () =>
+          import('@/pages/position/group-position/GroupLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.group-location.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'group-location-detail',
+        path: 'group-location/:id',
+        component: () =>
+          import('@/pages/position/group-position/GroupLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.group-location.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'group-location-edit',
+        path: 'group-location/:id/edit',
+        component: () =>
+          import('@/pages/position/group-position/GroupLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.group-location.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'attendance-group',
+        path: 'attendance-group',
+        component: () =>
+          import(
+            '@/pages/position/attendance-group/AttendanceGroupListPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.attendance-group.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'attendance-group-detail',
+        path: 'attendance-group/:id',
+        component: () =>
+          import(
+            '@/pages/position/attendance-group/AttendanceGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.attendance-group.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'attendance-group-edit',
+        path: 'attendance-group/:id/id',
+        component: () =>
+          import(
+            '@/pages/position/attendance-group/AttendanceGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.attendance-group.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'attendance-group-create',
+        path: 'attendance-group/create',
+        component: () =>
+          import(
+            '@/pages/position/attendance-group/AttendanceGroupFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.attendance-group.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'regional',
+        path: 'regional',
+        component: () =>
+          import('@/pages/position/regional/RegionalListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.regional.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'regional-create',
+        path: 'regional/create',
+        component: () =>
+          import('@/pages/position/regional/RegionalFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.regional.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'regional-edit',
+        path: 'regional/:id/edit',
+        component: () =>
+          import('@/pages/position/regional/RegionalFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.regional.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'regional-detail',
+        path: 'regional/:id',
+        component: () =>
+          import('@/pages/position/regional/RegionalFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.regional.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'branch-class',
+        path: 'branch-class',
+        component: () =>
+          import('@/pages/position/branch-class/BranchClassListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.branch-class.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'branch-class-create',
+        path: 'branch-class/create',
+        component: () =>
+          import('@/pages/position/branch-class/BranchClassFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.branch-class.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'branch-class-edit',
+        path: 'branch-class/:id/edit',
+        component: () =>
+          import('@/pages/position/branch-class/BranchClassFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.branch-class.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'branch-class-detail',
+        path: 'branch-class/:id',
+        component: () =>
+          import('@/pages/position/branch-class/BranchClassFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.branch-class.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];

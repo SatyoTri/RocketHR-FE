@@ -23,7 +23,11 @@
               }"
               @click="handleToggle"
             >
-              <span :class="{ 'has-text-grey': !modelValue }">
+              <!-- Text Area -->
+              <span
+                class="trigger-text"
+                :class="{ 'has-text-grey': !modelValue }"
+              >
                 <a
                   v-if="disabled && redirectRouteName && modelValue"
                   class="has-text-grey has-text-weight-medium is-underlined"
@@ -37,13 +41,25 @@
                 </span>
               </span>
 
-              <span class="icon is-small has-text-grey chevron-icon">
-                <i class="fas fa-angle-down"></i>
-              </span>
+              <!-- Icons Area -->
+              <div class="trigger-icons">
+                <!-- Clear Button (Muncul jika ada value dan tidak disabled) -->
+                <span
+                  v-if="modelValue && !disabled"
+                  class="icon is-small has-text-grey clear-icon"
+                  @click.stop="clearSelection"
+                  title="Clear selection"
+                >
+                  <i class="fas fa-times"></i>
+                </span>
+
+                <!-- Chevron Icon -->
+                <span class="icon is-small has-text-grey chevron-icon">
+                  <i class="fas fa-angle-down"></i>
+                </span>
+              </div>
             </div>
           </div>
-
-          <!-- Sisa template tetap sama -->
 
           <div class="dropdown-menu" style="width: 100%; z-index: 50">
             <div class="dropdown-content compact-dropdown-content">
@@ -122,7 +138,7 @@ import {
   watch,
   nextTick,
 } from 'vue';
-import { useRouter } from 'vue-router'; // <-- TAMBAHKAN IMPORT INI
+import { useRouter } from 'vue-router';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
@@ -138,15 +154,15 @@ const props = defineProps<{
   columnClass?: string;
   initialLabel?: string;
   options?: any[];
-  redirectRouteName?: string; // <-- TAMBAHKAN PROP INI
+  redirectRouteName?: string;
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
 
 const errorMessage = ref<string>('');
-const router = useRouter(); // <-- INISIALISASI ROUTER
+const router = useRouter();
+const dropdownRef = ref<HTMLElement | null>(null); // Tambahkan ref untuk mendeteksi klik luar
 
-// Pengecekan otomatis untuk menampilkan bintang merah (*)
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
   for (const rule of props.rules) {
@@ -177,18 +193,6 @@ const formContext = inject<{
   unregisterField: (fn: () => boolean) => void;
 } | null>('formContext', null);
 
-onMounted(() => {
-  if (formContext) {
-    formContext.registerField(validate);
-  }
-});
-
-onBeforeUnmount(() => {
-  if (formContext) {
-    formContext.unregisterField(validate);
-  }
-});
-
 const {
   isOpen,
   options: apiOptionsData,
@@ -198,6 +202,33 @@ const {
   closeDropdown,
   handleScroll,
 } = usePaginatedSelect(props.url ?? '', props.labelKey);
+
+// --- Fungsi Handle Click Outside ---
+const handleClickOutside = (event: MouseEvent) => {
+  if (
+    isOpen.value &&
+    dropdownRef.value &&
+    !dropdownRef.value.contains(event.target as Node)
+  ) {
+    closeDropdown();
+  }
+};
+
+onMounted(() => {
+  if (formContext) {
+    formContext.registerField(validate);
+  }
+  // Daftarkan event listener untuk klik luar
+  document.addEventListener('mousedown', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
+  // Hapus event listener saat komponen hancur
+  document.removeEventListener('mousedown', handleClickOutside);
+});
 
 watch(isOpen, async (newVal, oldVal) => {
   if (oldVal === true && newVal === false) {
@@ -265,6 +296,16 @@ const selectOption = (option: any) => {
   }
 };
 
+// --- Fungsi Clear Selection ---
+const clearSelection = async () => {
+  emit('update:modelValue', null);
+  emit('change', null);
+  cachedLabel.value = null; // Reset cache label supaya kembali ke placeholder
+
+  await nextTick();
+  validate(); // Langsung validasi setelah dihapus
+};
+
 defineExpose({ validate });
 </script>
 
@@ -292,9 +333,30 @@ defineExpose({ validate });
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  position: relative;
   background: #fff;
   border: 1px solid #dbdbdb;
+}
+
+.trigger-text {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trigger-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* Memberi jarak antara icon X dan chevron */
+}
+
+.clear-icon {
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.clear-icon:hover {
+  color: #f14668 !important; /* Warna merah saat di-hover */
 }
 
 .single-trigger.is-disabled {
@@ -305,13 +367,6 @@ defineExpose({ validate });
 
 .single-trigger.is-danger {
   border-color: #f14668;
-}
-
-.chevron-icon {
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
 }
 
 .compact-dropdown-item {
