@@ -1,3 +1,8 @@
+export interface State {
+  id: string;
+  name: string;
+}
+
 export interface Country {
   id: string;
   name?: string;

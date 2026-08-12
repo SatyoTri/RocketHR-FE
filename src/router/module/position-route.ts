@@ -600,6 +600,130 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'sla',
+        path: 'sla',
+        component: () => import('@/pages/position/sla/SlaListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.sla.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'sla-create',
+        path: 'sla/create',
+        component: () => import('@/pages/position/sla/SlaFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.sla.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'sla-edit',
+        path: 'sla/:id/edit',
+        component: () => import('@/pages/position/sla/SlaFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.sla.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'sla-detail',
+        path: 'sla/:id',
+        component: () => import('@/pages/position/sla/SlaFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.sla.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'work-location',
+        path: 'work-location',
+        component: () =>
+          import('@/pages/position/work-location/WorkLocationListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.work-location.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'work-location-create',
+        path: 'work-location/create',
+        component: () =>
+          import('@/pages/position/work-location/WorkLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.work-location.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'work-location-edit',
+        path: 'work-location/:id/edit',
+        component: () =>
+          import('@/pages/position/work-location/WorkLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.work-location.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'work-location-detail',
+        path: 'work-location/:id',
+        component: () =>
+          import('@/pages/position/work-location/WorkLocationFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.work-location.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp',
+        path: 'mpp',
+        component: () => import('@/pages/position/mpp/MppTable.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-create',
+        path: 'mpp/create',
+        component: () => import('@/pages/position/mpp/MppFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-edit',
+        path: 'mpp/:id/edit',
+        component: () => import('@/pages/position/mpp/MPPFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-detail',
+        path: 'mpp/:id',
+        component: () => import('@/pages/position/mpp/MPPFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];

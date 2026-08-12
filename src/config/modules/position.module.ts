@@ -104,7 +104,25 @@ export const positionModule: ModuleConfig = {
           to: '/position/branch-class',
           permission: 'position.branch-class.view',
         },
+        {
+          label: 'SLA',
+          icon: 'fas fa-network-wired',
+          to: '/position/sla',
+          permission: 'position.sla.view',
+        },
+        {
+          label: 'Work Location',
+          icon: 'fas fa-network-wired',
+          to: '/position/work-location',
+          permission: 'position.work-location.view',
+        },
       ],
+    },
+    {
+      label: 'MPP',
+      icon: 'fas fa-network-wired',
+      to: '/position/mpp',
+      permission: 'position.mpp.view',
     },
   ],
 };

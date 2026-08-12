@@ -1,0 +1,292 @@
+<template>
+  <AppForm id="work-location-form" @submit="$emit('submit')">
+    <div class="columns is-multiline is-variable is-1">
+      <CompactField
+        label="Branch ID"
+        v-model="form.branchId"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+      <CompactField
+        label="Location Name"
+        v-model="form.name"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-4"
+      />
+
+      <Dropdown
+        label="Type"
+        v-model="form.type"
+        :options="locationType"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-4"
+      />
+
+      <CompactTextArea
+        label="Description"
+        v-model="form.description"
+        :disabled="!isEditMode"
+        column-class="is-12"
+      />
+
+      <CompactTextArea
+        label="Address"
+        v-model="form.address"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
+
+      <SingleSelect
+        label="Group Location"
+        v-model="form.groupLocationId"
+        url="/api/hcadmin/group-locations"
+        label-key="name"
+        value-key="id"
+        placeholder="Search group location..."
+        column-class="is-6"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        :initial-label="form.groupLocation?.name"
+        redirect-route-name="group-location-detail"
+      />
+
+      <CompactField
+        label="Phone"
+        v-model="form.phone"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        label="Email"
+        v-model="form.email"
+        type="email"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        label="Fax"
+        v-model="form.fax"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        label="Latitude"
+        v-model="form.lat"
+        type="number"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+
+      <CompactField
+        label="Longitude"
+        v-model="form.lng"
+        type="number"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+
+      <CompactField
+        label="Tolerance in Meter"
+        v-model="form.tolleranceInMeter"
+        type="number"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+
+      <CompactField
+        label="Timezone (e.g. 7 for WIB)"
+        v-model="form.timezone"
+        type="number"
+        :disabled="!isEditMode"
+        column-class="is-3"
+      />
+
+      <SingleSelect
+        label="Country"
+        v-model="form.countryId"
+        url="/api/hcadmin/countries"
+        label-key="name"
+        value-key="id"
+        placeholder="Search country..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        :initial-label="form.country?.name"
+      />
+
+      <SingleSelect
+        label="State / Province"
+        v-model="form.stateId"
+        url="/api/hcadmin/states"
+        label-key="name"
+        value-key="id"
+        placeholder="Search state..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.state?.name"
+      />
+
+      <SingleSelect
+        label="City"
+        v-model="form.cityId"
+        url="/api/hcadmin/cities"
+        label-key="name"
+        value-key="id"
+        placeholder="Search city..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        :initial-label="form.city?.name"
+      />
+
+      <CompactField
+        label="Zip Code"
+        v-model="form.zipCode"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-4"
+      />
+
+      <SingleSelect
+        label="Regional"
+        v-model="form.regionalId"
+        url="/api/hcadmin/regionals"
+        label-key="name"
+        value-key="id"
+        placeholder="Search regional..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.regional?.name"
+        redirect-route-name="regional-detail"
+      />
+
+      <SingleSelect
+        label="Attendance Group"
+        v-model="form.attendanceGroupId"
+        url="/api/hcadmin/attendance-groups"
+        label-key="name"
+        value-key="id"
+        placeholder="Search attendance group..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        :initial-label="form.attendanceGroup?.name"
+        redirect-route-name="attendance-group-detail"
+      />
+
+      <SingleSelect
+        label="Branch Class"
+        v-model="form.branchClassId"
+        url="/api/hcadmin/branch-classes"
+        label-key="name"
+        value-key="id"
+        placeholder="Search branch class..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.branchClass?.name"
+        redirect-route-name="branch-class-detail"
+      />
+
+      <SingleSelect
+        label="Tax Location"
+        v-model="form.taxLocationId"
+        url="/api/hcadmin/tax-locations"
+        label-key="name"
+        value-key="id"
+        placeholder="Search tax location..."
+        column-class="is-4"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        :initial-label="form.taxLocation?.name"
+        redirect-route-name="tax-location-detail"
+      />
+
+      <CompactField
+        label="Astek Base Wage"
+        v-model="form.astekBaseWage"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <!-- <SingleSelect
+        label="Company Office (Parent)"
+        v-model="form.companyOfficeId"
+        url="/api/hcadmin/work-locations"
+        label-key="name"
+        value-key="id"
+        placeholder="Search parent office..."
+        column-class="is-6"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.companyOffice?.name"
+      /> -->
+
+      <ToggleButton
+        label="Is Company Office?"
+        v-model="form.companyOfficeFlag"
+        :disabled="!isEditMode"
+        column-class="is-4"
+        label-key="label"
+        value-key="value"
+      />
+
+      <ToggleButton
+        label="Is Not Visible?"
+        v-model="form.isNotVisible"
+        :disabled="!isEditMode"
+        column-class="is-4"
+        label-key="label"
+        value-key="value"
+      />
+
+      <ToggleButton
+        label="Status (Active/Inactive)"
+        v-model="form.isActive"
+        :disabled="!isEditMode"
+        column-class="is-4"
+        label-key="label"
+        value-key="value"
+      />
+    </div>
+  </AppForm>
+</template>
+
+<script setup lang="ts">
+import CompactField from '@/components/~global/CompactField.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
+import { TypeLocation, type WorkLocation } from './work-location';
+import AppForm from '@/components/~global/AppForm.vue';
+import useValidation from '@/composables/validation';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import ToggleButton from '@/components/~global/ToggleButton.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
+
+const props = defineProps<{
+  form: WorkLocation;
+  isEditMode: boolean;
+  isCreateMode: boolean;
+}>();
+
+defineEmits(['submit']);
+
+const { required } = useValidation();
+
+const locationType = Object.values(TypeLocation).map((value) => ({
+  label: value,
+  value,
+}));
+</script>

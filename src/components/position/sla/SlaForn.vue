@@ -1,0 +1,101 @@
+<template>
+  <AppForm id="sla-form" @submit="$emit('submit')">
+    <div class="columns is-multiline is-variable is-1">
+      <CompactField
+        label="Code"
+        v-model="form.code"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Code New"
+        v-model="form.codeNew"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Position Level"
+        v-model="form.positionLevel"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Position Level Description"
+        v-model="form.positionLevelDescription"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Manpower Level"
+        v-model="form.manpowerLevel"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Record Type"
+        v-model="form.recordType"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <!-- Input Number Section -->
+      <CompactField
+        label="SLA"
+        type="number"
+        v-model="form.sla"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-4"
+      />
+
+      <CompactField
+        label="SLA Extend"
+        type="number"
+        v-model="form.slaExtend"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        label="Sequence"
+        type="number"
+        v-model="form.sequence"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <div class="column is-12 mt-2">
+        <ToggleButton
+          label="Eligible Attendance"
+          v-model="form.isEligbleAttendance"
+          :disabled="!isEditMode"
+        />
+      </div>
+    </div>
+  </AppForm>
+</template>
+
+<script setup lang="ts">
+import CompactField from '@/components/~global/CompactField.vue';
+import ToggleButton from '@/components/~global/ToggleButton.vue';
+import AppForm from '@/components/~global/AppForm.vue';
+import useValidation from '@/composables/validation';
+import type { Sla } from './sla';
+
+const props = defineProps<{
+  form: Sla;
+  isEditMode: boolean;
+  isCreateMode: boolean;
+}>();
+
+defineEmits(['submit']);
+
+const { required } = useValidation();
+</script>
