@@ -110,6 +110,8 @@ const createEmptyForm = (): MPP => ({
   picPositionId: '',
   positionGroupId: '',
   type: '',
+  startDate: '',
+  endDate: '',
 });
 
 const form = reactive<MPP>(createEmptyForm());

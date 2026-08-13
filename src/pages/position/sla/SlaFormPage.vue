@@ -105,7 +105,7 @@ const pageTitle = computed(() => {
 // Sesuaikan default values untuk Sla
 const createEmptyForm = (): Sla => ({
   id: '',
-  code: '',
+  name: '',
   positionLevel: '',
   manpowerLevel: '',
   sla: undefined,

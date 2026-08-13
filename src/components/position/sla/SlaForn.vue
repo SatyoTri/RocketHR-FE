@@ -3,7 +3,7 @@
     <div class="columns is-multiline is-variable is-1">
       <CompactField
         label="Code"
-        v-model="form.code"
+        v-model="form.name"
         :disabled="!isEditMode"
         :rules="[required]"
         column-class="is-6"
@@ -38,14 +38,15 @@
         column-class="is-6"
       />
 
-      <CompactField
+      <Dropdown
         label="Record Type"
         v-model="form.recordType"
+        :options="recordType"
         :disabled="!isEditMode"
         column-class="is-6"
+        :rules="[required]"
       />
 
-      <!-- Input Number Section -->
       <CompactField
         label="SLA"
         type="number"
@@ -87,7 +88,8 @@ import CompactField from '@/components/~global/CompactField.vue';
 import ToggleButton from '@/components/~global/ToggleButton.vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
-import type { Sla } from './sla';
+import { RecordType, type Sla } from './sla';
+import Dropdown from '@/components/~global/Dropdown.vue';
 
 const props = defineProps<{
   form: Sla;
@@ -96,6 +98,11 @@ const props = defineProps<{
 }>();
 
 defineEmits(['submit']);
+
+const recordType = Object.values(RecordType).map((value) => ({
+  label: value,
+  value,
+}));
 
 const { required } = useValidation();
 </script>

@@ -99,7 +99,7 @@ const columns: TableColumn<MPP>[] = [
     sortable: false,
     field: (row) => row.companyOffice?.name || '-',
     redirect: {
-      routeName: 'work-location-detail', // Sesuaikan dengan nama route detail WorkLocation Anda
+      routeName: 'work-location-detail',
       params: (row) => ({
         id: row.companyOffice?.id,
       }),
@@ -111,7 +111,7 @@ const columns: TableColumn<MPP>[] = [
     sortable: false,
     field: (row) => row.positionGroup?.name || '-',
     redirect: {
-      routeName: 'position-group-detail', // Sesuaikan dengan nama route detail PositionGroup Anda
+      routeName: 'position-group-detail',
       params: (row) => ({
         id: row.positionGroup?.id,
       }),

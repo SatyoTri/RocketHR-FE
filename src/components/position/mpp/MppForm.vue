@@ -6,15 +6,16 @@
         v-model="form.name"
         :disabled="!isEditMode"
         :rules="[required]"
-        column-class="is-6"
+        column-class="is-4"
       />
 
-      <CompactField
+      <Dropdown
         label="MPP Type"
         v-model="form.type"
         :disabled="!isEditMode"
         :rules="[required]"
-        column-class="is-6"
+        column-class="is-4"
+        :options="mppType"
       />
 
       <SingleSelect
@@ -24,11 +25,12 @@
         label-key="name"
         value-key="id"
         placeholder="Type to search company office..."
-        column-class="is-6"
+        column-class="is-4"
         :searchable="true"
         :disabled="!isEditMode"
         :rules="[required]"
         :initial-label="form.companyOffice?.name"
+        redirect-route-name="work-location-detail"
       />
 
       <SingleSelect
@@ -43,6 +45,7 @@
         :disabled="!isEditMode"
         :rules="[required]"
         :initial-label="form.positionGroup?.name"
+        redirect-route-name="position-group-detail"
       />
 
       <SingleSelect
@@ -56,6 +59,24 @@
         :searchable="true"
         :disabled="!isEditMode"
         :rules="[required]"
+        :initial-label="form.picPosition?.name"
+        redirect-route-name="position-detail"
+      />
+
+      <DatePicker
+        label="Start Date"
+        v-model="form.startDate"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
+      />
+
+      <DatePicker
+        label="End Date"
+        v-model="form.endDate"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-6"
       />
     </div>
   </AppForm>
@@ -65,8 +86,10 @@
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import AppForm from '@/components/~global/AppForm.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
 import useValidation from '@/composables/validation';
-import type { MPP } from './mpp'; // Sesuaikan lokasi import jika beda
+import { MppType, type MPP } from './mpp';
 
 const props = defineProps<{
   form: MPP;
@@ -75,6 +98,11 @@ const props = defineProps<{
 }>();
 
 defineEmits(['submit']);
+
+const mppType = Object.values(MppType).map((value) => ({
+  label: value,
+  value,
+}));
 
 const { required } = useValidation();
 </script>

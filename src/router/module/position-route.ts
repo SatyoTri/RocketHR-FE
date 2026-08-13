@@ -724,6 +724,91 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'position',
+        path: 'positions',
+        component: () => import('@/pages/position/PositionTablePage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-create',
+        path: 'positions/create',
+        component: () => import('@/pages/position/PositionFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-edit',
+        path: 'positions/:id/edit',
+        component: () => import('@/pages/position/PositionFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'position-detail',
+        path: 'positions/:id',
+        component: () => import('@/pages/position/PositionFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.position.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-details',
+        path: 'mpp-details',
+        component: () =>
+          import('@/pages/position/mpp/mpp-detail/MppDetailListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp-detail.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+
+      {
+        name: 'mpp-details-view',
+        path: 'mpp-details/:id',
+        component: () =>
+          import('@/pages/position/mpp/mpp-detail/MppDetailFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp-detail.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-details-create',
+        path: 'mpp-details/create',
+        component: () =>
+          import('@/pages/position/mpp/mpp-detail/MppDetailFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp-detail.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-details-edit',
+        path: 'mpp-details/:id/edit',
+        component: () =>
+          import('@/pages/position/mpp/mpp-detail/MppDetailFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp-detail.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];

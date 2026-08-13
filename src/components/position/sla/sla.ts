@@ -1,5 +1,6 @@
 export interface Sla {
-  id?: string; // Bawaan dari AbstractEntityUUID
+  id?: string;
+  name?: string;
   code?: string;
   positionLevel?: string;
   manpowerLevel?: string;
@@ -10,4 +11,10 @@ export interface Sla {
   recordType?: string;
   codeNew?: string;
   isEligbleAttendance?: boolean;
+}
+
+export enum RecordType {
+  ASSIGNMENT = 'Assignment',
+  RECRUITMENT = 'Recruitment',
+  MPP = 'MPP',
 }

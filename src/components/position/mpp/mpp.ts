@@ -1,9 +1,4 @@
-// Pastikan Anda meng-import interface relasi dari file yang sesuai
-// import { WorkLocation } from './WorkLocation';
-// import { Position } from './Position';
-// import { PositionGroup } from './PositionGroup';
-// import { MPPDetail } from './MPPDetail';
-
+import { Position } from '../position';
 import { PositionGroup } from '../position-group/position-group';
 import { WorkLocation } from '../work-location/work-location';
 
@@ -18,7 +13,14 @@ export interface MPP {
   type: string;
 
   companyOffice?: WorkLocation;
-  //   picPosition?: string;
+  picPosition?: Position;
   positionGroup?: PositionGroup;
+  startDate?: string;
+  endDate?: string;
   //   mppDetail?: MPP;
+}
+
+export enum MppType {
+  HO = 'HO',
+  BO = 'BO',
 }

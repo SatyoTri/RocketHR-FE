@@ -89,19 +89,16 @@ const slaData = ref<PageDto<Sla>>({
   last: false,
 });
 
-// Kolom disesuaikan dengan interface Sla
 const columns: TableColumn<Sla>[] = [
-  { key: 'code', label: 'Code', sortable: true },
-  { key: 'positionLevel', label: 'Position Level', sortable: true },
-  { key: 'manpowerLevel', label: 'Manpower Level', sortable: true },
-  { key: 'sla', label: 'SLA', sortable: true },
-  { key: 'slaExtend', label: 'SLA Extend', sortable: true },
-  { key: 'isEligbleAttendance', label: 'Eligible Attendance', sortable: true },
+  { key: 'codeNew', label: 'SLA Code New', sortable: true },
+  { key: 'name', label: 'SLA Code', sortable: false },
+  { key: 'positionLevel', label: 'Position Level', sortable: false },
+  { key: 'recordType', label: 'Record Type', sortable: false },
 ];
 
 const handleEdit = (row: Sla) => {
   router.push({
-    name: 'sla-edit', // Pastikan nama route ini sudah terdaftar di Vue Router
+    name: 'sla-edit',
     params: {
       id: row.id,
     },

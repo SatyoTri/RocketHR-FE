@@ -124,5 +124,17 @@ export const positionModule: ModuleConfig = {
       to: '/position/mpp',
       permission: 'position.mpp.view',
     },
+    {
+      label: 'MPP Detail',
+      icon: 'fas fa-network-wired',
+      to: '/position/mpp-details',
+      permission: 'position.mpp-detail.view',
+    },
+    {
+      label: 'Position',
+      icon: 'fas fa-network-wired',
+      to: '/position/positions',
+      permission: 'position.position.view',
+    },
   ],
 };
