@@ -1,10 +1,10 @@
 export interface JobTitleGroup {
-  id: string;
-  name: string;
-  description: string;
-  recordType: string;
-  createdDate?: string;
-  updatedDate?: string;
-  createdBy?: string;
-  updatedBy?: string;
+  id: string | null;
+  name: string | null;
+  description: string | null;
+  recordType: string | null;
+  createdDate?: string | null;
+  updatedDate?: string | null;
+  createdBy?: string | null;
+  updatedBy?: string | null;
 }

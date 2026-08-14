@@ -106,9 +106,9 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): CostCenter => ({
-  id: '',
-  name: '',
-  code: '',
+  id: null,
+  name: null,
+  code: null,
   displayOrder: null as unknown as number,
   showOnReport: false,
 });
@@ -172,14 +172,7 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    // Kita hapus properti yang tidak diperlukan oleh API Backend untuk method input (DTO)
-    const payload = {
-      name: form.name,
-      code: form.code,
-      displayOrder: form.displayOrder,
-      showOnReport: form.showOnReport,
-    };
-
+    const { id, ...payload } = form;
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/cost-centers', payload);
 
@@ -223,7 +216,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

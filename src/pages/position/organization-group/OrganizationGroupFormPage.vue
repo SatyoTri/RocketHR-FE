@@ -107,11 +107,11 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): OrganizationGroup => ({
-  id: '',
-  name: '',
-  picRecruitmentEmploymentId: '',
-  picRecruitmentName: '',
-  picRecruitmentNIK: '',
+  id: null,
+  name: null,
+  picRecruitmentEmploymentId: null,
+  picRecruitmentName: null,
+  picRecruitmentNIK: null,
 });
 
 const form = reactive<OrganizationGroup>(createEmptyForm());
@@ -176,7 +176,9 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/organization-groups', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/organization-groups', payload);
 
       notify({
         type: 'success',
@@ -216,7 +218,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

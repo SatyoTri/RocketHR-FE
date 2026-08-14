@@ -110,19 +110,19 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): JobTitleDto => ({
-  id: '',
-  name: '',
-  startDate: '',
-  endDate: '',
-  description: '',
-  flagIncentive: '',
+  id: null,
+  name: null,
+  startDate: null,
+  endDate: null,
+  description: null,
+  flagIncentive: null,
   contractMonth: 0,
-  criteriaPerformance: '',
+  criteriaPerformance: null,
   flagOvertime: 0,
-  jobFamilyId: '',
-  jobTitleGroup: '',
-  mainFunction: '',
-  responsibility: '',
+  jobFamilyId: null,
+  jobTitleGroup: null,
+  mainFunction: null,
+  responsibility: null,
 });
 
 const form = reactive<JobTitleDto>(createEmptyForm());
@@ -185,14 +185,24 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/job-titles', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/job-titles', payload);
 
       notify({
         type: 'success',
         message: 'Job Title created successfully.',
       });
 
-      router.back();
+      const queryJobTitleGroupId = route.query.jobTitleGroupId as string;
+      if (queryJobTitleGroupId) {
+        router.push({
+          name: 'job-title-group-detail',
+          params: { id: queryJobTitleGroupId as string },
+        });
+      } else {
+        router.push({ name: 'job-title-group' });
+      }
     } else {
       const id = route.params.id as string;
 
@@ -225,7 +235,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

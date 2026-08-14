@@ -105,21 +105,21 @@ const pageTitle = computed(() => {
   return isEditMode.value ? 'Edit Position Group' : 'Position Group Detail';
 });
 
-const createEmptyForm = (): PositionGroup & { id: string } => ({
-  id: '',
-  name: '',
-  code: '',
+const createEmptyForm = (): PositionGroup => ({
+  id: null,
+  name: null,
+  code: null,
 });
 
-const form = reactive<PositionGroup & { id: string }>(createEmptyForm());
+const form = reactive<PositionGroup>(createEmptyForm());
 
 const fetchDetail = async (id: string) => {
   loading.value = true;
 
   try {
-    const response = await api.get<
-      DefaultResponse<PositionGroup & { id: string }>
-    >(`/api/hcadmin/position-groups/${id}`);
+    const response = await api.get<DefaultResponse<PositionGroup>>(
+      `/api/hcadmin/position-groups/${id}`
+    );
 
     Object.assign(form, response.data);
   } catch (e) {
@@ -181,7 +181,7 @@ const handleSave = async () => {
       });
 
       router.push({
-        name: 'position-group', // Make sure this matches your Position Group list route name
+        name: 'position-group',
       });
     } else {
       const id = route.params.id as string;
@@ -215,7 +215,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

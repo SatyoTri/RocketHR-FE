@@ -128,7 +128,7 @@ const columns: TableColumn<MPP>[] = [
 
 const handleEdit = (row: MPP) => {
   router.push({
-    name: 'mpp-edit', // Sesuaikan dengan nama route edit MPP Anda
+    name: 'mpp-edit',
     params: {
       id: row.id,
     },
@@ -152,7 +152,6 @@ const handleDelete = async (row: MPP) => {
   }
 
   try {
-    // Sesuaikan dengan endpoint API delete MPP Anda
     await api.delete(`/api/hcadmin/mpps/${row.id}`);
 
     notify({

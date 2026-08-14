@@ -106,9 +106,9 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): AttendanceGroup => ({
-  id: '',
-  name: '',
-  description: '',
+  id: null,
+  name: null,
+  description: null,
 });
 
 const form = reactive<AttendanceGroup>(createEmptyForm());
@@ -172,10 +172,7 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const payload = {
-      name: form.name,
-      description: form.description,
-    };
+    const { id, ...payload } = form;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/attendance-groups', payload);
@@ -215,12 +212,12 @@ const handleSave = async () => {
 const handleClone = () => {
   const clonedData = {
     ...form,
-    id: '',
+    id: null,
   };
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

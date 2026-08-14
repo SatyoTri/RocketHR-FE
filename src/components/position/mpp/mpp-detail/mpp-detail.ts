@@ -1,9 +1,11 @@
+import { MPP } from '../mpp';
+
 export interface MppDetail {
-  id?: string;
+  id?: string | null;
   createdDate?: string | null;
 
-  mppId: string;
-  name: string;
+  mppId?: string | null;
+  name: string | null;
   mppAwal?: number | null;
   mppSwitch?: number | null;
   mppAdditional?: number | null;
@@ -17,5 +19,5 @@ export interface MppDetail {
   mppAvailable?: number | null;
   mppAvailableView?: number | null;
   companyOfficeName?: string | null;
-  mppName: string;
+  mppName?: string | null;
 }

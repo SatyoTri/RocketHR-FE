@@ -1,5 +1,5 @@
 export interface PositionGroup {
-  id: string;
-  name: string;
-  code: string;
+  id: string | null;
+  name: string | null;
+  code: string | null;
 }

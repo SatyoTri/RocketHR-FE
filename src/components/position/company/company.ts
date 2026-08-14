@@ -24,23 +24,23 @@ export interface TaxLocation {
 }
 
 export interface Company {
-  id?: string;
+  id?: string | null;
   idBackup?: number;
-  accountName?: string;
-  name?: string;
-  companyCode?: string;
-  shortName?: string;
-  companyVision?: string;
-  companyMission?: string;
-  corporateCulture?: string;
-  remark?: string;
+  accountName?: string | null;
+  name?: string | null;
+  companyCode?: string | null;
+  shortName?: string | null;
+  companyVision?: string | null;
+  companyMission?: string | null;
+  corporateCulture?: string | null;
+  remark?: string | null;
 
-  companyStartDate?: string;
-  companyEndDate?: string;
+  companyStartDate?: string | null;
+  companyEndDate?: string | null;
 
-  companyType?: string;
-  businessType?: string;
-  authorizedEmployee?: string;
+  companyType?: string | null;
+  businessType?: string | null;
+  authorizedEmployee?: string | null;
 
   companyCountryId: string | null;
   companyCountry?: Country;
@@ -48,23 +48,23 @@ export interface Company {
   companyCityId: string | null;
   companyCity?: City;
 
-  companyAddress?: string;
-  companyZipCode?: string;
-  companyPhone?: string;
-  companyFax?: string;
-  companyEmail?: string;
+  companyAddress?: string | null;
+  companyZipCode?: string | null;
+  companyPhone?: string | null;
+  companyFax?: string | null;
+  companyEmail?: string | null;
 
   bankId: string | null;
   bank?: Bank;
-  bankAccount?: string;
+  bankAccount?: string | null;
 
-  taxFileNumber?: string;
+  taxFileNumber?: string | null;
   taxLocationId: string | null;
   taxLocation?: TaxLocation;
 
-  companyLogo?: string;
-  cultureLogo?: string;
+  companyLogo?: string | null;
+  cultureLogo?: string | null;
 
   needSync?: boolean;
-  syncDate?: string;
+  syncDate?: string | null;
 }

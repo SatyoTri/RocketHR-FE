@@ -1,8 +1,8 @@
 export interface OrganizationGroup {
-  id: string;
-  name: string;
-  picRecruitmentEmploymentId: string;
+  id: string | null;
+  name: string | null;
+  picRecruitmentEmploymentId: string | null;
 
-  picRecruitmentName?: string;
-  picRecruitmentNIK?: string;
+  picRecruitmentName?: string | null;
+  picRecruitmentNIK?: string | null;
 }

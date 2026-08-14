@@ -108,33 +108,33 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): Company => ({
-  id: '',
-  accountName: '',
-  name: '',
-  companyCode: '',
-  shortName: '',
-  companyVision: '',
-  companyMission: '',
-  corporateCulture: '',
-  remark: '',
-  companyStartDate: '',
-  companyEndDate: '',
-  companyType: '',
-  businessType: '',
-  authorizedEmployee: '',
+  id: null,
+  accountName: null,
+  name: null,
+  companyCode: null,
+  shortName: null,
+  companyVision: null,
+  companyMission: null,
+  corporateCulture: null,
+  remark: null,
+  companyStartDate: null,
+  companyEndDate: null,
+  companyType: null,
+  businessType: null,
+  authorizedEmployee: null,
   companyCountryId: null,
   companyCityId: null,
-  companyAddress: '',
-  companyZipCode: '',
-  companyPhone: '',
-  companyFax: '',
-  companyEmail: '',
+  companyAddress: null,
+  companyZipCode: null,
+  companyPhone: null,
+  companyFax: null,
+  companyEmail: null,
   bankId: null,
-  bankAccount: '',
-  taxFileNumber: '',
+  bankAccount: null,
+  taxFileNumber: null,
   taxLocationId: null,
-  companyLogo: '',
-  cultureLogo: '',
+  companyLogo: null,
+  cultureLogo: null,
 });
 
 const form = reactive<Company>(createEmptyForm());
@@ -260,14 +260,14 @@ const handleSave = async () => {
 const handleClone = () => {
   const clonedData = {
     ...form,
-    id: '',
-    companyLogo: '',
-    cultureLogo: '',
+    id: null,
+    companyLogo: null,
+    cultureLogo: null,
   };
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({
@@ -286,7 +286,7 @@ onMounted(() => {
 
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));
-      form.id = '';
+      form.id = null;
     }
 
     return;

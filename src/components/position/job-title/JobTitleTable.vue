@@ -210,12 +210,24 @@ const onRequest = async (tableProps: TableRequestDto) => {
 };
 
 const handleDetail = (row: JobTitleDto) => {
-  router.push({
-    name: 'job-title-detail',
-    params: {
-      id: row.id,
-    },
-  });
+  if (props.jobTitleGroupId) {
+    router.push({
+      name: 'job-title-detail',
+      params: {
+        id: row.id,
+      },
+      query: {
+        jobTitleGroupId: props.jobTitleGroupId,
+      },
+    });
+  } else {
+    router.push({
+      name: 'job-title-detail',
+      params: {
+        id: row.id,
+      },
+    });
+  }
 };
 
 const refreshTable = () => {

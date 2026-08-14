@@ -4,12 +4,12 @@ import { OrganizationGroup } from '../organization-group/organization-group';
 
 // DTO Utama
 export interface Organization {
-  id: string;
-  name: string;
-  organizationLevelCode: string;
+  id: string | null;
+  name: string | null;
+  organizationLevelCode: string | null;
 
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
 
   organizationLevel: number;
   organizationSubLevel: number;
@@ -17,24 +17,24 @@ export interface Organization {
 
   organizationGroup?: OrganizationGroup;
 
-  organizationTracking: string;
-  organizationStructureName: string;
-  organizationType: string;
-  remark: string;
+  organizationTracking: string | null;
+  organizationStructureName: string | null;
+  organizationType: string | null;
+  remark: string | null;
 
-  extId: string;
+  extId: string | null;
   companyId: string | null;
   company?: Company;
   costCenterId: string | null;
   costCenter?: CostCenter;
-  organizationStructureVersion: string;
-  organizationOrder: string;
-  organizationParentId: string | null;
+  organizationStructureVersion: string | null;
+  organizationOrder: string | null;
+  organizationParentId: string | null | null;
 
   organizationParent?: Organization;
 
-  organizationCode: string;
-  workUnit: string;
+  organizationCode: string | null;
+  workUnit: string | null;
 }
 
 export enum OrganizationType {

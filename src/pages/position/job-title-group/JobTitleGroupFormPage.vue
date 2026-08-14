@@ -138,9 +138,9 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): JobTitleGroup => ({
-  id: '',
-  name: '',
-  description: '',
+  id: null,
+  name: null,
+  description: null,
   recordType: 'Job Title Group',
 });
 
@@ -206,14 +206,18 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/job-title-groups', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/job-title-groups', payload);
 
       notify({
         type: 'success',
         message: 'Job Title Group created successfully.',
       });
 
-      router.back();
+      router.push({
+        name: 'job-title-group',
+      });
     } else {
       const id = route.params.id as string;
 
@@ -246,7 +250,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

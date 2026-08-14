@@ -1,23 +1,23 @@
 export interface TaxLocation {
-  id: string;
-  name: string;
-  taxLocation: string;
-  taxLocationTaxNo: string;
-  noKpp: string;
-  taxLocationKlu: string;
-  taxAuthorize: string;
-  employmentId: string;
-  taxLocationAuthorizeEmployeeNpwp: string;
-  taxLocationAddress: string;
+  id: string | null;
+  name: string | null;
+  taxLocation: string | null;
+  taxLocationTaxNo: string | null;
+  noKpp: string | null;
+  taxLocationKlu: string | null;
+  taxAuthorize: string | null;
+  employmentId: string | null;
+  taxLocationAuthorizeEmployeeNpwp: string | null;
+  taxLocationAddress: string | null;
   countryId: string | null;
   stateId: string | null;
   cityId: string | null;
-  zipCode: string;
-  phone: string;
-  locationFax: string;
+  zipCode: string | null;
+  phone: string | null;
+  locationFax: string | null;
 
-  countryName?: string;
-  stateName?: string;
-  cityName?: string;
-  employmentName?: string;
+  countryName?: string | null;
+  stateName?: string | null;
+  cityName?: string | null;
+  employmentName?: string | null;
 }

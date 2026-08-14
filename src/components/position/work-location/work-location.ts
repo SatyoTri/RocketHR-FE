@@ -5,13 +5,13 @@ import { GroupLocation } from '../group-location/group-location';
 import { Regional } from '../regional/regional';
 
 export interface WorkLocation {
-  id?: string;
-  createdDate?: string;
-  name: string;
+  id?: string | null;
+  createdDate?: string | null;
+  name: string | null;
   regionalId: string | null;
   lat?: number;
   lng?: number;
-  type?: string;
+  type?: string | null;
   tolleranceInMeter?: number;
   timezone?: number;
   companyOfficeId: string | null;
@@ -20,21 +20,21 @@ export interface WorkLocation {
   isActive?: boolean;
   branchClassId: string | null;
   taxLocationId: string | null;
-  description?: string;
-  groupLocationId: string;
+  description?: string | null;
+  groupLocationId: string | null;
   groupLocation?: GroupLocation;
-  astekBaseWage?: string;
+  astekBaseWage?: string | null;
   isCompanyOffice: boolean;
   isNotVisible?: boolean;
-  address?: string;
-  stateId: string;
-  countryId: string;
-  cityId: string;
-  district: string;
-  subDistrict?: string;
-  phone?: string;
-  email?: string;
-  fax?: string;
+  address?: string | null;
+  stateId: string | null;
+  countryId: string | null;
+  cityId: string | null;
+  district: string | null;
+  subDistrict?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  fax?: string | null;
   regional?: Regional;
   companyOffice?: WorkLocation;
   attendanceGroup?: AttendanceGroup;
@@ -43,9 +43,9 @@ export interface WorkLocation {
   state?: State;
   country?: Country;
   city?: City;
-  modifiedDate?: string;
-  branchId?: string;
-  zipCode: string;
+  modifiedDate?: string | null;
+  branchId?: string | null;
+  zipCode: string | null;
 }
 
 export enum TypeLocation {

@@ -1,15 +1,15 @@
 export interface Sla {
-  id?: string;
-  name?: string;
-  code?: string;
-  positionLevel?: string;
-  manpowerLevel?: string;
+  id?: string | null;
+  name?: string | null;
+  code?: string | null;
+  positionLevel?: string | null;
+  manpowerLevel?: string | null;
   sla?: number;
   slaExtend?: number;
   sequence?: number;
-  positionLevelDescription?: string;
-  recordType?: string;
-  codeNew?: string;
+  positionLevelDescription?: string | null;
+  recordType?: string | null;
+  codeNew?: string | null;
   isEligbleAttendance?: boolean;
 }
 

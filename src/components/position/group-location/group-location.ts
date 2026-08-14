@@ -1,10 +1,10 @@
 export interface GroupLocation {
-  id: string;
-  name: string;
-  description: string;
-  groupLevel: string;
-  code: string;
+  id?: string | null;
+  name: string | null;
+  description: string | null;
+  groupLevel: string | null;
+  code: string | null;
   groupLocationParentId: string | null;
   groupLocationParent?: GroupLocation;
-  createdDate?: string;
+  createdDate?: string | null;
 }

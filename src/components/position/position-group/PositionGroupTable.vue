@@ -80,9 +80,7 @@ const pagination = ref<PaginationDto>({
   rowsPerPage: 10,
 });
 
-const positionGroupData = ref<
-  PageDto<PositionGroup & { id?: string | number }>
->({
+const positionGroupData = ref<PageDto<PositionGroup & { id?: string | null }>>({
   content: [],
   pageNumber: 1,
   pageSize: 10,
@@ -96,7 +94,7 @@ const columns: TableColumn<PositionGroup>[] = [
   { key: 'code', label: 'Position Group Code', sortable: true },
 ];
 
-const handleEdit = (row: PositionGroup & { id?: string | number }) => {
+const handleEdit = (row: PositionGroup) => {
   router.push({
     name: 'position-group-edit',
     params: {
@@ -108,7 +106,7 @@ const handleEdit = (row: PositionGroup & { id?: string | number }) => {
 const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
 
-const handleDelete = async (row: PositionGroup & { id?: string | number }) => {
+const handleDelete = async (row: PositionGroup) => {
   const isConfirmed = await confirm({
     title: 'Delete Position Group',
     message: `Are you sure you want to delete position group "${row.name}"?`,
@@ -167,7 +165,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
   }
 };
 
-const handleDetail = (row: PositionGroup & { id?: string | number }) => {
+const handleDetail = (row: PositionGroup) => {
   router.push({
     name: 'position-group-detail',
     params: {

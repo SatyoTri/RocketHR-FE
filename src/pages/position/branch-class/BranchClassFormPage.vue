@@ -106,9 +106,9 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): BranchClass => ({
-  id: '',
-  name: '',
-  code: '',
+  id: null,
+  name: null,
+  code: null,
 });
 
 const form = reactive<BranchClass>(createEmptyForm());
@@ -170,10 +170,7 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const payload = {
-      name: form.name,
-      code: form.code,
-    };
+    const { id, ...payload } = form;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/branch-classes', payload);
@@ -218,7 +215,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

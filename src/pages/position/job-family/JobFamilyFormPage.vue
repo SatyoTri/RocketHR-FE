@@ -138,9 +138,9 @@ const goCreateJobTitle = () => {
 };
 
 const createEmptyForm = (): JobFamily => ({
-  id: '',
-  name: '',
-  description: '',
+  id: null,
+  name: null,
+  description: null,
 });
 
 const form = reactive<JobFamily>(createEmptyForm());
@@ -245,7 +245,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

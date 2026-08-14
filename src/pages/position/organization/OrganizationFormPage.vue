@@ -105,26 +105,26 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): Organization => ({
-  id: '',
-  name: '',
-  organizationLevelCode: '',
-  startDate: '',
-  endDate: '',
+  id: null,
+  name: null,
+  organizationLevelCode: null,
+  startDate: null,
+  endDate: null,
   organizationLevel: 0,
   organizationSubLevel: 0,
   organizationGroupId: null,
-  organizationTracking: '',
-  organizationStructureName: '',
-  organizationType: '',
-  remark: '',
-  extId: '',
+  organizationTracking: null,
+  organizationStructureName: null,
+  organizationType: null,
+  remark: null,
+  extId: null,
   companyId: null,
   costCenterId: null,
-  organizationStructureVersion: '',
-  organizationOrder: '',
+  organizationStructureVersion: null,
+  organizationOrder: null,
   organizationParentId: null,
-  workUnit: '',
-  organizationCode: '',
+  workUnit: null,
+  organizationCode: null,
 });
 
 const form = reactive<Organization>(createEmptyForm());
@@ -187,7 +187,9 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/organizations', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/organizations', payload);
 
       notify({
         type: 'success',
@@ -227,7 +229,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

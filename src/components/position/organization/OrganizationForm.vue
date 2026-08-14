@@ -157,7 +157,7 @@
 <script setup lang="ts">
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
-import type { Organization } from './organization'; // Sesuaikan lokasi import jika beda
+import type { Organization } from './organization';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import DatePicker from '@/components/~global/DatePicker.vue';

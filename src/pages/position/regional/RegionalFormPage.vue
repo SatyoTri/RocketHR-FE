@@ -105,10 +105,10 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): Regional => ({
-  id: '',
-  name: '',
-  picHcEmploymentId: '',
-  picKawilEmploymentId: '',
+  id: null,
+  name: null,
+  picHcEmploymentId: null,
+  picKawilEmploymentId: null,
 });
 
 const form = reactive<Regional>(createEmptyForm());
@@ -206,12 +206,12 @@ const handleSave = async () => {
 const handleClone = () => {
   const clonedData = {
     ...form,
-    id: '', // Reset ID untuk clone
+    id: '',
   };
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

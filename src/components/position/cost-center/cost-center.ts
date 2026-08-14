@@ -1,8 +1,8 @@
 export interface CostCenter {
-  id: string;
+  id?: string | null;
   createdDate?: string | Date;
-  name: string;
-  code: string;
+  name: string | null;
+  code: string | null;
   displayOrder?: number;
   showOnReport?: boolean;
 }

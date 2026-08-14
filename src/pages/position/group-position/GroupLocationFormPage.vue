@@ -105,13 +105,12 @@ const pageTitle = computed(() => {
   return isEditMode.value ? 'Edit Group Location' : 'Group Location Detail';
 });
 
-// Menyesuaikan initial state dengan DTO Group Location
 const createEmptyForm = (): GroupLocation => ({
-  id: '',
-  name: '',
-  code: '',
-  description: '',
-  groupLevel: '',
+  id: null,
+  name: null,
+  code: null,
+  description: null,
+  groupLevel: null,
   groupLocationParentId: null,
 });
 
@@ -176,13 +175,7 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const payload = {
-      name: form.name,
-      code: form.code,
-      description: form.description,
-      groupLevel: form.groupLevel,
-      groupLocationParentId: form.groupLocationParentId,
-    };
+    const { id, ...payload } = form;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/group-locations', payload);
@@ -227,7 +220,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

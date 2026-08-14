@@ -229,7 +229,6 @@ const onRequest = async (tableProps: TableRequestDto) => {
   };
 
   try {
-    // Sesuaikan endpoint API dengan backend Anda
     const response = await paginationRequest<Organization>(
       '/api/hcadmin/organizations',
       tablePropsRequest
@@ -245,7 +244,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: Organization) => {
   router.push({
-    name: 'organization-detail', // Pastikan route name ini ada di router Anda
+    name: 'organization-detail',
     params: {
       id: row.id,
     },

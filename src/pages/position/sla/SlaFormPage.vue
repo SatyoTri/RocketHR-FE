@@ -102,18 +102,17 @@ const pageTitle = computed(() => {
   return isEditMode.value ? 'Edit SLA' : 'SLA Detail';
 });
 
-// Sesuaikan default values untuk Sla
 const createEmptyForm = (): Sla => ({
-  id: '',
-  name: '',
-  positionLevel: '',
-  manpowerLevel: '',
+  id: null,
+  name: null,
+  positionLevel: null,
+  manpowerLevel: null,
   sla: undefined,
   slaExtend: undefined,
   sequence: undefined,
-  positionLevelDescription: '',
-  recordType: '',
-  codeNew: '',
+  positionLevelDescription: null,
+  recordType: null,
+  codeNew: null,
   isEligbleAttendance: false,
 });
 
@@ -217,7 +216,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

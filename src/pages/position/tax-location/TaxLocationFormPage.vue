@@ -105,22 +105,22 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): TaxLocation => ({
-  id: '',
-  name: '',
-  taxLocation: '',
-  taxLocationTaxNo: '',
-  noKpp: '',
-  taxLocationKlu: '',
-  taxAuthorize: '',
-  employmentId: '',
-  taxLocationAuthorizeEmployeeNpwp: '',
-  taxLocationAddress: '',
+  id: null,
+  name: null,
+  taxLocation: null,
+  taxLocationTaxNo: null,
+  noKpp: null,
+  taxLocationKlu: null,
+  taxAuthorize: null,
+  employmentId: null,
+  taxLocationAuthorizeEmployeeNpwp: null,
+  taxLocationAddress: null,
   countryId: null,
   stateId: null,
   cityId: null,
-  zipCode: '',
-  phone: '',
-  locationFax: '',
+  zipCode: null,
+  phone: null,
+  locationFax: null,
 });
 
 const form = reactive<TaxLocation>(createEmptyForm());
@@ -223,7 +223,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

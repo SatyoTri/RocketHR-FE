@@ -3,21 +3,20 @@ import { PositionGroup } from '../position-group/position-group';
 import { WorkLocation } from '../work-location/work-location';
 
 export interface MPP {
-  id: string;
+  id?: string;
   createdDate?: string;
 
-  name: string;
-  companyOfficeId: string;
-  picPositionId: string;
-  positionGroupId: string;
-  type: string;
+  name: string | null;
+  companyOfficeId: string | null;
+  picPositionId: string | null;
+  positionGroupId: string | null;
+  type: string | null;
 
   companyOffice?: WorkLocation;
   picPosition?: Position;
   positionGroup?: PositionGroup;
-  startDate?: string;
-  endDate?: string;
-  //   mppDetail?: MPP;
+  startDate?: string | null;
+  endDate?: string | null;
 }
 
 export enum MppType {

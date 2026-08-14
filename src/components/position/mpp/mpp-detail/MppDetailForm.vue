@@ -53,13 +53,40 @@
         type="number"
         v-model.number="form.mpeMtf"
         :disabled="!isEditMode"
-        column-class="is-4"
+        column-class="is-6"
       />
 
       <CompactField
         label="MPE OHC"
         type="number"
         v-model.number="form.mpeOhc"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isEditMode"
+        label="MPP Final"
+        type="number"
+        v-model.number="form.mppFinal"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        v-if="!isEditMode"
+        label="MPE Final"
+        type="number"
+        v-model.number="form.mpeOhc"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
+        v-if="!isEditMode"
+        label="Available"
+        type="number"
+        v-model.number="form.mppAvailable"
         :disabled="!isEditMode"
         column-class="is-4"
       />

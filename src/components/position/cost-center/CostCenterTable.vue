@@ -89,7 +89,6 @@ const costCenterData = ref<PageDto<CostCenter>>({
   last: false,
 });
 
-// Menyesuaikan kolom dengan DTO Cost Center
 const columns: TableColumn<CostCenter>[] = [
   {
     key: 'name',
@@ -115,7 +114,7 @@ const columns: TableColumn<CostCenter>[] = [
 
 const handleEdit = (row: CostCenter) => {
   router.push({
-    name: 'cost-center-edit', // Pastikan nama route ini sudah didaftarkan di router/index.ts
+    name: 'cost-center-edit',
     params: {
       id: row.id,
     },
@@ -187,7 +186,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: CostCenter) => {
   router.push({
-    name: 'cost-center-detail', // Pastikan nama route ini sudah didaftarkan di router/index.ts
+    name: 'cost-center-detail',
     params: {
       id: row.id,
     },

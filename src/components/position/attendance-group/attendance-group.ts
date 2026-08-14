@@ -1,6 +1,6 @@
 export interface AttendanceGroup {
-  id?: string;
-  name?: string;
-  description?: string;
-  code?: string;
+  id?: string | null;
+  name?: string | null;
+  description?: string | null;
+  code?: string | null;
 }

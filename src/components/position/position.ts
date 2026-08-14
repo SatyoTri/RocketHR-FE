@@ -5,16 +5,16 @@ import { Sla } from '@/components/position/sla/sla';
 import { Company } from './company/company';
 
 export interface Grade {
-  id: string;
-  name: string;
+  id: string | null;
+  name: string | null;
 }
 export interface Position {
-  id: string;
-  createdDate?: string;
+  id: string | null;
+  createdDate?: string | null;
 
-  startDate?: string;
-  endDate?: string;
-  name: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  name: string | null;
 
   organizationId: string | null;
   companyId: string | null;
@@ -25,11 +25,11 @@ export interface Position {
   fromGradeId: string | null;
   toGradeId: string | null;
 
-  code?: string;
-  organizationType?: string;
-  remark?: string;
-  positionJobDescription?: string;
-  letterNo?: string;
+  code?: string | null;
+  organizationType?: string | null;
+  remark?: string | null;
+  positionJobDescription?: string | null;
+  letterNo?: string | null;
 
   isPositionUsed?: boolean;
   isCommission?: boolean;

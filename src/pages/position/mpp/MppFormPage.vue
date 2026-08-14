@@ -104,14 +104,13 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): MPP => ({
-  id: '',
-  name: '',
-  companyOfficeId: '',
-  picPositionId: '',
-  positionGroupId: '',
-  type: '',
-  startDate: '',
-  endDate: '',
+  name: null,
+  companyOfficeId: null,
+  picPositionId: null,
+  positionGroupId: null,
+  type: null,
+  startDate: null,
+  endDate: null,
 });
 
 const form = reactive<MPP>(createEmptyForm());
@@ -174,7 +173,9 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/mpps', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/mpps', payload);
 
       notify({
         type: 'success',
@@ -214,7 +215,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({

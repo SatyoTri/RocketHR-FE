@@ -51,7 +51,7 @@ import type {
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import type { MppDetail } from './mpp-detail'; // Sesuaikan path interface MppDetail Anda
+import type { MppDetail } from './mpp-detail';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -69,7 +69,7 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword?: string;
-  mppId?: string; // Optional: jika tabel ini difilter berdasarkan MPP tertentu
+  mppId?: string;
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -97,7 +97,11 @@ const columns: TableColumn<MppDetail>[] = [
     key: 'mppName',
     label: 'MPP Name',
     sortable: false,
-    field: (row) => row.mppName || '-',
+    field: (row) => row.mppName,
+    redirect: {
+      routeName: 'mpp-detail',
+      params: 'mppId',
+    },
   },
   {
     key: 'companyOfficeName',
@@ -127,7 +131,7 @@ const columns: TableColumn<MppDetail>[] = [
 
 const handleEdit = (row: MppDetail) => {
   router.push({
-    name: 'mpp-details-edit', // Sesuaikan dengan nama route edit MPP Detail Anda
+    name: 'mpp-details-edit',
     params: {
       id: row.id,
     },
@@ -177,7 +181,6 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('search', props.searchKeyword);
   }
 
-  // Jika tabel ini ada di dalam halaman detail MPP utama dan butuh memfilter berdasarkan mppId
   if (props.mppId) {
     searchParams.append('mppId', props.mppId);
   }
@@ -203,7 +206,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: MppDetail) => {
   router.push({
-    name: 'mpp-details-view', // Sesuaikan dengan nama route detail/view MPP Detail Anda
+    name: 'mpp-details-view',
     params: {
       id: row.id,
     },

@@ -106,23 +106,23 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): Position => ({
-  id: '',
-  name: '',
-  code: '',
-  startDate: '',
-  endDate: '',
-  organizationId: '',
-  companyId: '',
-  jobTitleId: '',
-  positionLevelId: '',
-  mppId: '',
-  parentPositionId: '',
-  fromGradeId: '',
-  toGradeId: '',
-  organizationType: '',
-  remark: '',
-  positionJobDescription: '',
-  letterNo: '',
+  id: null,
+  name: null,
+  code: null,
+  startDate: null,
+  endDate: null,
+  organizationId: null,
+  companyId: null,
+  jobTitleId: null,
+  positionLevelId: null,
+  mppId: null,
+  parentPositionId: null,
+  fromGradeId: null,
+  toGradeId: null,
+  organizationType: null,
+  remark: null,
+  positionJobDescription: null,
+  letterNo: null,
   isPositionUsed: false,
   isCommission: false,
 });
@@ -224,13 +224,13 @@ const handleSave = async () => {
 const handleClone = () => {
   const clonedData = {
     ...form,
-    id: '', // Reset ID untuk clone
-    code: '', // Biasanya kode di-reset saat clone agar tidak duplikat
+    id: null,
+    code: null,
   };
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({
@@ -249,7 +249,7 @@ onMounted(() => {
 
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));
-      form.id = '';
+      form.id = null;
     }
 
     return;

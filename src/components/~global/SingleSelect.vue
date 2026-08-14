@@ -143,7 +143,7 @@ import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 
 const props = defineProps<{
   label?: string;
-  modelValue: string | number | null;
+  modelValue: string | number | null | undefined;
   url?: string | null;
   labelKey: string;
   valueKey: string;
@@ -152,7 +152,7 @@ const props = defineProps<{
   disabled?: boolean;
   rules?: Array<(val: any) => boolean | string>;
   columnClass?: string;
-  initialLabel?: string;
+  initialLabel?: string | number | null | undefined;
   options?: any[];
   redirectRouteName?: string;
 }>();
@@ -161,7 +161,7 @@ const emit = defineEmits(['update:modelValue', 'change']);
 
 const errorMessage = ref<string>('');
 const router = useRouter();
-const dropdownRef = ref<HTMLElement | null>(null); // Tambahkan ref untuk mendeteksi klik luar
+const dropdownRef = ref<HTMLElement | null>(null);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -203,7 +203,6 @@ const {
   handleScroll,
 } = usePaginatedSelect(props.url ?? '', props.labelKey);
 
-// --- Fungsi Handle Click Outside ---
 const handleClickOutside = (event: MouseEvent) => {
   if (
     isOpen.value &&
@@ -218,7 +217,6 @@ onMounted(() => {
   if (formContext) {
     formContext.registerField(validate);
   }
-  // Daftarkan event listener untuk klik luar
   document.addEventListener('mousedown', handleClickOutside);
 });
 
@@ -226,7 +224,6 @@ onBeforeUnmount(() => {
   if (formContext) {
     formContext.unregisterField(validate);
   }
-  // Hapus event listener saat komponen hancur
   document.removeEventListener('mousedown', handleClickOutside);
 });
 
@@ -296,14 +293,13 @@ const selectOption = (option: any) => {
   }
 };
 
-// --- Fungsi Clear Selection ---
 const clearSelection = async () => {
   emit('update:modelValue', null);
   emit('change', null);
-  cachedLabel.value = null; // Reset cache label supaya kembali ke placeholder
+  cachedLabel.value = null;
 
   await nextTick();
-  validate(); // Langsung validasi setelah dihapus
+  validate();
 };
 
 defineExpose({ validate });

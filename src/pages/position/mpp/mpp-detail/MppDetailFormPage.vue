@@ -104,19 +104,16 @@ const pageTitle = computed(() => {
 });
 
 const createEmptyForm = (): MppDetail => ({
-  id: '',
-  mppId: '',
-  name: '',
+  mppId: null,
+  name: null,
   mppAwal: null,
   mppSwitch: null,
   mppAdditional: null,
-  // mppFinal: null,
   mpeMtf: null,
   mpeOhc: null,
-  // mpeFinal: null,
-  startDate: '',
-  endDate: '',
-  mppName: '',
+  startDate: null,
+  endDate: null,
+  mppName: null,
 });
 
 const form = reactive<MppDetail>(createEmptyForm());
@@ -179,7 +176,9 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/mpp-details', form);
+      const { id, ...payload } = form;
+
+      await api.post('/api/hcadmin/mpp-details', payload);
 
       notify({
         type: 'success',
@@ -219,7 +218,7 @@ const handleClone = () => {
 
   notify({
     type: 'info',
-    message: 'Membuka form clone...',
+    message: 'Opening form clone...',
   });
 
   router.push({
