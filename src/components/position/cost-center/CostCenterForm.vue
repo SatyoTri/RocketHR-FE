@@ -25,22 +25,19 @@
         column-class="is-6"
       />
 
-      <div class="column is-6" style="display: flex; align-items: center">
-        <label class="checkbox has-text-weight-semibold">
-          <input
-            type="checkbox"
-            v-model="form.showOnReport"
-            :disabled="!isEditMode"
-          />
-          Show on Report
-        </label>
-      </div>
+      <ToggleButton
+        label="Show on Report"
+        v-model="form.showOnReport"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
     </div>
   </AppForm>
 </template>
 
 <script setup lang="ts">
 import CompactField from '@/components/~global/CompactField.vue';
+import ToggleButton from '@/components/~global/ToggleButton.vue';
 import type { CostCenter } from './cost-center';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';

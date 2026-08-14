@@ -58,7 +58,6 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :rules="[required]"
         :initial-label="form.picPosition?.name"
         redirect-route-name="position-detail"
       />
@@ -67,7 +66,6 @@
         label="Start Date"
         v-model="form.startDate"
         :disabled="!isEditMode"
-        :rules="[required]"
         column-class="is-6"
       />
 
@@ -75,7 +73,6 @@
         label="End Date"
         v-model="form.endDate"
         :disabled="!isEditMode"
-        :rules="[required]"
         column-class="is-6"
       />
     </div>

@@ -1,5 +1,6 @@
 export interface JobTitleDto {
   id: string | null;
+  code: string | null;
   name: string | null;
   startDate: string | null;
   endDate: string | null;
@@ -12,10 +13,47 @@ export interface JobTitleDto {
   mainFunction: string | null;
   responsibility: string | null;
   criteriaPerformance: string | null;
-  flagOvertime: number;
+  flagOvertime: boolean;
 
+  // Existing Relational Names
   jobTitleGroupName?: string | null;
   jobFamilyName?: string | null;
+
+  // ==========================================
+  // NEW COLUMNS ADDED
+  // ==========================================
+  submittedByPositionId: string | null;
+  approvedByPositionId: string | null;
+  letterNo: string | null;
+  letterNoIi: string | null;
+  revisionNo: string | null;
+  jobNo: string | null;
+  jobTitleParentId: string | null;
+  organizationId: string | null;
+  subordinateType: string | null;
+  isSales: boolean | null;
+  isField: boolean | null;
+  toGradeId: string | null;
+  fromGradeId: string | null;
+  internalSide: string | null;
+  internalInteractionActivity: string | null;
+  internalFrequency: string | null;
+  externalSide: string | null;
+  externalInteractionActivity: string | null;
+  externalFrequency: string | null;
+  competence: string | null;
+  education: string | null;
+  workExperiences: string | null;
+
+  // ==========================================
+  // NEW RELATIONAL NAMES (Opsional untuk Display di Frontend)
+  // ==========================================
+  submittedByPositionName?: string | null;
+  approvedByPositionName?: string | null;
+  jobTitleParentName?: string | null;
+  organizationName?: string | null;
+  toGradeName?: string | null;
+  fromGradeName?: string | null;
 }
 
 export enum FlagIncentiveType {

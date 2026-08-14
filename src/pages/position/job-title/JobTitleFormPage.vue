@@ -83,7 +83,9 @@ import type { DefaultResponse } from '@/types/response';
 
 import JobTitleForm from '@/components/position/job-title/JobTitleForm.vue';
 import type { JobTitleDto } from '@/components/position/job-title/JobTitle';
-import { useDateFormat } from '@/composables/useDateFormat';
+
+import type { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
+import { JobFamily } from '@/components/position/job-family/job-family';
 
 const route = useRoute();
 const router = useRouter();
@@ -118,14 +120,53 @@ const createEmptyForm = (): JobTitleDto => ({
   flagIncentive: null,
   contractMonth: 0,
   criteriaPerformance: null,
-  flagOvertime: 0,
+  flagOvertime: false,
   jobFamilyId: null,
   jobTitleGroup: null,
   mainFunction: null,
   responsibility: null,
-});
 
+  submittedByPositionId: null,
+  approvedByPositionId: null,
+  letterNo: null,
+  letterNoIi: null,
+  revisionNo: null,
+  jobNo: null,
+  jobTitleParentId: null,
+  organizationId: null,
+  subordinateType: null,
+
+  isSales: false,
+  isField: false,
+
+  toGradeId: null,
+  fromGradeId: null,
+  internalSide: null,
+  internalInteractionActivity: null,
+  internalFrequency: null,
+  externalSide: null,
+  externalInteractionActivity: null,
+  externalFrequency: null,
+  competence: null,
+  education: null,
+  workExperiences: null,
+  code: null,
+});
 const form = reactive<JobTitleDto>(createEmptyForm());
+
+const getQueryParams = () => {
+  const query: Record<string, string> = {};
+
+  if (route.query.jobTitleGroupId) {
+    query.jobTitleGroupId = route.query.jobTitleGroupId as string;
+  }
+
+  if (route.query.jobFamilyId) {
+    query.jobFamilyId = route.query.jobFamilyId as string;
+  }
+
+  return Object.keys(query).length > 0 ? query : undefined;
+};
 
 const fetchDetail = async (id: string) => {
   loading.value = true;
@@ -162,11 +203,17 @@ const toggleEditMode = async () => {
     if (!ok) return;
 
     fetchDetail(id);
-    router.back();
+
+    router.push({
+      name: 'job-title-detail',
+      params: { id },
+      query: getQueryParams(),
+    });
   } else {
     router.push({
       name: 'job-title-edit',
       params: { id },
+      query: getQueryParams(),
     });
   }
 };
@@ -184,6 +231,9 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
+    const queryJobTitleGroupId = route.query.jobTitleGroupId as string;
+    const queryJobFamilyId = route.query.jobFamilyId as string;
+
     if (isCreateMode.value) {
       const { id, ...payload } = form;
 
@@ -194,11 +244,15 @@ const handleSave = async () => {
         message: 'Job Title created successfully.',
       });
 
-      const queryJobTitleGroupId = route.query.jobTitleGroupId as string;
       if (queryJobTitleGroupId) {
         router.push({
           name: 'job-title-group-detail',
-          params: { id: queryJobTitleGroupId as string },
+          params: { id: queryJobTitleGroupId },
+        });
+      } else if (queryJobFamilyId) {
+        router.push({
+          name: 'job-family-detail',
+          params: { id: queryJobFamilyId },
         });
       } else {
         router.push({ name: 'job-title-group' });
@@ -213,7 +267,23 @@ const handleSave = async () => {
         message: 'Changes saved successfully.',
       });
 
-      router.back();
+      if (queryJobTitleGroupId) {
+        router.push({
+          name: 'job-title-group-detail',
+          params: { id: queryJobTitleGroupId },
+        });
+      } else if (queryJobFamilyId) {
+        router.push({
+          name: 'job-family-detail',
+          params: { id: queryJobFamilyId },
+        });
+      } else {
+        router.push({
+          name: 'job-title-detail',
+          params: { id },
+          query: getQueryParams(),
+        });
+      }
     }
   } catch (e) {
     notify({
@@ -240,14 +310,12 @@ const handleClone = () => {
 
   router.push({
     name: 'job-title-create',
+    query: getQueryParams(),
     state: {
       clonedData: JSON.stringify(clonedData),
     },
   });
 };
-
-import type { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
-import { JobFamily } from '@/components/position/job-family/job-family';
 
 onMounted(async () => {
   if (isCreateMode.value) {

@@ -29,6 +29,7 @@
         label="End Date"
         v-model="form.endDate"
         :disabled="!isEditMode"
+        :rules="[required]"
         column-class="is-6"
       />
 

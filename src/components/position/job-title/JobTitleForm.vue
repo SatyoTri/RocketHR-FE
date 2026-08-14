@@ -1,150 +1,350 @@
 <template>
   <AppForm id="job-title-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <Dropdown
-        label="Flag Incentive"
-        v-model="form.flagIncentive"
-        :options="flagIncentiveOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        :initial-label="form.flagIncentive"
-        :rules="[required]"
-      />
+    <CollapsibleSection title="Letter Information">
+      <div class="columns is-multiline is-variable is-1">
+        <SingleSelect
+          label="Submitted By"
+          v-model="form.submittedByPositionId"
+          url="/api/hcadmin/positions"
+          label-key="name"
+          value-key="id"
+          placeholder="Search position..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.submittedByPositionName"
+        />
+        <CompactField
+          label="Letter No."
+          v-model="form.letterNo"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Name"
-        v-model="form.name"
-        :disabled="!isEditMode"
-        required
-        column-class="is-6"
-        :rules="[required]"
-      />
+        <SingleSelect
+          label="Approved By"
+          v-model="form.approvedByPositionId"
+          url="/api/hcadmin/positions"
+          label-key="name"
+          value-key="id"
+          placeholder="Search position..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.approvedByPositionName"
+        />
+        <CompactField
+          label="Letter No. II"
+          v-model="form.letterNoIi"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <SingleSelect
-        label="Job Title Group"
-        v-model="form.jobTitleGroup"
-        url="/api/hcadmin/job-title-groups"
-        label-key="name"
-        value-key="id"
-        placeholder="Type to search job title group..."
-        column-class="is-6"
-        :searchable="true"
-        :disabled="!isEditMode || !isCreateMode || isFormJobTitleGroup"
-        :rules="[required]"
-        :initial-label="form.jobTitleGroupName"
-        redirect-route-name="job-title-group-detail"
-      />
+        <Dropdown
+          label="Flag Incentive"
+          v-model="form.flagIncentive"
+          :options="flagIncentiveOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :initial-label="form.flagIncentive"
+          :rules="[required]"
+        />
+        <CompactField
+          label="Revision No."
+          v-model="form.revisionNo"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <SingleSelect
-        label="Job Family"
-        v-model="form.jobFamilyId"
-        url="/api/hcadmin/job-families"
-        label-key="name"
-        value-key="id"
-        placeholder="Type to search job title group..."
-        column-class="is-6"
-        :searchable="true"
-        :disabled="!isEditMode || !isCreateMode || isDisabled"
-        :rules="[required]"
-        :initial-label="form.jobFamilyName"
-        redirect-route-name="job-family-detail"
-      />
+        <CompactField
+          label="Job Title ID"
+          v-model="form.code"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+        <CompactField
+          label="Job Code"
+          v-model="form.jobNo"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactTextArea
-        label="Main Function"
-        v-model="form.mainFunction"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Job Title Name"
+          v-model="form.name"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <CompactTextArea
-        label="Description"
-        v-model="form.description"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        :rules="[required]"
-      />
+        <DatePicker
+          label="Start Date"
+          v-model="form.startDate"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <Dropdown
-        label="Responsibility"
-        v-model="form.responsibility"
-        :options="responsibilityOption"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        required
-        column-class="is-6"
-        :initial-label="form.responsibility"
-      />
+        <SingleSelect
+          label="Job Family"
+          v-model="form.jobFamilyId"
+          url="/api/hcadmin/job-families"
+          label-key="name"
+          value-key="id"
+          placeholder="Search job family..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode || isDisabled"
+          :rules="[required]"
+          :initial-label="form.jobFamilyName"
+          redirect-route-name="job-family-detail"
+        />
+        <DatePicker
+          label="End Date"
+          v-model="form.endDate"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <CompactTextArea
-        label="Criteria Performance"
-        v-model="form.criteriaPerformance"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        :rules="[required]"
-      />
+        <SingleSelect
+          label="Job Title Group"
+          v-model="form.jobTitleGroup"
+          url="/api/hcadmin/job-title-groups"
+          label-key="name"
+          value-key="id"
+          placeholder="Search job title group..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode || isFormJobTitleGroup"
+          :rules="[required]"
+          :initial-label="form.jobTitleGroupName"
+          redirect-route-name="job-title-group-detail"
+        />
+        <CompactField
+          label="Contract Month"
+          v-model="form.contractMonth"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <DatePicker
-        label="Start Date"
-        v-model="form.startDate"
-        :disabled="!isEditMode"
-        required
-        column-class="is-3"
-        :rules="[required]"
-      />
+        <SingleSelect
+          label="Job Title Direct Supervisor"
+          v-model="form.jobTitleParentId"
+          url="/api/hcadmin/job-titles"
+          label-key="name"
+          value-key="id"
+          placeholder="Search parent job title..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.jobTitleParentName"
+        />
 
-      <DatePicker
-        label="End Date"
-        v-model="form.endDate"
-        :disabled="!isEditMode"
-        required
-        column-class="is-3"
-        :rules="[required]"
-      />
+        <Dropdown
+          label="Responsibility"
+          v-model="form.responsibility"
+          :options="responsibilityOption"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+          :initial-label="form.responsibility"
+        />
 
-      <CompactField
-        label="Contract Month"
-        v-model="form.contractMonth"
-        :disabled="!isEditMode"
-        column-class="is-3"
-        :rules="[required]"
-      />
+        <CompactTextArea
+          label="Main Function"
+          v-model="form.mainFunction"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-6"
+        />
 
-      <Dropdown
-        label="Flag Overtime"
-        v-model="form.flagOvertime"
-        :options="flagOvertimeOption"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        required
-        column-class="is-3"
-        :initial-label="form.flagOvertime"
-        :rules="[required]"
-      />
-    </div>
+        <CompactTextArea
+          label="Job Title Description"
+          v-model="form.description"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
+
+        <CompactTextArea
+          label="Criteria Performance"
+          v-model="form.criteriaPerformance"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
+      </div>
+    </CollapsibleSection>
+
+    <CollapsibleSection title="Other Information">
+      <div class="columns is-multiline is-variable is-1">
+        <SingleSelect
+          label="Structure Reference"
+          v-model="form.organizationId"
+          url="/api/hcadmin/organizations"
+          label-key="name"
+          value-key="id"
+          placeholder="Search structure..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.organizationName"
+        />
+        <SingleSelect
+          label="From Grade"
+          v-model="form.fromGradeId"
+          url="/api/hcadmin/grades"
+          label-key="name"
+          value-key="id"
+          placeholder="Search grade..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.fromGradeName"
+        />
+
+        <CompactField
+          label="Subordinate Type"
+          v-model="form.subordinateType"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+        <SingleSelect
+          label="To Grade"
+          v-model="form.toGradeId"
+          url="/api/hcadmin/grades"
+          label-key="name"
+          value-key="id"
+          placeholder="Search grade..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.toGradeName"
+        />
+
+        <ToggleButton
+          label="Is Sales"
+          v-model="form.isSales"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+
+        <ToggleButton
+          label="Is Field"
+          v-model="form.isField"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+
+        <ToggleButton
+          label="Flag Overtime"
+          v-model="form.flagOvertime"
+          :disabled="!isEditMode"
+          :rules="[required]"
+        />
+      </div>
+    </CollapsibleSection>
+
+    <CollapsibleSection title="Interaction Information">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactTextArea
+          label="Internal Side"
+          v-model="form.internalSide"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+        <CompactTextArea
+          label="External Side"
+          v-model="form.externalSide"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactTextArea
+          label="Internal Interaction Activity"
+          v-model="form.internalInteractionActivity"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+        <CompactTextArea
+          label="External Interaction Activity"
+          v-model="form.externalInteractionActivity"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactTextArea
+          label="Internal Frequency"
+          v-model="form.internalFrequency"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+        <CompactTextArea
+          label="External Frequency"
+          v-model="form.externalFrequency"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollapsibleSection>
+
+    <CollapsibleSection title="Minimum Qualification Information">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactTextArea
+          label="Education"
+          v-model="form.education"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactTextArea
+          label="Work Experience"
+          v-model="form.workExperiences"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactTextArea
+          label="Competence"
+          v-model="form.competence"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollapsibleSection>
   </AppForm>
 </template>
 
 <script setup lang="ts">
-import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import useValidation from '@/composables/validation';
+
 import {
   FlagIncentiveType,
   ResponsibilityType,
   type JobTitleDto,
 } from './JobTitle';
+
+// PASTIKAN ANDA MENGIMPORT COMPONENT BARU DI BAWAH INI SESUAI PATH PROJECT ANDA
+import CollapsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import ToggleButton from '@/components/~global/ToggleButton.vue'; // <-- Asumsi Anda memiliki atau menggunakan checkbox component
+
+import AppForm from '@/components/~global/AppForm.vue';
+import CompactField from '@/components/~global/CompactField.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
-import AppForm from '@/components/~global/AppForm.vue';
-import { useRoute } from 'vue-router';
-import { computed } from 'vue';
-import useValidation from '@/composables/validation';
-import CompactField from '@/components/~global/CompactField.vue';
-import DatePicker from '@/components/~global/DatePicker.vue';
 
 defineProps<{
   form: JobTitleDto;

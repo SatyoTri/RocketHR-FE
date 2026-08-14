@@ -130,15 +130,27 @@ const columns: TableColumn<JobTitleDto>[] = [
   { key: 'contractMonth', label: 'Contract Month', sortable: true },
 ];
 
+const getQueryParams = () => {
+  const query: Record<string, string> = {};
+
+  if (props.jobTitleGroupId) {
+    query.jobTitleGroupId = props.jobTitleGroupId;
+  }
+
+  if (props.jobFamilyId) {
+    query.jobFamilyId = props.jobFamilyId;
+  }
+
+  return Object.keys(query).length > 0 ? query : undefined;
+};
+
 const handleEdit = (row: JobTitleDto) => {
   router.push({
     name: 'job-title-edit',
-    params: {
-      id: row.id,
-    },
+    params: { id: row.id },
+    query: getQueryParams(),
   });
 };
-
 const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
 
@@ -210,24 +222,11 @@ const onRequest = async (tableProps: TableRequestDto) => {
 };
 
 const handleDetail = (row: JobTitleDto) => {
-  if (props.jobTitleGroupId) {
-    router.push({
-      name: 'job-title-detail',
-      params: {
-        id: row.id,
-      },
-      query: {
-        jobTitleGroupId: props.jobTitleGroupId,
-      },
-    });
-  } else {
-    router.push({
-      name: 'job-title-detail',
-      params: {
-        id: row.id,
-      },
-    });
-  }
+  router.push({
+    name: 'job-title-detail',
+    params: { id: row.id },
+    query: getQueryParams(),
+  });
 };
 
 const refreshTable = () => {
