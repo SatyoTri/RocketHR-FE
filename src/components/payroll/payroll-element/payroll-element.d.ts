@@ -1,0 +1,45 @@
+export interface HAPayrollElement {
+  id?: string | null;
+  createdDate?: string | Date;
+  createdBy?: string | null;
+  modifiedDate?: string | Date;
+  modifiedBy?: string | null;
+
+  name: string | null;
+  code?: string | null;
+  elementGroup?: string | null;
+  noCoa?: string | null;
+  displayOnJournal?: boolean;
+  coaReportGroupName?: string | null;
+  coaReportGroupName2?: string | null;
+  elementType?: string | null;
+  tax?: string | null;
+  isNet?: boolean;
+  payrollElement?: string | null;
+  startDate?: string | Date;
+  endDate?: string | Date;
+  processSequenceId?: number;
+  processSequenceIdReport?: number;
+  displayOnMonthlyReport?: boolean;
+  displayOnPayslip?: boolean;
+  isFixedAllowance?: boolean;
+  isSeverance?: boolean;
+  isUangPisah?: boolean;
+  insentiveType?: string | null;
+  flagPayrollPayment?: string | null;
+  elementValue?: number;
+  isValue?: boolean;
+  isRecurring?: boolean;
+  isEndDate?: boolean;
+  isProrate?: boolean;
+  isPaythrough?: boolean;
+  sptComponentGroup?: string | null;
+  showOnLetter?: boolean;
+  payrollInformation?: string | null;
+  isBpjsKesComponent?: boolean;
+  isBpjsTkJpComponent?: boolean;
+  remark?: string | null;
+  extId?: string | null;
+  needSync?: boolean;
+  syncDate?: string | Date;
+}

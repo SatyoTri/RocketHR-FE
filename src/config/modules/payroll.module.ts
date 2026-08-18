@@ -1,0 +1,35 @@
+import { ModuleConfig } from './types';
+
+export const payrollModule: ModuleConfig = {
+  key: 'payroll',
+  title: 'Payroll',
+  description: 'Process Payroll Data',
+  icon: 'fas fa-users',
+  basePath: '/payroll',
+  sidebar: [
+    {
+      label: 'Payroll Period',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/payroll-period',
+      permission: 'payroll.payroll-period.view',
+    },
+    {
+      label: 'Grade',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/grade',
+      permission: 'payroll.grade.view',
+    },
+    {
+      label: 'Bank',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/bank',
+      permission: 'payroll.bank.view',
+    },
+    {
+      label: 'Payroll Element',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/payroll-element',
+      permission: 'payroll.element.view',
+    },
+  ],
+};

@@ -32,7 +32,7 @@ import { useDateFormat } from '@/composables/useDateFormat';
 
 const props = defineProps<{
   label: string;
-  modelValue?: string | number | null; // Menerima timestamp dari backend
+  modelValue?: string | number | null | Date; // Menerima timestamp dari backend
   disabled?: boolean;
   columnClass?: string;
   permission?: string;
