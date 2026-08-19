@@ -31,5 +31,11 @@ export const payrollModule: ModuleConfig = {
       to: '/payroll/payroll-element',
       permission: 'payroll.element.view',
     },
+    {
+      label: 'Budget MTD Coa',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/budget-mtd-coa',
+      permission: 'payroll.budget-mtd-coa.view',
+    },
   ],
 };

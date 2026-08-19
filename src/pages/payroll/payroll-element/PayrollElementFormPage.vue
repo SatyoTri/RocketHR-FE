@@ -80,7 +80,6 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 
-// Sesuaikan path import di bawah dengan struktur folder Anda
 import type { HAPayrollElement } from '@/components/payroll/payroll-element/payroll-element';
 import PayrollElementForm from '@/components/payroll/payroll-element/PayrollElementForm.vue';
 
@@ -219,7 +218,7 @@ const handleSave = async () => {
       });
 
       router.push({
-        name: 'payroll-element', // Pastikan nama list route-nya 'payroll-element'
+        name: 'payroll-element',
       });
     } else {
       const idParam = route.params.id as string;

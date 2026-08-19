@@ -10,8 +10,8 @@
         <input
           class="input compact-input"
           :class="{ 'is-danger': errorMessage }"
-          :type="type"
-          :value="modelValue"
+          :type="numberFormat ? 'text' : type"
+          :value="displayValue"
           :disabled="disabled"
           @input="updateValue"
           @blur="validate"
@@ -37,10 +37,11 @@ const props = defineProps<{
   columnClass?: string;
   permission?: string;
   rules?: Array<(val: any) => boolean | string>;
+  numberFormat?: boolean;
 }>();
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: string): void;
+  (e: 'update:modelValue', value: string | number): void;
 }>();
 
 const { hasPermission } = usePermission();
@@ -58,6 +59,22 @@ const isRequiredIndicator = computed(() => {
     }
   }
   return false;
+});
+
+const displayValue = computed(() => {
+  if (!props.numberFormat) {
+    return props.modelValue ?? '';
+  }
+
+  if (
+    props.modelValue === null ||
+    props.modelValue === undefined ||
+    props.modelValue === ''
+  ) {
+    return '';
+  }
+
+  return Number(props.modelValue).toLocaleString('id-ID');
 });
 
 const formContext = inject<{
@@ -84,7 +101,15 @@ const validate = (): boolean => {
 
 function updateValue(event: Event) {
   const target = event.target as HTMLInputElement;
-  emit('update:modelValue', target.value);
+
+  if (props.numberFormat) {
+    const rawValue = target.value.replace(/\./g, '');
+    const numericValue = rawValue.replace(/\D/g, '');
+
+    emit('update:modelValue', numericValue === '' ? '' : Number(numericValue));
+  } else {
+    emit('update:modelValue', target.value);
+  }
 
   if (errorMessage.value) {
     errorMessage.value = '';
