@@ -95,6 +95,58 @@ const settingsRoutes: RouteRecordRaw[] = [
           moduleKey: 'settings',
         },
       },
+      {
+        name: 'letter-sequence-number',
+        path: 'letter-sequence-number',
+        component: () =>
+          import(
+            '@/pages/setting/letter-sequence-number/LetterSequenceNumberPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('settings.letter-sequence-number.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'letter-sequence-number-create',
+        path: 'letter-sequence-number/create',
+        component: () =>
+          import(
+            '@/pages/setting/letter-sequence-number/LetterSequenceNumberFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('settings.letter-sequence-number.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'letter-sequence-number-edit',
+        path: 'letter-sequence-number/:id/edit',
+        component: () =>
+          import(
+            '@/pages/setting/letter-sequence-number/LetterSequenceNumberFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('settings.letter-sequence-number.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'letter-sequence-number-detail',
+        path: 'letter-sequence-number/:id',
+        component: () =>
+          import(
+            '@/pages/setting/letter-sequence-number/LetterSequenceNumberFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('settings.letter-sequence-number.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
     ],
   },
 ];

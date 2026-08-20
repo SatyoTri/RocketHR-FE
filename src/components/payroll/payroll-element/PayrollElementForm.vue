@@ -295,12 +295,12 @@ import Dropdown from '@/components/~global/Dropdown.vue';
 import useValidation from '@/composables/validation';
 import {
   ElementType,
-  TaxType,
-  PayrollElementType,
-  InsentiveType,
   FlagPayrollPayment,
+  HAPayrollElement,
+  InsentiveType,
+  PayrollElementType,
   PayrollInformation,
-  type HAPayrollElement,
+  TaxType,
 } from './payroll-element';
 
 const props = defineProps<{

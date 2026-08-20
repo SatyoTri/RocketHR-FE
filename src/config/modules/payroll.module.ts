@@ -37,5 +37,11 @@ export const payrollModule: ModuleConfig = {
       to: '/payroll/budget-mtd-coa',
       permission: 'payroll.budget-mtd-coa.view',
     },
+    {
+      label: 'Budget MTD Branch',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/budget-mtd-branch',
+      permission: 'payroll.budget-mtd-branch.view',
+    },
   ],
 };

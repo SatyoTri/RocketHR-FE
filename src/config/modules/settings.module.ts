@@ -20,5 +20,11 @@ export const settingsModule: ModuleConfig = {
       to: '/settings/user-role',
       permission: 'settings.user-role-list.view',
     },
+    {
+      label: 'Letter Number Sequence ',
+      icon: 'fas fa-user-shield',
+      to: '/settings/letter-sequence-number',
+      permission: 'settings.letter-sequence-number.view',
+    },
   ],
 };

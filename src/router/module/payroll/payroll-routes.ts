@@ -6,6 +6,7 @@ import { gradeRoutes } from './grade-routes';
 import { bankRoutes } from './bank-route';
 import { payrollElementRoutes } from './payroll-element-route';
 import { budgetMtdCoaRoutes } from './budget-mtd-coa-route';
+import { budgetMtdBranchRoutes } from './budget-mtd-branch-route';
 
 const payrollRoutes: RouteRecordRaw[] = [
   {
@@ -22,6 +23,7 @@ const payrollRoutes: RouteRecordRaw[] = [
       ...bankRoutes,
       ...payrollElementRoutes,
       ...budgetMtdCoaRoutes,
+      ...budgetMtdBranchRoutes,
     ],
   },
 ];
