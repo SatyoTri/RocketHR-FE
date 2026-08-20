@@ -2,10 +2,10 @@ import { Sla } from '@/components/position/sla/sla';
 
 export interface Grade {
   id: string | null;
-  createdDate?: string | Date;
-  createdBy?: string | null;
-  modifiedDate?: string | Date;
-  modifiedBy?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
   name: string | null;
   displayOrder?: number;
   description?: string | null;

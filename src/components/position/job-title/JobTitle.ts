@@ -54,6 +54,10 @@ export interface JobTitleDto {
   organizationName?: string | null;
   toGradeName?: string | null;
   fromGradeName?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }
 
 export enum FlagIncentiveType {

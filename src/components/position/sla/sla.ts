@@ -11,6 +11,10 @@ export interface Sla {
   recordType?: string | null;
   codeNew?: string | null;
   isEligbleAttendance?: boolean;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }
 
 export enum RecordType {

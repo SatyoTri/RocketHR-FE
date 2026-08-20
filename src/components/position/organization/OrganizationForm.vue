@@ -150,11 +150,27 @@
         :disabled="!isEditMode"
         column-class="is-6"
       />
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      ></SystemInfo>
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      ></SystemInfo>
     </div>
   </AppForm>
 </template>
 
 <script setup lang="ts">
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { Organization } from './organization';

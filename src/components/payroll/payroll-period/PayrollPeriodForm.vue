@@ -111,6 +111,22 @@
         :disabled="!isEditMode"
         column-class="is-12"
       />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      ></SystemInfo>
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      ></SystemInfo>
     </div>
   </AppForm>
 </template>
@@ -124,6 +140,7 @@ import DatePicker from '@/components/~global/DatePicker.vue';
 import useValidation from '@/composables/validation';
 import type { PayrollPeriod } from './payroll-period';
 import ToggleButton from '@/components/~global/ToggleButton.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 const props = defineProps<{
   form: PayrollPeriod;

@@ -1,8 +1,8 @@
 export interface Bank {
   id: string | null;
-  createdDate?: string | Date;
+  createdDate?: string | null;
   createdBy?: string | null;
-  modifiedDate?: string | Date;
+  modifiedDate?: string | null;
   modifiedBy?: string | null;
 
   bankCode: string | null;

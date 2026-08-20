@@ -1932,6 +1932,22 @@
         />
       </div>
     </CollabsibleSection>
+
+    <div v-if="!isEditMode" class="columns is-multiline is-variable is-1">
+      <SystemInfo
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      />
+
+      <SystemInfo
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      />
+    </div>
   </AppForm>
 </template>
 
@@ -1943,6 +1959,7 @@ import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import useValidation from '@/composables/validation';
 import type { BudgetMtdBranch } from './budget-mtd-branch';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 defineProps<{
   form: BudgetMtdBranch;

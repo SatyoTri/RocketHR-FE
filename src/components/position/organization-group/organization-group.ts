@@ -5,4 +5,8 @@ export interface OrganizationGroup {
 
   picRecruitmentName?: string | null;
   picRecruitmentNIK?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }

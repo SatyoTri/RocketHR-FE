@@ -35,6 +35,10 @@ export interface Organization {
 
   organizationCode: string | null;
   workUnit: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }
 
 export enum OrganizationType {

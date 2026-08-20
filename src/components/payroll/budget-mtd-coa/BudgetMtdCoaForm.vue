@@ -150,6 +150,22 @@
         column-class="is-12"
         number-format
       />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      ></SystemInfo>
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      ></SystemInfo>
     </div>
   </AppForm>
 </template>
@@ -161,6 +177,7 @@ import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 
 import useValidation from '@/composables/validation';
 import type { BudgetMtdCoa } from './budget-mtd-coa';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 defineProps<{
   form: BudgetMtdCoa;

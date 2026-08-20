@@ -280,6 +280,22 @@
         :disabled="!isEditMode"
         column-class="is-12"
       />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      ></SystemInfo>
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      ></SystemInfo>
     </div>
   </AppForm>
 </template>
@@ -302,6 +318,8 @@ import {
   PayrollInformation,
   TaxType,
 } from './payroll-element';
+
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 const props = defineProps<{
   form: HAPayrollElement;

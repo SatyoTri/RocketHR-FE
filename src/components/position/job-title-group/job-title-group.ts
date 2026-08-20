@@ -4,7 +4,7 @@ export interface JobTitleGroup {
   description: string | null;
   recordType: string | null;
   createdDate?: string | null;
-  updatedDate?: string | null;
+  modifiedDate?: string | null;
   createdBy?: string | null;
-  updatedBy?: string | null;
+  modifiedBy?: string | null;
 }

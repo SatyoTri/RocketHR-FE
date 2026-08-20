@@ -1,6 +1,11 @@
 export interface BudgetMtdBranch {
   id?: string;
 
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
+
   name?: string;
   budgetYear?: string;
   costCenterDept?: string;

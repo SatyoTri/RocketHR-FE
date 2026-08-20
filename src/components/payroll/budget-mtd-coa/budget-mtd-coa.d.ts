@@ -1,6 +1,9 @@
 export interface BudgetMtdCoa {
   id?: string;
-  createdDate?: string | Date;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 
   name: string;
   code?: string;

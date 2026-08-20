@@ -6,7 +6,10 @@ import { Regional } from '../regional/regional';
 
 export interface WorkLocation {
   id?: string | null;
-  createdDate?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+
   name: string | null;
   regionalId: string | null;
   lat?: number;

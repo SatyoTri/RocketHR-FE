@@ -6,5 +6,8 @@ export interface GroupLocation {
   code: string | null;
   groupLocationParentId: string | null;
   groupLocationParent?: GroupLocation;
-  createdDate?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }

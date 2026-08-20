@@ -24,6 +24,10 @@ export interface TaxLocation {
 }
 
 export interface Company {
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
   id?: string | null;
   idBackup?: number;
   accountName?: string | null;

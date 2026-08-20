@@ -80,7 +80,6 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 
-// Sesuaikan path import dengan struktur folder Anda
 import { Bank } from '@/components/payroll/bank/bank';
 import BankForm from '@/components/payroll/bank/BankForm.vue';
 
@@ -104,7 +103,6 @@ const pageTitle = computed(() => {
   return isEditMode.value ? 'Edit Bank' : 'Bank Detail';
 });
 
-// Sesuaikan dengan properties dari interface Bank
 const createEmptyForm = (): Bank => ({
   id: '',
   bankCode: null,

@@ -321,6 +321,21 @@
         />
       </div>
     </CollapsibleSection>
+    <div v-if="!isEditMode" class="columns is-multiline is-variable is-1">
+      <SystemInfo
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      />
+
+      <SystemInfo
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      />
+    </div>
   </AppForm>
 </template>
 
@@ -335,7 +350,6 @@ import {
   type JobTitleDto,
 } from './JobTitle';
 
-// PASTIKAN ANDA MENGIMPORT COMPONENT BARU DI BAWAH INI SESUAI PATH PROJECT ANDA
 import CollapsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 import ToggleButton from '@/components/~global/ToggleButton.vue'; // <-- Asumsi Anda memiliki atau menggunakan checkbox component
 
@@ -345,6 +359,7 @@ import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 defineProps<{
   form: JobTitleDto;

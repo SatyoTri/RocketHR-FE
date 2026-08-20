@@ -20,4 +20,8 @@ export interface TaxLocation {
   stateName?: string | null;
   cityName?: string | null;
   employmentName?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 }

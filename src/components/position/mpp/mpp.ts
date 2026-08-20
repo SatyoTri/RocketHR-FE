@@ -5,6 +5,9 @@ import { WorkLocation } from '../work-location/work-location';
 export interface MPP {
   id?: string;
   createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 
   name: string | null;
   companyOfficeId: string | null;

@@ -2,7 +2,10 @@ import { MPP } from '../mpp';
 
 export interface MppDetail {
   id?: string | null;
-  createdDate?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 
   mppId?: string | null;
   name: string | null;

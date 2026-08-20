@@ -15,6 +15,22 @@
         :disabled="!isEditMode"
         column-class="is-6"
       />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      ></SystemInfo>
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      ></SystemInfo>
     </div>
   </AppForm>
 </template>
@@ -24,6 +40,7 @@ import CompactField from '@/components/~global/CompactField.vue';
 import type { AttendanceGroup } from './attendance-group';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 
 const { required } = useValidation();
 

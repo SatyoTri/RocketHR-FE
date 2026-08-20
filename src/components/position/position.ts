@@ -10,7 +10,10 @@ export interface Grade {
 }
 export interface Position {
   id: string | null;
-  createdDate?: string | null;
+  createdDate?: string;
+  createdBy?: string;
+  modifiedBy?: string;
+  modifiedDate?: string;
 
   startDate?: string | null;
   endDate?: string | null;
