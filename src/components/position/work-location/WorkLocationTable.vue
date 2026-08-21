@@ -51,7 +51,7 @@ import type {
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import type { WorkLocation } from './work-location'; // Sesuaikan path interface WorkLocation Anda
+import type { WorkLocation } from './work-location';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -60,7 +60,6 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
-// import { useDateFormat } from '@/composables/useDateFormat'; // Uncomment jika nanti butuh format tanggal
 
 const router = useRouter();
 

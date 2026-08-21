@@ -1,18 +1,18 @@
 import type { ModuleConfig } from './types';
 
 export const employmentModule: ModuleConfig = {
-  key: 'employement',
+  key: 'employment',
   title: 'Employment',
-  description: 'Manage employeent data',
+  description: 'Manage employment data',
   icon: 'fas fa-users',
   basePath: '/employment',
   // permission: 'employee.employee-list.view',
   sidebar: [
     {
-      label: 'Dashboard',
+      label: 'Assignment',
       icon: 'fas fa-tachometer-alt',
-      to: '/employee/dashboard',
-      permission: 'employee.employee-list.view',
+      to: '/employment/assignment',
+      permission: 'employment.assignment.view',
     },
   ],
 };

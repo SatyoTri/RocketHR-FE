@@ -1,3 +1,5 @@
+import { JobTitleGroup } from '../job-title-group/job-title-group';
+
 export interface JobTitleDto {
   id: string | null;
   code: string | null;
@@ -6,6 +8,7 @@ export interface JobTitleDto {
   endDate: string | null;
   description: string | null;
   jobTitleGroup: string | null;
+  jobTitleGroups?: JobTitleGroup;
   jobFamilyId: string | null;
   contractMonth: number;
 
