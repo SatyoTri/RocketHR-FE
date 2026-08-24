@@ -1,23 +1,23 @@
 export interface Address {
-  id: string;
+  id: string | null;
   createdDate?: Date;
   modifiedDate?: Date;
-  createdBy: string;
-  modifiedBy: string;
-  extId: string;
-  uuid: string;
+  createdBy: string | null;
+  modifiedBy: string | null;
+  extId: string | null;
+  uuid: string | null;
 
-  address: string;
-  type: string;
-  stayStatus: string;
-  city: string;
-  phone: string;
-  country: string;
-  employeeId: string;
-  province: string;
-  zipCode: string;
-  primaryFlag: string;
-  employeeName: string;
+  address: string | null;
+  type: string | null;
+  stayStatus: string | null;
+  city: string | null;
+  phone: string | null;
+  country: string | null;
+  employeeId: string | null;
+  province: string | null;
+  zipCode: string | null;
+  primaryFlag: string | null;
+  employeeName: string | null;
 }
 
 export enum AddressType {

@@ -1,29 +1,29 @@
 export interface CertificationDto {
-  id?: string;
+  id?: string | null;
 
-  employeeId: string;
+  employeeId: string | null;
 
-  employeeName?: string;
+  employeeName?: string | null;
 
-  username?: string;
+  username?: string | null;
 
-  name: string;
+  name: string | null;
 
-  date: string;
+  date: string | null;
 
-  description: string;
+  description: string | null;
 
-  filePath: string;
+  filePath: string | null;
 
-  expired: string;
+  expired: string | null;
 
-  no: string;
+  no: string | null;
 
-  type: string;
+  type: string | null;
 
-  principle: string;
+  principle: string | null;
 
-  createdDate?: string;
+  createdDate?: string | null;
 
-  modifiedDate?: string;
+  modifiedDate?: string | null;
 }

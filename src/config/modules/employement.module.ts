@@ -14,5 +14,11 @@ export const employmentModule: ModuleConfig = {
       to: '/employment/assignment',
       permission: 'employment.assignment.view',
     },
+    {
+      label: 'Employment',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employment/employment-list',
+      permission: 'employment.employment.view',
+    },
   ],
 };

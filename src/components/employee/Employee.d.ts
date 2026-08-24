@@ -1,39 +1,39 @@
 export interface Employee {
   // Primary Info
-  employeeId: string;
-  name: string;
-  applicantNo: string;
-  birthPlace: string;
-  bloodType: string;
+  employeeId: string | null;
+  name: string | null;
+  applicantNo: string | null;
+  birthPlace: string | null;
+  bloodType: string | null;
   birthDate: number | null;
-  familyCardNo: string;
+  familyCardNo: string | null;
   firstName: string | null;
-  ktpName: string;
-  fullNameTitle: string;
-  gender: string;
+  ktpName: string | null;
+  fullNameTitle: string | null;
+  gender: string | null;
   hireDate: number | null;
   lastName: string | null;
-  maritalStatus: string;
+  maritalStatus: string | null;
   marriedDate: number | null;
   marriedPlace: string | null;
   middleName: string | null;
-  mobilePhone: string;
-  mobilePhone1: string;
+  mobilePhone: string | null;
+  mobilePhone1: string | null;
   mobilePhone2: string | null;
   mobilePhone3: string | null;
-  nationality: string;
+  nationality: string | null;
   npwpNo: string | null;
   npwpDate: number | null;
   nircDate: number | null; // Disesuaikan mengikuti format date (number)
   nircExpirationDate: number | null; // Disesuaikan mengikuti format date (number)
   nircNo: string | null;
   officeMail: string | null;
-  email: string;
+  email: string | null;
   phone: string | null;
   phoneExt: string | null;
-  religion: string;
+  religion: string | null;
   needSync: boolean;
-  lastEducation: string;
+  lastEducation: string | null;
 
   // Emergency Contact
   emergencyContactName: string | null;
@@ -59,7 +59,7 @@ export interface Employee {
   lmsSyncDate: string | null; // LocalDateTime biasanya di-serialize ke ISO String
 
   // User & Relations
-  username: string;
-  photoProfile: string;
+  username: string | null;
+  photoProfile: string | null;
   peerIds: number[];
 }

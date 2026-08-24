@@ -1,39 +1,40 @@
 import { Employee } from '../Employee';
 
 export interface AbstractBaseDto {
-  id: string;
-  createdDate: string;
-  modifiedDate: string;
-  createdBy: string;
-  modifiedBy: string;
-  extId: string;
-  uuid: string;
+  id: string | null;
+  createdDate: string | null;
+  modifiedDate: string | null;
+  createdBy: string | null;
+  modifiedBy: string | null;
+  extId: string | null;
+  uuid: string | null;
 }
 
 export interface EducationDto extends AbstractBaseDto {
   employeeNo: number;
-  employeeId: string;
-  fullName: string;
-  institutionName: string;
-  educationType: string;
-  faculty: string;
-  major: string;
-  country: string;
-  stateOrProvince: string;
-  city: string;
-  startYear: string;
-  startMonth: string;
-  endYear: string;
-  endMonth: string;
-  gpaScale: string;
-  gpa: string;
-  skillAbility: string;
-  specialization: string;
-  certificationNo: string;
-  certificateDate: string;
-  desertationTitle: string;
-  bdefault: string;
-  syncDate: string;
+  employeeId: string | null;
+  fullName: string | null;
+  institutionName: string | null;
+  educationType: string | null;
+  faculty: string | null;
+  major: string | null;
+  country: string | null;
+  stateOrProvince: string | null;
+  city: string | null;
+  startYear: string | null;
+  startMonth: string | null;
+  endYear: string | null;
+  endMonth: string | null;
+  gpaScale: string | null;
+  gpa: string | null;
+  skillAbility: string | null;
+  specialization: string | null;
+  certificationNo: string | null;
+  certificateDate: string | null;
+  desertationTitle: string | null;
+  bdefault: string | null;
+  syncDate: string | null;
+  educationCode?: string | null;
 }
 
 export enum EducationType {

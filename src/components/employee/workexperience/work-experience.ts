@@ -1,18 +1,18 @@
 export interface WorkExperienceDto {
-  id: string;
-  workExperienceCode?: string;
-  employeeId: string;
-  employeeName?: string;
-  username?: string;
-  jobTittle: string;
-  jobDescription: string;
-  achievement: string;
-  startYear: string;
-  endYear: string;
-  resignationReason: string;
-  companyName: string;
-  companyAddress: string;
-  companyPhone: string;
-  createdDate?: string;
-  modifiedDate?: string;
+  id: string | null;
+  workExperienceCode?: string | null;
+  employeeId: string | null;
+  employeeName?: string | null;
+  username?: string | null;
+  jobTittle: string | null;
+  jobDescription: string | null;
+  achievement: string | null;
+  startYear: string | null;
+  endYear: string | null;
+  resignationReason: string | null;
+  companyName: string | null;
+  companyAddress: string | null;
+  companyPhone: string | null;
+  createdDate?: string | null;
+  modifiedDate?: string | null;
 }

@@ -141,7 +141,10 @@ const onRequest = async (tableProps: TableRequestDto) => {
 };
 
 const handleDetail = (row: Employee) => {
-  router.push(`/employee/${row.employeeId}`);
+  router.push({
+    name: 'employee-detail',
+    params: { id: row.employeeId },
+  });
 };
 
 const refreshTable = () => {

@@ -40,18 +40,18 @@ const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
 
 const createEmptyForm = (): Employee => ({
-  employeeId: '',
-  name: '',
-  applicantNo: '',
-  birthPlace: '',
-  bloodType: '',
+  employeeId: null,
+  name: null,
+  applicantNo: null,
+  birthPlace: null,
+  bloodType: null,
   birthDate: null,
 
-  familyCardNo: '',
+  familyCardNo: null,
 
   firstName: null,
-  ktpName: '',
-  fullNameTitle: '',
+  ktpName: null,
+  fullNameTitle: null,
 
   gender: 'Male',
 
@@ -59,19 +59,19 @@ const createEmptyForm = (): Employee => ({
 
   lastName: null,
 
-  maritalStatus: '',
+  maritalStatus: null,
 
   marriedDate: null,
   marriedPlace: null,
 
   middleName: null,
 
-  mobilePhone: '',
-  mobilePhone1: '',
+  mobilePhone: null,
+  mobilePhone1: null,
   mobilePhone2: null,
   mobilePhone3: null,
 
-  nationality: '',
+  nationality: null,
 
   npwpNo: null,
   npwpDate: null,
@@ -82,16 +82,16 @@ const createEmptyForm = (): Employee => ({
 
   officeMail: null,
 
-  email: '',
+  email: null,
 
   phone: null,
   phoneExt: null,
 
-  religion: '',
+  religion: null,
 
   needSync: false,
 
-  lastEducation: '',
+  lastEducation: null,
 
   emergencyContactName: null,
   emergencyContactRelationship: null,
@@ -119,9 +119,9 @@ const createEmptyForm = (): Employee => ({
 
   peerIds: [],
 
-  photoProfile: '',
+  photoProfile: null,
 
-  username: '',
+  username: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());

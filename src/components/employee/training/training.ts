@@ -1,14 +1,14 @@
 export interface TrainingDto {
-  id?: string;
-  employeeId: string;
-  employeeName?: string;
-  username?: string;
+  id?: string | null;
+  employeeId: string | null;
+  employeeName?: string | null;
+  username?: string | null;
 
-  trainingCourse: string;
-  trainingInstitution: string;
-  startDate: string;
-  endDate: string;
+  trainingCourse: string | null;
+  trainingInstitution: string | null;
+  startDate: string | null;
+  endDate: string | null;
 
-  createdDate?: string;
-  modifiedDate?: string;
+  createdDate?: string | null;
+  modifiedDate?: string | null;
 }

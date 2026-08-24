@@ -6,44 +6,44 @@ import { AttendanceGroup } from '@/components/position/attendance-group/attendan
 import { PayrollPeriod } from '@/components/payroll/payroll-period/payroll-period';
 
 export interface Assignment {
-  id?: string;
+  id?: string | null;
 
-  companyId?: string;
-  positionId?: string;
-  gradeId?: string;
+  companyId?: string | null;
+  positionId?: string | null;
+  gradeId?: string | null;
 
-  startDate?: string;
-  endDate?: string;
+  startDate?: string | null;
+  endDate?: string | null;
 
-  locationId?: string;
-  homeBaseId?: string;
-  companyOfficeId?: string;
+  locationId?: string | null;
+  homeBaseId?: string | null;
+  companyOfficeId?: string | null;
 
   type?: AssignmentType;
   status?: AssignmentStatus;
   employeeStatus?: AssignmentEmployeeStatus;
-  name?: string;
+  name?: string | null;
 
-  employmentId?: string;
-  employmentDirectToId?: string;
-  employmentIndirectToId?: string;
+  employmentId?: string | null;
+  employmentDirectToId?: string | null;
+  employmentIndirectToId?: string | null;
 
   primaryFlag?: boolean;
 
-  attendanceGroupId?: string;
+  attendanceGroupId?: string | null;
 
   programType?: AssignmentProgramType;
 
-  endPeriod?: string;
+  endPeriod?: string | null;
 
-  payrollNameExtId?: string;
-  payrollPeriodId?: string;
+  payrollNameExtId?: string | null;
+  payrollPeriodId?: string | null;
 
-  letterNumber?: string;
+  letterNumber?: string | null;
   batchProgram?: BatchProgram;
 
   actionType?: AssignmentActionType;
-  remark?: string;
+  remark?: string | null;
 
   soNonSelling?: boolean;
   soAccountMaintenance?: boolean;
@@ -51,7 +51,7 @@ export interface Assignment {
   isMutation?: boolean;
   mutationType?: MutationType;
 
-  directEmployeeName?: string;
+  directEmployeeName?: string | null;
 
   company?: Company;
   position?: Position;
@@ -72,9 +72,9 @@ export interface Assignment {
   modifiedDate?: string | null;
   modifiedBy?: string | null;
 
-  fullname?: string;
-  lengthOfAssignment?: string;
-  recruitmentPlace?: string;
+  fullname?: string | null;
+  lengthOfAssignment?: string | null;
+  recruitmentPlace?: string | null;
 }
 
 export enum MutationType {

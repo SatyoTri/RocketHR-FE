@@ -1,28 +1,28 @@
 export interface FamilyDto {
-  id: string;
-  employeeId: string;
-  employeeName?: string;
-  name: string;
+  id: string | null;
+  employeeId: string | null;
+  employeeName?: string | null;
+  name: string | null;
   relationship?: FamilyRelationshipEnum;
   gender?: GenderEnum;
-  birthDate: string;
-  birthPlace: string;
+  birthDate: string | null;
+  birthPlace: string | null;
   maritalStatus?: MaritalStatusEnum;
-  marriedDate: string;
+  marriedDate: string | null;
   dependentNo: number;
-  isCovered: string;
+  isCovered: string | null;
   aliveStatus?: AliveStatusEnum;
-  deceaseDate: string;
+  deceaseDate: string | null;
   nationality?: NationalityEnum;
-  bloodType: string;
-  occupation: string;
-  nik: string;
-  familyCardNo: string;
-  address: string;
-  city: string;
-  zipCode: string;
-  phone: string;
-  email: string;
+  bloodType: string | null;
+  occupation: string | null;
+  nik: string | null;
+  familyCardNo: string | null;
+  address: string | null;
+  city: string | null;
+  zipCode: string | null;
+  phone: string | null;
+  email: string | null;
 }
 
 export enum FamilyRelationshipEnum {

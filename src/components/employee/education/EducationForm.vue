@@ -1,6 +1,14 @@
 <template>
   <AppForm id="education-form" @submit="$emit('submit')">
     <div class="columns is-multiline is-variable is-1">
+      <CompactField
+        v-if="!isEditMode"
+        label="Education Code"
+        v-model="form.educationCode"
+        :disabled="!isEditMode"
+        :rules="[required]"
+        column-class="is-12"
+      />
       <SingleSelect
         label="Employee"
         v-model="form.employeeId"
@@ -53,6 +61,20 @@
       />
 
       <CompactField
+        label="Specialization"
+        v-model="form.specialization"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Skill Ability"
+        v-model="form.skillAbility"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
         label="Country"
         v-model="form.country"
         :disabled="!isEditMode"
@@ -89,8 +111,9 @@
         v-model="form.startYear"
         :options="yearOptions"
         label-key="label"
-        :disabled="!isEditMode"
         value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-3"
       />
 
       <Dropdown
@@ -108,8 +131,9 @@
         v-model="form.endYear"
         :options="yearOptions"
         label-key="label"
-        :disabled="!isEditMode"
         value-key="value"
+        :disabled="!isEditMode"
+        column-class="is-3"
       />
 
       <CompactField
@@ -127,6 +151,13 @@
       />
 
       <CompactField
+        label="Desertation Title"
+        v-model="form.desertationTitle"
+        :disabled="!isEditMode"
+        column-class="is-12"
+      />
+
+      <CompactField
         label="Certification No"
         v-model="form.certificationNo"
         :disabled="!isEditMode"
@@ -140,12 +171,22 @@
         :disabled="!isEditMode"
         column-class="is-6"
       />
+
+      <!-- Asumsi bdefault adalah field penanda (seperti Yes/No/Y/N).
+           Dapat disesuaikan jika komponen dropdown khusus default sudah ada -->
+      <!-- <CompactField
+        label="Default Education (Y/N)"
+        v-model="form.bdefault"
+        :disabled="!isEditMode"
+        column-class="is-12"
+      /> -->
     </div>
   </AppForm>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
@@ -154,8 +195,7 @@ import { EducationType, EducationDto } from './education';
 import useValidation from '@/composables/validation';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
-import { Employee } from '../Employee';
-import { useRoute } from 'vue-router';
+import type { Employee } from '../Employee';
 
 const props = withDefaults(
   defineProps<{
@@ -187,24 +227,24 @@ const currentYear = new Date().getFullYear();
 const yearOptions = Array.from({ length: 50 }, (_, i) => {
   const year = currentYear - i;
   return {
-    value: year,
+    value: String(year),
     label: String(year),
   };
 });
 
 const monthOptions = [
-  { value: 1, label: 'January' },
-  { value: 2, label: 'February' },
-  { value: 3, label: 'March' },
-  { value: 4, label: 'April' },
-  { value: 5, label: 'May' },
-  { value: 6, label: 'June' },
-  { value: 7, label: 'July' },
-  { value: 8, label: 'August' },
-  { value: 9, label: 'September' },
-  { value: 10, label: 'October' },
-  { value: 11, label: 'November' },
-  { value: 12, label: 'December' },
+  { value: '1', label: 'January' },
+  { value: '2', label: 'February' },
+  { value: '3', label: 'March' },
+  { value: '4', label: 'April' },
+  { value: '5', label: 'May' },
+  { value: '6', label: 'June' },
+  { value: '7', label: 'July' },
+  { value: '8', label: 'August' },
+  { value: '9', label: 'September' },
+  { value: '10', label: 'October' },
+  { value: '11', label: 'November' },
+  { value: '12', label: 'December' },
 ];
 
 const educationTypeOptions = Object.values(EducationType).map((item) => ({
