@@ -10,11 +10,12 @@
         <input
           class="input compact-input"
           :class="{ 'is-danger': errorMessage }"
-          :type="numberFormat ? 'text' : type"
+          :type="type || 'text'"
+          :inputmode="numericOnly ? 'decimal' : undefined"
           :value="displayValue"
           :disabled="disabled"
           @input="updateValue"
-          @blur="validate"
+          @blur="handleBlur"
         />
 
         <p v-if="errorMessage" class="help is-danger">
@@ -37,8 +38,10 @@ const props = defineProps<{
   columnClass?: string;
   permission?: string;
   rules?: Array<(val: any) => boolean | string>;
-  numberFormat?: boolean;
+  numericOnly?: boolean;
 }>();
+
+// const { formatAmount } = useNumber();
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string | number): void;
@@ -54,15 +57,40 @@ const isRequiredIndicator = computed(() => {
 
   for (const rule of props.rules) {
     const testResult = rule(null);
+
     if (typeof testResult === 'string') {
       return true;
     }
   }
+
   return false;
 });
 
+const formContext = inject<{
+  registerField: (fn: () => boolean) => void;
+  unregisterField: (fn: () => boolean) => void;
+} | null>('formContext', null);
+
+function formatNumber(value: string): string {
+  if (!value) return '';
+
+  let normalized = value.replace(',', '.');
+
+  const parts = normalized.split('.');
+  const integerPart = parts[0] || '';
+  const decimalPart = parts[1];
+
+  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+  if (decimalPart !== undefined) {
+    return `${formattedInteger},${decimalPart}`;
+  }
+
+  return formattedInteger;
+}
+
 const displayValue = computed(() => {
-  if (!props.numberFormat) {
+  if (!props.numericOnly) {
     return props.modelValue ?? '';
   }
 
@@ -74,13 +102,60 @@ const displayValue = computed(() => {
     return '';
   }
 
-  return Number(props.modelValue).toLocaleString('id-ID');
+  // if (props.disabled) {
+  //   return formatAmount(Number(props.modelValue));
+  // }
+  return formatNumber(String(props.modelValue));
 });
 
-const formContext = inject<{
-  registerField: (fn: () => boolean) => void;
-  unregisterField: (fn: () => boolean) => void;
-} | null>('formContext', null);
+function normalizeNumber(value: string): string {
+  if (!value) return '';
+
+  let normalized = value.replace(/\./g, '');
+
+  normalized = normalized.replace(',', '.');
+
+  return normalized;
+}
+
+function updateValue(event: Event) {
+  const target = event.target as HTMLInputElement;
+
+  if (props.numericOnly) {
+    let value = target.value;
+
+    value = value.replace(/[^0-9.,]/g, '');
+
+    const commaIndex = value.indexOf(',');
+
+    if (commaIndex !== -1) {
+      const integerPart = value.substring(0, commaIndex);
+      let decimalPart = value.substring(commaIndex + 1);
+
+      decimalPart = decimalPart.replace(/,/g, '');
+
+      decimalPart = decimalPart.substring(0, 2);
+
+      value = `${integerPart},${decimalPart}`;
+    }
+
+    target.value = value;
+
+    const backendValue = normalizeNumber(value);
+
+    emit('update:modelValue', backendValue);
+  } else {
+    emit('update:modelValue', target.value);
+  }
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
+}
+
+function handleBlur() {
+  validate();
+}
 
 const validate = (): boolean => {
   if (!canAccess.value) return true;
@@ -88,6 +163,7 @@ const validate = (): boolean => {
   if (props.rules && props.rules.length > 0) {
     for (const rule of props.rules) {
       const result = rule(props.modelValue);
+
       if (typeof result === 'string') {
         errorMessage.value = result;
         return false;
@@ -98,23 +174,6 @@ const validate = (): boolean => {
   errorMessage.value = '';
   return true;
 };
-
-function updateValue(event: Event) {
-  const target = event.target as HTMLInputElement;
-
-  if (props.numberFormat) {
-    const rawValue = target.value.replace(/\./g, '');
-    const numericValue = rawValue.replace(/\D/g, '');
-
-    emit('update:modelValue', numericValue === '' ? '' : Number(numericValue));
-  } else {
-    emit('update:modelValue', target.value);
-  }
-
-  if (errorMessage.value) {
-    errorMessage.value = '';
-  }
-}
 
 onMounted(() => {
   if (formContext) {

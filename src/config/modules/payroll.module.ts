@@ -43,5 +43,11 @@ export const payrollModule: ModuleConfig = {
       to: '/payroll/budget-mtd-branch',
       permission: 'payroll.budget-mtd-branch.view',
     },
+    {
+      label: 'Element Value Code',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/element-value-code',
+      permission: 'payroll.element-value-code.view',
+    },
   ],
 };

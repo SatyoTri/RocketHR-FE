@@ -26,7 +26,7 @@ export const useNumber = () => {
     if (amount === 0) return '-';
     return new Intl.NumberFormat('id-ID', {
       minimumFractionDigits: 2,
-      maximumFractionDigits: 4
+      maximumFractionDigits: 2,
     }).format(amount);
   };
 
@@ -35,9 +35,17 @@ export const useNumber = () => {
       style: 'currency',
       currency: 'IDR',
       minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    }).format(amount).replace('IDR', 'Rp');
+      maximumFractionDigits: 2,
+    })
+      .format(amount)
+      .replace('IDR', 'Rp');
   };
 
-  return { formatCurrency, formatCurrencyIDR, formatUnit, formatAmount, formatCurrencyRp };
+  return {
+    formatCurrency,
+    formatCurrencyIDR,
+    formatUnit,
+    formatAmount,
+    formatCurrencyRp,
+  };
 };

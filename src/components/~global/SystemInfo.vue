@@ -39,7 +39,7 @@ const goToEmployee = async () => {
   //   //   const employee = await employeeStore.getByNip(props.nip);
   //   if (!employee?.id) return;
   router.push({
-    name: 'employee-detail',
+    name: 'employment-detail',
     // params: {
     //   id: employee.id,
     // },
