@@ -35,13 +35,13 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
   const createEmptyForm = (): TrainingDto => ({
     id: '',
     employeeId: route.params.id ? String(route.params.id) : '',
-    employeeName: '',
-    trainingCourse: '',
-    trainingInstitution: '',
-    startDate: '',
-    endDate: '',
-    createdDate: '',
-    modifiedDate: '',
+    employeeName: null,
+    trainingCourse: null,
+    trainingInstitution: null,
+    startDate: null,
+    endDate: null,
+    createdDate: null,
+    modifiedDate: null,
   });
 
   const form = reactive<TrainingDto>(createEmptyForm());

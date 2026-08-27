@@ -32,6 +32,7 @@
         column-class="is-6"
         :rules="[required]"
         numeric-only
+        :decimal-places="2"
       />
 
       <!-- Dates -->

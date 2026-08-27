@@ -49,5 +49,18 @@ export const payrollModule: ModuleConfig = {
       to: '/payroll/element-value-code',
       permission: 'payroll.element-value-code.view',
     },
+    {
+      label: 'Package',
+      icon: 'fas fa-tachometer-alt',
+      to: '/payroll/package-header',
+      children: [
+        {
+          label: 'Package Header',
+          icon: 'fas fa-tachometer-alt',
+          to: '/payroll/package-header',
+          permission: 'payroll.package-header.view',
+        },
+      ],
+    },
   ],
 };

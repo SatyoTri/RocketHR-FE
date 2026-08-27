@@ -15,6 +15,7 @@
           :value="displayValue"
           :disabled="disabled"
           @input="updateValue"
+          @focus="handleFocus"
           @blur="handleBlur"
         />
 
@@ -39,9 +40,8 @@ const props = defineProps<{
   permission?: string;
   rules?: Array<(val: any) => boolean | string>;
   numericOnly?: boolean;
+  decimalPlaces?: number; // <--- PROP BARU
 }>();
-
-// const { formatAmount } = useNumber();
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string | number): void;
@@ -50,19 +50,19 @@ const emit = defineEmits<{
 const { hasPermission } = usePermission();
 const errorMessage = ref<string>('');
 
+const isFocused = ref<boolean>(false);
+const rawInputValue = ref<string>('');
+
 const canAccess = computed(() => hasPermission(props.permission));
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
-
   for (const rule of props.rules) {
     const testResult = rule(null);
-
     if (typeof testResult === 'string') {
       return true;
     }
   }
-
   return false;
 });
 
@@ -71,22 +71,27 @@ const formContext = inject<{
   unregisterField: (fn: () => boolean) => void;
 } | null>('formContext', null);
 
-function formatNumber(value: string): string {
-  if (!value) return '';
+// Fungsi pembantu untuk memformat angka murni menjadi currency / format angka
+function formatNumeric(val: any): string {
+  if (val === null || val === undefined || val === '') return '';
+  const num = parseFloat(String(val));
 
-  let normalized = value.replace(',', '.');
+  if (!isNaN(num)) {
+    // Jika prop decimalPlaces tidak diisi, kita buat defaultnya 2 (agar backward compatible dengan form uang)
+    const decimals = props.decimalPlaces ?? 2;
 
-  const parts = normalized.split('.');
-  const integerPart = parts[0] || '';
-  const decimalPart = parts[1];
+    const fixedStr = num.toFixed(decimals);
+    const parts = fixedStr.split('.');
 
-  const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Format pemisah ribuan (titik)
+    const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-  if (decimalPart !== undefined) {
-    return `${formattedInteger},${decimalPart}`;
+    // Jika butuh desimal, gabungkan. Jika tidak (decimals === 0), kembalikan integernya saja.
+    return parts.length > 1 && decimals > 0
+      ? `${integerPart},${parts[1]}`
+      : integerPart;
   }
-
-  return formattedInteger;
+  return String(val);
 }
 
 const displayValue = computed(() => {
@@ -94,54 +99,48 @@ const displayValue = computed(() => {
     return props.modelValue ?? '';
   }
 
-  if (
-    props.modelValue === null ||
-    props.modelValue === undefined ||
-    props.modelValue === ''
-  ) {
-    return '';
+  if (isFocused.value) {
+    return rawInputValue.value;
   }
 
-  // if (props.disabled) {
-  //   return formatAmount(Number(props.modelValue));
-  // }
-  return formatNumber(String(props.modelValue));
+  return formatNumeric(props.modelValue);
 });
 
-function normalizeNumber(value: string): string {
-  if (!value) return '';
-
-  let normalized = value.replace(/\./g, '');
-
-  normalized = normalized.replace(',', '.');
-
-  return normalized;
+function handleFocus() {
+  if (props.numericOnly) {
+    rawInputValue.value = formatNumeric(props.modelValue);
+  }
+  isFocused.value = true;
 }
 
 function updateValue(event: Event) {
   const target = event.target as HTMLInputElement;
 
   if (props.numericOnly) {
-    let value = target.value;
+    // Jika decimalPlaces diatur ke 0, HANYA izinkan angka murni (tanpa koma desimal)
+    const regex = props.decimalPlaces === 0 ? /[^0-9.]/g : /[^0-9.,]/g;
 
-    value = value.replace(/[^0-9.,]/g, '');
+    let value = target.value.replace(regex, '');
 
-    const commaIndex = value.indexOf(',');
-
-    if (commaIndex !== -1) {
-      const integerPart = value.substring(0, commaIndex);
-      let decimalPart = value.substring(commaIndex + 1);
-
-      decimalPart = decimalPart.replace(/,/g, '');
-
-      decimalPart = decimalPart.substring(0, 2);
-
-      value = `${integerPart},${decimalPart}`;
-    }
-
+    rawInputValue.value = value;
     target.value = value;
 
-    const backendValue = normalizeNumber(value);
+    // KONVERSI KE FORMAT BACKEND
+    let backendValue = value.replace(/\./g, ''); // Hapus semua titik (pemisah ribuan)
+
+    // Konversi koma terakhir menjadi desimal komputer jika tidak diset ke integer (0)
+    if (props.decimalPlaces !== 0) {
+      const lastCommaIndex = backendValue.lastIndexOf(',');
+      if (lastCommaIndex !== -1) {
+        const intPart = backendValue
+          .substring(0, lastCommaIndex)
+          .replace(/,/g, '');
+        const decPart = backendValue
+          .substring(lastCommaIndex + 1)
+          .replace(/,/g, '');
+        backendValue = `${intPart}.${decPart}`;
+      }
+    }
 
     emit('update:modelValue', backendValue);
   } else {
@@ -154,6 +153,7 @@ function updateValue(event: Event) {
 }
 
 function handleBlur() {
+  isFocused.value = false;
   validate();
 }
 

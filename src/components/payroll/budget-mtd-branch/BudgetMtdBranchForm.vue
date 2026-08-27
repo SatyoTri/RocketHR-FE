@@ -81,6 +81,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -89,6 +90,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -97,6 +99,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -105,6 +108,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -113,6 +117,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -121,6 +126,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -129,6 +135,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -137,6 +144,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -145,6 +153,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -153,6 +162,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -161,6 +171,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -169,6 +180,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -177,6 +189,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -192,6 +205,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -200,6 +214,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -208,6 +223,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -216,6 +232,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -224,6 +241,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -232,6 +250,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -240,6 +259,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -248,6 +268,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -256,6 +277,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -264,6 +286,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -272,6 +295,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -280,6 +304,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -288,6 +313,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -303,6 +329,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -311,6 +338,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -319,6 +347,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -327,6 +356,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -335,6 +365,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -343,6 +374,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -351,6 +383,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -359,6 +392,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -367,6 +401,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -375,6 +410,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -383,6 +419,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -391,6 +428,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -399,6 +437,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -414,6 +453,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -422,6 +462,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -430,6 +471,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -438,6 +480,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -446,6 +489,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -454,6 +498,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -462,6 +507,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -470,6 +516,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -478,6 +525,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -486,6 +534,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -494,6 +543,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -502,6 +552,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -510,6 +561,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -525,6 +577,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -533,6 +586,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -541,6 +595,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -549,6 +604,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -557,6 +613,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -565,6 +622,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -573,6 +631,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -581,6 +640,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -589,6 +649,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -597,6 +658,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -605,6 +667,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -613,6 +676,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -621,6 +685,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -636,6 +701,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -644,6 +710,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -652,6 +719,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -660,6 +728,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -668,6 +737,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -676,6 +746,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -684,6 +755,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -692,6 +764,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -700,6 +773,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -708,6 +782,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -716,6 +791,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -724,6 +800,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -732,6 +809,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -750,6 +828,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -758,6 +837,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -766,6 +846,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -774,6 +855,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -782,6 +864,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -790,6 +873,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -798,6 +882,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -806,6 +891,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -814,6 +900,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -822,6 +909,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -830,6 +918,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -838,6 +927,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -846,6 +936,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -861,6 +952,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -869,6 +961,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -877,6 +970,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -885,6 +979,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -893,6 +988,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -901,6 +997,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -909,6 +1006,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -917,6 +1015,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -925,6 +1024,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -933,6 +1033,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -941,6 +1042,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -949,6 +1051,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -957,6 +1060,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -972,6 +1076,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -980,6 +1085,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -988,6 +1094,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -996,6 +1103,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1004,6 +1112,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1012,6 +1121,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1020,6 +1130,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1028,6 +1139,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1036,6 +1148,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1044,6 +1157,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1052,6 +1166,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1060,6 +1175,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1068,6 +1184,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1083,6 +1200,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1091,6 +1209,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1099,6 +1218,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1107,6 +1227,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1115,6 +1236,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1123,6 +1245,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1131,6 +1254,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1139,6 +1263,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1147,6 +1272,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1155,6 +1281,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1163,6 +1290,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1171,6 +1299,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1179,6 +1308,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1194,6 +1324,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1202,6 +1333,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1210,6 +1342,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1218,6 +1351,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1226,6 +1360,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1234,6 +1369,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1242,6 +1378,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1250,6 +1387,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1258,6 +1396,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1266,6 +1405,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1274,6 +1414,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1282,6 +1423,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1290,6 +1432,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1305,6 +1448,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1313,6 +1457,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1321,6 +1466,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1329,6 +1475,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1337,6 +1484,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1345,6 +1493,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1353,6 +1502,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1361,6 +1511,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1369,6 +1520,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1377,6 +1529,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1385,6 +1538,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1393,6 +1547,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1401,6 +1556,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1416,6 +1572,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1424,6 +1581,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1432,6 +1590,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1440,6 +1599,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1448,6 +1608,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1456,6 +1617,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1464,6 +1626,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1472,6 +1635,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1480,6 +1644,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1488,6 +1653,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1496,6 +1662,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1504,6 +1671,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1512,6 +1680,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1527,6 +1696,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1535,6 +1705,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1543,6 +1714,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1551,6 +1723,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1559,6 +1732,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1567,6 +1741,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1575,6 +1750,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1583,6 +1759,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1591,6 +1768,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1599,6 +1777,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1607,6 +1786,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1615,6 +1795,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1623,6 +1804,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
@@ -1638,6 +1820,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1646,6 +1829,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1654,6 +1838,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1662,6 +1847,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1670,6 +1856,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1678,6 +1865,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1686,6 +1874,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1694,6 +1883,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1702,6 +1892,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1710,6 +1901,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1718,6 +1910,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1726,6 +1919,7 @@
           :disabled="!isEditMode"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
 
         <CompactField
@@ -1734,6 +1928,7 @@
           :disabled="true"
           column-class="is-3"
           numeric-only
+          :decimal-places="0"
         />
       </div>
     </CollabsibleSection>
