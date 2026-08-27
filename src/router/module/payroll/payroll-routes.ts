@@ -9,6 +9,8 @@ import { budgetMtdCoaRoutes } from './budget-mtd-coa-route';
 import { budgetMtdBranchRoutes } from './budget-mtd-branch-route';
 import { elementValueCode } from './element-value-code-route';
 import { packageHeaderRoutes } from './package-header-route';
+import { packageRoutes } from './package-route';
+import { packagePaymentSalaryRoutes } from './package-payment-salary';
 
 const payrollRoutes: RouteRecordRaw[] = [
   {
@@ -28,6 +30,8 @@ const payrollRoutes: RouteRecordRaw[] = [
       ...budgetMtdBranchRoutes,
       ...elementValueCode,
       ...packageHeaderRoutes,
+      ...packageRoutes,
+      ...packagePaymentSalaryRoutes,
     ],
   },
 ];

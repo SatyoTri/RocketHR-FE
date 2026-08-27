@@ -65,6 +65,57 @@
         :is-create-mode="isCreateMode"
         @submit="handleSave"
       />
+
+      <div v-if="!isCreateMode && form.id" class="mt-6">
+        <div class="mb-6">
+          <div class="level mb-4">
+            <div class="level-left">
+              <h2 class="title is-5 mb-0">Package List</h2>
+            </div>
+
+            <div class="level-right">
+              <Button
+                color="link"
+                size="small"
+                icon-left="fas fa-plus"
+                @click="goCreatePackage"
+                permission="payroll.package.create"
+              >
+                Add Package
+              </Button>
+            </div>
+          </div>
+
+          <PackageTable :search-keyword="''" :package-header-id="form.id" />
+        </div>
+
+        <hr class="my-6" />
+
+        <div>
+          <div class="level mb-4">
+            <div class="level-left">
+              <h2 class="title is-5 mb-0">Package Payment Salary List</h2>
+            </div>
+
+            <div class="level-right">
+              <Button
+                color="link"
+                size="small"
+                icon-left="fas fa-plus"
+                @click="goCreatePaymentSalary"
+                permission="payroll.package-payment-salary.create"
+              >
+                Add Payment Salary
+              </Button>
+            </div>
+          </div>
+
+          <PackagePaymentSalaryTable
+            :search-keyword="''"
+            :package-header-id="form.id"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -82,8 +133,10 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 
-import type { PackageHeader } from '@/components/payroll/package-header/package-header';
 import PackageHeaderForm from '@/components/payroll/package-header/PackageHeaderForm.vue';
+import type { PackageHeader } from '@/components/payroll/package-header/package-header';
+import PackagePaymentSalaryTable from '@/components/payroll/package-header/package-payment-salary/PackagePaymentSalaryTable.vue';
+import PackageTable from '@/components/payroll/package-header/package/PackageTable.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -93,6 +146,24 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const saving = ref(false);
+
+const goCreatePackage = () => {
+  router.push({
+    name: 'package-create',
+    query: {
+      packageHeaderId: form.id,
+    },
+  });
+};
+
+const goCreatePaymentSalary = () => {
+  router.push({
+    name: 'package-payment-salary-create',
+    query: {
+      packageHeaderId: form.id,
+    },
+  });
+};
 
 const isCreateMode = computed(() => route.name === 'package-header-create');
 
@@ -109,13 +180,6 @@ const createEmptyForm = (): PackageHeader => ({
   id: '',
   name: undefined,
   companyId: undefined,
-  isSeverenceType: false,
-  paymentStartDate: undefined,
-  startDate: undefined,
-  endDate: undefined,
-  salarySlipName: undefined,
-  runJamsostek: false,
-  payrollCodeId: undefined,
   extId: undefined,
 });
 
@@ -133,7 +197,7 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Failed to load Package Header data.',
+      message: 'Failed to load data Package Header.',
     });
   } finally {
     loading.value = false;
@@ -180,10 +244,9 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const { id, createdDate, createdBy, modifiedDate, modifiedBy, ...payload } =
-      form;
-
     if (isCreateMode.value) {
+      const { id, ...payload } = form;
+
       await api.post('/api/hcadmin/package-headers', payload);
 
       notify({
@@ -192,12 +255,12 @@ const handleSave = async () => {
       });
 
       router.push({
-        name: 'package-header', // Sesuaikan nama route list Anda
+        name: 'package-header',
       });
     } else {
-      const idParam = route.params.id as string;
+      const id = route.params.id as string;
 
-      await api.put(`/api/hcadmin/package-headers/${idParam}`, payload);
+      await api.put(`/api/hcadmin/package-headers/${id}`, form);
 
       notify({
         type: 'success',
@@ -221,7 +284,7 @@ const handleSave = async () => {
 const handleClone = () => {
   const clonedData = {
     ...form,
-    id: null,
+    id: '',
   };
 
   notify({

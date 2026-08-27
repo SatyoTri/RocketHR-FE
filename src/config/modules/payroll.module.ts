@@ -60,6 +60,18 @@ export const payrollModule: ModuleConfig = {
           to: '/payroll/package-header',
           permission: 'payroll.package-header.view',
         },
+        {
+          label: 'Package',
+          icon: 'fas fa-tachometer-alt',
+          to: '/payroll/package',
+          permission: 'payroll.package.view',
+        },
+        {
+          label: 'Package Payment Salary',
+          icon: 'fas fa-tachometer-alt',
+          to: '/payroll/package-payment-salary',
+          permission: 'payroll.package-payment-salary.view',
+        },
       ],
     },
   ],

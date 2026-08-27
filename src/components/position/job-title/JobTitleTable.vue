@@ -198,6 +198,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
   if (props.jobTitleGroupId) {
     searchParams.append('jobTitleGroupId', props.jobTitleGroupId);
   }
+
   if (props.jobFamilyId) {
     searchParams.append('jobFamilyId', props.jobFamilyId);
   }

@@ -104,7 +104,7 @@ const columns: TableColumn<Bank>[] = [
 
 const handleEdit = (row: Bank) => {
   router.push({
-    name: 'bank-edit', // Sesuaikan dengan nama route edit bank Anda
+    name: 'bank-edit',
     params: {
       id: row.id,
     },

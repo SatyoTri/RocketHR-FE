@@ -127,13 +127,13 @@ const columns: TableColumn<PackageHeader>[] = [
     key: 'startDate',
     label: 'Start Date',
     sortable: true,
-    field: (row) => useDateFormat(row.startDate, 'DD MMM YYYY'),
+    field: (row) => useDateFormat(row.startDate, 'DD MM YYYY'),
   },
   {
     key: 'endDate',
     label: 'End Date',
     sortable: true,
-    field: (row) => useDateFormat(row.endDate, 'DD MMM YYYY'),
+    field: (row) => useDateFormat(row.endDate, 'DD MM YYYY'),
   },
 ];
 
