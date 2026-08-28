@@ -131,6 +131,12 @@ export const positionModule: ModuleConfig = {
       permission: 'position.mpp-detail.view',
     },
     {
+      label: 'MPP Transaction',
+      icon: 'fas fa-network-wired',
+      to: '/position/mpp-transactions',
+      permission: 'position.mpp-transaction.view',
+    },
+    {
       label: 'Position',
       icon: 'fas fa-network-wired',
       to: '/position/positions',

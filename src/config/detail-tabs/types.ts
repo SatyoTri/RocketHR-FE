@@ -4,6 +4,7 @@ export interface TabItem {
   route?: string;
   icon?: string;
   badge?: string | number;
+  permission?: string;
 }
 /**
  * Defines the complete configuration for a detail page with tabs.

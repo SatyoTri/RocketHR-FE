@@ -809,6 +809,56 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'mpp-transaction',
+        path: 'mpp-transactions',
+        component: () =>
+          import('@/pages/position/mpp/mpp-transaction/MppTransactionPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp-transaction.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-transaction-create',
+        path: 'mpp-transactions/create',
+        component: () =>
+          import(
+            '@/pages/position/mpp/mpp-transaction/MppTransactionFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.mpp-transaction.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-transaction-edit',
+        path: 'mpp-transactions/:id/edit',
+        component: () =>
+          import(
+            '@/pages/position/mpp/mpp-transaction/MppTransactionFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.mpp-transaction.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'mpp-transaction-detail',
+        path: 'mpp-transactions/:id',
+        component: () =>
+          import(
+            '@/pages/position/mpp/mpp-transaction/MppTransactionFormPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('position.mpp-transaction.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];

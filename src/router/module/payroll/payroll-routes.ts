@@ -11,6 +11,7 @@ import { elementValueCode } from './element-value-code-route';
 import { packageHeaderRoutes } from './package-header-route';
 import { packageRoutes } from './package-route';
 import { packagePaymentSalaryRoutes } from './package-payment-salary';
+import { paymentPackageRoutes } from './payment-package-route';
 
 const payrollRoutes: RouteRecordRaw[] = [
   {
@@ -32,6 +33,7 @@ const payrollRoutes: RouteRecordRaw[] = [
       ...packageHeaderRoutes,
       ...packageRoutes,
       ...packagePaymentSalaryRoutes,
+      ...paymentPackageRoutes,
     ],
   },
 ];

@@ -68,7 +68,7 @@
 
     <BaseTabs
       v-if="showTabs"
-      :tabs="config.tabs"
+      :tabs="visibleTabs"
       :active-tab="currentTab"
       @change="changeTab"
     />
@@ -101,10 +101,23 @@ const router = useRouter();
 const { hasPermission } = usePermission();
 
 const canShow = (action?: PageAction) => {
-  if (!action) return false;
+  if (!action || !action.visible) return false;
 
-  return action.visible && hasPermission(action.permission);
+  if (action.permission) {
+    return hasPermission(action.permission);
+  }
+
+  return true;
 };
+
+const visibleTabs = computed(() => {
+  return props.config.tabs.filter((tab) => {
+    if (tab.permission) {
+      return hasPermission(tab.permission);
+    }
+    return true;
+  });
+});
 
 const childRef = ref<any>(null);
 const { actions } = useChildActions(childRef);
@@ -136,7 +149,6 @@ const showTabs = computed(() => {
   return !hiddenRoutes.value.includes(route.name as string);
 });
 
-// --- Active tab ---
 const currentTab = computed(() => {
   return (
     props.config.tabs.find((tab) => tab.route === route.name)?.id ??
@@ -145,7 +157,6 @@ const currentTab = computed(() => {
   );
 });
 
-// --- Tab navigation ---
 const changeTab = (tab: TabItem) => {
   if (!tab.route || tab.route === route.name) return;
 
@@ -155,7 +166,6 @@ const changeTab = (tab: TabItem) => {
   });
 };
 
-// --- Page title ---
 const pageTitle = computed(() => {
   if (isCreateMode.value) return `Create ${props.config.title}`;
   if (isEditMode.value) return `Edit ${props.config.title}`;

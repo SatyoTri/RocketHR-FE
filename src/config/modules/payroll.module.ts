@@ -72,6 +72,12 @@ export const payrollModule: ModuleConfig = {
           to: '/payroll/package-payment-salary',
           permission: 'payroll.package-payment-salary.view',
         },
+        {
+          label: 'Payment Package',
+          icon: 'fas fa-tachometer-alt',
+          to: '/payroll/payment-package',
+          permission: 'payroll.payment-package.view',
+        },
       ],
     },
   ],
