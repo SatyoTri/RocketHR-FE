@@ -1,0 +1,32 @@
+import { RouteRecordRaw } from 'vue-router';
+import { adminPermissionMeta } from '@/router/app-type';
+
+export const employeeCoreRoutes: RouteRecordRaw[] = [
+  {
+    name: 'employee-dashboard',
+    path: 'dashboard',
+    component: () => import('@/pages/employee/DashboardPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.view'),
+      moduleKey: 'employee',
+    },
+  },
+  {
+    name: 'employee-list',
+    path: 'list',
+    component: () => import('@/pages/employee/ListPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.view'),
+      moduleKey: 'employee',
+    },
+  },
+  {
+    name: 'employee-create',
+    path: 'create',
+    component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.create'),
+      moduleKey: 'employee',
+    },
+  },
+];
