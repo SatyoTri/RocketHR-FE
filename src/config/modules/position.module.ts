@@ -137,6 +137,12 @@ export const positionModule: ModuleConfig = {
       permission: 'position.mpp-transaction.view',
     },
     {
+      label: 'FKP Header',
+      icon: 'fas fa-network-wired',
+      to: '/position/fkp-headers',
+      permission: 'position.fkp-header.view',
+    },
+    {
       label: 'Position',
       icon: 'fas fa-network-wired',
       to: '/position/positions',

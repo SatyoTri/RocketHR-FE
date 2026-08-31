@@ -859,6 +859,50 @@ const positionRoutes: RouteRecordRaw[] = [
           moduleKey: 'position',
         },
       },
+      {
+        name: 'fkp-header',
+        path: 'fkp-headers',
+        component: () =>
+          import('@/pages/position/fkp-header/FkpHeaderListPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.fkp-header.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'fkp-header-create',
+        path: 'fkp-headers/create',
+        component: () =>
+          import('@/pages/position/fkp-header/FkpHeaderFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.fkp-header.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'fkp-header-edit',
+        path: 'fkp-headers/:id/edit',
+        component: () =>
+          import('@/pages/position/fkp-header/FkpHeaderFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.fkp-header.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
+        name: 'fkp-header-detail',
+        path: 'fkp-headers/:id',
+        component: () =>
+          import('@/pages/position/fkp-header/FkpHeaderFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.fkp-header.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
     ],
   },
 ];
