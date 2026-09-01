@@ -20,5 +20,17 @@ export const employmentModule: ModuleConfig = {
       to: '/employment/employment-list',
       permission: 'employment.employment.view',
     },
+    {
+      label: 'Severance',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employment/severances',
+      permission: 'employment.severance.view',
+    },
+    {
+      label: 'Employee Payroll',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employment/employee-payrolls',
+      permission: 'employment.employee-payroll.view',
+    },
   ],
 };

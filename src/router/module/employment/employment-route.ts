@@ -3,6 +3,8 @@ import ModuleLayout from '@/layouts/ModuleLayout.vue';
 import { adminPermissionMeta, adminPrivateMeta } from '@/router/app-type';
 import { assignmentRoutes } from './assignment-route';
 import { employementListRoutes } from './employment-list-routes';
+import { severanceRoutes } from './severance-route';
+import { employeePayrollRoutes } from './employee-payroll-route';
 
 const employmentRoutes: RouteRecordRaw[] = [
   {
@@ -13,7 +15,12 @@ const employmentRoutes: RouteRecordRaw[] = [
       ...adminPermissionMeta,
       moduleKey: 'employment',
     },
-    children: [...assignmentRoutes, ...employementListRoutes],
+    children: [
+      ...assignmentRoutes,
+      ...employementListRoutes,
+      ...severanceRoutes,
+      ...employeePayrollRoutes,
+    ],
   },
 ];
 

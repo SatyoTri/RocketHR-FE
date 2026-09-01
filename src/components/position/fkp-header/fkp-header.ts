@@ -21,16 +21,16 @@ export interface FkpHeader {
   educationIdBackup?: number;
   minAge?: number;
   maxAge?: number;
-  genderId?: string;
+  genderId?: Gender;
   experience?: number;
   skill?: string;
   jobLevelIdBackup?: number;
   cityIdBackup?: number;
-  additionalReasonType?: string;
+  additionalReasonType?: AdditionalReasonType;
   mppFinal?: number;
   mpeFinal?: number;
   mppAvailable?: number;
-  status?: string;
+  status?: FkpStatus;
   slaTargetDays?: number;
   recruitmentPicEmploymentIdBackup?: number;
   needSyncKarirpad?: boolean;
@@ -54,7 +54,7 @@ export interface FkpHeader {
   positionId?: string;
   jobLevelId?: string;
   odAssigneDate?: string | Date;
-  toEmployeeStatus?: string;
+  toEmployeeStatus?: ToEmployeeStatus;
   totalMppNow?: number;
   totalExistingNow?: number;
 
@@ -63,4 +63,35 @@ export interface FkpHeader {
 
   recruitmentPicEmployment?: Employment;
   closeRemark?: string;
+  education?: IrcEducation;
+}
+
+export interface IrcEducation {
+  id: string;
+  descr: string;
+}
+
+export enum AdditionalReasonType {
+  SuitableAdditionForMPP = 'Suitable Addition for MPP',
+  EmployeeSwitchingMutationPromotion = 'Employee Switching (Mutation / Promotion)',
+  Resign = 'Resign',
+  Pension = 'Pension',
+  Other = 'Other',
+}
+
+export enum FkpStatus {
+  None = 'None',
+  Open = 'Open',
+  Closed = 'Closed',
+}
+
+export enum ToEmployeeStatus {
+  Kontrak = 'Kontrak MTF',
+  Probation = 'Tetap Dengan Percobaan 3 Bulan',
+}
+
+export enum Gender {
+  None = 'None',
+  Male = 'Male',
+  Female = 'Female',
 }

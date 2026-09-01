@@ -125,14 +125,8 @@ const createEmptyForm = (): FkpHeader => ({
   mppFinal: undefined,
   mpeFinal: undefined,
   mppAvailable: undefined,
-  positionId:
-    (route.query.positionId as string) ||
-    (history.state?.defaultPositionId as string) ||
-    undefined,
-  requestEmploymentId:
-    (route.query.requestEmploymentId as string) ||
-    (history.state?.defaultRequestEmploymentId as string) ||
-    undefined,
+  positionId: undefined,
+  requestEmploymentId: undefined,
   totalMppNow: undefined,
   totalExistingNow: undefined,
 });

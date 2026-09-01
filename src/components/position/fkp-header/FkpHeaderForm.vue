@@ -9,34 +9,35 @@
         :rules="[required]"
       />
 
-      <CompactField
+      <CompactTextArea
         label="Job Description"
         v-model="form.jobdescr"
-        :disabled="!isEditMode"
-        column-class="is-12"
-        :rules="[required]"
-      />
-
-      <CompactField
-        label="Reason Type"
-        v-model="form.additionalReasonType"
         :disabled="!isEditMode"
         column-class="is-6"
         :rules="[required]"
       />
 
-      <CompactField
+      <Dropdown
+        label="Reason Type"
+        v-model="form.additionalReasonType"
+        :disabled="!isEditMode"
+        column-class="is-12"
+        :rules="[required]"
+        :options="reasonTypeOptions"
+      />
+
+      <CompactTextArea
         label="Remark"
         v-model="form.remark"
         :disabled="!isEditMode"
-        column-class="is-12"
+        column-class="is-6"
       />
 
-      <CompactField
+      <CompactTextArea
         label="Close Remark"
         v-model="form.closeRemark"
         :disabled="!isEditMode"
-        column-class="is-12"
+        column-class="is-6"
       />
 
       <SingleSelect
@@ -67,11 +68,12 @@
         redirect-route-name="employment-detail"
       />
 
-      <CompactField
+      <Dropdown
         label="FKP Status"
         v-model="form.status"
         :disabled="!isEditMode"
         column-class="is-6"
+        :options="fkpStatusOptions"
       />
 
       <DatePicker
@@ -118,39 +120,25 @@
         column-class="is-6"
       />
 
-      <CompactField
+      <Dropdown
         label="To Employee Status"
         v-model="form.toEmployeeStatus"
         :disabled="!isEditMode"
         column-class="is-6"
-        numeric-only
-        :decimal-places="0"
+        :options="toEmployeeStatusOptions"
       />
 
-      <DatePicker
-        label="Closed Date"
-        type="date"
-        v-model="form.closedDate"
-        :disabled="!isEditMode"
+      <SingleSelect
+        label="Education"
+        v-model="form.educationId"
+        url="/api/hcadmin/education-maps"
+        label-key="descr"
+        value-key="id"
+        placeholder="Type to search education..."
         column-class="is-6"
-      />
-
-      <CompactField
-        label="SLA Target Days"
-        v-model="form.slaTargetDays"
+        :searchable="true"
         :disabled="!isEditMode"
-        column-class="is-6"
-        numeric-only
-        :decimal-places="0"
-      />
-
-      <CompactField
-        label="Min Age"
-        v-model="form.minAge"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        numeric-only
-        :decimal-places="0"
+        :initial-label="form.education?.descr"
       />
 
       <CompactField
@@ -160,63 +148,60 @@
         column-class="is-6"
         numeric-only
         :decimal-places="0"
+        :rules="[required]"
       />
 
-      <CompactField
-        label="Gender ID"
+      <Dropdown
+        label="Gender"
         v-model="form.genderId"
         :disabled="!isEditMode"
         column-class="is-6"
+        :options="genderOptions"
       />
 
       <CompactField
         label="Experience"
         v-model="form.experience"
         :disabled="!isEditMode"
-        column-class="is-6"
         numeric-only
         :decimal-places="0"
+        column-class="is-6"
+        :rules="[required]"
       />
 
-      <CompactField
-        label="MPP Final"
-        v-model="form.mppFinal"
+      <CompactTextArea
+        label="Skill"
+        v-model="form.skill"
         :disabled="!isEditMode"
         column-class="is-6"
-        numeric-only
-        :decimal-places="0"
-      />
-
-      <CompactField
-        label="MPE Final"
-        v-model="form.mpeFinal"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        numeric-only
-        :decimal-places="0"
+        :rules="[required]"
       />
 
       <CompactField
         label="Total MPP Now"
         v-model="form.totalMppNow"
         :disabled="!isEditMode"
-        column-class="is-6"
+        column-class="is-4"
         numeric-only
+        :decimal-places="0"
       />
 
       <CompactField
         label="Total Existing Now"
         v-model="form.totalExistingNow"
         :disabled="!isEditMode"
-        column-class="is-6"
+        column-class="is-4"
         numeric-only
+        :decimal-places="0"
       />
 
       <CompactField
-        label="Skill"
-        v-model="form.skill"
+        label="SLA Target Days"
+        v-model="form.slaTargetDays"
         :disabled="!isEditMode"
-        column-class="is-12"
+        column-class="is-4"
+        numeric-only
+        :decimal-places="0"
       />
 
       <SystemInfo
@@ -239,12 +224,23 @@
 </template>
 
 <script setup lang="ts">
+import AppForm from '@/components/~global/AppForm.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactField from '@/components/~global/CompactField.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
-import AppForm from '@/components/~global/AppForm.vue';
-import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+
+import useValidation from '@/composables/validation';
+
+import {
+  AdditionalReasonType,
+  FkpStatus,
+  Gender,
+  ToEmployeeStatus,
+} from './fkp-header';
+
 import type { FkpHeader } from './fkp-header';
 
 defineProps<{
@@ -256,4 +252,26 @@ defineProps<{
 defineEmits(['submit']);
 
 const { required } = useValidation();
+
+const reasonTypeOptions = Object.values(AdditionalReasonType).map((value) => ({
+  label: value,
+  value,
+}));
+
+const fkpStatusOptions = Object.values(FkpStatus).map((value) => ({
+  label: value,
+  value,
+}));
+
+const genderOptions = Object.values(Gender).map((value) => ({
+  label: value,
+  value,
+}));
+
+const toEmployeeStatusOptions = Object.values(ToEmployeeStatus).map(
+  (value) => ({
+    label: value,
+    value,
+  })
+);
 </script>
