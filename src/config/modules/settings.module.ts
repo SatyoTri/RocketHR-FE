@@ -26,5 +26,11 @@ export const settingsModule: ModuleConfig = {
       to: '/settings/letter-sequence-number',
       permission: 'settings.letter-sequence-number.view',
     },
+    {
+      label: 'Setting ',
+      icon: 'fas fa-user-shield',
+      to: '/settings/setting-list',
+      permission: 'settings.setting.view',
+    },
   ],
 };

@@ -5,6 +5,7 @@ import { assignmentRoutes } from './assignment-route';
 import { employementListRoutes } from './employment-list-routes';
 import { severanceRoutes } from './severance-route';
 import { employeePayrollRoutes } from './employee-payroll-route';
+import { interfaceRoutes } from './interface-route';
 
 const employmentRoutes: RouteRecordRaw[] = [
   {
@@ -20,6 +21,7 @@ const employmentRoutes: RouteRecordRaw[] = [
       ...employementListRoutes,
       ...severanceRoutes,
       ...employeePayrollRoutes,
+      ...interfaceRoutes,
     ],
   },
 ];

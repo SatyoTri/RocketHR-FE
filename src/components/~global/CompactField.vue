@@ -33,7 +33,7 @@ import { usePermission } from '@/composables/permission';
 
 const props = defineProps<{
   label: string;
-  modelValue?: string | number | null;
+  modelValue?: string | number | boolean | Date | null | undefined;
   type?: string;
   disabled?: boolean;
   columnClass?: string;
@@ -44,7 +44,9 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: string | number): void;
+  'update:modelValue': [
+    value: string | number | boolean | Date | null | undefined
+  ];
 }>();
 
 const { hasPermission } = usePermission();

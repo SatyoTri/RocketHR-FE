@@ -147,6 +147,46 @@ const settingsRoutes: RouteRecordRaw[] = [
           moduleKey: 'settings',
         },
       },
+      {
+        name: 'setting',
+        path: 'setting-list',
+        component: () => import('@/pages/setting/SettingPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.setting.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'setting-create',
+        path: 'setting-list/create',
+        component: () => import('@/pages/setting/FormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.setting.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'setting-edit',
+        path: 'setting-list/:id/edit',
+        component: () => import('@/pages/setting/FormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.setting.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'setting-detail',
+        path: 'setting-list/:id',
+        component: () => import('@/pages/setting/FormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.setting.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
     ],
   },
 ];

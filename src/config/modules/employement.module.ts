@@ -32,5 +32,11 @@ export const employmentModule: ModuleConfig = {
       to: '/employment/employee-payrolls',
       permission: 'employment.employee-payroll.view',
     },
+    {
+      label: 'Interface',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employment/interfaces',
+      permission: 'employment.interface.view',
+    },
   ],
 };
