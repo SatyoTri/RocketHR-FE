@@ -74,7 +74,7 @@ const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
 
 const pagination = ref<PaginationDto>({
-  sortBy: 'createdAt',
+  sortBy: 'createdDate',
   descending: true,
   page: 1,
   rowsPerPage: 10,
@@ -98,16 +98,6 @@ const columns: TableColumn<HASettingDTO>[] = [
   {
     key: 'recordType',
     label: 'Record Type',
-    sortable: true,
-  },
-  {
-    key: 'owner',
-    label: 'Owner',
-    sortable: true,
-  },
-  {
-    key: 'extId',
-    label: 'External ID',
     sortable: true,
   },
 ];

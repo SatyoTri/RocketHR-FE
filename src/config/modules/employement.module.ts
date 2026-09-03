@@ -38,5 +38,11 @@ export const employmentModule: ModuleConfig = {
       to: '/employment/interfaces',
       permission: 'employment.interface.view',
     },
+    {
+      label: 'Employee Element',
+      icon: 'fas fa-tachometer-alt',
+      to: '/employment/employee-element',
+      permission: 'employment.employee-element.view',
+    },
   ],
 };

@@ -4,11 +4,12 @@
     <h2 class="subtitle is-6 has-text-weight-bold">Payroll Configuration</h2>
   </div>
 
-  <CompactField
+  <Dropdown
     label="Salary Type"
     v-model="form.salaryType"
     :disabled="!isEditMode"
     column-class="is-6"
+    :options="salaryTypeOptions"
   />
 
   <DatePicker
@@ -70,11 +71,19 @@
   />
 
   <CompactField
+    label="Max View Page SPT"
+    v-model="form.maxViewPageSpt"
+    type="textarea"
+    :disabled="!isEditMode"
+    column-class="is-6"
+  />
+
+  <CompactField
     label="Payslip Note"
     v-model="form.payslipNote"
     type="textarea"
     :disabled="!isEditMode"
-    column-class="is-12"
+    column-class="is-6"
   />
 
   <div class="column is-12">
@@ -83,131 +92,147 @@
   </div>
 
   <CompactField
-    label="Max BPJS K"
+    label="Max BPJS Kesehatan"
     v-model="form.maxBpjsK"
-    type="number"
     :disabled="!isEditMode"
-    column-class="is-6"
+    column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JK Company Element"
+    label="Jaminan Kesehatan Company Element (%)"
     v-model="form.jkcomElement"
-    type="number"
     :disabled="!isEditMode"
-    column-class="is-6"
+    column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JK Employee Element"
+    label="Jaminan Kesehatan Employee Element (%)"
     v-model="form.jkempElement"
-    type="number"
     :disabled="!isEditMode"
-    column-class="is-6"
+    column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JKK Element"
+    label="Jaminan Kecelakaan Kerja Element (%)"
     v-model="form.jkkElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JKM Element"
+    label="Jaminan Kematian Element (%)"
     v-model="form.jkmElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JHT Company Element"
+    label="JHT Company Element (%)"
     v-model="form.jhtcomElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JHT Employee Element"
+    label="JHT Employee Element (%)"
     v-model="form.jhtempElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="Max BPJS JP"
+    label="Max BPJS Jaminan Pensiun"
     v-model="form.maxBpjsJp"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JP Company Element"
+    label="Jaminan Pensiun Company Element (%)"
     v-model="form.jpcomElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
-    label="JP Employee Element"
+    label="Jaminan Pensiun Employee Element (%)"
     v-model="form.jpempElement"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="Maximal BJBT"
     v-model="form.maximalBjbt"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="Percentage BJBT (%)"
     v-model="form.percentageBjbt"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="Tax Penalty Percentage (%)"
     v-model="form.taxPenaltyPercentage"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="PTKP Lajang"
     v-model="form.ptkpLajang"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="PTKP Menikah"
     v-model="form.ptkpMenikah"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
     label="PTKP Tanggungan"
     v-model="form.ptkpTanggungan"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-4"
+    numeric-only
+    :decimal-places="2"
   />
 
   <CompactField
@@ -221,23 +246,26 @@
   <CompactField
     label="Round Nominal"
     v-model="form.roundNominal"
-    type="number"
     :disabled="!isEditMode"
     column-class="is-6"
+    numeric-only
+    :decimal-places="0"
   />
 
-  <CompactField
+  <Dropdown
     label="Rounding"
     v-model="form.rounding"
     :disabled="!isEditMode"
     column-class="is-6"
+    :options="roundingOptions"
   />
 
-  <CompactField
+  <Dropdown
     label="Rounding Type"
     v-model="form.roundingType"
     :disabled="!isEditMode"
     column-class="is-6"
+    :options="roundingTypeOptions"
   />
 
   <div class="column is-12">
@@ -246,30 +274,23 @@
   </div>
 
   <CheckBox
-    label="Process Calculate RN"
+    label="Process Calculate 0 RN"
     v-model="form.prosesCalculateRn"
-    column-class="is-3"
+    column-class="is-4"
     :disabled="!isEditMode"
   />
 
   <CheckBox
-    label="Process Calculate IN"
+    label="Process Calculate 0 IN"
     v-model="form.prosesCalculateIn"
-    column-class="is-3"
+    column-class="is-4"
     :disabled="!isEditMode"
   />
 
   <CheckBox
-    label="Process Calculate RG"
-    v-model="form.prosesCalculateRg"
-    column-class="is-3"
-    :disabled="!isEditMode"
-  />
-
-  <CheckBox
-    label="Process Calculate IG"
-    v-model="form.prosesCalculateIg"
-    column-class="is-3"
+    label="Include Previous Tax KPP"
+    v-model="form.includePreviousTaxKpp"
+    column-class="is-4"
     :disabled="!isEditMode"
   />
 </template>
@@ -279,10 +300,30 @@ import CompactField from '@/components/~global/CompactField.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import CheckBox from '@/components/~global/CheckBox.vue';
 
-import type { HASettingDTO } from '../setting';
+import {
+  Rounding,
+  RoundingType,
+  SalaryType,
+  type HASettingDTO,
+} from '../setting';
+import Dropdown from '@/components/~global/Dropdown.vue';
 
 defineProps<{
   form: HASettingDTO;
   isEditMode: boolean;
 }>();
+
+const salaryTypeOptions = Object.values(SalaryType).map((value) => ({
+  label: value,
+  value,
+}));
+const roundingOptions = Object.values(Rounding).map((value) => ({
+  label: value,
+  value,
+}));
+
+const roundingTypeOptions = Object.values(RoundingType).map((value) => ({
+  label: value,
+  value,
+}));
 </script>

@@ -15,6 +15,7 @@
     "build:ssr": "vite build"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-vue": "^8.2.0",
     "@fortawesome/fontawesome-free": "^7.3.0",
     "axios": "^1.2.1",
     "bulma": "^0.9.4",

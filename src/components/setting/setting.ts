@@ -5,7 +5,7 @@ export interface HASettingDTO {
   id?: string;
   name?: string;
   owner?: string;
-  recordType?: string;
+  recordType?: HASettingRecordType;
   extId?: string;
 
   picHoPaStaffSection?: string;
@@ -92,7 +92,7 @@ export interface HASettingDTO {
   textMengingatSkRangkap3?: string;
   textMengingatSkRangkap4?: string;
 
-  salaryType?: string;
+  salaryType?: SalaryType;
   idulFitriDate?: string | Date;
   cutOffProcessPaymentDate?: number;
   coaJournal?: string;
@@ -125,8 +125,8 @@ export interface HASettingDTO {
   ptkpTanggungan?: number;
   batchPerIteration?: number;
   roundNominal?: number;
-  rounding?: string;
-  roundingType?: string;
+  rounding?: Rounding;
+  roundingType?: RoundingType;
 
   username?: string;
   password?: string;
@@ -284,4 +284,23 @@ export enum HASettingRecordType {
   SETTING_PAYROLL = 'Setting Payroll',
   SETTING_INTEGRATION_MOBILE = 'Setting Integration Mobile',
   SETTING_GLOBAL = 'Setting Global',
+}
+
+export enum SalaryType {
+  GROSS = 'Gross',
+  NETT = 'Nett',
+  MIX_GROSS = 'Mix (Basic Salary Is Gross)',
+  MIX_NETT = 'Mix (Basic Salary Is Nett)',
+}
+
+export enum Rounding {
+  YES = 'Yes',
+  NONE = 'None',
+  NO = 'No',
+}
+
+export enum RoundingType {
+  ROUNDING_UP = 'Rounding Up',
+  ROUNDING_Down = 'Rounding Down',
+  ROUNDING_ROund = 'Rounding Round',
 }

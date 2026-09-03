@@ -9,6 +9,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picHoPaStaffSectionPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -20,6 +22,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picHoPaSpvSectionPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -31,6 +35,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picHoPaDeptHeadPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -42,6 +48,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picHoPaDivHeadPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -53,6 +61,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picHoPkwttMtPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -64,6 +74,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picPppMtPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -75,6 +87,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picBoPaStaffJobTitle?.name"
+      redirect-route-name="job-title-detail"
     />
 
     <SingleSelect
@@ -86,6 +100,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picBoPaStaffCaptiveJobTitle?.name"
+      redirect-route-name="job-title-detail"
     />
 
     <SingleSelect
@@ -97,6 +113,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picBoPaSectionHeadJobTitle?.name"
+      redirect-route-name="job-title-detail"
     />
 
     <SingleSelect
@@ -108,6 +126,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picBoPaBmPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <div class="column is-12">
@@ -124,6 +144,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkStaffSectionPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -135,6 +157,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkDeptHeadPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -146,6 +170,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkDivHeadPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -157,6 +183,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkStaffSection2Position?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -168,6 +196,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkDeptHead2Position?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -179,6 +209,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSkDivHead2Position?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -190,6 +222,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratPeringatanIiiPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -201,6 +235,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratPengajuanPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -212,20 +248,11 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratResignPosition?.name"
+      redirect-route-name="position-detail"
     />
 
-    <SingleSelect
-      label="PIC Surat Pengangkatan Karyawan"
-      v-model="form.picSuratPengangkatanKaryawan"
-      url="/api/hcadmin/positions"
-      label-key="name"
-      value-key="id"
-      column-class="is-6"
-      :disabled="!isEditMode"
-      :searchable="true"
-    />
-
-    <SingleSelect
+    <!-- <SingleSelect
       label="PIC Surat Pengangkatan Karyawan 2"
       v-model="form.picSuratPengangkatanKaryawan2"
       url="/api/hcadmin/positions"
@@ -234,7 +261,9 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-    />
+      :initial-label="form.picSuratPengangkatanKaryawan2Position?.name"
+      redirect-route-name="position-detail"
+    /> -->
 
     <SingleSelect
       label="PIC Surat Promosi Grade 2"
@@ -245,6 +274,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratPromosiGrade2Position?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -256,6 +287,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratRangkapPegawaiPosition?.name"
+      redirect-route-name="position-detail"
     />
 
     <SingleSelect
@@ -267,6 +300,8 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
+      :initial-label="form.picSuratRangkapPegawai2Position?.name"
+      redirect-route-name="position-detail"
     />
 
     <div class="column is-12">
@@ -274,7 +309,7 @@
       <h2 class="subtitle is-6 has-text-weight-bold">Text Mengingat SK</h2>
     </div>
 
-    <CompactField
+    <CompactTextArea
       v-for="i in 5"
       :key="`sk-${i}`"
       :label="`Text Mengingat SK ${i}`"
@@ -284,7 +319,7 @@
       column-class="is-12"
     />
 
-    <CompactField
+    <CompactTextArea
       label="Text Mengingat SK Promosi Golongan 1"
       v-model="form.textMengingatSkPromosiGolongan1"
       type="textarea"
@@ -292,7 +327,7 @@
       column-class="is-6"
     />
 
-    <CompactField
+    <CompactTextArea
       label="Text Mengingat SK Promosi Golongan 2"
       v-model="form.textMengingatSkPromosiGolongan2"
       type="textarea"
@@ -300,7 +335,7 @@
       column-class="is-6"
     />
 
-    <CompactField
+    <CompactTextArea
       v-for="i in 4"
       :key="`rangkap-${i}`"
       :label="`Text Mengingat SK Rangkap ${i}`"
@@ -317,6 +352,7 @@ import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 
 import { HASettingRecordType, type HASettingDTO } from '../setting';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 
 defineProps<{
   form: HASettingDTO;
