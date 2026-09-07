@@ -49,6 +49,11 @@ export enum bankTransferType {
 
 export enum TaxType {
   Local = 'Local',
+  Agent = 'Agent',
+  Expatriate = 'Expatriate',
+  Foreign = 'Foreign',
+  Komisaris = 'Komisaris',
+  Magang = 'Magang',
 }
 
 export enum TaxStatus {

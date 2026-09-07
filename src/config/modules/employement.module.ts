@@ -10,39 +10,45 @@ export const employmentModule: ModuleConfig = {
   sidebar: [
     {
       label: 'Assignment',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-tasks',
       to: '/employment/assignment',
       permission: 'employment.assignment.view',
     },
     {
       label: 'Employment',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-user-tie',
       to: '/employment/employment-list',
       permission: 'employment.employment.view',
     },
     {
       label: 'Severance',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-user-minus',
       to: '/employment/severances',
       permission: 'employment.severance.view',
     },
     {
       label: 'Employee Payroll',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-money-check-alt',
       to: '/employment/employee-payrolls',
       permission: 'employment.employee-payroll.view',
     },
     {
       label: 'Interface',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-exchange-alt',
       to: '/employment/interfaces',
       permission: 'employment.interface.view',
     },
     {
       label: 'Employee Element',
-      icon: 'fas fa-tachometer-alt',
+      icon: 'fas fa-user-cog',
       to: '/employment/employee-element',
       permission: 'employment.employee-element.view',
+    },
+    {
+      label: 'Month To Date Header',
+      icon: 'fas fa-calendar-alt',
+      to: '/employment/month-to-date-header',
+      permission: 'employment.month-to-date-header.view',
     },
   ],
 };

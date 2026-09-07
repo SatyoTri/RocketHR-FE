@@ -7,6 +7,7 @@ import { severanceRoutes } from './severance-route';
 import { employeePayrollRoutes } from './employee-payroll-route';
 import { interfaceRoutes } from './interface-route';
 import { employeeElementRoutes } from './employee-element';
+import { monthToDateHeaderRoutes } from './month-to-date-header-route';
 
 const employmentRoutes: RouteRecordRaw[] = [
   {
@@ -24,6 +25,7 @@ const employmentRoutes: RouteRecordRaw[] = [
       ...employeePayrollRoutes,
       ...interfaceRoutes,
       ...employeeElementRoutes,
+      ...monthToDateHeaderRoutes,
     ],
   },
 ];
