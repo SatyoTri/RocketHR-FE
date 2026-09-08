@@ -59,8 +59,11 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useNumber } from '@/composables/number';
 
 const router = useRouter();
+
+const { formatAmount } = useNumber();
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -94,7 +97,7 @@ const monthToDateHeaderData = ref<PageDto<MonthToDateHeader>>({
 const columns: TableColumn<MonthToDateHeader>[] = [
   {
     key: 'name',
-    label: 'No',
+    label: 'MTD Header ID',
     sortable: true,
   },
   {
@@ -109,23 +112,102 @@ const columns: TableColumn<MonthToDateHeader>[] = [
   },
   {
     key: 'payrollPeriodId',
-    label: 'Payroll Period',
+    label: 'Payroll Name',
     sortable: true,
-    field: (row) => row.payrollPeriod?.name,
+    field: (row) => row.payrollPeriod?.name || '',
     redirect: {
       routeName: 'payroll-period-detail',
       params: 'payrollPeriodId',
     },
   },
   {
-    key: 'accountName',
-    label: 'Account Name',
+    key: 'packageHeaderId',
+    label: 'Package Header',
+    sortable: true,
+    field: (row) => row.packageHeader?.name || '',
+    redirect: {
+      routeName: 'payroll-package-header-detail',
+      params: 'packageHeaderId',
+    },
+  },
+  {
+    key: 'periodDate',
+    label: 'Period Date',
     sortable: true,
   },
   {
-    key: 'bankAccount',
-    label: 'Bank Account',
+    key: 'organizationId',
+    label: 'Organization',
     sortable: true,
+    field: (row) => row.organization?.name || '',
+    redirect: {
+      routeName: 'position-organization-detail',
+      params: 'organizationId',
+    },
+  },
+  {
+    key: 'costCenterId',
+    label: 'Cost Center',
+    sortable: true,
+    field: (row) => row.costCenter?.name || '',
+    redirect: {
+      routeName: 'position-cost-center-detail',
+      params: 'costCenterId',
+    },
+  },
+  {
+    key: 'jobTitleId',
+    label: 'Job Title',
+    sortable: true,
+    field: (row) => row.jobTitle?.name || '',
+    redirect: {
+      routeName: 'position-job-title-detail',
+      params: 'jobTitleId',
+    },
+  },
+  {
+    key: 'positionId',
+    label: 'Position Name',
+    sortable: true,
+    field: (row) => row.position?.name || '',
+    redirect: {
+      routeName: 'position-position-detail',
+      params: 'positionId',
+    },
+  },
+  {
+    key: 'positionLevelId',
+    label: 'Position Level',
+    sortable: true,
+    field: (row) => row.positionLevel?.name || '',
+    redirect: {
+      routeName: 'position-position-detail',
+      params: 'positionId',
+    },
+  },
+  {
+    key: 'taxGross',
+    label: 'Tax Gross',
+    sortable: true,
+    field: (row) => formatAmount(row.taxGross || 0),
+  },
+  {
+    key: 'taxAllowance',
+    label: 'Tax Allowance',
+    sortable: true,
+    field: (row) => formatAmount(row.taxAllowance || 0),
+  },
+  {
+    key: 'regNetIncome',
+    label: 'RegNet Income',
+    sortable: true,
+    field: (row) => formatAmount(row.regnetIncome || 0),
+  },
+  {
+    key: 'takeHomePay',
+    label: 'Take Home Pay',
+    sortable: true,
+    field: (row) => formatAmount(row.takeHomePay || 0),
   },
 ];
 

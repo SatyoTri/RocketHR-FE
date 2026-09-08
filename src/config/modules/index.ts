@@ -6,6 +6,7 @@ import { settingsModule } from './settings.module';
 import { employmentModule } from './employement.module';
 import { positionModule } from './position.module';
 import { payrollModule } from './payroll.module';
+import { companyModule } from './company.module';
 
 export type { ModuleConfig, ModuleMenuItem };
 
@@ -15,6 +16,7 @@ const MODULE_REGISTRY: ModuleConfig[] = [
   employmentModule,
   positionModule,
   payrollModule,
+  companyModule,
   // add new module here ↓
 ];
 

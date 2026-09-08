@@ -50,5 +50,23 @@ export const employmentModule: ModuleConfig = {
       to: '/employment/month-to-date-header',
       permission: 'employment.month-to-date-header.view',
     },
+    {
+      label: 'Month To Date Detail',
+      icon: 'fas fa-calendar-alt',
+      to: '/employment/month-to-date-detail',
+      permission: 'employment.month-to-date-detail.view',
+    },
+    {
+      label: 'Year To Date Header',
+      icon: 'fas fa-calendar-alt',
+      to: '/employment/year-to-date-header',
+      permission: 'employment.year-to-date-header.view',
+    },
+    {
+      label: 'Year To Date Detail',
+      icon: 'fas fa-calendar-alt',
+      to: '/employment/year-to-date-detail',
+      permission: 'employment.year-to-date-detail.view',
+    },
   ],
 };

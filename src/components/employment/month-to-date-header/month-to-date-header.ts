@@ -7,6 +7,9 @@ import { WorkLocation } from '@/components/position/work-location/work-location'
 import { Grade } from '@/components/payroll/grade/grade';
 import { Bank } from '@/components/position/company/company';
 import { JobTitleDto } from '@/components/position/job-title/JobTitle';
+import { CostCenter } from '@/components/position/cost-center/cost-center';
+import { Position } from '@/components/position/position';
+import { Sla } from '@/components/position/sla/sla';
 
 export interface MonthToDateHeader {
   id?: string;
@@ -21,11 +24,11 @@ export interface MonthToDateHeader {
   bankAccount?: string;
   processType?: string;
   paymentStartDate?: string | Date;
-  taxAllowance?: string;
-  taxGross?: string;
+  taxAllowance?: number;
+  taxGross?: number;
   totalAllowance?: string;
   totalDeduction?: string;
-  takeHomePay?: string;
+  takeHomePay?: number;
   taxStatus?: string;
   extId?: string;
   syncDate?: string | Date;
@@ -141,4 +144,7 @@ export interface MonthToDateHeader {
   jobTitle?: JobTitleDto;
   grade?: Grade;
   bank?: Bank;
+  costCenter?: CostCenter;
+  position?: Position;
+  positionLevel?: Sla;
 }
