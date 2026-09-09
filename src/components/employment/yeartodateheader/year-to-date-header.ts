@@ -98,4 +98,7 @@ export interface YearToDateHeader {
   position?: WorkLocation;
   jobTitle?: JobTitleDto;
   organization?: Organization;
+
+  maritalStatus?: string;
+  currentOtherPtkp?: string;
 }

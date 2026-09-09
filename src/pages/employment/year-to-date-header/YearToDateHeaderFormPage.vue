@@ -173,7 +173,7 @@ const createEmptyForm = (): YearToDateHeader => ({
     (route.query.employmentId as string) ||
     (history.state?.defaultEmploymentId as string) ||
     undefined,
-  name: undefined,
+  // name: undefined,
   companyId: undefined,
   taxLocationId: undefined,
   effectiveMonthText: undefined,

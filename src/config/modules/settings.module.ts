@@ -32,5 +32,11 @@ export const settingsModule: ModuleConfig = {
       to: '/settings/setting-list',
       permission: 'settings.setting.view',
     },
+    {
+      label: 'Tax Percentage ',
+      icon: 'fas fa-user-shield',
+      to: '/settings/tax-percentage',
+      permission: 'settings.tax-percentage.view',
+    },
   ],
 };

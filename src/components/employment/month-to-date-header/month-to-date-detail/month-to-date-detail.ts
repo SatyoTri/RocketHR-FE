@@ -4,6 +4,7 @@ import { MonthToDateHeader } from '../month-to-date-header';
 export interface MonthToDateDetail {
   id?: string;
   idBackup?: number;
+  name?: string;
   monthlyHeaderIdBackup?: number;
   elementName?: string;
   elementType?: string;
@@ -13,6 +14,7 @@ export interface MonthToDateDetail {
   elementCoa?: string;
   parentCostCenter?: string;
   onPaySlip?: boolean;
+  onReport?: boolean;
   extId?: string;
   syncDate?: string | Date;
 

@@ -96,6 +96,11 @@ const { formatAmount } = useNumber();
 
 const columns: TableColumn<MonthToDateDetail>[] = [
   {
+    key: 'name',
+    label: 'Name',
+    sortable: true,
+  },
+  {
     key: 'elementName',
     label: 'Element Name',
     sortable: true,

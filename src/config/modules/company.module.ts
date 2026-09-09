@@ -14,5 +14,17 @@ export const companyModule: ModuleConfig = {
       to: '/company/set-discipline',
       permission: 'company.set-discipline.view',
     },
+    {
+      label: 'Company Regulation',
+      icon: 'fas fa-tasks',
+      to: '/company/company-regulation',
+      permission: 'company.company-regulation.view',
+    },
+    {
+      label: 'Discipline',
+      icon: 'fas fa-tasks',
+      to: '/company/employee-discipline',
+      permission: 'company.employee-discipline.view',
+    },
   ],
 };

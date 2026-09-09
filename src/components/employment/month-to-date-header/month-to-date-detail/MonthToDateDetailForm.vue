@@ -1,6 +1,8 @@
 <template>
   <AppForm id="month-to-date-detail-form" @submit="$emit('submit')">
     <div class="columns is-multiline is-variable is-1">
+      <!-- ==================== ELEMENT ==================== -->
+
       <SingleSelect
         label="Element Name"
         v-model="form.elementId"
@@ -17,6 +19,7 @@
       />
 
       <CompactField
+        v-if="!isCreateMode && !isEditMode"
         label="Element Name (Text)"
         v-model="form.elementName"
         :disabled="!isEditMode"
@@ -29,22 +32,6 @@
         :disabled="!isEditMode"
         column-class="is-6"
         :options="payrollElementOptions"
-      />
-
-      <CompactField
-        label="Element Value"
-        v-model="form.elementValue"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        numeric-only
-      />
-
-      <CompactField
-        label="Total Element Value"
-        v-model="form.totalElementValue"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        numeric-only
       />
 
       <Dropdown
@@ -70,11 +57,14 @@
         column-class="is-6"
       />
 
-      <CompactTextArea
-        label="Remark"
-        v-model="form.remark"
+      <!-- ==================== VALUE ==================== -->
+
+      <CompactField
+        label="Element Value"
+        v-model="form.elementValue"
         :disabled="!isEditMode"
         column-class="is-6"
+        numeric-only
       />
 
       <CompactField
@@ -84,13 +74,24 @@
         column-class="is-6"
       />
 
-      <DatePicker
-        label="Payment Start Date"
-        type="datetime"
-        v-model="form.paymentStartDate"
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="Total Element Value"
+        v-model="form.totalElementValue"
         :disabled="!isEditMode"
         column-class="is-6"
+        numeric-only
       />
+
+      <CompactField
+        label="Previous Element Value Result"
+        v-model="form.previousElementValueResult"
+        :disabled="!isEditMode"
+        column-class="is-6"
+        numeric-only
+      />
+
+      <!-- ==================== GROUP & ACCOUNTING ==================== -->
 
       <CompactField
         label="Element Group (Text)"
@@ -100,29 +101,9 @@
       />
 
       <CompactField
-        label="Parent Cost Center"
-        v-model="form.parentCostCenter"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Company Name"
-        v-model="form.ytdhCompanyName"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="Budget Item Code"
-        v-model="form.elementCoa"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Current Year"
-        v-model="form.ytdhCurrentYear"
+        v-if="!isCreateMode && !isEditMode"
+        label="Element Group"
+        v-model="form.elementGroupFormula"
         :disabled="!isEditMode"
         column-class="is-6"
       />
@@ -135,70 +116,33 @@
       />
 
       <CompactField
-        label="YTDH Employee No"
-        v-model="form.ytdhEmployeeNo"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-      <CompactField
-        label="YTDH Employee Name"
-        v-model="form.ytdhEmployeeName"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Position Name"
-        v-model="form.ytdhPositionName"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Organization Name"
-        v-model="form.ytdhOrganizationName"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Payroll Group"
-        v-model="form.ytdhPayrollGroup"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="YTDH Employee No ID"
-        v-model="form.ytdhEmployeeNo"
-        :disabled="true"
-        column-class="is-6"
-      />
-
-      <CheckBox
-        label="On Pay Slip"
-        v-model="form.onPaySlip"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <SingleSelect
-        label="Pre MTD Header ID"
-        v-model="form.monthlyHeaderId"
-        url="/api/hcadmin/month-to-date-headers"
-        label-key="name"
-        value-key="id"
-        placeholder="Type to search header..."
-        column-class="is-6"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :initial-label="form.monthlyHeader?.name"
-        redirect-route-name="month-to-date-header-detail"
-      />
-
-      <CompactField
+        v-if="!isCreateMode && !isEditMode"
         label="SPT Component Group"
         v-model="form.sptComponentGroup"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Budget Item Code"
+        v-model="form.elementCoa"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        label="Parent Cost Center"
+        v-model="form.parentCostCenter"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <!-- ==================== PAYROLL CONFIGURATION ==================== -->
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="Payroll Element Formula"
+        v-model="form.payrollElementFormula"
         :disabled="!isEditMode"
         column-class="is-6"
       />
@@ -212,37 +156,16 @@
         :decimal-places="0"
       />
 
-      <CompactField
-        label="Previous Element Value Result"
-        v-model="form.previousElementValueResult"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="Pre MTD Detail ID"
-        v-model="form.preMtdDetailId"
+      <CheckBox
+        label="On Pay Slip"
+        v-model="form.onPaySlip"
         :disabled="!isEditMode"
         column-class="is-6"
       />
 
       <CheckBox
         label="On Report"
-        v-model="form.onPaySlip"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="Payroll Element Formula"
-        v-model="form.payrollElementFormula"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-
-      <CompactField
-        label="Element Group"
-        v-model="form.elementGroupFormula"
+        v-model="form.onReport"
         :disabled="!isEditMode"
         column-class="is-6"
       />
@@ -261,6 +184,23 @@
         column-class="is-6"
       />
 
+      <CheckBox
+        label="Cek Beda Element Type"
+        v-model="form.isDifferentType"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <!-- ==================== DATE ==================== -->
+
+      <DatePicker
+        label="Payment Start Date"
+        type="datetime"
+        v-model="form.paymentStartDate"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
       <DatePicker
         label="Effective Date"
         type="datetime"
@@ -269,12 +209,106 @@
         column-class="is-6"
       />
 
-      <CheckBox
-        label="cek beda element type"
-        v-model="form.isDifferentType"
+      <!-- ==================== HEADER ==================== -->
+
+      <SingleSelect
+        label="Pre MTD Header ID"
+        v-model="form.monthlyHeaderId"
+        url="/api/hcadmin/month-to-date-headers"
+        label-key="name"
+        value-key="id"
+        placeholder="Type to search header..."
+        column-class="is-6"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.monthlyHeader?.name"
+        redirect-route-name="month-to-date-header-detail"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="Pre MTD Detail ID"
+        v-model="form.preMtdDetailId"
         :disabled="!isEditMode"
         column-class="is-6"
       />
+
+      <!-- ==================== YTDH INFORMATION ==================== -->
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Company Name"
+        v-model="form.ytdhCompanyName"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Current Year"
+        v-model="form.ytdhCurrentYear"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Employee No"
+        v-model="form.ytdhEmployeeNo"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Employee Name"
+        v-model="form.ytdhEmployeeName"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Position Name"
+        v-model="form.ytdhPositionName"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Organization Name"
+        v-model="form.ytdhOrganizationName"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Payroll Group"
+        v-model="form.ytdhPayrollGroup"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <CompactField
+        v-if="!isCreateMode && !isEditMode"
+        label="YTDH Employee No ID"
+        v-model="form.ytdhEmployeeNo"
+        :disabled="true"
+        column-class="is-6"
+      />
+
+      <!-- ==================== OTHER ==================== -->
+
+      <CompactTextArea
+        label="Remark"
+        v-model="form.remark"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <!-- ==================== SYSTEM INFO ==================== -->
 
       <SystemInfo
         v-if="!isEditMode"
@@ -296,26 +330,23 @@
 </template>
 
 <script setup lang="ts">
-import CompactField from '@/components/~global/CompactField.vue';
-import SingleSelect from '@/components/~global/SingleSelect.vue';
 import AppForm from '@/components/~global/AppForm.vue';
-import useValidation from '@/composables/validation';
+import CheckBox from '@/components/~global/CheckBox.vue';
+import CompactField from '@/components/~global/CompactField.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+
+import useValidation from '@/composables/validation';
+
 import {
   ElementTypeMtd,
   PayrollElement,
   TaxTypeMtd,
   type MonthToDateDetail,
 } from './month-to-date-detail';
-import DatePicker from '@/components/~global/DatePicker.vue';
-import CompactTextArea from '@/components/~global/CompactTextArea.vue';
-import CheckBox from '@/components/~global/CheckBox.vue';
-import {
-  ElementType,
-  PayrollElementType,
-  TaxType,
-} from '@/components/payroll/payroll-element/payroll-element';
-import Dropdown from '@/components/~global/Dropdown.vue';
 
 defineProps<{
   form: MonthToDateDetail;

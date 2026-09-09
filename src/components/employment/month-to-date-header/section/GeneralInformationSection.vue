@@ -39,6 +39,7 @@
           :searchable="true"
           :disabled="!isEditMode"
           :initial-label="form.company?.name"
+          redirect-route-name="company-detail"
         />
 
         <SingleSelect
@@ -67,6 +68,7 @@
           :searchable="true"
           :disabled="!isEditMode"
           :initial-label="form.packageHeader?.name"
+          redirect-route-name="package-header-detail"
         />
 
         <Dropdown

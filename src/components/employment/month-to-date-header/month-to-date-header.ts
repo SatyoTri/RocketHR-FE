@@ -10,6 +10,7 @@ import { JobTitleDto } from '@/components/position/job-title/JobTitle';
 import { CostCenter } from '@/components/position/cost-center/cost-center';
 import { Position } from '@/components/position/position';
 import { Sla } from '@/components/position/sla/sla';
+import { TaxLocation } from '@/components/position/tax-location/tax-location';
 
 export interface MonthToDateHeader {
   id?: string;
@@ -147,4 +148,5 @@ export interface MonthToDateHeader {
   costCenter?: CostCenter;
   position?: Position;
   positionLevel?: Sla;
+  taxLocation?: TaxLocation;
 }

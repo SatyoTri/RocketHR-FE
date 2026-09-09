@@ -36,11 +36,12 @@
         redirect-route-name="year-to-date-header-detail"
       />
 
-      <CompactField
+      <Dropdown
         label="Element Type"
         v-model="form.elementType"
         :disabled="!isEditMode"
         column-class="is-6"
+        :options="elementTypeOptions"
       />
 
       <CompactField
@@ -51,11 +52,12 @@
         numeric-only
       />
 
-      <CompactField
+      <Dropdown
         label="Tax"
         v-model="form.tax"
         :disabled="!isEditMode"
         column-class="is-6"
+        :options="taxOptions"
       />
 
       <CompactField
@@ -65,14 +67,14 @@
         column-class="is-6"
       />
 
-      <CompactCheckbox
+      <CheckBox
         label="Is Net"
         v-model="form.isNet"
         :disabled="!isEditMode"
         column-class="is-6"
       />
 
-      <CompactCheckbox
+      <CheckBox
         label="Need Sync"
         v-model="form.needSync"
         :disabled="!isEditMode"
@@ -121,7 +123,13 @@ import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import type { YearToDateDetail } from './year-to-date-detail';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
-import CompactCheckbox from '@/components/~global/CompactCheckbox.vue';
+import CheckBox from '@/components/~global/CheckBox.vue';
+import {
+  ElementTypeMtd,
+  TaxTypeMtd,
+} from '../../month-to-date-header/month-to-date-detail/month-to-date-detail';
+import { TaxStatus, TaxType } from '../../employee-payroll/employee-payroll';
+import Dropdown from '@/components/~global/Dropdown.vue';
 
 defineProps<{
   form: YearToDateDetail;
@@ -132,4 +140,14 @@ defineProps<{
 defineEmits(['submit']);
 
 const { required } = useValidation();
+
+const elementTypeOptions = Object.values(ElementTypeMtd).map((value) => ({
+  label: value,
+  value,
+}));
+
+const taxOptions = Object.values(TaxTypeMtd).map((value) => ({
+  label: value,
+  value,
+}));
 </script>

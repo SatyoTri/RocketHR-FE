@@ -94,12 +94,12 @@ const yearToDateHeaderData = ref<PageDto<YearToDateHeader>>({
 const columns: TableColumn<YearToDateHeader>[] = [
   {
     key: 'name',
-    label: 'No',
+    label: 'Result YTD Header ID',
     sortable: true,
   },
   {
     key: 'employmentId',
-    label: 'Employee Name',
+    label: 'Employee No',
     sortable: true,
     field: (row) => row.employment?.name,
     redirect: {

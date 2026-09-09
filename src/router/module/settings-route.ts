@@ -19,7 +19,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-list',
         path: 'role',
-        component: () => import('@/pages/role/RoleListPage.vue'),
+        component: () => import('@/pages/Role/RoleListPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.view'),
           ...adminPrivateMeta,
@@ -29,7 +29,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-create',
         path: 'role/create',
-        component: () => import('@/pages/role/RoleFormPage.vue'),
+        component: () => import('@/pages/Role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.create'),
           ...adminPrivateMeta,
@@ -39,7 +39,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-detail',
         path: 'role/:id',
-        component: () => import('@/pages/role/RoleFormPage.vue'),
+        component: () => import('@/pages/Role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.view'),
           ...adminPrivateMeta,
@@ -49,7 +49,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-edit',
         path: 'role/:id/edit',
-        component: () => import('@/pages/role/RoleFormPage.vue'),
+        component: () => import('@/pages/Role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.edit'),
           ...adminPrivateMeta,
@@ -183,6 +183,50 @@ const settingsRoutes: RouteRecordRaw[] = [
         component: () => import('@/pages/setting/FormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.setting.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'tax-percentage',
+        path: 'tax-percentage',
+        component: () =>
+          import('@/pages/setting/tax-percentage/TaxPercentagePage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.tax-percentage.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'tax-percentage-create',
+        path: 'tax-percentage/create',
+        component: () =>
+          import('@/pages/setting/tax-percentage/TaxPercentageFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.tax-percentage.create'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'tax-percentage-edit',
+        path: 'tax-percentage/:id/edit',
+        component: () =>
+          import('@/pages/setting/tax-percentage/TaxPercentageFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.tax-percentage.edit'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'tax-percentage-detail',
+        path: 'tax-percentage/:id',
+        component: () =>
+          import('@/pages/setting/tax-percentage/TaxPercentageFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('settings.tax-percentage.view'),
           ...adminPrivateMeta,
           moduleKey: 'settings',
         },
