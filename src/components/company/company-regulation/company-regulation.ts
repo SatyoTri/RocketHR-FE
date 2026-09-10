@@ -12,6 +12,8 @@ export interface CompanyRegulation {
   companyRegulationDescription?: string;
   syncDate?: string | Date;
   disciplineId?: string;
+  startDate?: string;
+  endDate?: string;
 
   createdBy?: string;
   createdDate?: string | Date;

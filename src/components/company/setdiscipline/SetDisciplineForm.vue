@@ -41,6 +41,19 @@
         column-class="is-12"
       />
 
+      <SingleSelect
+        label="Payroll Code"
+        v-model="form.settingId"
+        url="/api/hcadmin/settings"
+        label-key="name"
+        value-key="id"
+        placeholder="Type to search payroll code..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.setting?.name"
+      />
+
       <SystemInfo
         v-if="!isEditMode"
         label="Created By"
@@ -67,6 +80,7 @@ import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import type { SetDiscipline } from './set-discipline';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
 
 defineProps<{
   form: SetDiscipline;

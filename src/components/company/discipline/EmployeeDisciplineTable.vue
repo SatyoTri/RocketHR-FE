@@ -59,6 +59,7 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
 
@@ -93,30 +94,47 @@ const employeeDisciplineData = ref<PageDto<EmployeeDiscipline>>({
 
 const columns: TableColumn<EmployeeDiscipline>[] = [
   {
-    key: 'letterNo',
-    label: 'Letter No',
+    key: 'name',
+    label: 'Name',
     sortable: true,
   },
   {
+    key: 'employmentId',
+    label: 'Employee No',
+    sortable: true,
+    field: (row) => row.employment?.name,
+    redirect: {
+      routeName: 'employment-detail',
+      params: 'employmentId',
+    },
+  },
+  {
     key: 'disciplineId',
-    label: 'Discipline',
+    label: 'Warning Level',
     sortable: true,
     field: (row) => row.discipline?.name,
+    redirect: {
+      routeName: 'set-discipline-detail',
+      params: 'disciplineId',
+    },
   },
   {
     key: 'startDate',
     label: 'Start Date',
     sortable: true,
+    field: (row) => useDateFormat(row.startDate, 'DD MMM YYYY'),
   },
   {
     key: 'endDate',
     label: 'End Date',
     sortable: true,
+    field: (row) => useDateFormat(row.endDate, 'DD MMM YYYY'),
   },
   {
-    key: 'validateBy',
-    label: 'Validate By',
+    key: 'warningLevelId',
+    label: 'Warning Level Sequence',
     sortable: true,
+    field: (row) => row.discipline?.sequence,
   },
 ];
 

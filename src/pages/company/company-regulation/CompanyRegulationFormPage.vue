@@ -121,6 +121,8 @@ const createEmptyForm = (): CompanyRegulation => ({
     (route.query.disciplineId as string) ||
     (history.state?.defaultDisciplineId as string) ||
     undefined,
+  startDate: undefined,
+  endDate: undefined,
 });
 
 const form = reactive<CompanyRegulation>(createEmptyForm());
@@ -187,7 +189,6 @@ const handleSave = async () => {
     const {
       id,
       idBackup,
-      name,
       createdDate,
       createdBy,
       modifiedDate,

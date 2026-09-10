@@ -1,5 +1,6 @@
 import { Employment } from '@/components/employment/employment';
 import { SetDiscipline } from '../setdiscipline/set-discipline';
+import { CompanyRegulation } from '../company-regulation/company-regulation';
 
 export interface EmployeeDiscipline {
   id?: string;
@@ -30,6 +31,8 @@ export interface EmployeeDiscipline {
   companyRegulationType4?: string;
   employmentIdRequestor?: string;
   disciplineId?: string;
+  isActive?: boolean;
+  disciplineCategory?: string;
 
   createdBy?: string;
   createdDate?: string | Date;
@@ -40,4 +43,17 @@ export interface EmployeeDiscipline {
   employment?: Employment;
   employmentRequestor?: Employment;
   discipline?: SetDiscipline;
+
+  companyRegulation1?: CompanyRegulation;
+  companyRegulation2?: CompanyRegulation;
+  companyRegulation3?: CompanyRegulation;
+  companyRegulation4?: CompanyRegulation;
+  companyRegulation5?: CompanyRegulation;
+  validateByEmployment?: Employment;
+}
+
+export enum DiscplineCategory {
+  None = 'None',
+  Non_Productivity = 'None Productivity',
+  Productivity = 'Productivity',
 }

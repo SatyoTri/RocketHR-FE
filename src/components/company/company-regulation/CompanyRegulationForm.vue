@@ -2,10 +2,9 @@
   <AppForm id="company-regulation-form" @submit="$emit('submit')">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        v-if="!isCreateMode"
-        label="Code / Name"
+        label="Name"
         v-model="form.name"
-        :disabled="true"
+        :disabled="!isEditMode"
         column-class="is-6"
       />
 
@@ -51,6 +50,20 @@
         column-class="is-6"
       />
 
+      <DatePicker
+        label="Start Date"
+        v-model="form.startDate"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
+      <DatePicker
+        label="End Date"
+        v-model="form.endDate"
+        :disabled="!isEditMode"
+        column-class="is-6"
+      />
+
       <CompactTextArea
         label="Company Regulation"
         v-model="form.companyRegulation"
@@ -92,6 +105,7 @@ import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import type { CompanyRegulation } from './company-regulation';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 defineProps<{
   form: CompanyRegulation;

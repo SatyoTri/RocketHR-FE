@@ -106,14 +106,12 @@ const pageTitle = computed(() => {
 
 const createEmptyForm = (): SetDiscipline => ({
   id: '',
-  idBackup: undefined,
   name: undefined,
   disciplineLevel: undefined,
   longDueDateMonth: undefined,
   sequence: undefined,
   remark: undefined,
-  syncDate: undefined,
-  extId: undefined,
+  settingId: undefined,
 });
 
 const form = reactive<SetDiscipline>(createEmptyForm());
@@ -177,16 +175,8 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const {
-      id,
-      idBackup,
-      createdDate,
-      createdBy,
-      modifiedDate,
-      modifiedBy,
-      uuid,
-      ...payload
-    } = form;
+    const { id, createdDate, createdBy, modifiedDate, modifiedBy, ...payload } =
+      form;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/set-disciplines', payload);

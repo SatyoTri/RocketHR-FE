@@ -93,7 +93,7 @@ const companyRegulationData = ref<PageDto<CompanyRegulation>>({
 const columns: TableColumn<CompanyRegulation>[] = [
   {
     key: 'name',
-    label: 'Code / Name',
+    label: 'Name',
     sortable: true,
   },
   {

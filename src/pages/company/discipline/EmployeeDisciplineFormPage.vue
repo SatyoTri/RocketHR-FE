@@ -139,6 +139,8 @@ const createEmptyForm = (): EmployeeDiscipline => ({
   companyRegulationType5: undefined,
   companyRegulationType4: undefined,
   employmentIdRequestor: undefined,
+  isActive: false,
+  disciplineCategory: undefined,
   disciplineId:
     (route.query.disciplineId as string) ||
     (history.state?.defaultDisciplineId as string) ||
