@@ -13,5 +13,7 @@ export interface ModuleConfig {
   icon: string;
   basePath: string;
   sidebar: ModuleMenuItem[];
+
+  loadSidebar?: () => Promise<ModuleMenuItem[]>;
   // permission?: string;
 }

@@ -1,9 +1,15 @@
 <template>
-  <div class="module-layout">
+  <div
+    class="module-layout"
+    :class="{ 'report-builder-layout': isReportBuilder }"
+  >
     <NavbarModule @toggle-sidebar="toggleSidebar" />
 
     <div class="module-body">
+      <ReportBuilderSidebar v-if="isReportBuilder" :is-open="isSidebarOpen" />
+
       <SidebarModule
+        v-else
         :module-title="moduleConfig?.title ?? 'Module'"
         :module-icon="moduleConfig?.icon ?? 'fas fa-th'"
         :items="accessibleSidebar"
@@ -24,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import NavbarModule from '@/components/~global/NavbarModule.vue';
@@ -32,6 +38,7 @@ import SidebarModule from '@/components/~global/SidebarModule.vue';
 
 import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
+import ReportBuilderSidebar from '@/components/report/report-builder/ReportBuilderSidebar.vue';
 
 const userStore = useUserStore();
 const route = useRoute();
@@ -39,6 +46,10 @@ const route = useRoute();
 const moduleConfig = computed(() => {
   const key = route.meta.moduleKey as string | undefined;
   return key ? getModuleByKey(key) : undefined;
+});
+
+const isReportBuilder = computed(() => {
+  return route.meta.reportBuilder === true;
 });
 
 const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
@@ -64,10 +75,34 @@ const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
     });
 };
 
+const dynamicSidebar = ref<ModuleMenuItem[]>([]);
+
+const loadDynamicSidebar = async () => {
+  dynamicSidebar.value = [];
+
+  if (!moduleConfig.value?.loadSidebar) {
+    return;
+  }
+
+  dynamicSidebar.value = await moduleConfig.value.loadSidebar();
+};
+
 const accessibleSidebar = computed(() => {
-  if (!moduleConfig.value?.sidebar) return [];
-  return filterMenyByPermission(moduleConfig.value.sidebar);
+  const items = [
+    ...(moduleConfig.value?.sidebar ?? []),
+    ...dynamicSidebar.value,
+  ];
+
+  return filterMenyByPermission(items);
 });
+
+watch(
+  () => moduleConfig.value?.key,
+  () => {
+    loadDynamicSidebar();
+  },
+  { immediate: true }
+);
 
 const isSidebarOpen = ref(true);
 
@@ -78,23 +113,55 @@ const toggleSidebar = () => {
 
 <style scoped>
 .module-layout {
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   background: #fff;
+
+  overflow: hidden;
 }
 
 .module-body {
   display: flex;
+
   flex: 1;
+  min-height: 0;
+
   overflow: hidden;
 }
 
 .module-content {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
+
   overflow-y: auto;
+
   padding: 28px 32px;
-  min-height: calc(100vh - 52px);
+}
+
+.report-builder-layout .module-content {
+  padding: 0;
+
+  overflow: hidden;
+}
+
+.report-builder-layout .module-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.permission-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 200px;
+
+  color: #aaa;
 }
 
 .permission-loading {

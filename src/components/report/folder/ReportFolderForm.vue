@@ -1,0 +1,81 @@
+<template>
+  <AppForm id="report-folder-form" @submit="$emit('submit')">
+    <div class="columns is-multiline is-variable is-1">
+      <CompactField
+        label="Folder Name"
+        v-model="form.name"
+        :disabled="!isEditMode"
+        column-class="is-12"
+        required
+      />
+
+      <SingleSelect
+        label="Parent Folder"
+        v-model="form.parentId"
+        url="/api/hcadmin/report-folders"
+        label-key="name"
+        value-key="id"
+        placeholder="Select Parent Folder (Optional)..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="!isEditMode"
+        :initial-label="form.parent?.name"
+        clearable
+      />
+
+      <MultipleSelect
+        label="Assigned Roles"
+        v-model="form.roleIds"
+        url="/api/hcadmin/roles"
+        label-key="name"
+        value-key="id"
+        placeholder="Select roles..."
+        column-class="is-12"
+        :searchable="true"
+        :disabled="!isEditMode"
+      />
+
+      <!-- Deskripsi Folder -->
+      <CompactTextArea
+        label="Description"
+        v-model="form.description"
+        :disabled="!isEditMode"
+        column-class="is-12"
+      />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Created By"
+        :name="form.createdBy"
+        :date="form.createdDate"
+        column-class="is-6"
+      />
+
+      <SystemInfo
+        v-if="!isEditMode"
+        label="Last Modified By"
+        :name="form.modifiedBy"
+        :date="form.modifiedDate"
+        column-class="is-6"
+      />
+    </div>
+  </AppForm>
+</template>
+
+<script setup lang="ts">
+import CompactField from '@/components/~global/CompactField.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
+import AppForm from '@/components/~global/AppForm.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
+import type { ReportFolder } from './report-folder';
+import MultipleSelect from '@/components/~global/MultipleSelect.vue';
+
+defineProps<{
+  form: ReportFolder;
+  isEditMode: boolean;
+  isCreateMode: boolean;
+}>();
+
+defineEmits(['submit']);
+</script>

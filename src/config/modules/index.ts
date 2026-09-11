@@ -7,6 +7,8 @@ import { employmentModule } from './employement.module';
 import { positionModule } from './position.module';
 import { payrollModule } from './payroll.module';
 import { companyModule } from './company.module';
+import { reportRoutes } from '@/router/module/report/report';
+import { reportModule } from './report.module';
 
 export type { ModuleConfig, ModuleMenuItem };
 
@@ -17,6 +19,7 @@ const MODULE_REGISTRY: ModuleConfig[] = [
   positionModule,
   payrollModule,
   companyModule,
+  reportModule,
   // add new module here ↓
 ];
 

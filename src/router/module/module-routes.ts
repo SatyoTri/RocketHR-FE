@@ -5,6 +5,7 @@ import { payrollRoutes } from './payroll/payroll-routes';
 import { employmentRoutes } from './employment/employment-route';
 import { employeeRoutes } from './employee/employee-route';
 import { indexCompanyRoutes } from './company/index-company-routes';
+import { reportRoutes } from './report/report';
 
 const moduleRoutes: RouteRecordRaw[] = [
   ...employeeRoutes,
@@ -13,6 +14,7 @@ const moduleRoutes: RouteRecordRaw[] = [
   ...payrollRoutes,
   ...employmentRoutes,
   ...indexCompanyRoutes,
+  ...reportRoutes,
 ];
 
 export { moduleRoutes };
