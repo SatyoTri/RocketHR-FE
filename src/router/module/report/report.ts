@@ -24,6 +24,15 @@ const reportRoutes: RouteRecordRaw[] = [
           reportBuilder: true,
         },
       },
+      {
+        name: 'report-preview',
+        path: 'report-list/preview',
+        component: () =>
+          import('@/pages/report/report-preview/ReportPreviewPage.vue'),
+        meta: {
+          reportBuilder: true,
+        },
+      },
     ],
   },
 ];

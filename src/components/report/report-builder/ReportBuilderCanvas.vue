@@ -1,6 +1,5 @@
 <template>
   <section class="report-builder-canvas">
-    <!-- Canvas Header -->
     <header class="canvas-header">
       <div class="canvas-header-left">
         <div class="canvas-title-icon">
@@ -15,7 +14,6 @@
         </div>
       </div>
 
-      <!-- Canvas Header Right (Di Sini Tempatnya) -->
       <div class="canvas-header-right is-flex is-align-items-center gap-2">
         <span v-if="fields.length" class="tag is-light is-rounded">
           <span class="icon is-small mr-1">
@@ -25,7 +23,6 @@
           {{ fields.length === 1 ? 'field' : 'fields' }}
         </span>
 
-        <!-- Button Preview -->
         <button
           type="button"
           class="button is-link is-outlined is-small"
@@ -40,7 +37,6 @@
       </div>
     </header>
 
-    <!-- Canvas Body -->
     <div class="canvas-body">
       <VueDraggable
         v-model="fields"
@@ -57,25 +53,21 @@
         ghost-class="field-ghost"
         drag-class="field-dragging"
       >
-        <!-- Selected Fields (Sekarang anak langsung dari VueDraggable) -->
         <div
           v-for="(field, index) in fields"
           :key="field.id"
           class="canvas-field"
         >
-          <!-- Field Order -->
           <div class="field-order">
             {{ index + 1 }}
           </div>
 
-          <!-- Drag Handle -->
           <div class="field-drag-handle">
             <span class="icon is-small">
               <i class="fas fa-grip-vertical"></i>
             </span>
           </div>
 
-          <!-- Field Content -->
           <div class="field-content">
             <div class="field-main">
               <span class="field-label">
@@ -93,20 +85,19 @@
               </span>
 
               <span>
-                {{ field.tableName }}
-
-                <template v-if="field.relation">
-                  <span class="source-separator">.</span>
-                  {{ field.relation }}
+                <template v-if="field.source === 'relation'">
+                  {{ field.relationId }}
+                </template>
+                <template v-else>
+                  {{ field.entityName }}
                 </template>
 
                 <span class="source-separator">.</span>
-                {{ field.columnName }}
+                {{ field.relationId }}
               </span>
             </div>
           </div>
 
-          <!-- Remove -->
           <button
             type="button"
             class="delete-field button is-white is-small"
@@ -119,7 +110,6 @@
           </button>
         </div>
 
-        <!-- Add More Hint (Class no-drag agar tidak bisa di-drag) -->
         <div v-if="fields.length" class="drop-more-hint no-drag">
           <span class="icon is-small">
             <i class="fas fa-plus"></i>
@@ -127,7 +117,6 @@
           <span> Drag more fields here </span>
         </div>
 
-        <!-- Empty State (Class no-drag agar tidak bisa di-drag) -->
         <div v-if="!fields.length" class="empty-dropzone no-drag">
           <div class="empty-icon">
             <span class="icon is-large">
@@ -164,7 +153,7 @@ const props = defineProps<Props>();
 
 const emit = defineEmits<{
   'update:modelValue': [value: ReportField[]];
-  preview: []; // Add emit preview event
+  preview: [];
 }>();
 
 const fields = computed({
@@ -187,7 +176,6 @@ const removeField = (field: ReportField) => {
 .gap-2 {
   gap: 8px;
 }
-/* Gabungkan style selected-fields ke dalam canvas-dropzone agar layout rapi */
 .canvas-dropzone {
   display: flex;
   flex-direction: column;

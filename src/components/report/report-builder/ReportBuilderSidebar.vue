@@ -13,6 +13,7 @@
         <span class="icon is-small">
           <i class="fas fa-arrow-left"></i>
         </span>
+
         <span
           class="ml-2 nav-item-label is-size-7 has-text-weight-medium has-text-black"
         >
@@ -30,9 +31,11 @@
           type="text"
           placeholder="Search fields..."
         />
+
         <span class="icon is-small is-left has-text-grey-light">
           <i class="fas fa-search"></i>
         </span>
+
         <span
           v-if="searchQuery"
           class="icon is-small is-right clear-search-icon"
@@ -49,7 +52,7 @@
       class="p-3 sidebar-loading has-text-centered is-size-7 has-text-grey"
     >
       <i class="fas fa-spinner fa-spin" />
-      <span class="ml-2 nav-item-label">Loading metadata...</span>
+      <span class="ml-2 nav-item-label"> Loading metadata... </span>
     </div>
 
     <!-- Content Area -->
@@ -57,19 +60,22 @@
       <!-- Empty Search Result -->
       <div
         v-if="
-          searchQuery && !filteredColumns.length && !filteredRelations.length
+          searchQuery &&
+          !metadata.data.fields.length &&
+          !metadata.data.relations.length
         "
         class="p-4 has-text-centered is-size-7 has-text-grey-light"
       >
         <span class="icon is-small mb-1 display-block">
           <i class="fas fa-search-minus"></i>
         </span>
+
         <p>No fields match "{{ searchQuery }}"</p>
       </div>
 
-      <!-- Main Entity Group (Collapsible) -->
+      <!-- Main Entity Group -->
       <details
-        v-if="!searchQuery || filteredColumns.length"
+        v-if="!searchQuery || metadata.data.fields.length"
         :open="Boolean(searchQuery) || isMainOpen"
         class="collapsible-group"
       >
@@ -81,37 +87,41 @@
             <span class="icon is-small has-text-grey mr-1 chevron-icon">
               <i class="fas fa-chevron-right" />
             </span>
+
             <span class="icon is-small has-text-grey">
               <i class="fas fa-table" />
             </span>
+
             <span
               class="ml-2 nav-item-label is-size-7 has-text-weight-bold text-ellipsis"
             >
-              {{ metadata.data.label }}
+              {{ metadata.data.entity.label }}
             </span>
+
             <span
-              v-if="filteredColumns.length"
+              v-if="metadata.data.fields.length"
               class="tag is-rounded is-light is-small ml-auto field-count-tag"
             >
-              {{ filteredColumns.length }}
+              {{ metadata.data.fields.length }}
             </span>
           </div>
         </summary>
 
         <VueDraggable
-          v-model="filteredColumns"
+          :model-value="metadata.data.fields"
           :group="{
             name: 'report-fields',
             pull: 'clone',
             put: false,
           }"
+          :clone="cloneMainField"
           :sort="false"
-          item-key="columnName"
+          item-key="id"
           class="field-list px-2 py-1"
         >
           <div
-            v-for="field in filteredColumns"
-            :key="field.columnName"
+            v-for="field in metadata.data.fields"
+            :key="field.id"
             class="field-item is-flex is-align-items-center p-2 my-1"
           >
             <span class="drag-icon icon is-small has-text-grey-light">
@@ -134,7 +144,7 @@
       </details>
 
       <!-- Relations Section -->
-      <template v-if="filteredRelations.length">
+      <template v-if="metadata.data.relations.length">
         <div class="px-3 pt-3 pb-1 sidebar-section-divider">
           <span
             class="is-size-7 has-text-weight-bold has-text-grey-dark nav-item-label uppercase-label"
@@ -143,53 +153,58 @@
           </span>
         </div>
 
-        <!-- Relation Groups (Collapsible) -->
+        <!-- Relation Groups -->
         <details
-          v-for="relation in filteredRelations"
-          :key="relation.columnName"
-          :open="Boolean(searchQuery) || isRelationOpen(relation.columnName)"
+          v-for="relation in metadata.data.relations"
+          :key="relation.id"
+          :open="Boolean(searchQuery) || isRelationOpen(relation.id)"
           class="collapsible-group relation-group mb-1"
         >
           <summary
             class="px-3 py-2 sidebar-section-title relation-title group-header"
-            @click.prevent="toggleRelation(relation.columnName)"
+            @click.prevent="toggleRelation(relation.id)"
           >
             <div class="is-flex is-align-items-center has-text-black">
               <span class="icon is-small has-text-grey mr-1 chevron-icon">
                 <i class="fas fa-chevron-right" />
               </span>
+
               <span class="icon is-small has-text-grey">
                 <i class="fas fa-project-diagram" />
               </span>
+
               <span
                 class="ml-2 nav-item-label is-size-7 has-text-weight-bold text-ellipsis"
               >
                 {{ relation.label }}
               </span>
+
               <span
-                v-if="relation.referencedTableColumns?.length"
+                v-if="relation.fields?.length"
                 class="tag is-rounded is-light is-small ml-auto field-count-tag"
               >
-                {{ relation.referencedTableColumns.length }}
+                {{ relation.fields.length }}
               </span>
             </div>
           </summary>
 
+          <!-- Relation Fields -->
           <VueDraggable
-            v-if="relation.referencedTableColumns?.length"
-            v-model="relation.referencedTableColumns"
+            v-if="relation.fields?.length"
+            :model-value="relation.fields"
             :group="{
               name: 'report-fields',
               pull: 'clone',
               put: false,
             }"
+            :clone="(field) => cloneRelationField(field, relation)"
             :sort="false"
-            item-key="columnName"
+            item-key="id"
             class="field-list px-2 py-1"
           >
             <div
-              v-for="field in relation.referencedTableColumns"
-              :key="field.columnName"
+              v-for="field in relation.fields"
+              :key="field.id"
               class="field-item is-flex is-align-items-center p-2 my-1"
             >
               <span class="drag-icon icon is-small has-text-grey-light">
@@ -209,6 +224,8 @@
               </span>
             </div>
           </VueDraggable>
+
+          <!-- No Relation Fields -->
           <div
             v-else
             class="px-3 py-2 is-size-7 has-text-grey-light italic nav-item-label"
@@ -222,12 +239,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRoute, RouterLink } from 'vue-router';
 import { VueDraggable } from 'vue-draggable-plus';
 import { api } from '@/boot/axios';
 
-import type { EntityMetadataResponse } from './report-builder';
+import type {
+  EntityMetadataResponse,
+  EntityField,
+  EntityRelation,
+  ReportField,
+} from './report-builder';
 
 interface Props {
   isOpen?: boolean;
@@ -238,65 +260,60 @@ withDefaults(defineProps<Props>(), {
 });
 
 const route = useRoute();
-
 const metadata = ref<EntityMetadataResponse | null>(null);
 const loading = ref(false);
 const searchQuery = ref('');
-
-// State manual untuk collapsible saat tidak searching
 const isMainOpen = ref(true);
 const openRelations = ref<Record<string, boolean>>({});
 
-const isRelationOpen = (key: string) => openRelations.value[key] ?? true;
+const isRelationOpen = (key: string) => {
+  return openRelations.value[key] ?? true;
+};
 
 const toggleRelation = (key: string) => {
   openRelations.value[key] = !isRelationOpen(key);
 };
 
-// Computed property untuk filter kolom entitas utama
-const filteredColumns = computed(() => {
-  if (!metadata.value?.data.columns) return [];
-  const q = searchQuery.value.trim().toLowerCase();
-  if (!q) return metadata.value.data.columns;
+const generateId = () => {
+  return Date.now().toString(36) + Math.random().toString(36).substring(2);
+};
 
-  return metadata.value.data.columns.filter(
-    (col) =>
-      col.label.toLowerCase().includes(q) ||
-      col.columnName.toLowerCase().includes(q)
-  );
-});
+const cloneMainField = (field: EntityField): ReportField => {
+  return {
+    id: generateId(),
+    source: 'field',
+    entityName: metadata.value?.data.entity.name || '',
+    path: field.path,
+    fieldId: field.id,
+    label: field.label,
+    dataType: field.dataType,
+    type: field.type,
+  };
+};
 
-// Computed property untuk filter relasi dan kolom di dalamnya
-const filteredRelations = computed(() => {
-  if (!metadata.value?.data.relations) return [];
-  const q = searchQuery.value.trim().toLowerCase();
-  if (!q) return metadata.value.data.relations;
+const cloneRelationField = (
+  field: EntityField,
+  relation: EntityRelation
+): ReportField => {
+  return {
+    id: generateId(),
+    source: 'relation',
+    entityName: metadata.value?.data.entity.name || '',
+    relationId: relation.id,
+    relationPath: relation.path,
+    targetEntity: relation.targetEntity,
+    path: field.path,
+    fieldId: field.id,
+    label: field.label,
+    dataType: field.dataType,
+    type: field.type,
+  };
+};
 
-  return metadata.value.data.relations
-    .map((rel) => {
-      const relationLabelMatches = rel.label.toLowerCase().includes(q);
-      const matchedColumns = (rel.referencedTableColumns || []).filter(
-        (col) =>
-          col.label.toLowerCase().includes(q) ||
-          col.columnName.toLowerCase().includes(q)
-      );
-
-      // Jika nama relasi cocok, tampilkan seluruh kolomnya. Jika tidak, tampilkan kolom yang cocok saja.
-      return {
-        ...rel,
-        referencedTableColumns: relationLabelMatches
-          ? rel.referencedTableColumns
-          : matchedColumns,
-      };
-    })
-    .filter(
-      (rel) =>
-        rel.label.toLowerCase().includes(q) ||
-        (rel.referencedTableColumns && rel.referencedTableColumns.length > 0)
-    );
-});
-
-const loadMetadata = async () => {
+/**
+ * Load metadata dari API Backend dengan dukungan pencarian server-side
+ */
+const loadMetadata = async (searchQueryParam: string = '') => {
   const entity = route.query.dataSourceId?.toString();
 
   if (!entity) {
@@ -308,7 +325,12 @@ const loadMetadata = async () => {
 
   try {
     const response = await api.get<EntityMetadataResponse>(
-      `/api/hcadmin/reports/model-metadata/entities/${entity}`
+      `/api/hcadmin/reports/model-metadata/entities/${entity}`,
+      {
+        params: {
+          searchField: searchQueryParam || undefined,
+        },
+      }
     );
 
     metadata.value = response;
@@ -319,7 +341,21 @@ const loadMetadata = async () => {
   }
 };
 
-onMounted(loadMetadata);
+/**
+ * Debounce Watcher untuk menangani query pencarian
+ */
+let searchDebounceTimeout: ReturnType<typeof setTimeout>;
+
+watch(searchQuery, (newQuery) => {
+  clearTimeout(searchDebounceTimeout);
+  searchDebounceTimeout = setTimeout(() => {
+    loadMetadata(newQuery.trim());
+  }, 300);
+});
+
+onMounted(() => {
+  loadMetadata();
+});
 </script>
 
 <style scoped>

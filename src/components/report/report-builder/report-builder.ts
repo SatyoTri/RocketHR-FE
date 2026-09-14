@@ -1,21 +1,31 @@
-export interface EntityColumn {
-  columnName: string;
-  dataType: string;
+export type EntityFieldType = 'FIELD' | 'RELATION_FIELD';
+
+export interface EntityField {
+  id: string;
+  path: string;
   label: string;
+  dataType: string;
+  type: EntityFieldType;
 }
 
 export interface EntityRelation {
-  columnName: string;
-  referencedTableName: string;
-  referencedColumnName: string | null;
+  id: string;
+  path: string;
   label: string;
-  referencedTableColumns: EntityColumn[] | null;
+  type: 'RELATION';
+  targetEntity: string;
+
+  fields: EntityField[];
+}
+
+export interface EntityInfo {
+  name: string;
+  label: string;
 }
 
 export interface EntityMetadata {
-  tableName: string;
-  label: string;
-  columns: EntityColumn[];
+  entity: EntityInfo;
+  fields: EntityField[];
   relations: EntityRelation[];
 }
 
@@ -25,19 +35,16 @@ export interface EntityMetadataResponse {
   message: string;
   data: EntityMetadata;
 }
-
 export interface ReportField {
   id: string;
-
-  // entity utama / relation
-  source: 'column' | 'relation';
-
-  tableName: string;
-
-  // kalau field berasal dari relation
-  relation?: string;
-
-  columnName: string;
+  source: 'field' | 'relation';
+  entityName: string;
+  fieldId: string;
+  path: string;
   label: string;
   dataType: string;
+  type: EntityFieldType;
+  relationId?: string;
+  relationPath?: string;
+  targetEntity?: string;
 }
