@@ -34,7 +34,7 @@
         placeholder="Select Report Folder (Optional)..."
         :searchable="true"
       />
-
+      <!-- 
       <CompactField
         label="Status"
         v-model="form.status"
@@ -47,7 +47,7 @@
         v-model="form.description"
         :disabled="!isEditMode"
         column-class="is-12"
-      />
+      /> -->
 
       <SystemInfo
         v-if="!isEditMode"

@@ -1,22 +1,23 @@
-import type { ReportFolder } from '@/components/report/folder/report-folder';
-import type { ModuleMenuItem } from '@/config/modules';
+import { ModuleMenuItem } from '@/config/modules';
+import type { ExtendedReportFolder } from '@/stores/report/report-store';
 
 export function buildFolderSidebarTree(
-  folders: ReportFolder[],
-  parentId: string | null = null
+  folders: ExtendedReportFolder[]
 ): ModuleMenuItem[] {
-  return folders
-    .filter(
-      (folder) =>
-        folder.parentId === parentId || (!parentId && !folder.parentId)
-    )
-    .filter(
-      (folder): folder is ReportFolder & { name: string } => !!folder.name
-    )
-    .map((folder) => ({
-      label: folder.name,
+  return folders.map((folder) => {
+    const reportChildren: ModuleMenuItem[] = (folder.reports || []).map(
+      (report) => ({
+        label: report.name || report.title || 'Untitled Report',
+        icon: 'fas fa-file-alt',
+        to: `/report/report-definition/${report.id}`,
+      })
+    );
+
+    return {
+      label: folder.name || 'Folder',
       icon: 'fas fa-folder',
-      to: `/report/folder/${folder.id}`,
-      children: buildFolderSidebarTree(folders, folder.id),
-    }));
+      to: `/report/report-folder/${folder.id}`,
+      children: reportChildren,
+    };
+  });
 }

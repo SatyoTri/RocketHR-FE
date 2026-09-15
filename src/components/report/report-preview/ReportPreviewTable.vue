@@ -35,9 +35,6 @@ type BaseTableExpose = {
   requestServerInteraction(): void;
 };
 
-/**
- * Backend wrapper response.
- */
 interface BackendResponse<T> {
   statusCode: number;
   status: string;
@@ -45,18 +42,12 @@ interface BackendResponse<T> {
   data: T;
 }
 
-/**
- * Sort request.
- */
 interface ReportSort {
   fieldId: string;
   path: string;
   direction: 'ASC' | 'DESC';
 }
 
-/**
- * Props.
- */
 const props = defineProps<{
   payload: ReportQueryPayload;
 }>();
@@ -65,12 +56,6 @@ const tableRef = ref<BaseTableExpose | null>(null);
 
 const loading = ref(false);
 
-/**
- * Pagination untuk BaseTable.
- *
- * Frontend menggunakan 1-based page.
- * Backend menggunakan 0-based page.
- */
 const pagination = ref<PaginationDto>({
   sortBy: '',
   descending: false,
@@ -78,9 +63,6 @@ const pagination = ref<PaginationDto>({
   rowsPerPage: props.payload.pagination.size || 10,
 });
 
-/**
- * Preview data.
- */
 const reportData = ref<PageDto<PreviewRow>>({
   content: [],
   pageNumber: 0,
@@ -90,39 +72,10 @@ const reportData = ref<PageDto<PreviewRow>>({
   last: false,
 });
 
-/**
- * Generate stable row key.
- *
- * Field ID menjadi key utama.
- *
- * Example:
- *
- * HAEmployee.fullName
- *
- * Jika backend response menggunakan:
- *
- * {
- *   "HAEmployee.fullName": "John Doe"
- * }
- *
- * maka table bisa membaca langsung.
- */
 const getFieldKey = (field: ReportQueryPayload['fields'][number]): string => {
   return field.fieldId;
 };
 
-/**
- * Get value dari row berdasarkan field.
- *
- * Prioritas:
- *
- * 1. fieldId
- * 2. path
- * 3. alias
- *
- * Ini membuat component lebih fleksibel
- * terhadap response backend.
- */
 const getRowValue = (
   row: PreviewRow,
   field: ReportQueryPayload['fields'][number]
@@ -148,9 +101,6 @@ const getRowValue = (
   return '-';
 };
 
-/**
- * Table columns.
- */
 const columns = computed<TableColumn<PreviewRow>[]>(() => {
   return props.payload.fields.map((field) => {
     const key = getFieldKey(field);
@@ -167,9 +117,6 @@ const columns = computed<TableColumn<PreviewRow>[]>(() => {
   });
 });
 
-/**
- * Build sort payload.
- */
 const buildSorts = (tableProps: TableRequestDto): ReportSort[] => {
   if (!tableProps.pagination.sortBy) {
     return props.payload.sorts || [];
@@ -177,9 +124,6 @@ const buildSorts = (tableProps: TableRequestDto): ReportSort[] => {
 
   const sortFieldId = tableProps.pagination.sortBy;
 
-  /**
-   * Cari metadata field berdasarkan fieldId.
-   */
   const field = props.payload.fields.find(
     (item) => item.fieldId === sortFieldId
   );
@@ -199,9 +143,6 @@ const buildSorts = (tableProps: TableRequestDto): ReportSort[] => {
   ];
 };
 
-/**
- * Request preview data.
- */
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -220,37 +161,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
       sorts: buildSorts(tableProps),
     };
 
-    /**
-     * Request.
-     */
     const response = await api.post<BackendResponse<PageDto<PreviewRow>>>(
       '/api/hcadmin/reports/preview',
       payload
     );
-
-    /**
-     * Axios response.
-     *
-     * Jika axios interceptor Anda
-     * sudah melakukan unwrap,
-     * response.data bisa langsung
-     * menjadi body backend.
-     */
     const responseBody = response.data;
 
-    /**
-     * Backend wrapper:
-     *
-     * {
-     *   statusCode: 200,
-     *   status: "success",
-     *   message: "...",
-     *   data: {
-     *      content: [],
-     *      ...
-     *   }
-     * }
-     */
     const pageData = responseBody;
 
     if (!pageData) {
@@ -259,20 +175,8 @@ const onRequest = async (tableProps: TableRequestDto) => {
       return;
     }
 
-    /**
-     * Assign table data.
-     */
     reportData.value = pageData;
 
-    /**
-     * Sync pagination.
-     *
-     * Backend:
-     * 0-based
-     *
-     * Frontend:
-     * 1-based
-     */
     pagination.value.page = pageData.pageNumber + 1;
 
     pagination.value.rowsPerPage = pageData.pageSize;

@@ -707,7 +707,7 @@ const positionRoutes: RouteRecordRaw[] = [
       {
         name: 'mpp-edit',
         path: 'mpp/:id/edit',
-        component: () => import('@/pages/position/mpp/MPPFormPage.vue'),
+        component: () => import('@/pages/position/mpp/MppFormPage.vue'),
         meta: {
           ...adminPermissionMeta('position.mpp.edit'),
           ...adminPrivateMeta,
@@ -717,7 +717,7 @@ const positionRoutes: RouteRecordRaw[] = [
       {
         name: 'mpp-detail',
         path: 'mpp/:id',
-        component: () => import('@/pages/position/mpp/MPPFormPage.vue'),
+        component: () => import('@/pages/position/mpp/MppFormPage.vue'),
         meta: {
           ...adminPermissionMeta('position.mpp.view'),
           ...adminPrivateMeta,

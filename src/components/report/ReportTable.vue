@@ -118,16 +118,6 @@ const columns: TableColumn<Report>[] = [
     label: 'Data Source ID',
     sortable: true,
   },
-  {
-    key: 'status',
-    label: 'Status',
-    sortable: true,
-  },
-  {
-    key: 'description',
-    label: 'Description',
-    sortable: true,
-  },
 ];
 
 const handleEdit = (row: Report) => {
@@ -218,6 +208,7 @@ const handleBuildReport = (row: Report) => {
   router.push({
     name: 'report-builder',
     query: {
+      id: row.id,
       dataSourceId: row.dataSourceId,
       ...(row.folderId ? { folderId: row.folderId } : {}),
     },

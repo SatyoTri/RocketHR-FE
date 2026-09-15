@@ -15,19 +15,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-
-import type { ReportField } from '@/components/report/report-builder/report-builder';
 
 import ReportBuilderCanvas from '@/components/report/report-builder/ReportBuilderCanvas.vue';
 
 import type { ReportQueryPayload } from '@/components/report/report-preview/ReportPreview';
+import { useReportBuilderStore } from '@/stores/report/report-builder';
+import { storeToRefs } from 'pinia';
 
 const route = useRoute();
 const router = useRouter();
 
-const selectedFields = ref<ReportField[]>([]);
+const reportBuilderStore = useReportBuilderStore();
+
+const { selectedFields } = storeToRefs(reportBuilderStore);
 
 const handlePreview = () => {
   if (!selectedFields.value.length) {
@@ -44,7 +45,6 @@ const handlePreview = () => {
 
   const payload: ReportQueryPayload = {
     dataSourceId,
-
     fields: selectedFields.value.map((field) => {
       const isRelation = field.source === 'relation';
 
@@ -84,9 +84,12 @@ const handlePreview = () => {
     },
   };
 
+  const reportId = route.query.id?.toString() || '';
   router.push({
     name: 'report-preview',
-
+    query: {
+      reportId: reportId,
+    },
     state: {
       reportPayload: JSON.stringify(payload),
     },
