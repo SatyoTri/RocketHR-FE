@@ -79,7 +79,7 @@ const handlePreview = () => {
 
     sorts: [],
     pagination: {
-      page: 1,
+      page: 0,
       size: 10,
     },
   };
@@ -89,6 +89,7 @@ const handlePreview = () => {
     name: 'report-preview',
     query: {
       reportId: reportId,
+      dataSourceId: dataSourceId,
     },
     state: {
       reportPayload: JSON.stringify(payload),

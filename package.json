@@ -10,9 +10,9 @@
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "vite",
-    "dev:ssr": "vite",
-    "build": "vite build",
-    "build:ssr": "vite build"
+    "build": "vite build --mode production",
+    "build:dev": "vite build --mode development",
+    "build:prod": "vite build --mode production"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-vue": "^8.2.0",

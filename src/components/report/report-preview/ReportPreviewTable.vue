@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 
 import BaseTable from '@/components/~global/BaseTable.vue';
 import { api } from '@/boot/axios';
@@ -72,6 +72,15 @@ const reportData = ref<PageDto<PreviewRow>>({
   last: false,
 });
 
+watch(
+  () => props.payload,
+  () => {
+    pagination.value.page = 1;
+    tableRef.value?.requestServerInteraction();
+  },
+  { deep: true }
+);
+
 const getFieldKey = (field: ReportQueryPayload['fields'][number]): string => {
   return field.fieldId;
 };
@@ -81,9 +90,7 @@ const getRowValue = (
   field: ReportQueryPayload['fields'][number]
 ): unknown => {
   const fieldId = field.fieldId;
-
   const path = field.path;
-
   const alias = field.alias;
 
   if (fieldId && Object.prototype.hasOwnProperty.call(row, fieldId)) {
@@ -107,11 +114,8 @@ const columns = computed<TableColumn<PreviewRow>[]>(() => {
 
     return {
       key,
-
       label: field.alias || field.path,
-
       sortable: false,
-
       field: (row) => getRowValue(row, field),
     };
   });
@@ -123,7 +127,6 @@ const buildSorts = (tableProps: TableRequestDto): ReportSort[] => {
   }
 
   const sortFieldId = tableProps.pagination.sortBy;
-
   const field = props.payload.fields.find(
     (item) => item.fieldId === sortFieldId
   );
@@ -135,9 +138,7 @@ const buildSorts = (tableProps: TableRequestDto): ReportSort[] => {
   return [
     {
       fieldId: field.fieldId,
-
       path: field.path,
-
       direction: tableProps.pagination.descending ? 'DESC' : 'ASC',
     },
   ];
@@ -148,16 +149,14 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   try {
     const page = tableProps.pagination.page - 1;
-
     const size = tableProps.pagination.rowsPerPage;
+
     const payload: ReportQueryPayload = {
       ...props.payload,
-
       pagination: {
         page,
         size,
       },
-
       sorts: buildSorts(tableProps),
     };
 
@@ -165,20 +164,16 @@ const onRequest = async (tableProps: TableRequestDto) => {
       '/api/hcadmin/reports/preview',
       payload
     );
+
     const responseBody = response.data;
-
     const pageData = responseBody;
-
     if (!pageData) {
       console.warn('Invalid report preview response', responseBody);
-
       return;
     }
 
     reportData.value = pageData;
-
     pagination.value.page = pageData.pageNumber + 1;
-
     pagination.value.rowsPerPage = pageData.pageSize;
   } catch (error) {
     console.error('Failed to fetch report preview', error);

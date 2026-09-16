@@ -61,7 +61,6 @@ const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
     return [];
   }
 
-  // Mengambil seluruh key dari record pertama
   const sampleRow = content[0];
   return Object.keys(sampleRow).map((key) => ({
     key: key,
@@ -71,9 +70,6 @@ const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
   }));
 });
 
-/**
-  Format label kolom agar lebih terbaca (camelCase / snake_case -> Title Case)
- */
 const formatColumnLabel = (key: string): string => {
   return key
     .replace(/([A-Z])/g, ' $1')
@@ -106,7 +102,6 @@ const refreshTable = () => {
   tableRef.value?.requestServerInteraction();
 };
 
-// Re-fetch jika props definitionId berubah
 watch(
   () => props.definitionId,
   (newId) => {
