@@ -32,7 +32,7 @@ import { useDateFormat } from '@/composables/useDateFormat';
 
 const props = defineProps<{
   label: string;
-  modelValue?: string | number | null | Date; // Menerima timestamp dari backend
+  modelValue?: string | number | null | Date;
   disabled?: boolean;
   columnClass?: string;
   permission?: string;
@@ -40,7 +40,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'update:modelValue', value: number | null): void; // Mengirim kembali timestamp
+  (e: 'update:modelValue', value: number | null): void;
 }>();
 
 const { hasPermission } = usePermission();

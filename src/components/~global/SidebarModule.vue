@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="menu sidebar-module has-background-white-bis"
+    class="menu sidebar-module has-background-white-bis is-flex is-flex-direction-column"
     :class="{ 'is-closed': !isOpen }"
   >
     <div class="p-3 sidebar-header">
@@ -20,14 +20,16 @@
       </RouterLink>
     </div>
 
-    <ul>
-      <SidebarTree
-        v-for="item in items"
-        :key="item.to || item.label"
-        :item="item"
-        :is-sidebar-open="isOpen"
-      />
-    </ul>
+    <div class="sidebar-content">
+      <ul>
+        <SidebarTree
+          v-for="item in items"
+          :key="item.to || item.label"
+          :item="item"
+          :is-sidebar-open="isOpen"
+        />
+      </ul>
+    </div>
   </aside>
 </template>
 
@@ -50,12 +52,19 @@ withDefaults(defineProps<Props>(), {
 <style scoped>
 .sidebar-module {
   width: 220px;
+  height: 100vh;
   border-right: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .sidebar-header {
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-content {
+  overflow-y: auto;
+  flex-grow: 1;
 }
 
 .menu-item-link {

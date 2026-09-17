@@ -23,7 +23,6 @@
               }"
               @click="handleToggle"
             >
-              <!-- Text Area -->
               <span
                 class="trigger-text"
                 :class="{ 'has-text-grey': !modelValue }"
@@ -41,9 +40,7 @@
                 </span>
               </span>
 
-              <!-- Icons Area -->
               <div class="trigger-icons">
-                <!-- Clear Button (Muncul jika ada value dan tidak disabled) -->
                 <span
                   v-if="modelValue && !disabled"
                   class="icon is-small has-text-grey clear-icon"
@@ -53,7 +50,6 @@
                   <i class="fas fa-times"></i>
                 </span>
 
-                <!-- Chevron Icon -->
                 <span class="icon is-small has-text-grey chevron-icon">
                   <i class="fas fa-angle-down"></i>
                 </span>
@@ -74,6 +70,7 @@
                     type="text"
                     placeholder="Search..."
                     @click.stop
+                    @keydown.enter.prevent
                   />
 
                   <span class="icon is-small is-left">

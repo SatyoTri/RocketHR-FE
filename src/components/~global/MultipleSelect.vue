@@ -62,6 +62,7 @@
                     type="text"
                     placeholder="Search..."
                     @click.stop
+                    @keydown.enter.prevent
                   />
 
                   <span class="icon is-small is-left">
@@ -72,6 +73,29 @@
 
               <hr
                 v-if="searchable"
+                class="dropdown-divider"
+                style="margin: 0.2rem 0"
+              />
+
+              <div
+                v-if="mappedOptions.length > 0"
+                class="dropdown-item action-buttons"
+              >
+                <a
+                  href="#"
+                  @click.stop.prevent="selectAll"
+                  class="has-text-info"
+                  >Select All</a
+                >
+                <a
+                  href="#"
+                  @click.stop.prevent="clearAll"
+                  class="has-text-danger"
+                  >Clear All</a
+                >
+              </div>
+              <hr
+                v-if="mappedOptions.length > 0"
                 class="dropdown-divider"
                 style="margin: 0.2rem 0"
               />
@@ -88,7 +112,7 @@
                   :class="{
                     'has-background-light': isSelected(option.value),
                   }"
-                  @click.prevent="toggleOption(option)"
+                  @click.stop.prevent="toggleOption(option)"
                 >
                   <span>
                     {{ option.label }}
@@ -183,7 +207,6 @@ const validate = (): boolean => {
   return true;
 };
 
-// Integrasi dengan AppForm
 const formContext = inject<{
   registerField: (fn: () => boolean) => void;
   unregisterField: (fn: () => boolean) => void;
@@ -312,6 +335,42 @@ const toggleOption = (option: any) => {
     errorMessage.value = '';
   }
 };
+
+const selectAll = () => {
+  if (props.disabled) return;
+
+  const currentValues = [...props.modelValue];
+  let originals = [...selectedOriginals.value];
+
+  mappedOptions.value.forEach((option) => {
+    if (!currentValues.includes(option.value)) {
+      currentValues.push(option.value);
+      originals.push(option.original);
+      cachedLabels.value[option.value] = option.label;
+    }
+  });
+
+  selectedOriginals.value = originals;
+
+  emit('update:modelValue', currentValues);
+  emit('change', originals);
+
+  if (errorMessage.value) {
+    errorMessage.value = '';
+  }
+};
+
+const clearAll = async () => {
+  if (props.disabled) return;
+
+  selectedOriginals.value = [];
+
+  emit('update:modelValue', []);
+  emit('change', []);
+
+  await nextTick();
+  validate();
+};
 </script>
 
 <style scoped>
@@ -362,7 +421,6 @@ const toggleOption = (option: any) => {
   cursor: not-allowed;
 }
 
-/* 9. Tambahkan border merah saat error */
 .multi-trigger.is-danger {
   border-color: #f14668;
 }
@@ -392,5 +450,18 @@ const toggleOption = (option: any) => {
   justify-content: space-between;
   align-items: center;
   padding: 0.375rem 1rem;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: 0.25rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.action-buttons a:hover {
+  text-decoration: underline;
 }
 </style>

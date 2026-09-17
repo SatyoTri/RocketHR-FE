@@ -23,13 +23,32 @@
               }"
               @click="handleToggle"
             >
-              <span :class="{ 'has-text-grey': !selectedLabel }">
+              <span
+                class="trigger-text"
+                :class="{ 'has-text-grey': !selectedLabel }"
+              >
                 {{ selectedLabel || placeholder || 'Select...' }}
               </span>
 
-              <span class="icon is-small has-text-grey chevron-icon">
-                <i class="fas fa-angle-down"></i>
-              </span>
+              <div class="trigger-icons">
+                <span
+                  v-if="
+                    modelValue !== null &&
+                    modelValue !== undefined &&
+                    modelValue !== '' &&
+                    !disabled
+                  "
+                  class="icon is-small has-text-grey clear-icon"
+                  @click.stop="clearSelection"
+                  title="Clear selection"
+                >
+                  <i class="fas fa-times"></i>
+                </span>
+
+                <span class="icon is-small has-text-grey chevron-icon">
+                  <i class="fas fa-angle-down"></i>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -47,6 +66,7 @@
                     type="text"
                     placeholder="Search..."
                     @click.stop
+                    @keydown.enter.prevent
                   />
 
                   <span class="icon is-small is-left">
@@ -100,7 +120,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, inject } from 'vue';
+import { ref, computed, onMounted, onUnmounted, inject, nextTick } from 'vue';
 
 const props = defineProps<{
   modelValue: string | number | null | undefined;
@@ -214,9 +234,16 @@ const selectOption = (option: any) => {
   }
 };
 
+const clearSelection = async () => {
+  emit('update:modelValue', null);
+  emit('change', null);
+
+  await nextTick();
+  validate();
+};
+
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
-    // --- PERBAIKAN 2: Jika dropdown sedang terbuka lalu klik diluar, jalankan validasi (simulasi blur) ---
     if (isOpen.value) {
       isOpen.value = false;
       searchQuery.value = '';
@@ -245,7 +272,6 @@ defineExpose({ validate });
 </script>
 
 <style scoped>
-/* Style sama seperti sebelumnya */
 .dropdown {
   width: 100%;
 }
@@ -270,18 +296,45 @@ defineExpose({ validate });
   box-shadow: 0 0 0 1px #0176d3;
   outline: none;
 }
+
 .single-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  position: relative;
   background: #fff;
   border: 1px solid #dbdbdb;
-  padding-right: 2rem;
+  padding-right: 0.5rem;
   min-height: 32px;
   user-select: none;
 }
+
+.trigger-text {
+  flex-grow: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 0.5rem;
+}
+
+.trigger-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.clear-icon {
+  cursor: pointer;
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.clear-icon:hover {
+  color: #f14668 !important;
+}
+.chevron-icon {
+  pointer-events: none;
+}
+
 .single-trigger.is-disabled {
   background: #f5f5f5;
   border-color: #f5f5f5;
@@ -290,14 +343,6 @@ defineExpose({ validate });
 }
 .single-trigger.is-danger {
   border-color: #f14668;
-}
-.chevron-icon {
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #a0aec0;
 }
 .compact-dropdown-content {
   padding-top: 0.5rem;

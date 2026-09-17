@@ -84,25 +84,24 @@ const toggle = () => {
 </script>
 
 <style scoped>
-/* Reset Button */
 .w-100 {
   width: 100%;
   background: none;
   border: none;
+  padding: 0;
   cursor: pointer;
   text-align: left;
 }
 
-/* Menyamakan font & ukuran pada Button dan RouterLink secara eksplisit */
 .menu-item-link {
   border-radius: 6px;
   margin: 0 4px;
   border-left: 3px solid transparent;
   color: #000000 !important;
   text-decoration: none;
-  font-family: inherit !important; /* Paksa button & link menggunakan font induk */
-  font-size: 0.75rem !important; /* 12px presisi */
-  font-weight: 300 !important; /* Light weight konsisten */
+  font-family: inherit !important;
+  font-size: 0.75rem !important;
+  font-weight: 300 !important;
   line-height: 1.2 !important;
 }
 
