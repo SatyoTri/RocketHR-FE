@@ -33,6 +33,7 @@
         column-class="is-12"
         :searchable="true"
         :disabled="!isEditMode"
+        :initial-options="form.roles"
       />
 
       <!-- Deskripsi Folder -->

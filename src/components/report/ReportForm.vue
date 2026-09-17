@@ -33,6 +33,7 @@
         value-key="id"
         placeholder="Select Report Folder (Optional)..."
         :searchable="true"
+        :initial-label="form.name"
       />
       <!-- 
       <CompactField

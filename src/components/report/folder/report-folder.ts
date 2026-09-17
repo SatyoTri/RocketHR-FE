@@ -1,3 +1,5 @@
+import { Role } from '@/components/role/role';
+
 export interface ReportFolder {
   id?: string;
   name?: string;
@@ -13,4 +15,5 @@ export interface ReportFolder {
   modifiedBy?: string;
   modifiedDate?: string | Date;
   uuid?: string;
+  roles?: Role[];
 }

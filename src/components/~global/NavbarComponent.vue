@@ -6,7 +6,11 @@
   >
     <div class="navbar-brand">
       <router-link class="navbar-item" to="/">
-        <strong>HC Admin</strong>
+        <img
+          src="../../assets/images (1).png"
+          alt="HC Admin Logo"
+          style="max-height: 2rem"
+        />
       </router-link>
 
       <a
@@ -28,8 +32,13 @@
       </div>
 
       <div class="navbar-end">
-        <div class="navbar-item has-dropdown is-hoverable p-0">
-          <a class="navbar-link user-dropdown">
+        <div
+          :class="[
+            'navbar-item has-dropdown p-0',
+            { 'is-active': dropdownActive },
+          ]"
+        >
+          <a class="navbar-link user-dropdown" @click.prevent="toggleDropdown">
             <span class="has-text-weight-semibold"> Account </span>
           </a>
 
@@ -65,18 +74,30 @@
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/authentication/auth-store';
 import { useRouter } from 'vue-router';
-
 import { ref } from 'vue';
+
 const { signOut } = useAuthStore();
 const router = useRouter();
+
 const burgerActive = ref(false);
+const dropdownActive = ref(false);
 
 const toggleBurger = () => {
   burgerActive.value = !burgerActive.value;
 };
 
-const handleLogout = () => signOut();
-const goProfile = () => router.push({ name: 'profile' });
+const toggleDropdown = () => {
+  dropdownActive.value = !dropdownActive.value;
+};
+
+const handleLogout = () => {
+  dropdownActive.value = false;
+};
+
+const goProfile = () => {
+  dropdownActive.value = false;
+  router.push({ name: 'profile' });
+};
 </script>
 
 <style scoped>

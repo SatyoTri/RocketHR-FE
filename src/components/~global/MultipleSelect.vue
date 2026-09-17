@@ -226,15 +226,8 @@ onBeforeUnmount(() => {
 
 defineExpose({ validate });
 
-const {
-  isOpen,
-  dropdownRef,
-  options,
-  loading,
-  searchQuery,
-  toggleDropdown,
-  handleScroll,
-} = usePaginatedSelect(props.url, props.labelKey);
+const { isOpen, options, loading, searchQuery, toggleDropdown, handleScroll } =
+  usePaginatedSelect(props.url, props.labelKey);
 
 watch(isOpen, async (newVal, oldVal) => {
   if (oldVal === true && newVal === false) {
