@@ -18,8 +18,10 @@ export function useDateFormat(
 
   const pad = (n: number) => (n < 10 ? `0${n}` : `${n}`);
 
+  const padYear = (y: number) => y.toString().padStart(4, '0');
+
   const map: Record<string, string> = {
-    YYYY: `${d.getFullYear()}`,
+    YYYY: padYear(d.getFullYear()),
     MM: pad(d.getMonth() + 1),
     DD: pad(d.getDate()),
   };

@@ -26,7 +26,18 @@ export default function setupAxios(app?: any, router?: any, store?: any) {
   const { getDefaultRoute } = useAppStore(store);
 
   api.interceptors.request.use((config) => {
-    config.headers.Authorization = `Bearer ${getTokenFromCookie()}`;
+    const token = getTokenFromCookie();
+
+    const publicEndpoints = ['/api/auth', '/api/public'];
+
+    const isPublicEndpoint = publicEndpoints.some((endpoint) =>
+      config.url?.startsWith(endpoint)
+    );
+
+    if (!isPublicEndpoint && token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
     return config;
   });
 
@@ -38,10 +49,7 @@ export default function setupAxios(app?: any, router?: any, store?: any) {
       if (error.code === 'ERR_NETWORK') {
       } else if (error.response && error.response.status === 401) {
         removeToken();
-        if (
-          !error.response.config.url.startsWith('/api-admin/auth') &&
-          !error.response.config.url.startsWith('/api-company/auth')
-        ) {
+        if (!error.response.config.url.startsWith('/api/auth')) {
           router?.push(getDefaultRoute());
         }
       }

@@ -186,6 +186,13 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async signIn(params: SignInRequestDto) {
+      try {
+        await api.post('/api/auth', {
+          username: params.username,
+        });
+      } catch {
+        throw new Error('invalid username dan password');
+      }
       const keycloakLoginUrl = import.meta.env.VITE_KEYCLOAK_LOGIN_URL;
 
       if (!keycloakLoginUrl) {
