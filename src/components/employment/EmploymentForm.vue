@@ -227,6 +227,13 @@
           column-class="is-12"
         />
       </div>
+      <HistoryTable
+        v-if="!isEditMode && form.id"
+        type="employment"
+        label="Employment History"
+        :entity-id="form.id"
+        :show-divider="true"
+      />
     </CollabsibleSection>
   </AppForm>
 </template>
@@ -255,6 +262,7 @@ import {
   SeveranceType,
   type Employment,
 } from './employment';
+import HistoryTable from '../history/HistoryTable.vue';
 
 const props = defineProps<{
   form: Employment;

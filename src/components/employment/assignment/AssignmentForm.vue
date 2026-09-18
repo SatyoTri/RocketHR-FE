@@ -421,6 +421,13 @@
           column-class="is-6"
         />
       </div>
+      <HistoryTable
+        v-if="!isEditMode && form.id"
+        type="employment"
+        label="Assignment History"
+        :entity-id="form.id"
+        :show-divider="true"
+      />
     </CollabsibleSection>
   </AppForm>
 </template>
@@ -449,6 +456,7 @@ import {
   MutationType,
 } from './assignment';
 import { watch } from 'vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const pros = defineProps<{
   form: Assignment;

@@ -123,6 +123,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="MPP"
+    label="MPP Detail History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -133,6 +140,7 @@ import AppForm from '@/components/~global/AppForm.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import useValidation from '@/composables/validation';
 import type { MppDetail } from './mpp-detail';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = defineProps<{
   form: MppDetail;

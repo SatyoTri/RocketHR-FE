@@ -105,6 +105,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="MPP"
+    label="MPP Transaction History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -122,6 +129,7 @@ import SystemInfo from '@/components/~global/SystemInfo.vue';
 import useValidation from '@/composables/validation';
 
 import { RecordType, type MppTransaction } from './mpp-transaction';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = defineProps<{
   form: MppTransaction;

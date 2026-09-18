@@ -89,6 +89,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
+        :initial-label="form.taxLocation?.name"
       />
 
       <!-- Row 6 -->
@@ -141,19 +142,20 @@
         :searchable="true"
         :disabled="!isEditMode"
         :initial-label="form.jobTitle?.name"
-      />
-
-      <!-- Row 9 -->
+        />
+        
+        <!-- Row 9 -->
       <SingleSelect
-        label="Position"
-        v-model="form.positionId"
-        url="/api/hcadmin/positions"
-        label-key="name"
-        value-key="id"
-        placeholder="Type to search position..."
-        column-class="is-6"
-        :searchable="true"
-        :disabled="!isEditMode"
+      label="Position"
+      v-model="form.positionId"
+      url="/api/hcadmin/positions"
+      label-key="name"
+      value-key="id"
+      placeholder="Type to search position..."
+      column-class="is-6"
+      :searchable="true"
+      :disabled="!isEditMode"
+      :initial-label="form.position?.name"
       />
 
       <SingleSelect
@@ -690,6 +692,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="year_to_date"
+    label="Year To Date Header History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -704,6 +713,7 @@ import CheckBox from '@/components/~global/CheckBox.vue';
 import { TaxStatus, TaxType } from '../employee-payroll/employee-payroll';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import { MaritalStatus } from '@/components/payroll/element-value-code/element-value-code';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: YearToDateHeader;

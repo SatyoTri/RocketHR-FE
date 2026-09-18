@@ -33,6 +33,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="work_location"
+    label="Branch Class History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -41,6 +48,7 @@ import type { BranchClass } from './branch-class';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const { required } = useValidation();
 

@@ -6,8 +6,14 @@
       </button>
     </div>
 
-    <EmployeeFormDetail
+    <!-- <EmployeeFormDetail
       ref="employeeFormDetailRef"
+      v-else
+      :form="form"
+      @submit="handleSave"
+      :isEditMode="isEditMode || isCreateMode"
+    /> -->
+    <EmployeeFormDetail
       v-else
       :form="form"
       @submit="handleSave"
@@ -34,7 +40,7 @@ const { notify } = useNotify();
 
 const loading = ref(false);
 const saving = ref(false);
-const employeeFormDetailRef = ref<any>(null);
+// const employeeFormDetailRef = ref<any>(null);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
@@ -147,7 +153,6 @@ const fetchEmployeeDetail = async (employeeId: string) => {
 
     Object.assign(form, {
       ...response.data,
-
       birthDate: formatDate(response.data.birthDate),
       hireDate: formatDate(response.data.hireDate),
     });

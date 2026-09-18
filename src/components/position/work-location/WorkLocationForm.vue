@@ -278,6 +278,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="work_location"
+    label="Work Location History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -290,6 +297,7 @@ import useValidation from '@/composables/validation';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import ToggleButton from '@/components/~global/ToggleButton.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = defineProps<{
   form: WorkLocation;

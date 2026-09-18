@@ -92,6 +92,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="MPP"
+    label="MPP History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -103,6 +110,7 @@ import DatePicker from '@/components/~global/DatePicker.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import useValidation from '@/composables/validation';
 import { MppType, type MPP } from './mpp';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = defineProps<{
   form: MPP;

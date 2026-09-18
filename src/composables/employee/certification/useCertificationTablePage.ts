@@ -11,6 +11,7 @@ import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { CertificationDto } from '@/components/employee/certification/certification';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 type BaseTableExpose = { requestServerInteraction(): void };
 
@@ -55,8 +56,12 @@ export const useCertificationTablePage = (
     { key: 'type', label: 'Type', sortable: false },
     { key: 'principle', label: 'Principle', sortable: false },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
-    { key: 'date', label: 'Certification Date', sortable: false },
-    { key: 'expired', label: 'Expired Date', sortable: false },
+    { key: 'date', label: 'Certification Date', sortable: false, 
+      field: (row) => useDateFormat(row.date, 'DD MM YYYY')
+    },
+    { key: 'expired', label: 'Expired Date', sortable: false,
+      field: (row) => useDateFormat(row.date, 'DD MM YYYY')
+    },
   ];
 
   const handleEdit = (row: CertificationDto) => {

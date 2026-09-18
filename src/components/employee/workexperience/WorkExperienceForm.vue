@@ -87,6 +87,14 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employee"
+    label="Work Experience History"
+    :entity-id="form.id"
+    :show-divider="true"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
@@ -97,6 +105,7 @@ import { WorkExperienceDto } from './work-experience';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import AppForm from '@/components/~global/AppForm.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const currentYear = new Date().getFullYear();
 
@@ -104,7 +113,7 @@ const yearOptions = Array.from({ length: 50 }, (_, i) => {
   const year = currentYear - i;
 
   return {
-    value: year,
+    value: String(year),
     label: String(year),
   };
 });

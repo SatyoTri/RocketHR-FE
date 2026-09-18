@@ -31,6 +31,14 @@
       :is-edit-mode="isEditMode"
     />
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && (form.employeeId || (form as any).id)"
+    type="employee"
+    label="Employee History"
+    :entity-id="form.employeeId || (form as any).id"
+    :show-divider="true"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
@@ -42,6 +50,7 @@ import { Employee } from './Employee';
 import DrivingInformation from './employee-detail/DrivingInformation.vue';
 import EmployeeEmergencyContactInformation from './employee-detail/EmployeeEmergencyContactInformation.vue';
 import AppForm from '../~global/AppForm.vue';
+import HistoryTable from '../history/HistoryTable.vue';
 
 const props = defineProps<{
   form: Employee;

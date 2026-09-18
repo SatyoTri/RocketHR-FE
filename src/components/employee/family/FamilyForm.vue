@@ -196,6 +196,14 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employee"
+    label="Family History"
+    :entity-id="form.id"
+    :show-divider="true"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
@@ -215,6 +223,7 @@ import {
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: FamilyDto;
@@ -255,7 +264,7 @@ const nationalityOptions = Object.values(NationalityEnum).map((item) => ({
 }));
 
 const bloodTypeOptions = Object.values(BloodTypeEnum).map((item) => ({
-  value: ClipboardItem,
+  value: item,
   label: String(item).replace(/_/g, ' '),
 }));
 

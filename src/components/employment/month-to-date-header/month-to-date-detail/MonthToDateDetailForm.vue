@@ -327,6 +327,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="month_to_date"
+    label="Month To Date Detail History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -347,6 +354,7 @@ import {
   TaxTypeMtd,
   type MonthToDateDetail,
 } from './month-to-date-detail';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: MonthToDateDetail;

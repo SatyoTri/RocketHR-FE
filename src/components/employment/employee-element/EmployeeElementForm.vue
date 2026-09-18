@@ -178,6 +178,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employment"
+    label="Employee Element History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -189,6 +196,7 @@ import SystemInfo from '@/components/~global/SystemInfo.vue';
 import type { EmployeeElement } from './employee-element';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: EmployeeElement;

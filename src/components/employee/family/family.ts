@@ -14,7 +14,7 @@ export interface FamilyDto {
   aliveStatus?: AliveStatusEnum;
   deceaseDate: string | null;
   nationality?: NationalityEnum;
-  bloodType: string | null;
+  bloodType: BloodTypeEnum | null;
   occupation: string | null;
   nik: string | null;
   familyCardNo: string | null;

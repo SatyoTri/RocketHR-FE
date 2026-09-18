@@ -48,6 +48,14 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employee"
+    label="Training History"
+    :entity-id="form.id"
+    :show-divider="true"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
@@ -57,6 +65,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { TrainingDto } from './training';
 import AppForm from '@/components/~global/AppForm.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: TrainingDto;

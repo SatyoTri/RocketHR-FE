@@ -113,6 +113,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="year_to_date"
+    label="Year To Date Detail History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -130,6 +137,7 @@ import {
 } from '../../month-to-date-header/month-to-date-detail/month-to-date-detail';
 import { TaxStatus, TaxType } from '../../employee-payroll/employee-payroll';
 import Dropdown from '@/components/~global/Dropdown.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: YearToDateDetail;

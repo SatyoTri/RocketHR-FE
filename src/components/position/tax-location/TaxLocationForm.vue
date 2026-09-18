@@ -157,6 +157,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="organization"
+    label="Tax Location History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -166,6 +173,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { TaxLocation } from './tax-location';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = defineProps<{
   form: TaxLocation;

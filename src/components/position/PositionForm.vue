@@ -202,6 +202,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="organization"
+    label="Position History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -217,6 +224,7 @@ import DatePicker from '@/components/~global/DatePicker.vue';
 
 import type { Position } from './position';
 import { OrganizationType } from './organization/organization';
+import HistoryTable from '../history/HistoryTable.vue';
 
 const props = defineProps<{
   form: Position;

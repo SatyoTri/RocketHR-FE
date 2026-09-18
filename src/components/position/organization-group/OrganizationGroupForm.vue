@@ -39,6 +39,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="organization"
+    label="Organization Group History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -48,6 +55,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { OrganizationGroup } from './organization-group';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineEmits(['submit']);
 

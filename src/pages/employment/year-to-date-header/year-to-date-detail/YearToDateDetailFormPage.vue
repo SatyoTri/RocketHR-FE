@@ -109,7 +109,6 @@ const pageTitle = computed(() => {
 const createEmptyForm = (): YearToDateDetail => ({
   id: '',
   idBackup: undefined,
-  // name: undefined,
   payrollElementId: undefined,
   elementType: undefined,
   elementValueResult: undefined,
@@ -190,7 +189,6 @@ const handleSave = async () => {
     const {
       id,
       idBackup,
-      name,
       createdDate,
       createdBy,
       modifiedDate,

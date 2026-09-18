@@ -143,6 +143,13 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employment"
+    label="Severance History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -153,6 +160,7 @@ import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import type { Severance } from './severance';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: Severance;

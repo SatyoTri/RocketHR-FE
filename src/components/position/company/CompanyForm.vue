@@ -233,6 +233,13 @@
       ></SystemInfo>
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="organization"
+    label="Company History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -249,6 +256,7 @@ import ImageUploader from '@/components/~global/ImageUploader.vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const { required } = useValidation();
 

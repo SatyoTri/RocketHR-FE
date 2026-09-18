@@ -337,6 +337,14 @@
       />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="job_title"
+    label="Job Title History"
+    :entity-id="form.id"
+    :show-divider="true"
+    class="mt-3"
+  />
 </template>
 
 <script setup lang="ts">
@@ -360,6 +368,7 @@ import DatePicker from '@/components/~global/DatePicker.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: JobTitleDto;

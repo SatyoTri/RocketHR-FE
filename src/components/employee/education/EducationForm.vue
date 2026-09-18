@@ -171,17 +171,28 @@
         :disabled="!isEditMode"
         column-class="is-6"
       />
+      <div>
 
+      </div>
+      
       <!-- Asumsi bdefault adalah field penanda (seperti Yes/No/Y/N).
-           Dapat disesuaikan jika komponen dropdown khusus default sudah ada -->
+      Dapat disesuaikan jika komponen dropdown khusus default sudah ada -->
       <!-- <CompactField
-        label="Default Education (Y/N)"
-        v-model="form.bdefault"
-        :disabled="!isEditMode"
-        column-class="is-12"
+      label="Default Education (Y/N)"
+      v-model="form.bdefault"
+      :disabled="!isEditMode"
+      column-class="is-12"
       /> -->
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="employee"
+    label="Education History"
+    :entity-id="form.id"
+    :show-divider="true"
+    class="mt-6"
+  />
 </template>
 
 <script setup lang="ts">
@@ -196,6 +207,7 @@ import useValidation from '@/composables/validation';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
 import type { Employee } from '../Employee';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const props = withDefaults(
   defineProps<{

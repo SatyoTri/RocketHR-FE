@@ -28,6 +28,13 @@
       <SystemInformationSection :form="form" :is-edit-mode="isEditMode" />
     </div>
   </AppForm>
+  <HistoryTable
+    v-if="!isEditMode && form.id"
+    type="month_to_date"
+    label="Month To Date Header History"
+    :entity-id="form.id"
+    :show-divider="true"
+  />
 </template>
 
 <script setup lang="ts">
@@ -45,6 +52,7 @@ import IncomeMonthLeftSection from './section/IncomeMonthLeftSection.vue';
 import BankInformationSection from './section/BankInformationSection.vue';
 import HistoryTaxDetailSection from './section/HistoryTaxDetailSection.vue';
 import SystemInformationSection from './section/SystemInformationSection.vue';
+import HistoryTable from '@/components/history/HistoryTable.vue';
 
 defineProps<{
   form: MonthToDateHeader;
