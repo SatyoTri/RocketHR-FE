@@ -15,12 +15,19 @@
         </div>
       </div>
 
-      <CompactField
+      <SingleSelect
         label="Employee No"
-        v-model="form.username"
-        :disabled="!isEditMode"
+        v-model="form.employmentId"
+        url="/api/hcadmin/employments"
+        label-key="name"
+        value-key="id"
+        placeholder="Type to search employment..."
         column-class="is-12"
-        permission="settings.user-role-list.view"
+        :searchable="false"
+        :disabled="!isEditMode"
+        :initial-label="form.employmentName"
+        :rules="[required]"
+        redirect-route-name="employment-detail"
       />
 
       <CompactField
@@ -141,6 +148,7 @@ import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import useValidation from '@/composables/validation';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
 
 const props = defineProps<{
   form: Employee;

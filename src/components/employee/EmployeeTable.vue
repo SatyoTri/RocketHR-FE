@@ -95,6 +95,14 @@ const employeeData = ref<PageDto<Employee>>({
 
 const columns: TableColumn<Employee>[] = [
   { key: 'name', label: 'Full Name', sortable: true },
+  {
+    key: 'employmentName',
+    label: 'Employee No',
+    redirect: {
+      routeName: 'employment-detail',
+      params: 'employmentId',
+    },
+  },
   { key: 'email', label: 'Email', sortable: true },
   { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
   { key: 'gender', label: 'Gender', sortable: true },

@@ -25,10 +25,21 @@
             >
               <span
                 class="trigger-text"
-                :class="{ 'has-text-grey': !modelValue }"
+                :class="{
+                  'has-text-grey':
+                    !modelValue ||
+                    !displayLabel ||
+                    displayLabel === placeholder,
+                }"
               >
                 <a
-                  v-if="disabled && redirectRouteName && modelValue"
+                  v-if="
+                    disabled &&
+                    redirectRouteName &&
+                    modelValue !== null &&
+                    modelValue !== undefined &&
+                    modelValue !== ''
+                  "
                   class="has-text-grey has-text-weight-medium is-underlined"
                   @click.stop="handleRedirect"
                 >
@@ -42,7 +53,12 @@
 
               <div class="trigger-icons">
                 <span
-                  v-if="modelValue && !disabled"
+                  v-if="
+                    modelValue !== null &&
+                    modelValue !== undefined &&
+                    modelValue !== '' &&
+                    !disabled
+                  "
                   class="icon is-small has-text-grey clear-icon"
                   @click.stop="clearSelection"
                   title="Clear selection"
@@ -152,6 +168,7 @@ const props = defineProps<{
   initialLabel?: string | number | null | undefined;
   options?: any[];
   redirectRouteName?: string;
+  sortBy?: string;
 }>();
 
 const emit = defineEmits(['update:modelValue', 'change']);
@@ -198,7 +215,7 @@ const {
   toggleDropdown,
   closeDropdown,
   handleScroll,
-} = usePaginatedSelect(props.url ?? '', props.labelKey);
+} = usePaginatedSelect(props.url ?? '', props.sortBy ?? props.labelKey);
 
 const handleClickOutside = (event: MouseEvent) => {
   if (
@@ -232,7 +249,12 @@ watch(isOpen, async (newVal, oldVal) => {
 });
 
 const handleRedirect = () => {
-  if (props.redirectRouteName && props.modelValue) {
+  if (
+    props.redirectRouteName &&
+    props.modelValue !== null &&
+    props.modelValue !== undefined &&
+    props.modelValue !== ''
+  ) {
     router.push({
       name: props.redirectRouteName,
       params: { id: String(props.modelValue) },
@@ -254,28 +276,63 @@ const options = computed(() => {
 });
 
 const mappedOptions = computed(() => {
-  return options.value.map((item: any) => ({
-    label: getNestedValue(item, props.labelKey),
-    value: getNestedValue(item, props.valueKey),
-    original: item,
-  }));
+  return options.value.reduce((acc: any[], item: any) => {
+    const rawLabel = getNestedValue(item, props.labelKey);
+
+    if (
+      rawLabel === null ||
+      rawLabel === undefined ||
+      rawLabel === 'null' ||
+      rawLabel === ''
+    ) {
+      return acc;
+    }
+
+    acc.push({
+      label: rawLabel,
+      value: getNestedValue(item, props.valueKey),
+      original: item,
+    });
+
+    return acc;
+  }, []);
 });
 
 const cachedLabel = ref<string | null>(null);
 
 const displayLabel = computed(() => {
+  if (
+    props.modelValue === null ||
+    props.modelValue === undefined ||
+    props.modelValue === ''
+  ) {
+    return props.placeholder || '';
+  }
+
   const selected = mappedOptions.value.find(
     (opt) => opt.value === props.modelValue
   );
 
+  let resultLabel: any = '';
+
   if (selected) {
     cachedLabel.value = selected.label;
-    return selected.label;
+    resultLabel = selected.label;
+  } else {
+    resultLabel =
+      cachedLabel.value ?? props.initialLabel ?? props.placeholder ?? '';
   }
 
-  return (
-    cachedLabel.value ?? props.initialLabel ?? props.placeholder ?? 'Select...'
-  );
+  // Jika terpilih dari initialLabel tapi ternyata nilainya 'null' harfiah, kembalikan ke placeholder
+  if (
+    resultLabel === 'null' ||
+    resultLabel === null ||
+    resultLabel === undefined
+  ) {
+    return props.placeholder || '';
+  }
+
+  return resultLabel;
 });
 
 const selectOption = (option: any) => {
@@ -340,7 +397,7 @@ defineExpose({ validate });
 .trigger-icons {
   display: flex;
   align-items: center;
-  gap: 0.25rem; /* Memberi jarak antara icon X dan chevron */
+  gap: 0.25rem;
 }
 
 .clear-icon {
@@ -349,7 +406,7 @@ defineExpose({ validate });
 }
 
 .clear-icon:hover {
-  color: #f14668 !important; /* Warna merah saat di-hover */
+  color: #f14668 !important;
 }
 
 .single-trigger.is-disabled {

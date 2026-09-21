@@ -59,7 +59,8 @@ export interface Employee {
   lmsSyncDate: string | null; // LocalDateTime biasanya di-serialize ke ISO String
 
   // User & Relations
-  username: string | null;
+  employmentName?: string | null;
+  employmentId?: string | null;
   photoProfile: string | null;
   peerIds: number[];
 }

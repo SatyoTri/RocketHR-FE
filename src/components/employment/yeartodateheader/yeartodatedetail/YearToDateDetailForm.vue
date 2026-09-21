@@ -26,6 +26,7 @@
         label="YTD Header ID"
         v-model="form.ytdHeaderId"
         url="/api/hcadmin/year-to-date-headers"
+        sort-by="createdDate"
         label-key="name"
         value-key="id"
         placeholder="Type to search YTD header..."
@@ -135,7 +136,6 @@ import {
   ElementTypeMtd,
   TaxTypeMtd,
 } from '../../month-to-date-header/month-to-date-detail/month-to-date-detail';
-import { TaxStatus, TaxType } from '../../employee-payroll/employee-payroll';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 

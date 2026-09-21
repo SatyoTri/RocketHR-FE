@@ -18,7 +18,7 @@ export function usePaginatedSelect(url: string, defaultSortBy: string) {
     page: 1,
     sortBy: defaultSortBy,
     rowsPerPage: 10,
-    descending: false,
+    descending: true,
   });
 
   const fetchData = async () => {
