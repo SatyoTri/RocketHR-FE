@@ -13,27 +13,21 @@ export default function registerAuthRouterGuard(router: any) {
     const appType = to.meta?.appType as AppType | undefined;
     const requiredPermission = to.meta?.permission as string | undefined;
 
-    // Set app type berdasarkan route
     if (appType) {
       appStore.setAppType(appType);
     }
 
-    // 1. Route public → langsung lanjutkan
     if (isPublic) {
       next();
       return;
     }
 
-    // 2. Cek autentikasi dari cookie
     const isAuthenticated = authStore.authenticationTokenFromCookie();
     if (!isAuthenticated) {
       next(appStore.getDefaultRoute());
       return;
     }
 
-    // 3. Lazy-load permissions jika belum pernah di-load
-    //    Gunakan `permissionsLoaded` bukan `permissions.length`
-    //    agar tidak salah skip ketika user memang tidak punya permission apapun
     if (!userStore.permissionsLoaded) {
       try {
         await userStore.loadMyPermission();
@@ -44,7 +38,6 @@ export default function registerAuthRouterGuard(router: any) {
       }
     }
 
-    // 4. Cek RBAC permission jika route memiliki `meta.permission`
     if (requiredPermission && !userStore.hasPermission(requiredPermission)) {
       next({ name: 'forbidden' });
       return;

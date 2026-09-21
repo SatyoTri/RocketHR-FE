@@ -9,7 +9,7 @@
         <img
           src="../../assets/images (1).png"
           alt="HC Admin Logo"
-          style="max-height: 2rem"
+          style="max-height: 3rem"
         />
       </router-link>
 
@@ -102,13 +102,13 @@ const goProfile = () => {
 
 <style scoped>
 .navbar-module {
-  height: 52px;
+  height: 60px; /* Diperbesar dari 52px */
   border-bottom: 1px solid #e8eaf0;
   position: sticky;
   top: 0;
   z-index: 30;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .user-dropdown {

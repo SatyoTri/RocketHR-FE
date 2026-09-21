@@ -364,6 +364,32 @@ const clearAll = async () => {
   await nextTick();
   validate();
 };
+
+const dropdownRef = ref<HTMLElement | null>(null);
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (
+    isOpen.value &&
+    dropdownRef.value &&
+    !dropdownRef.value.contains(event.target as Node)
+  ) {
+    isOpen.value = false;
+  }
+};
+
+onMounted(() => {
+  if (formContext) {
+    formContext.registerField(validate);
+  }
+  document.addEventListener('click', handleClickOutside);
+});
+
+onBeforeUnmount(() => {
+  if (formContext) {
+    formContext.unregisterField(validate);
+  }
+  document.removeEventListener('click', handleClickOutside);
+});
 </script>
 
 <style scoped>

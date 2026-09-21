@@ -1,58 +1,65 @@
 import { useAppStore } from '@/stores/app/app-store';
 import { useAuthStore } from '@/stores/authentication/auth-store';
-import axios, { AxiosInstance } from 'axios';
+import axios, {
+  AxiosInstance,
+  AxiosError,
+  InternalAxiosRequestConfig,
+} from 'axios';
+import type { App } from 'vue';
+import type { Router } from 'vue-router';
+import type { Pinia } from 'pinia';
 
-declare module '@vue/runtime-core' {
+declare module 'vue' {
   interface ComponentCustomProperties {
-    $axios: AxiosInstance;
+    $axios: typeof axios;
     $api: AxiosInstance;
   }
 }
 
-// Be careful when using SSR for cross-request state pollution
-// due to creating a Singleton instance here;
-// If any client changes this (global) instance, it might be a
-// good idea to move this instance creation inside of the
-// "export default () => {}" function below (which runs individually
-// for each client)
 const API_URL = import.meta.env.VITE_API_URL;
 
-const api = axios.create({
+const api: AxiosInstance = axios.create({
   baseURL: API_URL,
 });
 
-export default function setupAxios(app?: any, router?: any, store?: any) {
-  const { removeToken, getTokenFromCookie } = useAuthStore(store);
-  const { getDefaultRoute } = useAppStore(store);
+export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
+  const authStore = useAuthStore(pinia);
+  const appStore = useAppStore(pinia);
 
-  api.interceptors.request.use((config) => {
-    const token = getTokenFromCookie();
+  api.interceptors.request.use(
+    (config: InternalAxiosRequestConfig) => {
+      const token = authStore.getTokenFromCookie();
 
-    const publicEndpoints = ['/api/auth', '/api/public'];
+      const publicEndpoints = ['/api/auth', '/api/public'];
+      const isPublicEndpoint = publicEndpoints.some((endpoint) =>
+        config.url?.startsWith(endpoint)
+      );
 
-    const isPublicEndpoint = publicEndpoints.some((endpoint) =>
-      config.url?.startsWith(endpoint)
-    );
+      if (!isPublicEndpoint && token) {
+        config.headers.set('Authorization', `Bearer ${token}`);
+      }
 
-    if (!isPublicEndpoint && token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-
-    return config;
-  });
+      return config;
+    },
+    (error) => Promise.reject(error)
+  );
 
   api.interceptors.response.use(
     (response) => {
       return response.data;
     },
-    (error) => {
+    (error: AxiosError) => {
       if (error.code === 'ERR_NETWORK') {
+        console.error('Network error detected');
       } else if (error.response && error.response.status === 401) {
-        removeToken();
-        if (!error.response.config.url.startsWith('/api/auth')) {
-          router?.push(getDefaultRoute());
+        authStore.removeToken();
+
+        const requestUrl = error.config?.url ?? '';
+        if (!requestUrl.startsWith('/api/auth')) {
+          router?.push(appStore.getDefaultRoute());
         }
       }
+
       return Promise.reject(error.response?.data ?? error);
     }
   );
