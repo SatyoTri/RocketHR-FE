@@ -76,7 +76,8 @@ import { useAuthStore } from '@/stores/authentication/auth-store';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
 
-const { signOut } = useAuthStore();
+const authStore = useAuthStore();
+
 const router = useRouter();
 
 const burgerActive = ref(false);
@@ -91,7 +92,7 @@ const toggleDropdown = () => {
 };
 
 const handleLogout = () => {
-  dropdownActive.value = false;
+  authStore.signOut();
 };
 
 const goProfile = () => {

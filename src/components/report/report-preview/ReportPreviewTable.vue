@@ -27,26 +27,17 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 
-import type { ReportQueryPayload } from './ReportPreview';
+import type {
+  BackendResponse,
+  ReportQueryPayload,
+  ReportSort,
+} from './ReportPreview';
 
 type PreviewRow = Record<string, unknown>;
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
 };
-
-interface BackendResponse<T> {
-  statusCode: number;
-  status: string;
-  message: string;
-  data: T;
-}
-
-interface ReportSort {
-  fieldId: string;
-  path: string;
-  direction: 'ASC' | 'DESC';
-}
 
 const props = defineProps<{
   payload: ReportQueryPayload;

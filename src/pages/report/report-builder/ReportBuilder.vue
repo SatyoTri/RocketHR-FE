@@ -15,12 +15,13 @@
 </template>
 
 <script setup lang="ts">
-import { useRoute, useRouter } from 'vue-router';
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router';
 
 import ReportBuilderCanvas from '@/components/report/report-builder/ReportBuilderCanvas.vue';
 
 import type { ReportQueryPayload } from '@/components/report/report-preview/ReportPreview';
 import { useReportBuilderStore } from '@/stores/report/report-builder';
+
 import { storeToRefs } from 'pinia';
 
 const route = useRoute();
@@ -96,6 +97,14 @@ const handlePreview = () => {
     },
   });
 };
+
+onBeforeRouteLeave((to, from, next) => {
+  if (to.name !== 'report-preview') {
+    reportBuilderStore.clear();
+  }
+
+  next();
+});
 </script>
 
 <style scoped>

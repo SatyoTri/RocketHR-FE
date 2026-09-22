@@ -34,7 +34,7 @@
         class="is-flex is-align-items-center mb-2"
         style="gap: 12px"
       >
-        <div style="flex: 2">
+        <div style="flex: 1">
           <FilterSelect
             v-model="condition.fieldId"
             :url="`/api/hcadmin/reports/model-metadata/${request.dataSourceId}/filters`"
@@ -48,33 +48,25 @@
         </div>
 
         <div style="flex: 1">
-          <div class="control">
-            <div
-              class="select is-small is-fullwidth"
-              :class="{ 'is-disabled': !condition.fieldId }"
-            >
-              <select
-                v-model="condition.operator"
-                :disabled="!condition.fieldId"
-              >
-                <option :value="null" disabled>Operator...</option>
-                <option value="EQUALS">Equals (=)</option>
-                <option value="CONTAINS">Contains (LIKE)</option>
-                <option value="GT">Greater Than (&gt;)</option>
-                <option value="LT">Less Than (&lt;)</option>
-              </select>
-            </div>
-          </div>
+          <Dropdown
+            v-model="condition.operator"
+            :options="operatorOptions"
+            label-key="label"
+            value-key="value"
+            placeholder="Operator..."
+            :disabled="!condition.fieldId"
+            :initial-label="getOperatorLabel(condition.operator)"
+            @change="handleOperatorChange(index)"
+          />
         </div>
 
-        <div style="flex: 1">
-          <input
+        <div style="flex: 1" class="mb-1">
+          <CompactField
+            label=""
             v-model="condition.value"
-            class="input is-small"
-            type="text"
-            placeholder="Value..."
-            :disabled="!condition.fieldId"
-            @keyup.enter="applyFilters"
+            :placeholder="getValuePlaceholder(condition.operator)"
+            :disabled="!condition.fieldId || isNullOperator(condition.operator)"
+            column-class=""
           />
         </div>
 
@@ -121,6 +113,8 @@ import { useRouter, useRoute } from 'vue-router';
 import { api } from '@/boot/axios';
 
 import Button from '@/components/~global/Button.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
+import CompactField from '@/components/~global/CompactField.vue'; // Pastikan path import CompactField sudah benar
 import FilterSelect from '@/components/~global/report/FilterSelect.vue';
 import ReportDefinitionTable from '@/components/report/report-definition/ReportDefinitionTable.vue';
 import type { Report } from '@/components/report/report';
@@ -130,9 +124,22 @@ const router = useRouter();
 const route = useRoute();
 
 const searchKeyword = ref('');
-
 const dataSourceId = ref<string>('');
 const isReady = ref(false);
+
+const operatorOptions = [
+  { label: 'Equals (=)', value: 'EQUALS' },
+  { label: 'Not Equals (!=)', value: 'NOT_EQUALS' },
+  { label: 'Contains (LIKE)', value: 'CONTAINS' },
+  { label: 'Greater Than (>)', value: 'GT' },
+  { label: 'Greater Than or Equal (>=)', value: 'GTE' },
+  { label: 'Less Than (<)', value: 'LT' },
+  { label: 'Less Than or Equal (<=)', value: 'LTE' },
+  { label: 'In (IN)', value: 'IN' },
+  { label: 'Not In (NOT IN)', value: 'NOT_IN' },
+  { label: 'Is Null', value: 'IS_NULL' },
+  { label: 'Is Not Null', value: 'IS_NOT_NULL' },
+];
 
 const reportId = computed<string>(() => {
   return (route.params.id as string) || '';
@@ -142,7 +149,7 @@ const tableComponentRef = ref<InstanceType<
   typeof ReportDefinitionTable
 > | null>(null);
 
-const appliedFilters = ref<any>(null);
+const appliedFilters = ref<Array<any>>([]);
 
 const request = ref({
   dataSourceId: '',
@@ -197,23 +204,60 @@ const handleFieldChange = (index: number, fieldObj: any) => {
   }
 };
 
+const handleOperatorChange = (index: number) => {
+  // Jika operator diganti ke IS_NULL / IS_NOT_NULL, kosongkan valnya
+  if (isNullOperator(request.value.filters.conditions[index].operator)) {
+    request.value.filters.conditions[index].value = null;
+  }
+};
+
+const isNullOperator = (operator: string | null) => {
+  return operator === 'IS_NULL' || operator === 'IS_NOT_NULL';
+};
+
+const getOperatorLabel = (operatorValue: string | null) => {
+  const found = operatorOptions.find((opt) => opt.value === operatorValue);
+  return found ? found.label : '';
+};
+
+// Menyesuaikan placeholder CompactField berdasarkan operator yang dipilih
+const getValuePlaceholder = (operator: string | null) => {
+  if (operator === 'IN' || operator === 'NOT_IN') {
+    return 'Value (pisahkan koma)...';
+  }
+  if (isNullOperator(operator)) {
+    return 'Not required';
+  }
+  return 'Value...';
+};
+
 const applyFilters = () => {
   const validConditions = request.value.filters.conditions
-    .filter(
-      (c) => c.fieldId && c.operator && c.value !== null && c.value !== ''
-    )
-    .map((c) => ({
-      fieldId: c.fieldId as string,
-      path: c.path,
-      operator: c.operator as any,
-      value: c.value,
-    }));
+    .filter((c) => {
+      if (!c.fieldId || !c.operator) return false;
+      if (isNullOperator(c.operator)) return true;
+      return c.value !== null && c.value !== '';
+    })
+    .map((c) => {
+      let processedValue = c.value;
 
-  appliedFilters.value = {
-    logicalOperator: request.value.filters.logicalOperator,
-    conditions: validConditions,
-  };
+      // Jika operator IN / NOT_IN dan valunya berupa string, ubah menjadi List/Array agar sesuai backend Java
+      if (
+        (c.operator === 'IN' || c.operator === 'NOT_IN') &&
+        typeof c.value === 'string'
+      ) {
+        processedValue = c.value.split(',').map((item: string) => item.trim());
+      }
 
+      return {
+        fieldId: c.fieldId as string,
+        path: c.path,
+        operator: c.operator as string,
+        value: isNullOperator(c.operator) ? null : processedValue,
+      };
+    });
+
+  appliedFilters.value = validConditions;
   triggerTableSearch();
 };
 

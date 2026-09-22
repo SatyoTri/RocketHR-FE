@@ -31,9 +31,14 @@ type BaseTableExpose = {
 
 type ExecutedRowData = Record<string, any>;
 
+// 1. Tambahkan props filters dan searchKeyword
 const props = defineProps<{
   definitionId: string;
+  filters?: Array<Record<string, any>>;
+  searchKeyword?: string;
 }>();
+
+console.log(props.filters);
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -56,10 +61,7 @@ const reportExecutionData = ref<PageDto<ExecutedRowData>>({
 
 const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
   const content = reportExecutionData.value.content;
-
-  if (!content || content.length === 0) {
-    return [];
-  }
+  if (!content || content.length === 0) return [];
 
   const sampleRow = content[0];
   return Object.keys(sampleRow).map((key) => ({
@@ -71,11 +73,16 @@ const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
 });
 
 const formatColumnLabel = (key: string): string => {
-  return key
+  const parts = key.split('.');
+  let selectedParts = parts.length > 2 ? parts.slice(-2) : parts.slice(-1);
+  return selectedParts
+    .join(' ')
     .replace(/([A-Z])/g, ' $1')
     .replace(/_/g, ' ')
-    .replace(/^./, (str) => str.toUpperCase())
-    .trim();
+    .trim()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {
@@ -84,9 +91,22 @@ const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
   try {
+    const currentParams = tableProps.params || new URLSearchParams();
+
+    if (props.filters && props.filters.length > 0) {
+      currentParams.set('filters', JSON.stringify(props.filters));
+    } else {
+      currentParams.delete('filters'); // Bersihkan jika filter dikosongkan
+    }
+
+    const modifiedTableProps: TableRequestDto = {
+      ...tableProps,
+      params: currentParams,
+    };
+
     const response = await paginationRequest<ExecutedRowData>(
       `/api/hcadmin/report-definitions/${props.definitionId}/execute`,
-      tableProps
+      modifiedTableProps
     );
 
     reportExecutionData.value = response.data;
@@ -105,9 +125,7 @@ const refreshTable = () => {
 watch(
   () => props.definitionId,
   (newId) => {
-    if (newId) {
-      refreshTable();
-    }
+    if (newId) refreshTable();
   }
 );
 

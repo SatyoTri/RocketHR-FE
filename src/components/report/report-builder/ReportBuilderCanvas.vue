@@ -44,7 +44,6 @@
             <tr>
               <th width="50" class="has-text-centered">No</th>
               <th width="40"></th>
-              <!-- Drag Handle -->
               <th>Field Label</th>
               <th width="150">Data Type</th>
               <th>Source</th>
@@ -68,7 +67,6 @@
             ghost-class="field-ghost"
             drag-class="field-dragging"
           >
-            <!-- Data Rows -->
             <tr
               v-for="(field, index) in fields"
               :key="field.id"
