@@ -20,7 +20,7 @@ export async function fetchReportsByFolderId(
 ): Promise<ReportItem[]> {
   try {
     const response = await api.get<DefaultResponse<ReportItem[]>>(
-      `/api/hcadmin/report-folders/${folderId}/reports`
+      `/api/hcadmin/reports/${folderId}/folders`
     );
     return response.data || [];
   } catch (error) {

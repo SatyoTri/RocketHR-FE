@@ -24,6 +24,11 @@ import type {
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '@/components/~global/BaseTable.vue';
+import { useDateFormat } from '@/composables/useDateFormat';
+
+import { useNumber } from '@/composables/number';
+
+const { formatAmount } = useNumber();
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -31,7 +36,6 @@ type BaseTableExpose = {
 
 type ExecutedRowData = Record<string, any>;
 
-// 1. Tambahkan props filters dan searchKeyword
 const props = defineProps<{
   definitionId: string;
   filters?: Array<Record<string, any>>;
@@ -59,6 +63,45 @@ const reportExecutionData = ref<PageDto<ExecutedRowData>>({
   last: false,
 });
 
+const isDateValue = (val: unknown): boolean => {
+  if (!val) return false;
+  if (val instanceof Date) return true;
+  if (typeof val === 'string') {
+    const isIsoString = /^\d{4}-\d{2}-\d{2}/.test(val);
+    if (isIsoString && !isNaN(Date.parse(val))) return true;
+  }
+  if (typeof val === 'number' && val > 100000000000) {
+    return !isNaN(new Date(val).getTime());
+  }
+  return false;
+};
+
+const isNumericValue = (val: unknown): boolean => {
+  if (typeof val === 'number') return !isNaN(val);
+  if (typeof val === 'string') {
+    const parsed = Number(val);
+    return !isNaN(parsed) && val.trim() !== '';
+  }
+  return false;
+};
+
+const isCurrencyKey = (key: string): boolean => {
+  const lowerKey = key.toLowerCase();
+  const keywords = [
+    'pay',
+    'salary',
+    'amount',
+    'price',
+    'total',
+    'cost',
+    'fee',
+    'allowance',
+    'income',
+    'deduction',
+  ];
+  return keywords.some((kw) => lowerKey.includes(kw));
+};
+
 const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
   const content = reportExecutionData.value.content;
   if (!content || content.length === 0) return [];
@@ -68,7 +111,23 @@ const dynamicColumns = computed<TableColumn<ExecutedRowData>[]>(() => {
     key: key,
     label: formatColumnLabel(key),
     sortable: true,
-    field: (row: ExecutedRowData) => row[key] ?? '-',
+    field: (row: ExecutedRowData) => {
+      const rawValue = row[key];
+
+      if (rawValue === null || rawValue === undefined || rawValue === '') {
+        return '-';
+      }
+
+      if (isDateValue(rawValue)) {
+        return useDateFormat(rawValue as string | number | Date, 'DD MMM YYYY');
+      }
+
+      if (isCurrencyKey(key) && isNumericValue(rawValue)) {
+        return formatAmount(Number(rawValue));
+      }
+
+      return rawValue;
+    },
   }));
 });
 
@@ -96,7 +155,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     if (props.filters && props.filters.length > 0) {
       currentParams.set('filters', JSON.stringify(props.filters));
     } else {
-      currentParams.delete('filters'); // Bersihkan jika filter dikosongkan
+      currentParams.delete('filters');
     }
 
     const modifiedTableProps: TableRequestDto = {

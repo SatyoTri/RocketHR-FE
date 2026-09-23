@@ -4,4 +4,5 @@ interface ReportDefinitionDto {
   version?: string;
   definitionJson: string;
   needSync?: boolean;
+  report?: Report;
 }

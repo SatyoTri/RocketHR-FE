@@ -9,7 +9,7 @@ export function buildFolderSidebarTree(
       (report) => ({
         label: report.name || report.title || 'Untitled Report',
         icon: 'fas fa-file-alt',
-        to: `/report/report-definition/${report.id}`,
+        to: `/report/${report.id}/report-definition`,
       })
     );
 

@@ -8,7 +8,7 @@
       </div>
 
       <div class="level-right">
-        <div class="level-item">
+        <div class="level-item buttons">
           <Button
             color="link"
             size="small"
@@ -17,86 +17,27 @@
           >
             Refresh Data
           </Button>
-        </div>
-      </div>
-    </div>
 
-    <div class="box mb-4">
-      <div
-        class="is-flex is-justify-content-space-between is-align-items-center mb-3"
-      >
-        <h2 class="title is-6 mb-0">Dynamic Filters</h2>
-      </div>
-
-      <div
-        v-for="(condition, index) in request.filters.conditions"
-        :key="index"
-        class="is-flex is-align-items-center mb-2"
-        style="gap: 12px"
-      >
-        <div style="flex: 1">
-          <FilterSelect
-            v-model="condition.fieldId"
-            :url="`/api/hcadmin/reports/model-metadata/${request.dataSourceId}/filters`"
-            label=""
-            placeholder="Select field..."
-            labelKey="label"
-            valueKey="id"
-            :searchable="true"
-            @change="(fieldObj) => handleFieldChange(index, fieldObj)"
-          />
-        </div>
-
-        <div style="flex: 1">
-          <Dropdown
-            v-model="condition.operator"
-            :options="operatorOptions"
-            label-key="label"
-            value-key="value"
-            placeholder="Operator..."
-            :disabled="!condition.fieldId"
-            :initial-label="getOperatorLabel(condition.operator)"
-            @change="handleOperatorChange(index)"
-          />
-        </div>
-
-        <div style="flex: 1" class="mb-1">
-          <CompactField
-            label=""
-            v-model="condition.value"
-            :placeholder="getValuePlaceholder(condition.operator)"
-            :disabled="!condition.fieldId || isNullOperator(condition.operator)"
-            column-class=""
-          />
-        </div>
-
-        <div>
-          <button
-            class="button is-danger is-small is-light"
-            @click="removeCondition(index)"
+          <Button
+            color="success"
+            size="small"
+            icon-left="fas fa-save"
+            :loading="saving"
+            @click="handleSaveReport"
           >
-            <span class="icon is-small"><i class="fas fa-trash"></i></span>
-          </button>
+            Save Changes
+          </Button>
         </div>
       </div>
-
-      <!-- Action Tambah & Terapkan Baris -->
-      <div class="mt-3 is-flex is-align-items-center" style="gap: 8px">
-        <button class="button is-small is-ghost" @click="addCondition">
-          <span class="icon is-small"><i class="fas fa-plus"></i></span>
-          <span>Add Condition</span>
-        </button>
-
-        <Button
-          color="primary"
-          size="small"
-          icon-left="fas fa-filter"
-          @click="applyFilters"
-        >
-          Apply Filters
-        </Button>
-      </div>
     </div>
+
+    <!-- Render Filter setelah data fetching selesai -->
+    <FilterReportDefinition
+      v-if="isReady"
+      :data-source-id="request.dataSourceId"
+      v-model="request.filters.conditions"
+      @apply="applyFilters"
+    />
 
     <ReportDefinitionTable
       ref="tableComponentRef"
@@ -113,33 +54,29 @@ import { useRouter, useRoute } from 'vue-router';
 import { api } from '@/boot/axios';
 
 import Button from '@/components/~global/Button.vue';
-import Dropdown from '@/components/~global/Dropdown.vue';
-import CompactField from '@/components/~global/CompactField.vue'; // Pastikan path import CompactField sudah benar
-import FilterSelect from '@/components/~global/report/FilterSelect.vue';
 import ReportDefinitionTable from '@/components/report/report-definition/ReportDefinitionTable.vue';
 import type { Report } from '@/components/report/report';
 import { DefaultResponse } from '@/types/response';
 
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
+
+interface ReportDefinitionData {
+  reportId?: string;
+  version?: string;
+  definitionJson?: string;
+}
+
 const router = useRouter();
 const route = useRoute();
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
 
 const searchKeyword = ref('');
 const dataSourceId = ref<string>('');
 const isReady = ref(false);
-
-const operatorOptions = [
-  { label: 'Equals (=)', value: 'EQUALS' },
-  { label: 'Not Equals (!=)', value: 'NOT_EQUALS' },
-  { label: 'Contains (LIKE)', value: 'CONTAINS' },
-  { label: 'Greater Than (>)', value: 'GT' },
-  { label: 'Greater Than or Equal (>=)', value: 'GTE' },
-  { label: 'Less Than (<)', value: 'LT' },
-  { label: 'Less Than or Equal (<=)', value: 'LTE' },
-  { label: 'In (IN)', value: 'IN' },
-  { label: 'Not In (NOT IN)', value: 'NOT_IN' },
-  { label: 'Is Null', value: 'IS_NULL' },
-  { label: 'Is Not Null', value: 'IS_NOT_NULL' },
-];
+const saving = ref(false);
 
 const reportId = computed<string>(() => {
   return (route.params.id as string) || '';
@@ -164,71 +101,64 @@ const request = ref({
   },
 });
 
-onMounted(async () => {
-  if (reportId.value) {
-    try {
-      const reportData = await api.get<DefaultResponse<Report>>(
-        `/api/hcadmin/reports/${reportId.value}`
-      );
+const appliedPayload = computed(() => {
+  return {
+    dataSourceId: request.value.dataSourceId,
+    filters: {
+      logicalOperator: request.value.filters.logicalOperator,
+      conditions: appliedFilters.value,
+    },
+  };
+});
 
-      if (reportData && reportData.data.dataSourceId) {
-        dataSourceId.value = reportData.data.dataSourceId;
-        request.value.dataSourceId = reportData.data.dataSourceId;
-      }
-    } catch (error) {
-      console.error('Failed to fetch report detail:', error);
-    } finally {
-      isReady.value = true;
+onMounted(async () => {
+  if (!reportId.value) return;
+
+  try {
+    const reportData = await api.get<DefaultResponse<Report>>(
+      `/api/hcadmin/reports/${reportId.value}`
+    );
+
+    if (reportData?.data?.dataSourceId) {
+      dataSourceId.value = reportData.data.dataSourceId;
+      request.value.dataSourceId = reportData.data.dataSourceId;
     }
+
+    const definitionRes = await api.get<DefaultResponse<ReportDefinitionData>>(
+      `/api/hcadmin/report-definitions/${reportId.value}`
+    );
+
+    if (definitionRes?.data?.definitionJson) {
+      const parsedDefinition = JSON.parse(definitionRes.data.definitionJson);
+
+      if (parsedDefinition.filters?.conditions) {
+        const rawConditions = parsedDefinition.filters.conditions || [];
+
+        const formattedConditions = rawConditions.map((c: any) => ({
+          fieldId: c.fieldId || null,
+          path: c.path || null,
+          operator: c.operator || null,
+          value:
+            (c.operator === 'IN' || c.operator === 'NOT_IN') &&
+            Array.isArray(c.value)
+              ? c.value.join(', ')
+              : c.value,
+        }));
+
+        request.value.filters.conditions = formattedConditions;
+
+        applyFilters();
+      }
+    }
+  } catch (error) {
+    console.error('Failed to load report definition:', error);
+  } finally {
+    isReady.value = true;
   }
 });
 
-const addCondition = () => {
-  request.value.filters.conditions.push({
-    fieldId: null,
-    path: null,
-    operator: null,
-    value: null,
-  });
-};
-
-const removeCondition = (index: number) => {
-  request.value.filters.conditions.splice(index, 1);
-};
-
-const handleFieldChange = (index: number, fieldObj: any) => {
-  if (fieldObj) {
-    request.value.filters.conditions[index].path = fieldObj.path || fieldObj.id;
-    request.value.filters.conditions[index].operator = null;
-    request.value.filters.conditions[index].value = null;
-  }
-};
-
-const handleOperatorChange = (index: number) => {
-  // Jika operator diganti ke IS_NULL / IS_NOT_NULL, kosongkan valnya
-  if (isNullOperator(request.value.filters.conditions[index].operator)) {
-    request.value.filters.conditions[index].value = null;
-  }
-};
-
 const isNullOperator = (operator: string | null) => {
   return operator === 'IS_NULL' || operator === 'IS_NOT_NULL';
-};
-
-const getOperatorLabel = (operatorValue: string | null) => {
-  const found = operatorOptions.find((opt) => opt.value === operatorValue);
-  return found ? found.label : '';
-};
-
-// Menyesuaikan placeholder CompactField berdasarkan operator yang dipilih
-const getValuePlaceholder = (operator: string | null) => {
-  if (operator === 'IN' || operator === 'NOT_IN') {
-    return 'Value (pisahkan koma)...';
-  }
-  if (isNullOperator(operator)) {
-    return 'Not required';
-  }
-  return 'Value...';
 };
 
 const applyFilters = () => {
@@ -236,12 +166,11 @@ const applyFilters = () => {
     .filter((c) => {
       if (!c.fieldId || !c.operator) return false;
       if (isNullOperator(c.operator)) return true;
-      return c.value !== null && c.value !== '';
+      return c.value !== null && c.value !== '' && c.value !== undefined;
     })
     .map((c) => {
       let processedValue = c.value;
 
-      // Jika operator IN / NOT_IN dan valunya berupa string, ubah menjadi List/Array agar sesuai backend Java
       if (
         (c.operator === 'IN' || c.operator === 'NOT_IN') &&
         typeof c.value === 'string'
@@ -257,11 +186,61 @@ const applyFilters = () => {
       };
     });
 
+  // Jika kondisi dihapus semua, appliedFilters bernilai []
   appliedFilters.value = validConditions;
+
+  // Trigger fetch ke tabel dengan membawa array kosong []
   triggerTableSearch();
 };
 
 const triggerTableSearch = () => {
   tableComponentRef.value?.refreshTable();
+};
+
+const handleSaveReport = async () => {
+  applyFilters();
+
+  if (!appliedPayload.value) return;
+
+  const ok = await confirm({
+    title: 'Save Report Definition',
+    message:
+      'Do you want to save this report configuration as a new report definition?',
+    confirmText: 'Save',
+    type: 'is-link',
+  });
+
+  if (!ok) return;
+
+  saving.value = true;
+  const targetReportId =
+    route.query.reportId?.toString() || reportId.value || '';
+
+  try {
+    const payload = {
+      reportId: targetReportId || `REP_${Date.now()}`,
+      version: '1.0',
+      definitionJson: JSON.stringify(appliedPayload.value),
+      needSync: true,
+    };
+
+    const idParam = route.params.id as string;
+
+    await api.patch(
+      `/api/hcadmin/report-definitions/${idParam}/filters`,
+      payload
+    );
+
+    notify({
+      type: 'success',
+      message: 'Report definition saved successfully.',
+    });
+    router.back();
+  } catch (error) {
+    console.error('Failed to save report definition', error);
+    notify({ type: 'error', message: 'Failed to save report definition.' });
+  } finally {
+    saving.value = false;
+  }
 };
 </script>

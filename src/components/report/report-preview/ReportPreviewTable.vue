@@ -32,6 +32,7 @@ import type {
   ReportQueryPayload,
   ReportSort,
 } from './ReportPreview';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 type PreviewRow = Record<string, unknown>;
 
@@ -63,6 +64,10 @@ const reportData = ref<PageDto<PreviewRow>>({
   last: false,
 });
 
+import { useNumber } from '@/composables/number';
+
+const { formatAmount } = useNumber();
+
 watch(
   () => props.payload,
   () => {
@@ -76,6 +81,63 @@ const getFieldKey = (field: ReportQueryPayload['fields'][number]): string => {
   return field.fieldId;
 };
 
+const isDateValue = (val: unknown): boolean => {
+  if (!val) return false;
+
+  if (val instanceof Date) return true;
+
+  if (typeof val == 'string') {
+    const isIsoString = /^\d{4}-\d{2}-\d{2}/.test(val);
+    if (isIsoString && !isNaN(Date.parse(val))) {
+      return true;
+    }
+  }
+
+  if (typeof val === 'number' && val > 100000000000) {
+    return !isNaN(new Date(val).getTime());
+  }
+  return false;
+};
+
+const isNumericValue = (val: unknown): boolean => {
+  if (typeof val === 'number') return !isNaN(val);
+  if (typeof val === 'string') {
+    const parsed = Number(val);
+    return !isNaN(parsed) && val.trim() !== '';
+  }
+  return false;
+};
+
+const isCurrencyField = (
+  field: ReportQueryPayload['fields'][number],
+  key: string
+): boolean => {
+  const type = field.dataType?.toLowerCase() || '';
+  const fieldKey = key.toLowerCase();
+
+  if (
+    type.includes('money') ||
+    type.includes('currency') ||
+    type.includes('amount') ||
+    type.includes('double') ||
+    type.includes('decimal')
+  ) {
+    return true;
+  }
+
+  const currencyKeywords = [
+    'pay',
+    'salary',
+    'amount',
+    'price',
+    'total',
+    'cost',
+    'fee',
+    'allowance',
+  ];
+  return currencyKeywords.some((keyword) => fieldKey.includes(keyword));
+};
+
 const getRowValue = (
   row: PreviewRow,
   field: ReportQueryPayload['fields'][number]
@@ -84,19 +146,34 @@ const getRowValue = (
   const path = field.path;
   const alias = field.alias;
 
+  let rawValue: unknown = '-';
+
   if (fieldId && Object.prototype.hasOwnProperty.call(row, fieldId)) {
-    return row[fieldId];
+    rawValue = row[fieldId];
+  } else if (path && Object.prototype.hasOwnProperty.call(row, path)) {
+    rawValue = row[path];
+  } else if (alias && Object.prototype.hasOwnProperty.call(row, alias)) {
+    rawValue = row[alias];
   }
 
-  if (path && Object.prototype.hasOwnProperty.call(row, path)) {
-    return row[path];
+  if (rawValue === null || rawValue === undefined || rawValue === '') {
+    return '-';
   }
 
-  if (alias && Object.prototype.hasOwnProperty.call(row, alias)) {
-    return row[alias];
+  const isDateField =
+    field.dataType?.toLowerCase().includes('date') ||
+    field.dataType?.toLowerCase().includes('timestamp');
+
+  if (isDateField || isDateValue(rawValue)) {
+    return useDateFormat(rawValue as string | number | Date, 'DD MMM YYYY');
   }
 
-  return '-';
+  const key = fieldId || path || alias || '';
+  if (isCurrencyField(field, key) && isNumericValue(rawValue)) {
+    return formatAmount(Number(rawValue));
+  }
+
+  return rawValue;
 };
 
 const columns = computed<TableColumn<PreviewRow>[]>(() => {
