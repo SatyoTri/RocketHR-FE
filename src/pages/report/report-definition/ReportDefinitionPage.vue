@@ -9,6 +9,17 @@
 
       <div class="level-right">
         <div class="level-item buttons">
+          <!-- TAMBAHAN: Tombol Export Excel -->
+          <Button
+            color="info"
+            size="small"
+            icon-left="fas fa-file-excel"
+            :loading="exporting"
+            @click="handleExportExcel"
+          >
+            Export Excel
+          </Button>
+
           <Button
             color="link"
             size="small"
@@ -31,7 +42,6 @@
       </div>
     </div>
 
-    <!-- Render Filter setelah data fetching selesai -->
     <FilterReportDefinition
       v-if="isReady"
       :data-source-id="request.dataSourceId"
@@ -40,6 +50,7 @@
     />
 
     <ReportDefinitionTable
+      v-if="isReady"
       ref="tableComponentRef"
       :definition-id="reportId"
       :search-keyword="searchKeyword"
@@ -49,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { api } from '@/boot/axios';
 
@@ -77,14 +88,14 @@ const searchKeyword = ref('');
 const dataSourceId = ref<string>('');
 const isReady = ref(false);
 const saving = ref(false);
+const exporting = ref(false); // TAMBAHAN: State loading untuk export
 
 const reportId = computed<string>(() => {
   return (route.params.id as string) || '';
 });
 
-const tableComponentRef = ref<InstanceType<
-  typeof ReportDefinitionTable
-> | null>(null);
+// Gunakan 'any' sementara jika tipe ReportDefinitionTable belum mendefinisikan method getPayload
+const tableComponentRef = ref<any | null>(null);
 
 const appliedFilters = ref<Array<any>>([]);
 
@@ -96,6 +107,7 @@ const request = ref({
       fieldId: string | null;
       path: string | null;
       operator: string | null;
+      valueType?: 'TEXT' | 'DATE';
       value: any;
     }>,
   },
@@ -111,54 +123,30 @@ const appliedPayload = computed(() => {
   };
 });
 
-onMounted(async () => {
-  if (!reportId.value) return;
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
 
-  try {
-    const reportData = await api.get<DefaultResponse<Report>>(
-      `/api/hcadmin/reports/${reportId.value}`
-    );
-
-    if (reportData?.data?.dataSourceId) {
-      dataSourceId.value = reportData.data.dataSourceId;
-      request.value.dataSourceId = reportData.data.dataSourceId;
-    }
-
-    const definitionRes = await api.get<DefaultResponse<ReportDefinitionData>>(
-      `/api/hcadmin/report-definitions/${reportId.value}`
-    );
-
-    if (definitionRes?.data?.definitionJson) {
-      const parsedDefinition = JSON.parse(definitionRes.data.definitionJson);
-
-      if (parsedDefinition.filters?.conditions) {
-        const rawConditions = parsedDefinition.filters.conditions || [];
-
-        const formattedConditions = rawConditions.map((c: any) => ({
-          fieldId: c.fieldId || null,
-          path: c.path || null,
-          operator: c.operator || null,
-          value:
-            (c.operator === 'IN' || c.operator === 'NOT_IN') &&
-            Array.isArray(c.value)
-              ? c.value.join(', ')
-              : c.value,
-        }));
-
-        request.value.filters.conditions = formattedConditions;
-
-        applyFilters();
-      }
-    }
-  } catch (error) {
-    console.error('Failed to load report definition:', error);
-  } finally {
-    isReady.value = true;
+const detectValueType = (c: any): 'TEXT' | 'DATE' => {
+  if (c.valueType === 'DATE' || c.valueType === 'TEXT') {
+    return c.valueType;
   }
-});
 
-const isNullOperator = (operator: string | null) => {
-  return operator === 'IS_NULL' || operator === 'IS_NOT_NULL';
+  if (typeof c.value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.value)) {
+    return 'DATE';
+  }
+
+  if (typeof c.value === 'number' && c.value > 100000000000) {
+    return 'DATE';
+  }
+
+  const fieldLower = c.fieldId?.toLowerCase() || '';
+  const pathLower = c.path?.toLowerCase() || '';
+  if (fieldLower.includes('date') || pathLower.includes('date')) {
+    return 'DATE';
+  }
+
+  return 'TEXT';
 };
 
 const applyFilters = () => {
@@ -171,11 +159,22 @@ const applyFilters = () => {
     .map((c) => {
       let processedValue = c.value;
 
+      if (c.valueType === 'DATE' && typeof processedValue === 'number') {
+        const d = new Date(processedValue);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+
+        processedValue = `${year}-${month}-${day}`;
+      }
+
       if (
         (c.operator === 'IN' || c.operator === 'NOT_IN') &&
-        typeof c.value === 'string'
+        typeof processedValue === 'string'
       ) {
-        processedValue = c.value.split(',').map((item: string) => item.trim());
+        processedValue = processedValue
+          .split(',')
+          .map((item: string) => item.trim());
       }
 
       return {
@@ -186,20 +185,87 @@ const applyFilters = () => {
       };
     });
 
-  // Jika kondisi dihapus semua, appliedFilters bernilai []
   appliedFilters.value = validConditions;
-
-  // Trigger fetch ke tabel dengan membawa array kosong []
-  triggerTableSearch();
 };
 
-const triggerTableSearch = () => {
-  tableComponentRef.value?.refreshTable();
+const loadReportData = async (id: string) => {
+  if (!id) return;
+
+  isReady.value = false;
+
+  dataSourceId.value = '';
+  request.value.dataSourceId = '';
+  request.value.filters.conditions = [];
+  appliedFilters.value = [];
+
+  try {
+    const reportData = await api.get<DefaultResponse<Report>>(
+      `/api/hcadmin/reports/${id}`
+    );
+
+    if (reportData?.data?.dataSourceId) {
+      dataSourceId.value = reportData.data.dataSourceId;
+      request.value.dataSourceId = reportData.data.dataSourceId;
+    }
+
+    const definitionRes = await api.get<DefaultResponse<ReportDefinitionData>>(
+      `/api/hcadmin/report-definitions/${id}`
+    );
+
+    if (definitionRes?.data?.definitionJson) {
+      const parsedDefinition = JSON.parse(definitionRes.data.definitionJson);
+
+      if (parsedDefinition.filters?.conditions) {
+        const rawConditions = parsedDefinition.filters.conditions || [];
+
+        const formattedConditions = rawConditions.map((c: any) => {
+          const parsedValue =
+            (c.operator === 'IN' || c.operator === 'NOT_IN') &&
+            Array.isArray(c.value)
+              ? c.value.join(', ')
+              : c.value;
+
+          return {
+            fieldId: c.fieldId || null,
+            path: c.path || null,
+            operator: c.operator || null,
+            valueType: detectValueType({ ...c, value: parsedValue }),
+            value: parsedValue,
+          };
+        });
+
+        request.value.filters.conditions = formattedConditions;
+        applyFilters();
+      }
+    }
+  } catch (error) {
+    console.error('Failed to load report definition:', error);
+  } finally {
+    isReady.value = true;
+  }
+};
+
+onMounted(() => {
+  if (reportId.value) {
+    loadReportData(reportId.value);
+  }
+});
+
+watch(
+  () => route.params.id,
+  (newId) => {
+    if (newId) {
+      loadReportData(newId as string);
+    }
+  }
+);
+
+const isNullOperator = (operator: string | null) => {
+  return operator === 'IS_NULL' || operator === 'IS_NOT_NULL';
 };
 
 const handleSaveReport = async () => {
   applyFilters();
-
   if (!appliedPayload.value) return;
 
   const ok = await confirm({
@@ -241,6 +307,63 @@ const handleSaveReport = async () => {
     notify({ type: 'error', message: 'Failed to save report definition.' });
   } finally {
     saving.value = false;
+  }
+};
+
+const handleExportExcel = async () => {
+  if (!reportId.value) {
+    notify({ type: 'warning', message: 'Report ID tidak ditemukan' });
+    return;
+  }
+
+  applyFilters();
+
+  exporting.value = true;
+  try {
+    const response: any = await api.post(
+      `/api/hcadmin/reports/report-definitions/${reportId.value}/export`,
+
+      appliedFilters.value,
+
+      {
+        responseType: 'blob',
+      }
+    );
+
+    const blobData = response.data ? response.data : response;
+
+    const blob = new Blob([blobData as BlobPart], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+
+    // Default nama file jika tidak ada dari backend
+    let fileName = `Report_Export_${reportId.value}.xlsx`;
+
+    const contentDisposition = response.headers?.['content-disposition'];
+    if (contentDisposition && contentDisposition.includes('filename=')) {
+      const matches = /filename="([^"]+)"/.exec(contentDisposition);
+      if (matches != null && matches[1]) {
+        fileName = matches[1];
+      }
+    }
+
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+
+    link.remove();
+    window.URL.revokeObjectURL(url);
+
+    notify({ type: 'success', message: 'Export Excel berhasil diunduh.' });
+  } catch (error) {
+    console.error('Failed to export report to excel:', error);
+    notify({ type: 'error', message: 'Gagal melakukan export Excel.' });
+  } finally {
+    exporting.value = false;
   }
 };
 </script>

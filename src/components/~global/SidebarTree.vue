@@ -1,6 +1,6 @@
 <template>
   <li class="mb-1">
-    <!-- JIKA MEMILIKI SUB-MENU (PARENT NODE) -->
+    <!-- PARENT NODE -->
     <div v-if="hasChildren">
       <button
         type="button"
@@ -13,12 +13,12 @@
           <span v-if="item.icon" class="icon">
             <i :class="item.icon"></i>
           </span>
+
           <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
             {{ item.label }}
           </span>
         </div>
 
-        <!-- Panah Chevron -->
         <span
           v-if="isSidebarOpen"
           class="icon is-small arrow-icon"
@@ -28,9 +28,7 @@
         </span>
       </button>
 
-      <!-- SUB-MENU (REKURSIF) -->
       <ul v-show="isExpanded && isSidebarOpen" class="pl-3 sub-menu">
-        <!-- LANGSUNG PANGGIL KOMPONEN TANPA BUNGKUSAN LI EKSTRA -->
         <SidebarTree
           v-for="child in item.children"
           :key="child?.to || child?.label"
@@ -40,7 +38,7 @@
       </ul>
     </div>
 
-    <!-- JIKA MENU BIASA / LEAF NODE -->
+    <!-- LEAF NODE -->
     <RouterLink
       v-else
       :to="item.to || '#'"
@@ -52,6 +50,7 @@
       <span v-if="item.icon" class="icon">
         <i :class="item.icon"></i>
       </span>
+
       <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
         {{ item.label }}
       </span>
@@ -60,7 +59,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+
 import type { ModuleMenuItem } from '@/config/modules';
 
 interface Props {
@@ -72,11 +73,52 @@ const props = withDefaults(defineProps<Props>(), {
   isSidebarOpen: true,
 });
 
-const isExpanded = ref(false);
+const route = useRoute();
 
 const hasChildren = computed(() => {
   return Array.isArray(props.item.children) && props.item.children.length > 0;
 });
+
+/**
+ * Cek apakah item atau salah satu child-nya
+ * sedang aktif berdasarkan URL saat ini.
+ */
+const hasActiveChild = computed(() => {
+  if (!hasChildren.value) {
+    return false;
+  }
+
+  const checkActive = (items: ModuleMenuItem[]): boolean => {
+    return items.some((child) => {
+      if (child.to === route.path) {
+        return true;
+      }
+
+      if (child.children?.length) {
+        return checkActive(child.children);
+      }
+
+      return false;
+    });
+  };
+
+  return checkActive(props.item.children ?? []);
+});
+
+/**
+ * Parent otomatis terbuka jika salah satu child aktif.
+ */
+const isExpanded = ref(false);
+
+watch(
+  hasActiveChild,
+  (active) => {
+    if (active) {
+      isExpanded.value = true;
+    }
+  },
+  { immediate: true }
+);
 
 const toggle = () => {
   isExpanded.value = !isExpanded.value;
@@ -123,7 +165,7 @@ const toggle = () => {
 }
 
 .menu-item-link.is-active .nav-item-label {
-  font-weight: 600 !important; /* Hanya tebal jika menu sedang AKTIF/DIBUKA */
+  font-weight: 600 !important;
 }
 
 .arrow-icon {

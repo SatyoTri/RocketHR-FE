@@ -42,8 +42,6 @@ const props = defineProps<{
   searchKeyword?: string;
 }>();
 
-console.log(props.filters);
-
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
 
@@ -155,7 +153,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     if (props.filters && props.filters.length > 0) {
       currentParams.set('filters', JSON.stringify(props.filters));
     } else {
-      currentParams.delete('filters');
+      currentParams.set('filters', JSON.stringify([]));
     }
 
     const modifiedTableProps: TableRequestDto = {
@@ -182,10 +180,11 @@ const refreshTable = () => {
 };
 
 watch(
-  () => props.definitionId,
-  (newId) => {
-    if (newId) refreshTable();
-  }
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
 );
 
 defineExpose({

@@ -2,6 +2,8 @@
   <div class="box mb-3">
     <div class="is-flex is-justify-content-space-between is-align-items-center">
       <h2 class="title is-6 mb-0">Dynamic Filters</h2>
+
+      <slot name="actions"></slot>
     </div>
 
     <div
@@ -10,7 +12,6 @@
       class="is-flex is-align-items-center mb-2"
       style="gap: 12px"
     >
-      <!-- 1. Select Field -->
       <div style="flex: 1.5">
         <FilterSelect
           v-model="condition.fieldId"
@@ -21,11 +22,10 @@
           valueKey="id"
           :searchable="true"
           @change="(fieldObj) => handleFieldChange(index, fieldObj)"
-          :initial-label="condition.path"
+          :initial-label="getDisplayLabel(condition)"
         />
       </div>
 
-      <!-- 2. Select Operator -->
       <div style="flex: 1.2">
         <Dropdown
           v-model="condition.operator"
@@ -39,7 +39,6 @@
         />
       </div>
 
-      <!-- 3. Select Input Type (Text / Date) -->
       <div style="flex: 0.8">
         <Dropdown
           v-model="condition.valueType"
@@ -53,19 +52,15 @@
         />
       </div>
 
-      <!-- 4. Dynamic Value Field (Text Input / Date Input) -->
       <div style="flex: 1.5" class="mb-1">
-        <!-- Input Tanggal jika valueType === 'DATE' -->
-        <input
+        <DatePicker
           v-if="condition.valueType === 'DATE'"
-          type="date"
-          class="input is-small"
+          label=""
           v-model="condition.value"
           :disabled="!condition.fieldId || isNullOperator(condition.operator)"
           @input="emitUpdate"
         />
 
-        <!-- Input Text Default jika valueType === 'TEXT' -->
         <CompactField
           v-else
           label=""
@@ -76,7 +71,6 @@
         />
       </div>
 
-      <!-- Delete Button -->
       <div>
         <button
           class="button is-danger is-small is-light"
@@ -111,12 +105,14 @@ import Button from '@/components/~global/Button.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import FilterSelect from '@/components/~global/report/FilterSelect.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 interface Condition {
   fieldId: string | null;
   path: string | null;
+  label?: string | null;
   operator: string | null;
-  valueType?: 'TEXT' | 'DATE'; // Penambahan property valueType
+  valueType?: 'TEXT' | 'DATE';
   value: any;
 }
 
@@ -135,10 +131,45 @@ const valueTypeOptions = [
   { label: 'Date', value: 'DATE' },
 ];
 
+const getDisplayLabel = (c: Condition) => {
+  if (c.label) return c.label;
+
+  const rawText = c.path || c.fieldId;
+  if (!rawText) return 'Select field...';
+
+  const fieldName = rawText.split('.').pop() || rawText;
+
+  const formattedName = fieldName.replace(/([a-z])([A-Z])/g, '$1 $2');
+
+  return formattedName.charAt(0).toUpperCase() + formattedName.slice(1);
+};
+
+const detectValueType = (c: Condition): 'TEXT' | 'DATE' => {
+  if (c.valueType === 'DATE' || c.valueType === 'TEXT') {
+    return c.valueType;
+  }
+
+  if (typeof c.value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.value)) {
+    return 'DATE';
+  }
+
+  if (typeof c.value === 'number' && c.value > 100000000000) {
+    return 'DATE';
+  }
+
+  const fieldLower = c.fieldId?.toLowerCase() || '';
+  const pathLower = c.path?.toLowerCase() || '';
+  if (fieldLower.includes('date') || pathLower.includes('date')) {
+    return 'DATE';
+  }
+
+  return 'TEXT';
+};
+
 const conditions = ref<Condition[]>(
   JSON.parse(JSON.stringify(props.modelValue)).map((c: Condition) => ({
     ...c,
-    valueType: c.valueType || 'TEXT', // Default valueType ke 'TEXT' jika belum set
+    valueType: detectValueType(c),
   }))
 );
 
@@ -149,7 +180,7 @@ watch(
       conditions.value = JSON.parse(JSON.stringify(newVal)).map(
         (c: Condition) => ({
           ...c,
-          valueType: c.valueType || 'TEXT',
+          valueType: detectValueType(c),
         })
       );
     }
@@ -187,6 +218,7 @@ const addCondition = () => {
     fieldId: null,
     path: null,
     operator: null,
+    label: null,
     valueType: 'TEXT',
     value: null,
   });
@@ -201,10 +233,10 @@ const removeCondition = (index: number) => {
 const handleFieldChange = (index: number, fieldObj: any) => {
   if (fieldObj) {
     conditions.value[index].path = fieldObj.path || fieldObj.id;
+    conditions.value[index].label = fieldObj.label;
     conditions.value[index].operator = null;
     conditions.value[index].value = null;
 
-    // Otomatis deteksi jika metadata field menyediakan info type date/datetime
     if (fieldObj.dataType === 'DATE' || fieldObj.dataType === 'DATETIME') {
       conditions.value[index].valueType = 'DATE';
     } else {
@@ -223,7 +255,7 @@ const handleOperatorChange = (index: number) => {
 };
 
 const handleValueTypeChange = (index: number) => {
-  conditions.value[index].value = null; // Reset value saat tipe input diganti
+  conditions.value[index].value = null;
   emitUpdate();
 };
 

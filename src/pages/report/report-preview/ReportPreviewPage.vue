@@ -11,99 +11,36 @@
     </header>
 
     <div class="is-flex-grow-1 p-4">
-      <div class="box mb-4">
-        <div
-          class="is-flex is-justify-content-space-between is-align-items-center mb-3"
-        >
-          <h2 class="title is-6 mb-0">Dynamic Filters</h2>
-          <Button
-            color="link"
-            size="small"
-            icon-left="fas fa-save"
-            :loading="saving"
-            @click="handleSaveReport"
-          >
-            Save Report
-          </Button>
-        </div>
-
-        <div
-          v-for="(condition, index) in request.filters.conditions"
-          :key="index"
-          class="is-flex is-align-items-center mb-2"
-          style="gap: 12px"
-        >
-          <div style="flex: 2">
-            <FilterSelect
-              v-model="condition.fieldId"
-              :url="`/api/hcadmin/reports/model-metadata/${request.dataSourceId}/filters`"
-              label=""
-              placeholder="Select field..."
-              labelKey="label"
-              valueKey="id"
-              :searchable="true"
-              @change="(fieldObj) => handleFieldChange(index, fieldObj)"
-            />
-          </div>
-
-          <div style="flex: 1">
-            <div class="control">
-              <div
-                class="select is-small is-fullwidth"
-                :class="{ 'is-disabled': !condition.fieldId }"
-              >
-                <select
-                  v-model="condition.operator"
-                  :disabled="!condition.fieldId"
-                >
-                  <option :value="null" disabled>Operator...</option>
-                  <option value="EQUALS">Equals (=)</option>
-                  <option value="CONTAINS">Contains (LIKE)</option>
-                  <option value="GT">Greater Than (>)</option>
-                  <option value="LT">Less Than (<)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div style="flex: 1">
-            <input
-              v-model="condition.value"
-              class="input is-small"
-              type="text"
-              placeholder="Value..."
-              :disabled="!condition.fieldId"
-              @keyup.enter="applyFilters"
-            />
-          </div>
-
-          <div>
-            <button
-              class="button is-danger is-small is-light"
-              @click="removeCondition(index)"
+      <FilterReportDefinition
+        v-model="request.filters.conditions"
+        :dataSourceId="request.dataSourceId"
+        @apply="applyFilters"
+      >
+        <template #actions>
+          <div class="is-flex is-align-items-center">
+            <Button
+              color="info"
+              size="small"
+              icon-left="fas fa-file-excel"
+              :loading="exporting"
+              @click="handleExportExcel"
             >
-              <span class="icon is-small"><i class="fas fa-trash"></i></span>
-            </button>
+              Export Excel
+            </Button>
+
+            <Button
+              color="link"
+              size="small"
+              icon-left="fas fa-save"
+              :loading="saving"
+              @click="handleSaveReport"
+              class="ml-2"
+            >
+              Save Report
+            </Button>
           </div>
-        </div>
-
-        <!-- Action Tambah & Terapkan Baris -->
-        <div class="mt-3 is-flex is-align-items-center" style="gap: 8px">
-          <button class="button is-small is-ghost" @click="addCondition">
-            <span class="icon is-small"><i class="fas fa-plus"></i></span>
-            <span>Add Condition</span>
-          </button>
-
-          <Button
-            color="primary"
-            size="small"
-            icon-left="fas fa-filter"
-            @click="applyFilters"
-          >
-            Apply Filters
-          </Button>
-        </div>
-      </div>
+        </template>
+      </FilterReportDefinition>
 
       <ReportPreviewTable v-if="appliedPayload" :payload="appliedPayload" />
 
@@ -122,11 +59,11 @@ import type { ReportQueryPayload } from '@/components/report/report-preview/Repo
 import ReportPreviewTable from '@/components/report/report-preview/ReportPreviewTable.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 import Button from '@/components/~global/Button.vue';
-import FilterSelect from '@/components/~global/report/FilterSelect.vue';
 
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -134,10 +71,10 @@ const { notify } = useNotify();
 const { confirm } = useConfirmDialog();
 
 const saving = ref(false);
+const exporting = ref(false); // TAMBAHAN: State loading untuk export Excel
 const dataSourceIdFromQuery = route.query.dataSourceId?.toString() || '';
 
 const basePayload = ref<ReportQueryPayload | null>(null);
-
 const appliedPayload = ref<ReportQueryPayload | null>(null);
 
 const request = ref({
@@ -148,6 +85,7 @@ const request = ref({
       fieldId: string | null;
       path: string | null;
       operator: string | null;
+      valueType?: 'TEXT' | 'DATE';
       value: any;
     }>,
   },
@@ -169,7 +107,13 @@ onMounted(() => {
     if (parsedPayload.filters && parsedPayload.filters.conditions?.length > 0) {
       request.value.filters = JSON.parse(JSON.stringify(parsedPayload.filters));
     } else {
-      addCondition();
+      request.value.filters.conditions.push({
+        fieldId: null,
+        path: null,
+        operator: null,
+        valueType: 'TEXT',
+        value: null,
+      });
     }
 
     applyFilters();
@@ -181,14 +125,30 @@ const applyFilters = () => {
 
   const validConditions = request.value.filters.conditions
     .filter(
-      (c) => c.fieldId && c.operator && c.value !== null && c.value !== ''
+      (c) =>
+        c.fieldId &&
+        c.operator &&
+        (c.operator.includes('NULL') || (c.value !== null && c.value !== ''))
     )
-    .map((c) => ({
-      fieldId: c.fieldId as string,
-      path: c.path,
-      operator: c.operator as any,
-      value: c.value,
-    }));
+    .map((c) => {
+      let finalValue = c.value;
+
+      if (c.valueType === 'DATE' && typeof finalValue === 'number') {
+        const d = new Date(finalValue);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+
+        finalValue = `${year}-${month}-${day}`;
+      }
+
+      return {
+        fieldId: c.fieldId as string,
+        path: c.path,
+        operator: c.operator as any,
+        value: finalValue,
+      };
+    });
 
   appliedPayload.value = {
     ...basePayload.value,
@@ -197,27 +157,6 @@ const applyFilters = () => {
       conditions: validConditions,
     },
   } as ReportQueryPayload;
-};
-
-const addCondition = () => {
-  request.value.filters.conditions.push({
-    fieldId: null,
-    path: null,
-    operator: null,
-    value: null,
-  });
-};
-
-const removeCondition = (index: number) => {
-  request.value.filters.conditions.splice(index, 1);
-};
-
-const handleFieldChange = (index: number, fieldObj: any) => {
-  if (fieldObj) {
-    request.value.filters.conditions[index].path = fieldObj.path || fieldObj.id;
-    request.value.filters.conditions[index].operator = null;
-    request.value.filters.conditions[index].value = null;
-  }
 };
 
 const handleSaveReport = async () => {
@@ -258,6 +197,61 @@ const handleSaveReport = async () => {
     notify({ type: 'error', message: 'Failed to save report definition.' });
   } finally {
     saving.value = false;
+  }
+};
+
+const handleExportExcel = async () => {
+  applyFilters();
+
+  if (!appliedPayload.value || !request.value.dataSourceId) {
+    notify({
+      type: 'warning',
+      message: 'Data Source atau payload tidak ditemukan',
+    });
+    return;
+  }
+
+  exporting.value = true;
+  try {
+    const response: any = await api.post(
+      `/api/hcadmin/reports/reports/export/${request.value.dataSourceId}`,
+      appliedPayload.value,
+      {
+        responseType: 'blob',
+      }
+    );
+
+    const blobData = response.data ? response.data : response;
+    const blob = new Blob([blobData as BlobPart], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+
+    let fileName = `Report_${request.value.dataSourceId}_Export.xlsx`;
+    const contentDisposition = response.headers?.['content-disposition'];
+    if (contentDisposition && contentDisposition.includes('filename=')) {
+      const matches = /filename="([^"]+)"/.exec(contentDisposition);
+      if (matches != null && matches[1]) {
+        fileName = matches[1];
+      }
+    }
+
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+
+    link.remove();
+    window.URL.revokeObjectURL(url);
+
+    notify({ type: 'success', message: 'Export Excel berhasil diunduh.' });
+  } catch (error) {
+    console.error('Failed to export report to excel:', error);
+    notify({ type: 'error', message: 'Gagal melakukan export Excel.' });
+  } finally {
+    exporting.value = false;
   }
 };
 </script>
