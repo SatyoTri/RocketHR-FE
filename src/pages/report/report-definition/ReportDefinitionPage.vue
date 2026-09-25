@@ -72,6 +72,10 @@ import { DefaultResponse } from '@/types/response';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
+import {
+  ExportTaskStatus,
+  ExportTriggerResponse,
+} from '@/components/report/report-definition/report-definition';
 
 interface ReportDefinitionData {
   reportId?: string;
@@ -311,58 +315,87 @@ const handleSaveReport = async () => {
 };
 
 const handleExportExcel = async () => {
+  applyFilters();
+
   if (!reportId.value) {
-    notify({ type: 'warning', message: 'Report ID tidak ditemukan' });
+    // Jika di Preview, gunakan request.value.dataSourceId
+    notify({ type: 'warning', message: 'ID Report tidak ditemukan' });
     return;
   }
 
-  applyFilters();
-
   exporting.value = true;
+
   try {
-    const response: any = await api.post(
+    // 1. Tambahkan tipe <ExportTriggerResponse> di sini
+    const response = await api.post<ExportTriggerResponse>(
       `/api/hcadmin/reports/report-definitions/${reportId.value}/export`,
-
-      appliedFilters.value,
-
-      {
-        responseType: 'blob',
-      }
+      appliedFilters.value
     );
 
-    const blobData = response.data ? response.data : response;
+    // Karena sudah di-type, TypeScript tahu response.data memiliki properti taskId
+    const taskId = response.taskId;
 
-    const blob = new Blob([blobData as BlobPart], {
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    });
-
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-
-    // Default nama file jika tidak ada dari backend
-    let fileName = `Report_Export_${reportId.value}.xlsx`;
-
-    const contentDisposition = response.headers?.['content-disposition'];
-    if (contentDisposition && contentDisposition.includes('filename=')) {
-      const matches = /filename="([^"]+)"/.exec(contentDisposition);
-      if (matches != null && matches[1]) {
-        fileName = matches[1];
-      }
+    if (!taskId) {
+      throw new Error('Task ID tidak dikembalikan oleh server.');
     }
 
-    link.setAttribute('download', fileName);
-    document.body.appendChild(link);
-    link.click();
+    notify({ type: 'info', message: 'Sedang menyiapkan file Excel...' });
 
-    link.remove();
-    window.URL.revokeObjectURL(url);
+    // 2. Mulai proses Polling (Cek status setiap 2 detik)
+    const checkInterval = setInterval(async () => {
+      try {
+        // 3. Tambahkan tipe <ExportTaskStatus> di sini
+        const statusRes = await api.get<ExportTaskStatus>(
+          `/api/hcadmin/reports/export/status/${taskId}`
+        );
 
-    notify({ type: 'success', message: 'Export Excel berhasil diunduh.' });
+        // TypeScript sekarang tahu bentuk taskData
+        const taskData = statusRes;
+
+        if (taskData.status === 'COMPLETED') {
+          clearInterval(checkInterval);
+          exporting.value = false;
+
+          // Pemicu Download Otomatis
+          if (taskData.downloadUrl) {
+            const link = document.createElement('a');
+            link.href = taskData.downloadUrl;
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+          }
+
+          notify({
+            type: 'success',
+            message: 'Export Excel berhasil diunduh!',
+          });
+        } else if (taskData.status === 'FAILED') {
+          clearInterval(checkInterval);
+          exporting.value = false;
+          notify({
+            type: 'error',
+            message:
+              'Gagal generate Excel: ' +
+              (taskData.errorMessage || 'Unknown Error'),
+          });
+        }
+      } catch (err) {
+        clearInterval(checkInterval);
+        exporting.value = false;
+        console.error('Gagal mengecek status task', err);
+        notify({
+          type: 'error',
+          message: 'Terjadi kesalahan saat mengecek status export.',
+        });
+      }
+    }, 2000); // Polling setiap 2 detik
   } catch (error) {
-    console.error('Failed to export report to excel:', error);
-    notify({ type: 'error', message: 'Gagal melakukan export Excel.' });
-  } finally {
+    console.error('Failed to trigger export:', error);
+    notify({
+      type: 'error',
+      message: 'Gagal mengirim permintaan export Excel.',
+    });
     exporting.value = false;
   }
 };
