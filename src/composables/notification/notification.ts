@@ -6,4 +6,9 @@ export interface Notification {
   referenceType?: string;
   referenceId?: string;
   isRead: boolean;
+  createdDate: string;
+}
+
+export interface UnreadCountResponse {
+  count: number;
 }

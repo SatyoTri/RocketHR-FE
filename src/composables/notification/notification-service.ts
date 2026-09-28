@@ -1,21 +1,19 @@
 import { api } from '@/boot/axios';
-import type { Notification } from './notification';
-import type { PageDto } from '@/types/pagination/pagination';
+import type { ApiResponse, PageDto } from '@/types/pagination/pagination';
+import { Notification, UnreadCountResponse } from './notification';
 
 export const notificationService = {
   async getNotification(params?: { page?: number; size?: number }) {
-    const response = await api.get<PageDto<Notification>>(
+    const response = await api.get<ApiResponse<Notification>>(
       '/api/hcadmin/notifications',
-      {
-        params,
-      }
+      { params }
     );
 
     return response;
   },
 
   async getUnreadCount() {
-    const response = await api.get<number>(
+    const response = await api.get<UnreadCountResponse>(
       '/api/hcadmin/notifications/unread-count'
     );
 

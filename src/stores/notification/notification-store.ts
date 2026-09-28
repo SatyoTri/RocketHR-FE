@@ -1,14 +1,13 @@
 import { api } from '@/boot/axios';
-import { Notification } from '@/composables/notification/notification';
 import { notificationService } from '@/composables/notification/notification-service';
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
+import { useAuthStore } from '../authentication/auth-store';
+import type { Notification } from '@/composables/notification/notification';
 
 export const useNotificationStore = defineStore('notification', () => {
   const notifications = ref<Notification[]>([]);
   const unreadCount = ref(0);
-
-  let eventSource: EventSource | null = null;
 
   const unreadNotifications = computed(() =>
     notifications.value.filter((notification) => !notification.isRead)
@@ -16,60 +15,201 @@ export const useNotificationStore = defineStore('notification', () => {
 
   async function loadNotifications() {
     const response = await notificationService.getNotification({
-      page: 1,
+      page: 0,
       size: 20,
     });
 
-    notifications.value = response.content;
-
-    unreadCount.value = notifications.value.filter(
-      (notification) => !notification.isRead
-    ).length;
+    notifications.value = response.data.content ?? [];
   }
 
   async function loadUnreadCount() {
     const response = await notificationService.getUnreadCount();
 
-    unreadCount.value = response;
+    unreadCount.value = response.count;
   }
 
-  function connectSSE() {
-    if (eventSource) {
+  const authStore = useAuthStore();
+
+  let abortController: AbortController | null = null;
+
+  let reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
+
+  let manuallyDisconnected = false;
+
+  async function connectSSE() {
+    if (abortController) {
+      console.log('SSE already connected');
       return;
     }
 
-    const API_BASE_URL = api.defaults.baseURL;
+    const token = authStore.token;
 
-    eventSource = new EventSource(
-      `${api.defaults.baseURL}/api/hcadmin/notifications/stream`,
-      {
-        withCredentials: true,
+    if (!token) {
+      return;
+    }
+
+    manuallyDisconnected = false;
+
+    abortController = new AbortController();
+
+    try {
+      const response = await fetch(
+        `${api.defaults.baseURL}/api/hcadmin/notifications/stream`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'text/event-stream',
+          },
+          signal: abortController.signal,
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`SSE connection failed: ${response.status}`);
       }
-    );
 
-    eventSource.addEventListener('notification', (event) => {
-      const notification: Notification = JSON.parse(event.data);
-
-      notifications.value.unshift(notification);
-
-      if (!notification.isRead) {
-        unreadCount.value++;
+      if (!response.body) {
+        throw new Error('SSE response body is empty');
       }
+
+      console.log('Notification SSE connected');
+
+      const reader = response.body.getReader();
+
+      const decoder = new TextDecoder();
+
+      let buffer = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+
+        if (done) {
+          console.log('Notification SSE connection closed');
+
+          break;
+        }
+
+        buffer += decoder.decode(value, {
+          stream: true,
+        });
+
+        const events = buffer.split(/\r?\n\r?\n/);
+
+        buffer = events.pop() ?? '';
+
+        for (const event of events) {
+          handleSSEEvent(event);
+        }
+      }
+    } catch (error) {
+      if ((error as Error).name === 'AbortError') {
+        console.log('Notification SSE aborted');
+
+        return;
+      }
+
+      console.error('Notification SSE error:', error);
+    } finally {
+      abortController = null;
+    }
+
+    if (!manuallyDisconnected) {
+      scheduleReconnect();
+    }
+  }
+
+  function scheduleReconnect() {
+    if (reconnectTimeout) {
+      return;
+    }
+
+    console.log('Notification SSE reconnecting in 5 seconds...');
+
+    reconnectTimeout = setTimeout(() => {
+      reconnectTimeout = null;
+
+      connectSSE();
+    }, 5000);
+  }
+
+  function handleSSEEvent(event: string) {
+    let eventName = 'message';
+    let data = '';
+
+    for (const line of event.split(/\r?\n/)) {
+      if (line.startsWith('event:')) {
+        eventName = line.substring(6).trim();
+      }
+
+      if (line.startsWith('data:')) {
+        data += line.substring(5).trim();
+      }
+    }
+
+    console.log('SSE EVENT:', {
+      eventName,
+      data,
     });
 
-    eventSource.onerror = () => {
-      eventSource?.close();
-      eventSource = null;
+    /**
+     * Initial connection event
+     */
+    if (eventName === 'CONNECTED') {
+      console.log('Notification SSE connected successfully');
 
-      setTimeout(() => {
-        connectSSE();
-      }, 5000);
-    };
+      return;
+    }
+
+    /**
+     * New notification
+     */
+    if (eventName === 'notifications' && data) {
+      try {
+        const notification: Notification = JSON.parse(data);
+
+        console.log('New notification received:', notification);
+
+        /**
+         * Hindari duplicate notification
+         * kalau misalnya event terkirim ulang.
+         */
+        const exists = notifications.value.some(
+          (item) => item.id === notification.id
+        );
+
+        if (!exists) {
+          notifications.value.unshift(notification);
+        }
+
+        /**
+         * Increment unread count
+         */
+        if (!notification.isRead && !exists) {
+          unreadCount.value++;
+        }
+
+        console.log('Unread count:', unreadCount.value);
+      } catch (error) {
+        console.error('Failed to parse notification SSE data:', error);
+      }
+    }
   }
 
   function disconnectSSE() {
-    eventSource?.close();
-    eventSource = null;
+    console.log('Disconnecting notification SSE');
+
+    manuallyDisconnected = true;
+
+    if (reconnectTimeout) {
+      clearTimeout(reconnectTimeout);
+
+      reconnectTimeout = null;
+    }
+
+    abortController?.abort();
+
+    abortController = null;
   }
 
   async function markAsRead(id: string) {
@@ -79,6 +219,7 @@ export const useNotificationStore = defineStore('notification', () => {
 
     if (notification && !notification.isRead) {
       notification.isRead = true;
+
       unreadCount.value = Math.max(0, unreadCount.value - 1);
     }
   }

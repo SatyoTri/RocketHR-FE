@@ -8,6 +8,7 @@ import {
 } from './auth';
 import { DefaultResponse } from '@/types/response';
 import { useUserStore } from '../user/user-store';
+import { useNotificationStore } from '../notification/notification-store';
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -103,6 +104,10 @@ export const useAuthStore = defineStore('auth', {
     async signOut() {
       const userStore = useUserStore();
 
+      const notificationStore = useNotificationStore();
+
+      notificationStore.disconnectSSE();
+
       userStore.permissions = [];
       userStore.user = null;
 
@@ -169,6 +174,30 @@ export const useAuthStore = defineStore('auth', {
       this.comingSoonDialog += 1;
     },
 
+    async initializeSession() {
+      if (!this.authenticationTokenFromCookie()) {
+        return;
+      }
+
+      const userStore = useUserStore();
+      const notificationStore = useNotificationStore();
+
+      console.log('Initializing session...');
+      console.log('Token exists:', !!this.token);
+
+      await userStore.loadMyPermission();
+
+      try {
+        await Promise.all([notificationStore.loadUnreadCount()]);
+      } catch (error) {
+        console.error('Failed to initialize notifications:', error);
+      }
+
+      console.log('Connecting notification SSE...');
+
+      void notificationStore.connectSSE();
+    },
+
     async signInSuccess(dto: DefaultResponse<SignInResponseDto>) {
       const { data } = dto;
 
@@ -179,10 +208,7 @@ export const useAuthStore = defineStore('auth', {
       this.setToken(this.token);
       this.setRefreshToken(this.refreshToken);
 
-      const userStore = useUserStore();
-
-      // await userStore.loadMyProfile();
-      await userStore.loadMyPermission();
+      await this.initializeSession();
     },
 
     async signIn(params: SignInRequestDto) {
