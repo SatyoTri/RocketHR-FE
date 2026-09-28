@@ -4,6 +4,7 @@ export interface ReportQueryField {
   alias: string;
   dataType: string;
   source: 'field' | 'relation';
+  reportId?: string;
   relation: {
     id: string;
     path: string;

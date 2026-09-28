@@ -42,10 +42,17 @@
         </template>
       </FilterReportDefinition>
 
+      <!-- Preview Table -->
       <ReportPreviewTable v-if="appliedPayload" :payload="appliedPayload" />
-
       <div v-else class="notification is-warning">
         Report preview data tidak ditemukan.
+      </div>
+
+      <div class="mt-6 box">
+        <h2 class="title is-6 mb-3 has-text-grey">
+          Export History / My Downloads
+        </h2>
+        <ReportExportTable ref="exportTableRef" :report-id="reportId" />
       </div>
     </div>
   </div>
@@ -59,11 +66,14 @@ import type { ReportQueryPayload } from '@/components/report/report-preview/Repo
 import ReportPreviewTable from '@/components/report/report-preview/ReportPreviewTable.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 import Button from '@/components/~global/Button.vue';
+import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
+
+import ExportReportTable from '@/components/report/ExportReportTable.vue';
 
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
-import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
+import ReportExportTable from '@/components/report/report-export/ReportExportTable.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -71,11 +81,14 @@ const { notify } = useNotify();
 const { confirm } = useConfirmDialog();
 
 const saving = ref(false);
-const exporting = ref(false); // TAMBAHAN: State loading untuk export Excel
+const exporting = ref(false);
 const dataSourceIdFromQuery = route.query.dataSourceId?.toString() || '';
+const reportId = route.query.reportId?.toString() || '';
 
 const basePayload = ref<ReportQueryPayload | null>(null);
 const appliedPayload = ref<ReportQueryPayload | null>(null);
+
+const exportTableRef = ref<InstanceType<typeof ExportReportTable> | null>(null);
 
 const request = ref({
   dataSourceId: dataSourceIdFromQuery,
@@ -203,6 +216,13 @@ const handleSaveReport = async () => {
 const handleExportExcel = async () => {
   applyFilters();
 
+  const reportIdFromQuery = route.query.reportId?.toString() || null;
+
+  const exportPayload = {
+    ...appliedPayload.value,
+    reportId: reportIdFromQuery,
+  };
+
   if (!appliedPayload.value || !request.value.dataSourceId) {
     notify({
       type: 'warning',
@@ -213,43 +233,26 @@ const handleExportExcel = async () => {
 
   exporting.value = true;
   try {
-    const response: any = await api.post(
-      `/api/hcadmin/reports/reports/export/${request.value.dataSourceId}`,
-      appliedPayload.value,
-      {
-        responseType: 'blob',
-      }
+    const response = await api.post(
+      `/api/hcadmin/export-reports/${request.value.dataSourceId}`,
+      exportPayload
     );
 
-    const blobData = response.data ? response.data : response;
-    const blob = new Blob([blobData as BlobPart], {
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    notify({
+      type: 'success',
+      message:
+        'Proses generate Excel telah masuk antrean. Anda dapat melihat statusnya di tabel bawah.',
     });
 
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-
-    let fileName = `Report_${request.value.dataSourceId}_Export.xlsx`;
-    const contentDisposition = response.headers?.['content-disposition'];
-    if (contentDisposition && contentDisposition.includes('filename=')) {
-      const matches = /filename="([^"]+)"/.exec(contentDisposition);
-      if (matches != null && matches[1]) {
-        fileName = matches[1];
-      }
+    if (exportTableRef.value) {
+      exportTableRef.value.refreshTable();
     }
-
-    link.setAttribute('download', fileName);
-    document.body.appendChild(link);
-    link.click();
-
-    link.remove();
-    window.URL.revokeObjectURL(url);
-
-    notify({ type: 'success', message: 'Export Excel berhasil diunduh.' });
   } catch (error) {
-    console.error('Failed to export report to excel:', error);
-    notify({ type: 'error', message: 'Gagal melakukan export Excel.' });
+    console.error('Failed to trigger background export:', error);
+    notify({
+      type: 'error',
+      message: 'Gagal mengirim permintaan export Excel.',
+    });
   } finally {
     exporting.value = false;
   }

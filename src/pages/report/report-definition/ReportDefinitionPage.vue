@@ -9,7 +9,6 @@
 
       <div class="level-right">
         <div class="level-item buttons">
-          <!-- TAMBAHAN: Tombol Export Excel -->
           <Button
             color="info"
             size="small"
@@ -56,6 +55,17 @@
       :search-keyword="searchKeyword"
       :filters="appliedFilters"
     />
+
+    <div class="mt-6 mb-4" v-if="isReady">
+      <hr />
+      <p class="subtitle is-6 has-text-grey">Export History / My Downloads</p>
+    </div>
+
+    <ReportExportTable
+      v-if="isReady"
+      ref="exportTableRef"
+      :report-id="reportId"
+    />
   </section>
 </template>
 
@@ -72,10 +82,8 @@ import { DefaultResponse } from '@/types/response';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
-import {
-  ExportTaskStatus,
-  ExportTriggerResponse,
-} from '@/components/report/report-definition/report-definition';
+import { ExportTriggerResponse } from '@/components/report/report-definition/report-definition';
+import ReportExportTable from '@/components/report/report-export/ReportExportTable.vue';
 
 interface ReportDefinitionData {
   reportId?: string;
@@ -92,13 +100,12 @@ const searchKeyword = ref('');
 const dataSourceId = ref<string>('');
 const isReady = ref(false);
 const saving = ref(false);
-const exporting = ref(false); // TAMBAHAN: State loading untuk export
+const exporting = ref(false);
 
 const reportId = computed<string>(() => {
   return (route.params.id as string) || '';
 });
 
-// Gunakan 'any' sementara jika tipe ReportDefinitionTable belum mendefinisikan method getPayload
 const tableComponentRef = ref<any | null>(null);
 
 const appliedFilters = ref<Array<any>>([]);
@@ -314,88 +321,43 @@ const handleSaveReport = async () => {
   }
 };
 
+const exportTableRef = ref<any | null>(null);
+
 const handleExportExcel = async () => {
   applyFilters();
 
   if (!reportId.value) {
-    // Jika di Preview, gunakan request.value.dataSourceId
-    notify({ type: 'warning', message: 'ID Report tidak ditemukan' });
+    notify({
+      type: 'warning',
+      message: 'The report ID could not be found. Please try again.',
+    });
     return;
   }
 
   exporting.value = true;
 
   try {
-    // 1. Tambahkan tipe <ExportTriggerResponse> di sini
-    const response = await api.post<ExportTriggerResponse>(
-      `/api/hcadmin/reports/report-definitions/${reportId.value}/export`,
+    await api.post<ExportTriggerResponse>(
+      `/api/hcadmin/export-reports/report-definitions/${reportId.value}`,
       appliedFilters.value
     );
 
-    // Karena sudah di-type, TypeScript tahu response.data memiliki properti taskId
-    const taskId = response.taskId;
+    exportTableRef.value?.refreshTable();
 
-    if (!taskId) {
-      throw new Error('Task ID tidak dikembalikan oleh server.');
-    }
-
-    notify({ type: 'info', message: 'Sedang menyiapkan file Excel...' });
-
-    // 2. Mulai proses Polling (Cek status setiap 2 detik)
-    const checkInterval = setInterval(async () => {
-      try {
-        // 3. Tambahkan tipe <ExportTaskStatus> di sini
-        const statusRes = await api.get<ExportTaskStatus>(
-          `/api/hcadmin/reports/export/status/${taskId}`
-        );
-
-        // TypeScript sekarang tahu bentuk taskData
-        const taskData = statusRes;
-
-        if (taskData.status === 'COMPLETED') {
-          clearInterval(checkInterval);
-          exporting.value = false;
-
-          // Pemicu Download Otomatis
-          if (taskData.downloadUrl) {
-            const link = document.createElement('a');
-            link.href = taskData.downloadUrl;
-            link.target = '_blank';
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-          }
-
-          notify({
-            type: 'success',
-            message: 'Export Excel berhasil diunduh!',
-          });
-        } else if (taskData.status === 'FAILED') {
-          clearInterval(checkInterval);
-          exporting.value = false;
-          notify({
-            type: 'error',
-            message:
-              'Gagal generate Excel: ' +
-              (taskData.errorMessage || 'Unknown Error'),
-          });
-        }
-      } catch (err) {
-        clearInterval(checkInterval);
-        exporting.value = false;
-        console.error('Gagal mengecek status task', err);
-        notify({
-          type: 'error',
-          message: 'Terjadi kesalahan saat mengecek status export.',
-        });
-      }
-    }, 2000); // Polling setiap 2 detik
+    notify({
+      type: 'success',
+      message:
+        'Your Excel export has been started successfully. You can track its progress in Export History.',
+    });
   } catch (error) {
     console.error('Failed to trigger export:', error);
+
     notify({
       type: 'error',
-      message: 'Gagal mengirim permintaan export Excel.',
+      message:
+        'We couldn’t start the Excel export. Please try again in a moment.',
     });
+  } finally {
     exporting.value = false;
   }
 };
