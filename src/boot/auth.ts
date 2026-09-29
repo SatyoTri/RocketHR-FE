@@ -28,14 +28,12 @@ export default function registerAuthRouterGuard(router: any) {
       return;
     }
 
-    if (!userStore.permissionsLoaded) {
-      try {
-        await userStore.loadMyPermission();
-      } catch {
-        authStore.removeToken();
-        next(appStore.getDefaultRoute());
-        return;
-      }
+    try {
+      await authStore.initializeSession();
+    } catch {
+      authStore.removeToken();
+      next(appStore.getDefaultRoute());
+      return;
     }
 
     if (requiredPermission && !userStore.hasPermission(requiredPermission)) {

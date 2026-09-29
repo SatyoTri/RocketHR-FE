@@ -31,13 +31,17 @@ const getBulmaClass = (type: string) => {
 .toast-container {
   position: fixed;
   top: 20px;
-  right: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 9999;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
+
   min-width: 300px;
   max-width: 400px;
+
   pointer-events: none;
 }
 
@@ -50,10 +54,12 @@ const getBulmaClass = (type: string) => {
 .toast-leave-active {
   transition: all 0.3s ease;
 }
+
 .toast-enter-from {
   opacity: 0;
-  transform: translateX(50px);
+  transform: translateY(-30px);
 }
+
 .toast-leave-to {
   opacity: 0;
   transform: translateY(-30px);

@@ -210,21 +210,17 @@ const loadReportData = async (id: string) => {
   appliedFilters.value = [];
 
   try {
-    const reportData = await api.get<DefaultResponse<Report>>(
-      `/api/hcadmin/reports/${id}`
-    );
-
-    if (reportData?.data?.dataSourceId) {
-      dataSourceId.value = reportData.data.dataSourceId;
-      request.value.dataSourceId = reportData.data.dataSourceId;
-    }
-
     const definitionRes = await api.get<DefaultResponse<ReportDefinitionData>>(
       `/api/hcadmin/report-definitions/${id}`
     );
 
     if (definitionRes?.data?.definitionJson) {
       const parsedDefinition = JSON.parse(definitionRes.data.definitionJson);
+
+      if (parsedDefinition.dataSourceId) {
+        dataSourceId.value = parsedDefinition.dataSourceId;
+        request.value.dataSourceId = parsedDefinition.dataSourceId;
+      }
 
       if (parsedDefinition.filters?.conditions) {
         const rawConditions = parsedDefinition.filters.conditions || [];

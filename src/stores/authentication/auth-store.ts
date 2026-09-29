@@ -17,6 +17,7 @@ export const useAuthStore = defineStore('auth', {
     expiredAt: new Date(),
     comingSoonDialog: 0,
     refreshToken: '',
+    isSessionInitialized: false,
   }),
 
   getters: {
@@ -179,23 +180,28 @@ export const useAuthStore = defineStore('auth', {
         return;
       }
 
+      if (this.isSessionInitialized) {
+        return;
+      }
+
       const userStore = useUserStore();
       const notificationStore = useNotificationStore();
 
       console.log('Initializing session...');
-      console.log('Token exists:', !!this.token);
-
-      await userStore.loadMyPermission();
 
       try {
-        await Promise.all([notificationStore.loadUnreadCount()]);
+        if (!userStore.permissionsLoaded) {
+          await userStore.loadMyPermission();
+        }
+
+        await notificationStore.loadUnreadCount();
+        void notificationStore.connectSSE();
+
+        this.isSessionInitialized = true;
       } catch (error) {
-        console.error('Failed to initialize notifications:', error);
+        console.error('Failed to initialize session:', error);
+        throw error; // Lempar error agar bisa ditangkap oleh router guard
       }
-
-      console.log('Connecting notification SSE...');
-
-      void notificationStore.connectSSE();
     },
 
     async signInSuccess(dto: DefaultResponse<SignInResponseDto>) {
