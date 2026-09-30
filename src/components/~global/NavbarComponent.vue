@@ -29,6 +29,8 @@
     <div :class="['navbar-menu', { 'is-active': burgerActive }]">
       <div class="navbar-start">
         <router-link class="navbar-item" to="/"> Menu </router-link>
+
+        <GlobalSearch />
       </div>
 
       <div class="navbar-end">
@@ -75,6 +77,7 @@
 import { useAuthStore } from '@/stores/authentication/auth-store';
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
+import GlobalSearch from './GlobalSearch.vue';
 
 const authStore = useAuthStore();
 

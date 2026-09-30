@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -222,6 +222,15 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.searchKeyword,
+  (newVal, oldVal) => {
+    if (newVal !== oldVal) {
+      refreshTable();
+    }
+  }
+);
 
 defineExpose({
   refreshTable,
