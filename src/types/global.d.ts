@@ -1,16 +1,7 @@
-// Gunakan untuk API yang tidak pakai pagination (seperti getById, atau search ini)
-export interface DataResponse<T> {
-  statusCode: number;
-  status: string;
-  message: string;
-  data: T; // <-- Langsung T, bukan PageDto<T>
-}
-
 export interface GlobalSearchResultItem {
   id: string;
   employeeNo?: string;
-  name?: string; // dari tabel employee
-  employeeName?: string; // dari tabel employment
+  name?: string;
   email?: string;
   employeeStatus?: string;
   letterNo?: string;
@@ -20,6 +11,7 @@ export interface GlobalSearchResultItem {
 export interface GlobalSearchSection {
   type: string;
   label: string;
+  title: string;
   count: number;
   hasMore: boolean;
   data: GlobalSearchResultItem[];

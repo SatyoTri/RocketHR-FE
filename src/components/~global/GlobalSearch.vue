@@ -26,15 +26,13 @@
 
 <script setup lang="ts">
 import { api } from '@/boot/axios';
-import { DataResponse, GlobalSearchResponseDto } from '@/types/global';
-import { ApiResponse } from '@/types/pagination/pagination';
+import { GlobalSearchResponseDto } from '@/types/global';
+import { DefaultResponse } from '@/types/response';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
-// import axios from 'axios'; // Gunakan instance axios/api client Anda
 
 const router = useRouter();
 
-// --- Interfaces berdasarkan DTO Spring Boot ---
 interface SearchData {
   id: string;
   name?: string;
@@ -86,20 +84,19 @@ const handleInput = () => {
 const fetchResults = async () => {
   isLoading.value = true;
   try {
-    // 1. Ubah tipe menjadi DataResponse
-    const response = await api.get<any, DataResponse<GlobalSearchResponseDto>>(
+    const response = await api.get<DefaultResponse<GlobalSearchResponseDto>>(
       `/api/hcadmin/global-search?q=${encodeURIComponent(searchQuery.value)}`
     );
 
     console.log('Hasil pencarian:', response);
 
-    // 2. Ambil array 'results' dari dalam response.data
     if (response.data && response.data.results) {
       searchResults.value = response.data.results;
     } else {
       searchResults.value = [];
     }
   } catch (error) {
+    isLoading.value = false;
     console.error('Error fetching search results:', error);
     searchResults.value = [];
   } finally {

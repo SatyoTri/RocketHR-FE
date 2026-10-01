@@ -68,7 +68,8 @@ type BaseTableExpose = {
 };
 
 const props = defineProps<{
-  searchKeyword: string;
+  searchKeyword?: string;
+  filterIds?: string;
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -190,6 +191,10 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('search', props.searchKeyword);
   }
 
+  if (props.filterIds) {
+    searchParams.append('ids', props.filterIds);
+  }
+
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
     params: searchParams,
@@ -224,7 +229,7 @@ const refreshTable = () => {
 };
 
 watch(
-  () => props.searchKeyword,
+  () => props.filterIds,
   (newVal, oldVal) => {
     if (newVal !== oldVal) {
       refreshTable();

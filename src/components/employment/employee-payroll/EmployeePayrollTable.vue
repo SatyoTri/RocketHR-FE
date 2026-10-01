@@ -67,8 +67,9 @@ type BaseTableExpose = {
 };
 
 const props = defineProps<{
-  searchKeyword: string;
+  searchKeyword?: string;
   employmentId?: string;
+  filterIds?: string;
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -183,6 +184,10 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   if (props.employmentId) {
     searchParams.append('employmentId', props.employmentId);
+  }
+
+  if (props.filterIds) {
+    searchParams.append('ids', props.filterIds);
   }
 
   const tablePropsRequest: TableRequestDto = {
