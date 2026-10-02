@@ -10,8 +10,8 @@
         :title="item.label"
       >
         <div class="is-flex is-align-items-center">
-          <span v-if="item.icon" class="icon">
-            <i :class="item.icon"></i>
+          <<span v-if="item.icon" class="icon">
+            <component :is="item.icon" :width="20" :height="20" />
           </span>
 
           <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
@@ -48,7 +48,7 @@
       :title="item.label"
     >
       <span v-if="item.icon" class="icon">
-        <i :class="item.icon"></i>
+        <component :is="item.icon" :width="20" :height="20" />
       </span>
 
       <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
@@ -135,51 +135,78 @@ const toggle = () => {
   text-align: left;
 }
 
+/* Menu Item */
 .menu-item-link {
   border-radius: 6px;
   margin: 0 4px;
   border-left: 3px solid transparent;
-  color: #000000 !important;
+
+  color: #808080 !important;
   text-decoration: none;
   font-family: inherit !important;
   font-size: 0.75rem !important;
   font-weight: 300 !important;
   line-height: 1.2 !important;
+
+  transition: all 0.2s ease;
 }
 
+/* Text */
 .nav-item-label {
   font-family: inherit !important;
   font-size: inherit !important;
   font-weight: inherit !important;
-  color: inherit !important;
+  color: #808080 !important;
 }
 
+/* Icon */
+.menu-item-link .icon {
+  color: #808080 !important;
+}
+
+/* Hover */
 .menu-item-link:hover {
-  background-color: rgba(0, 0, 0, 0.04);
+  background-color: #f7f7f7;
+  color: #666666 !important;
 }
 
+.menu-item-link:hover .nav-item-label,
+.menu-item-link:hover .icon {
+  color: #666666 !important;
+}
+
+/* Active */
 .menu-item-link.is-active {
-  background-color: #ffffff;
+  background-color: #f5f5f5;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  color: #000000 !important;
+  color: #666666 !important;
 }
 
 .menu-item-link.is-active .nav-item-label {
+  color: #666666 !important;
   font-weight: 600 !important;
 }
 
+.menu-item-link.is-active .icon {
+  color: #666666 !important;
+}
+
+/* Arrow */
 .arrow-icon {
+  color: #808080 !important;
   transition: transform 0.2s ease;
   font-size: 0.65rem;
   margin-right: 8px;
 }
 
 .arrow-icon.is-open {
+  color: #666666 !important;
   transform: rotate(90deg);
 }
 
+/* Sub menu */
 .sub-menu {
-  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 1px solid #e0e0e0;
   margin-left: 12px;
   margin-top: 4px;
   list-style: none;

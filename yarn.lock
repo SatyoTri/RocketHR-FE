@@ -847,6 +847,11 @@
   resolved "https://registry.npmjs.org/@humanwhocodes/object-schema/-/object-schema-2.0.3.tgz"
   integrity sha512-93zYdMES/c1D69yZiKDBj0V24vqNzB/koF26KPaagAfd3P/4gUlh3Dys5ogAK+Exi9QyzlD8x/08Zt7wIKcDcA==
 
+"@iconoir/vue@^7.12.1":
+  version "7.12.1"
+  resolved "https://registry.npmjs.org/@iconoir/vue/-/vue-7.12.1.tgz"
+  integrity sha512-M8HO9kiDSX42oHexrRjLLFMJPflcQ9ELVjHp3LlqXsOypV8L+xa1rgmm8oh4Ebir4EID7h4VFU+fPUrip4PRyw==
+
 "@intlify/core-base@9.14.1":
   version "9.14.1"
   resolved "https://registry.npmjs.org/@intlify/core-base/-/core-base-9.14.1.tgz"
@@ -3945,7 +3950,7 @@ vue-tsc@^2.0.29, vue-tsc@~2.1.6:
     "@vue/language-core" "2.1.6"
     semver "^7.5.4"
 
-"vue@^2.6.14 || ^3.3.0", vue@^3.0.0, "vue@^3.0.0-0 || ^2.6.0", vue@^3.2.0, vue@^3.2.25, vue@^3.4.0, vue@^3.4.18, vue@3.5.12:
+"vue@^2.6.14 || ^3.3.0", vue@^3.0.0, "vue@^3.0.0-0 || ^2.6.0", vue@^3.2.0, vue@^3.2.25, vue@^3.4.0, vue@^3.4.18, vue@3, vue@3.5.12:
   version "3.5.12"
   resolved "https://registry.npmjs.org/vue/-/vue-3.5.12.tgz"
   integrity sha512-CLVZtXtn2ItBIi/zHZ0Sg1Xkb7+PU32bJJ8Bmy7ts3jxXTcbfsEfBivFYYWz1Hur+lalqGAh65Coin0r+HRUfg==

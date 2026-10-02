@@ -21,7 +21,6 @@
       <SignInForm />
     </div>
 
-    <!-- Copyright Footer -->
     <div class="copyright-text has-text-centered">
       &copy; 2026 Human Capital Information System. All Rights Reserved.
     </div>

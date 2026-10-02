@@ -3,15 +3,13 @@
     class="module-layout"
     :class="{ 'report-builder-layout': isReportBuilder }"
   >
-    <NavbarModule @toggle-sidebar="toggleSidebar" />
-
     <div class="module-body">
       <ReportBuilderSidebar v-if="isReportBuilder" :is-open="isSidebarOpen" />
 
       <SidebarModule
         v-else
         :module-title="moduleConfig?.title ?? 'Module'"
-        :module-icon="moduleConfig?.icon ?? 'fas fa-th'"
+        :module-icon="moduleConfig?.icon"
         :items="accessibleSidebar"
         :is-open="isSidebarOpen"
       />
