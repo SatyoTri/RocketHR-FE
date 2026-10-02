@@ -1,11 +1,12 @@
 import { CenterLayout } from './layout';
 import { adminPublicMeta } from './app-type';
 import { RouteRecordRaw } from 'vue-router';
+import AuthLayout from '@/layouts/AuthLayout.vue';
 
 const publicRoutes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: CenterLayout,
+    component: AuthLayout,
     children: [
       {
         name: 'sign-in',

@@ -1,24 +1,28 @@
 <template>
   <form @submit.prevent="handleSignIn">
-    <div class="field">
-      <label class="label">Username</label>
-      <input class="input" type="text" v-model="username" required />
-    </div>
-
-    <div class="field">
-      <label class="label">Password</label>
-
-      <div class="control has-icons-right">
+    <div class="field mb-4">
+      <div class="control">
         <input
-          class="input"
-          :type="showPassword ? 'text' : 'password'"
-          v-model="password"
+          class="input custom-input"
+          type="text"
+          v-model="username"
+          placeholder="Username"
           required
         />
+      </div>
+    </div>
 
+    <div class="field mb-1">
+      <div class="control has-icons-right">
+        <input
+          class="input custom-input"
+          :type="showPassword ? 'text' : 'password'"
+          v-model="password"
+          placeholder="Password"
+          required
+        />
         <span
-          class="icon is-small is-right"
-          style="cursor: pointer; pointer-events: auto"
+          class="icon is-right eye-icon"
           @click="showPassword = !showPassword"
         >
           <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
@@ -26,20 +30,40 @@
       </div>
     </div>
 
-    <div v-if="errorMessage" class="notification is-danger">
+    <p class="help has-text-grey mb-5 is-size-7 ml-1">
+      Perhatikan huruf besar, angka, dan simbolnya ya!
+    </p>
+
+    <div
+      v-if="errorMessage"
+      class="notification is-danger is-light p-2 mb-4 is-size-7"
+    >
       {{ errorMessage }}
     </div>
 
     <div class="field mt-5">
       <div class="control">
         <button
-          class="button is-primary is-fullwidth"
+          class="button is-info is-fullwidth login-btn has-text-weight-bold"
           type="submit"
           :disabled="loading"
         >
-          {{ loading ? 'Loading...' : 'Sign In' }}
+          {{ loading ? 'Loading...' : 'Login' }}
         </button>
       </div>
+    </div>
+
+    <div class="has-text-centered mt-4">
+      <p class="is-size-7 has-text-grey terms-text">
+        Dengan melanjutkan, kamu menyetujui
+        <a href="#" class="has-text-info has-text-weight-semibold"
+          >Ketentuan Penggunaan</a
+        >
+        dan
+        <a href="#" class="has-text-info has-text-weight-semibold"
+          >Kebijakan Privasi</a
+        >.
+      </p>
     </div>
   </form>
 </template>
@@ -54,9 +78,7 @@ const authStore = useAuthStore();
 
 const username = ref('');
 const password = ref('');
-
 const showPassword = ref(false);
-
 const loading = ref(false);
 const errorMessage = ref('');
 
@@ -69,7 +91,6 @@ const handleSignIn = async () => {
       username: username.value,
       password: password.value,
     });
-
     router.push('/');
   } catch (error: any) {
     errorMessage.value =
@@ -79,3 +100,45 @@ const handleSignIn = async () => {
   }
 };
 </script>
+
+<style scoped>
+.custom-input {
+  border-radius: 6px;
+  box-shadow: none;
+  border-color: #e2e2e2;
+  height: 48px;
+  font-size: 0.9rem;
+}
+
+.custom-input:focus {
+  border-color: #0088ff;
+  box-shadow: 0 0 0 0.125em rgba(0, 136, 255, 0.25);
+}
+
+.eye-icon {
+  cursor: pointer;
+  pointer-events: all !important;
+  height: 48px;
+  color: #b5b5b5;
+  z-index: 5;
+}
+
+.login-btn {
+  height: 44px;
+  border-radius: 6px;
+  background-color: #0088ff;
+}
+
+.terms-text {
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .terms-text {
+    font-size: 0.7rem !important;
+    padding: 0 0.5rem;
+  }
+}
+</style>
