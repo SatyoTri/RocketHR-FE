@@ -11,7 +11,7 @@
       <div class="level-right">
         <Button
           v-if="!isCreateMode"
-          color="link"
+          color="secondary"
           size="small"
           icon-left="fas fa-edit"
           @click="toggleEditMode"

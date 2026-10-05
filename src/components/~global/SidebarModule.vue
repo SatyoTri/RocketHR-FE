@@ -133,7 +133,6 @@ const toggleSidebar = () => {
 <style scoped>
 /* Core Sidebar Styles */
 .sidebar-module {
-  width: 317px;
   height: 100vh;
   border-right: 1px solid rgba(0, 0, 0, 0.06);
   transition: width 0.3s ease;

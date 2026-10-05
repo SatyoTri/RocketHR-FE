@@ -29,7 +29,7 @@
             </Button>
 
             <Button
-              color="link"
+              color="secondary"
               size="small"
               icon-left="fas fa-save"
               :loading="saving"

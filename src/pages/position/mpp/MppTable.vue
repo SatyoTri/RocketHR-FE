@@ -20,7 +20,7 @@
 
         <div class="level-item">
           <Button
-            color="link"
+            color="secondary"
             size="small"
             icon-left="fas fa-plus"
             @click="goCreate"

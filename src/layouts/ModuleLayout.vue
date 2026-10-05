@@ -31,7 +31,6 @@
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
-import NavbarModule from '@/components/~global/NavbarModule.vue';
 import SidebarModule from '@/components/~global/SidebarModule.vue';
 
 import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
@@ -113,21 +112,16 @@ const toggleSidebar = () => {
 .module-layout {
   width: 100%;
   height: 100vh;
-
   display: flex;
   flex-direction: column;
-
-  background: #fff;
-
+  background: #f9f9f9;
   overflow: hidden;
 }
 
 .module-body {
   display: flex;
-
   flex: 1;
   min-height: 0;
-
   overflow: hidden;
 }
 
@@ -135,15 +129,12 @@ const toggleSidebar = () => {
   flex: 1;
   min-width: 0;
   min-height: 0;
-
   overflow-y: auto;
-
   padding: 28px 32px;
 }
 
 .report-builder-layout .module-content {
   padding: 0;
-
   overflow: hidden;
 }
 
@@ -156,9 +147,7 @@ const toggleSidebar = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-
   height: 200px;
-
   color: #aaa;
 }
 

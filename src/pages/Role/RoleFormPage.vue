@@ -11,7 +11,7 @@
       <div class="level-right">
         <Button
           v-if="!isCreateMode"
-          color="link"
+          color="secondary"
           size="small"
           icon-left="fas fa-edit"
           @click="toggleEditMode"
@@ -40,7 +40,9 @@
     </div>
 
     <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">Loading data...</button>
+      <button class="button is-loading is-text is-large">
+        Loading data...
+      </button>
     </div>
     <RoleForm :form="form" :is-edit-mode="isEditMode"></RoleForm>
   </section>

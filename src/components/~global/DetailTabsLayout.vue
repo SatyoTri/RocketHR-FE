@@ -14,7 +14,7 @@
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
-            color="link"
+            color="secondary"
             size="small"
             icon-left="fas fa-plus"
             v-if="canShow(actions.create)"
@@ -24,7 +24,7 @@
           </Button>
 
           <Button
-            color="link"
+            color="secondary"
             size="small"
             icon-left="fas fa-edit"
             v-if="canShow(actions.edit)"

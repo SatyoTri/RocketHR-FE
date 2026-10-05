@@ -1,0 +1,28 @@
+/* src/styles/_bulma-overrides.scss */
+
+:root {
+  // Mapping Design Tokens ke Bulma Global CSS Variables
+  --bulma-primary: var(--color-interactive-primary);
+  --bulma-link: var(--color-interactive-link);
+
+  --bulma-success: var(--color-border-success);
+  --bulma-warning: var(--color-border-warning);
+  --bulma-danger: var(--color-border-danger);
+  --bulma-info: var(--color-border-info);
+
+  --bulma-scheme-main: var(--color-bg-page);
+  --bulma-scheme-main-bis: var(--color-bg-surface-secondary);
+  --bulma-scheme-main-ter: var(--color-bg-hover);
+
+  --bulma-background: var(--color-bg-surface);
+  --bulma-border: var(--color-border-default);
+  --bulma-border-hover: var(--color-border-strong);
+
+  --bulma-text: var(--color-text-body);
+  --bulma-text-light: var(--color-text-secondary);
+  --bulma-text-strong: var(--color-text-heading);
+
+  // Modern Enterprise Radius
+  --bulma-radius: 0.375rem;
+  --bulma-radius-large: 0.5rem;
+}

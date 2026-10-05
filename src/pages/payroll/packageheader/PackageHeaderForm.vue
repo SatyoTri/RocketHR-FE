@@ -12,7 +12,7 @@
         <div class="is-flex" style="gap: 5px">
           <Button
             v-if="!isCreateMode"
-            color="link"
+            color="secondary"
             size="small"
             icon-left="fas fa-edit"
             @click="toggleEditMode"
@@ -75,7 +75,7 @@
 
             <div class="level-right">
               <Button
-                color="link"
+                color="secondary"
                 size="small"
                 icon-left="fas fa-plus"
                 @click="goCreatePackage"
@@ -99,7 +99,7 @@
 
             <div class="level-right">
               <Button
-                color="link"
+                color="secondary"
                 size="small"
                 icon-left="fas fa-plus"
                 @click="goCreatePaymentSalary"

@@ -2,7 +2,7 @@
   <button
     v-bind="$attrs"
     :type="type"
-    class="button"
+    class="button custom-btn"
     :class="buttonClasses"
     :disabled="disabled || loading"
     v-if="canAccess"
@@ -31,6 +31,7 @@ defineOptions({
 
 type ButtonColor =
   | 'primary'
+  | 'secondary'
   | 'link'
   | 'info'
   | 'success'
@@ -62,7 +63,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  color: 'link',
+  color: 'primary',
   size: '',
   type: 'button',
   iconLeft: '',
@@ -94,3 +95,98 @@ const { hasPermission } = usePermission();
 
 const canAccess = computed(() => hasPermission(props.permission));
 </script>
+
+<style scoped lang="scss">
+.button.custom-btn {
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+
+  /* ================= PRIMARY BUTTON ================= */
+  &.is-primary {
+    background-color: var(--color-primary-500);
+    border-color: var(--color-interactive-primary);
+    color: var(--color-white-500);
+    font-weight: 20;
+
+    &:hover,
+    &.is-hovered {
+      background-color: var(--color-interactive-primary-hover);
+      border-color: var(--color-interactive-primary-hover);
+    }
+
+    &:active,
+    &.is-active {
+      background-color: var(--color-interactive-primary-pressed);
+      border-color: var(--color-interactive-primary-pressed);
+    }
+
+    &[disabled],
+    &:disabled,
+    &.is-disabled {
+      background-color: var(--color-interactive-primary-disabled);
+      border-color: var(--color-interactive-primary-disabled);
+      color: var(--color-text-inverse);
+      opacity: 1;
+      cursor: not-allowed;
+    }
+  }
+
+  /* ================= SECONDARY BUTTON ================= */
+  &.is-secondary {
+    background-color: transparent;
+    border-color: var(--color-text-primary);
+    color: var(--color-text-primary);
+
+    &:hover,
+    &.is-hovered {
+      background-color: var(--color-interactive-secondary-hover);
+      border-color: var(--color-interactive-secondary-hover);
+    }
+
+    &:active,
+    &.is-active {
+      background-color: var(--color-interactive-secondary-pressed);
+      border-color: var(--color-interactive-secondary-pressed);
+    }
+
+    &[disabled],
+    &:disabled,
+    &.is-disabled {
+      background-color: var(--color-bg-disabled);
+      color: var(--color-text-disabled);
+      border-color: var(--color-border-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* ================= LINK BUTTON ================= */
+  &.is-link {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--color-interactive-link);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+
+    &:hover,
+    &.is-hovered {
+      background-color: transparent;
+      color: var(--color-interactive-link-hover);
+      text-decoration: underline;
+    }
+
+    &:active,
+    &.is-active {
+      color: var(--color-interactive-primary-pressed);
+    }
+
+    &[disabled],
+    &:disabled,
+    &.is-disabled {
+      color: var(--color-text-disabled);
+      text-decoration: none;
+      cursor: not-allowed;
+    }
+  }
+}
+</style>

@@ -12,15 +12,16 @@
         />
       </div>
       <div class="control">
-        <button class="button is-info is-small" @click="handleSearch">
+        <Button color="primary" size="small" @click="handleSearch">
           Search
-        </button>
+        </Button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import Button from './Button.vue';
 withDefaults(
   defineProps<{
     modelValue: string;

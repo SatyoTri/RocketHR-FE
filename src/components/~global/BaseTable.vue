@@ -347,20 +347,21 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 
 .table {
   background-color: transparent;
+  table-layout: fixed;
 }
 
 .table thead th {
   font-weight: 600;
   color: #374151;
   border-bottom: 1px solid #e5e7eb;
-  padding: 16px;
+  padding: 8px 10px;
   background-color: #ffffff;
 }
 
 .table tbody td {
   color: #4b5563;
   vertical-align: middle;
-  padding: 12px 16px;
+  padding: 7px 10px;
   border-bottom: 1px solid #f3f4f6;
 }
 
@@ -378,8 +379,9 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 
 /* Custom Checkbox */
 .checkbox-cell {
-  width: 50px;
-  text-align: center;
+  width: 32px;
+  max-width: 32px;
+  padding: 4px !important;
 }
 .custom-checkbox {
   position: relative;

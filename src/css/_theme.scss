@@ -1,0 +1,56 @@
+/* src/styles/_theme.scss (Semantic Tokens) */
+
+:root {
+  // Interactive / Action
+  --color-interactive-primary: var(--color-blue-500); //[cite: 3]
+  --color-interactive-primary-hover: var(--color-blue-600); //[cite: 3]
+  --color-interactive-primary-pressed: var(--color-blue-700); //[cite: 3]
+  --color-interactive-primary-disabled: var(--color-grey-300); //[cite: 3]
+  --color-interactive-secondary: var(--color-white-100); //[cite: 3]
+  --color-interactive-secondary-hover: var(--color-blue-50); //[cite: 3]
+  --color-interactive-secondary-pressed: var(--color-blue-100); //[cite: 3]
+  --color-interactive-link: var(--color-blue-500); //[cite: 3]
+  --color-interactive-link-hover: var(--color-blue-600); //[cite: 3]
+
+  // Backgrounds
+  --color-bg-page: var(--color-primary-50); //[cite: 1]
+  --color-bg-surface: var(--color-white-100); //[cite: 1]
+  --color-bg-surface-secondary: var(--color-grey-50); //[cite: 1]
+  --color-bg-input: var(--color-white-100); //[cite: 1]
+  --color-bg-hover: var(--color-grey-50); //[cite: 1]
+  --color-bg-selected: var(--color-blue-50); //[cite: 1]
+  --color-bg-disabled: var(--color-grey-100); //[cite: 1]
+  --color-bg-success: var(--color-green-50); //[cite: 1]
+  --color-bg-warning: var(--color-yellow-50); //[cite: 1]
+  --color-bg-danger: var(--color-red-50); //[cite: 1]
+  --color-bg-info: var(--color-blue-50); //[cite: 1]
+  --color-bg-inverse: var(--color-primary-800); //[cite: 1]
+
+  // Typography
+  --color-text-heading: var(--color-grey-800); //[cite: 2]
+  --color-text-sub-heading: var(--color-primary-700); //[cite: 2]
+  --color-text-body: var(--color-primary-600); //[cite: 2]
+  --color-text-primary: var(--color-primary-500); //[cite: 2]
+  --color-text-secondary: var(--color-grey-700); //[cite: 2]
+  --color-text-caption: var(--color-grey-600); //[cite: 2]
+  --color-text-helper: var(--color-grey-500); //[cite: 2]
+  --color-text-placeholder: var(--color-grey-500); //[cite: 2]
+  --color-text-disabled: var(--color-grey-400); //[cite: 2]
+  --color-text-link: var(--color-blue-600); //[cite: 2]
+  --color-text-success: var(--color-green-700); //[cite: 2]
+  --color-text-warning: var(--color-yellow-700); //[cite: 2]
+  --color-text-danger: var(--color-border-danger); //[cite: 2]
+  --color-text-inverse: var(--color-white-100); //[cite: 2]
+
+  // Borders
+  --color-border-default: var(--color-grey-200); //[cite: 4]
+  --color-border-subtle: var(--color-grey-100); //[cite: 4]
+  --color-border-strong: var(--color-grey-300); //[cite: 4]
+  --color-border-disabled: var(--color-grey-200); //[cite: 4]
+  --color-border-focus: var(--color-blue-500); //[cite: 4]
+  --color-border-selected: var(--color-blue-500); //[cite: 4]
+  --color-border-success: var(--color-green-500); //[cite: 4]
+  --color-border-warning: var(--color-yellow-500); //[cite: 4]
+  --color-border-danger: var(--color-red-500); //[cite: 4]
+  --color-border-info: var(--color-blue-500); //[cite: 4]
+}

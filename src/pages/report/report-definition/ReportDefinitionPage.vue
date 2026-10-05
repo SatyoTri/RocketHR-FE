@@ -20,7 +20,7 @@
           </Button>
 
           <Button
-            color="link"
+            color="secondary"
             size="small"
             icon-left="fas fa-sync-alt"
             @click="triggerTableSearch"
