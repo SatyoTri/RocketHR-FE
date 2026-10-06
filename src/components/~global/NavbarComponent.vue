@@ -1,47 +1,77 @@
 <template>
   <div class="navbar-wrapper">
-    <nav class="floating-navbar">
-      <router-link to="/">
-        <img src="../../assets/mtf-logo 1.png" alt="Logo" />
-      </router-link>
+    <nav class="floating-navbar navbar">
+      <div class="navbar-brand">
+        <router-link to="/" class="navbar-item px-0">
+          <img src="../../assets/mtf-logo 1.png" alt="Logo" />
+        </router-link>
+      </div>
 
+      <!-- Search Bar -->
       <div class="navbar-search">
         <GlobalSearch class="custom-global-search" />
       </div>
 
-      <div class="navbar-user">
-        <div class="user-info">
-          <span class="user-name">Peloy Bengkel</span>
-          <span class="user-role">Data Analyst</span>
-        </div>
+      <!-- User Menu & Dropdown -->
+      <div class="navbar-end is-flex is-align-items-center">
+        <div
+          class="user-dropdown dropdown is-right"
+          :class="{ 'is-active': dropdownActive }"
+        >
+          <div class="dropdown-trigger">
+            <button
+              class="button is-white user-action-btn"
+              aria-haspopup="true"
+              aria-controls="dropdown-menu"
+              @click.prevent="toggleDropdown"
+            >
+              <!-- User Info -->
+              <div class="user-info mr-3 has-text-right">
+                <span
+                  class="user-name is-block has-text-weight-bold is-size-7-mobile is-size-6-desktop"
+                >
+                  Peloy Bengkel
+                </span>
+                <span class="user-role is-block has-text-grey is-size-7">
+                  Data Analyst
+                </span>
+              </div>
 
-        <div class="user-action" @click.prevent="toggleDropdown">
-          <div class="avatar-wrapper">
-            <div class="avatar">A</div>
-            <div class="status-dot"></div>
+              <!-- Avatar Wrapper -->
+              <div class="avatar-wrapper mr-2">
+                <div class="avatar">A</div>
+                <div class="status-dot"></div>
+              </div>
+
+              <span class="icon is-small">
+                <i class="fas fa-angle-down" aria-hidden="true"></i>
+              </span>
+            </button>
           </div>
-          <i class="fas fa-chevron-down caret-icon"></i>
-        </div>
 
-        <div v-show="dropdownActive" class="custom-dropdown">
-          <a class="dropdown-item" @click.prevent="goProfile">
-            <span class="icon mr-2">
-              <i class="fas fa-user-circle"></i>
-            </span>
-            Profile
-          </a>
+          <!-- Dropdown Content -->
+          <div class="dropdown-menu" id="dropdown-menu" role="menu">
+            <div class="dropdown-content">
+              <a class="dropdown-item" @click.prevent="goProfile">
+                <span class="icon mr-2">
+                  <i class="fas fa-user-circle"></i>
+                </span>
+                <span>Profile</span>
+              </a>
 
-          <hr class="dropdown-divider" />
+              <hr class="dropdown-divider" />
 
-          <a
-            class="dropdown-item has-text-danger"
-            @click.prevent="handleLogout"
-          >
-            <span class="icon mr-2">
-              <i class="fas fa-sign-out-alt"></i>
-            </span>
-            Log Out
-          </a>
+              <a
+                class="dropdown-item has-text-danger"
+                @click.prevent="handleLogout"
+              >
+                <span class="icon mr-2">
+                  <i class="fas fa-sign-out-alt"></i>
+                </span>
+                <span>Log Out</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
@@ -74,9 +104,9 @@ const goProfile = () => {
 </script>
 
 <style scoped>
+/* Wrapper untuk floating effect */
 .navbar-wrapper {
-  padding: 1rem 227px;
-  background-color: transparent;
+  padding: 0.5em 2rem;
   display: flex;
   justify-content: center;
   position: sticky;
@@ -84,21 +114,21 @@ const goProfile = () => {
   z-index: 30;
 }
 
-/* Bentuk Floating Pill */
+/* Base Floating Pill Navbar dengan Bulma Override */
 .floating-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff;
   border-radius: 50px;
   padding: 0.5rem 1.5rem;
   width: 100%;
+  max-width: 1400px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   border: 1px solid #e8eaf0;
-  position: relative;
+  background-color: #ffffff;
 }
 
-/* Pencarian */
+/* Search Container */
 .navbar-search {
   flex: 1;
   display: flex;
@@ -106,50 +136,30 @@ const goProfile = () => {
   padding: 0 2rem;
 }
 
-/* Deep styling untuk komponen GlobalSearch agar terlihat seperti pill */
+/* Styling pencarian Bulma */
 :deep(.custom-global-search input),
 :deep(.custom-global-search .input) {
   border-radius: 20px !important;
   background-color: #f7f8fa;
   border: 1px solid #e1e3e8;
-  padding-left: 2.5rem; /* Memberikan ruang untuk ikon kaca pembesar */
-  min-width: 350px;
+  min-width: 300px;
   box-shadow: none;
 }
 
-.navbar-user {
-  display: flex;
-  align-items: center;
-  position: relative;
+/* Tombol Dropdown User */
+.user-action-btn {
+  border: none;
+  height: auto;
+  padding: 0;
+  background: transparent;
 }
 
-.user-info {
-  display: flex;
-  flex-direction: column;
-  text-align: right;
-  margin-right: 0.75rem;
+.user-action-btn:focus,
+.user-action-btn:active {
+  box-shadow: none !important;
 }
 
-.user-name {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #111;
-  line-height: 1.1;
-}
-
-.user-role {
-  font-size: 0.75rem;
-  color: #666;
-}
-
-.user-action {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  gap: 0.5rem;
-}
-
-/* Avatar & Dot Status */
+/* Avatar Custom & Status Indicator */
 .avatar-wrapper {
   position: relative;
 }
@@ -157,8 +167,8 @@ const goProfile = () => {
 .avatar {
   width: 40px;
   height: 40px;
-  background-color: #555;
-  color: #fff;
+  background-color: #363636; /* Bulma dark color */
+  color: #ffffff;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -173,46 +183,12 @@ const goProfile = () => {
   right: 0;
   width: 12px;
   height: 12px;
-  background-color: #10b981; /* Warna hijau indikator online */
+  background-color: #48c774; /* Bulma success color */
   border: 2px solid #ffffff;
   border-radius: 50%;
 }
 
-.caret-icon {
-  font-size: 0.8rem;
-  color: #555;
-}
-
-/* Dropdown Menu */
-.custom-dropdown {
-  position: absolute;
-  top: 120%;
-  right: 0;
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  min-width: 180px;
-  overflow: hidden;
-  border: 1px solid #e8eaf0;
-}
-
-.dropdown-item {
-  display: flex;
-  align-items: center;
-  padding: 0.75rem 1rem;
-  color: #333;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.dropdown-item:hover {
-  background-color: #f7f8fa;
-}
-
-.dropdown-divider {
-  margin: 0;
-  border: none;
-  border-top: 1px solid #e8eaf0;
+.user-name {
+  line-height: 1.2;
 }
 </style>

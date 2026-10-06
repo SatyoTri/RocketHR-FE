@@ -9,13 +9,14 @@ import {
   DocStar,
   HomeUser,
   StatsReport,
+  Dashboard,
 } from '@iconoir/vue';
 
 export const employeeModule: ModuleConfig = {
   key: 'employee',
   title: 'Employee',
   description: 'Manage employee data',
-  icon: Group,
+  icon: Dashboard,
   basePath: '/employee',
 
   sidebar: [

@@ -1,143 +1,176 @@
 <template>
-  <section class="menu-page">
-    <div class="menu-header">
-      <h1 class="menu-title">Select a Module</h1>
-      <p class="menu-subtitle">Choose a module below to get started</p>
-    </div>
+  <div class="portal-container container is-fluid px-0 py-0">
+    <main class="main-content">
+      <!-- Top Section Grid -->
+      <div class="top-section columns is-variable is-4 mb-5">
+        <div class="column">
+          <PortalGreetingBanner
+            class="greeting-banner h-100"
+            @view-detail="handleViewDetail"
+          />
+        </div>
+        <div class="column is-6-desktop is-12-tablet">
+          <PortalAnnouncements
+            class="announcements-section h-100"
+            @view-all="handleViewAllAnnouncements"
+          />
+        </div>
+      </div>
 
-    <div class="menu-grid">
-      <button
-        v-for="module in modules"
-        :key="module.key"
-        class="menu-item"
-        @click="goTo(module.basePath)"
-      >
-        <div class="icon-wrap">
-          <i :class="module.icon"></i>
+      <!-- Modules Section -->
+      <section class="modules-section mt-4">
+        <!-- Menu Header -->
+        <div
+          class="menu-header is-flex is-justify-content-space-between is-align-items-center mb-4"
+        >
+          <h2 class="title is-5 mb-0 has-text-slate">All Modules</h2>
+          <button
+            class="button is-small is-text p-0 btn-see-all"
+            @click="handleSeeAllModules"
+          >
+            <span>See All</span>
+            <span class="icon is-small ml-1">
+              <i class="fas fa-arrow-right"></i>
+            </span>
+          </button>
         </div>
 
-        <div class="menu-info">
-          <span class="menu-name">
-            {{ module.title }}
-          </span>
-          <span class="menu-desc">
-            {{ module.description }}
-          </span>
-        </div>
+        <!-- Menu Grid -->
+        <div class="columns is-multiline is-variable is-3">
+          <div
+            v-for="module in modules"
+            :key="module.key"
+            class="column is-12-mobile is-4-tablet is-one-fifth-desktop"
+          >
+            <div
+              class="card module-card h-100 p-4 is-flex is-flex-direction-column is-justify-content-space-between container-card"
+            >
+              <div class="card-body media mb-1">
+                <div class="media-left mr-3">
+                  <span class="icon is-medium icon-wrap">
+                    <i :class="module.icon || 'far fa-exclamation-square'"></i>
+                  </span>
+                </div>
+                <div class="media-content overflow-hidden">
+                  <p class="title is-6 mb-1 line-clamp-1">{{ module.title }}</p>
+                  <p class="subtitle is-7 has-text-grey line-clamp-2">
+                    {{ module.description }}
+                  </p>
+                </div>
+              </div>
+              <hr class="primary" />
 
-        <i class="fas fa-chevron-right arrow"></i>
-      </button>
-    </div>
-  </section>
+              <Button
+                color="primary"
+                size="small"
+                @click="goTo(module.basePath)"
+              >
+                Open
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
 import { computed } from 'vue';
 import { getAccessibleModules } from '@/config/modules';
+import PortalAnnouncements from './PortalAnnouncements.vue';
+import PortalGreetingBanner from './PortalGreetingBanner.vue';
+import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
 
 const modules = computed(() => getAccessibleModules());
 
 const goTo = (path: string) => {
-  router.push(path);
+  if (path) router.push(path);
+};
+
+const handleViewDetail = () => {
+  // Logic untuk view detail turnover
+};
+
+const handleViewAllAnnouncements = () => {
+  // Logic untuk view all announcements
+};
+
+const handleSeeAllModules = () => {
+  // Logic untuk lihat semua modul
 };
 </script>
 
 <style scoped>
-.menu-page {
-  padding: 24px;
+.container-card {
+  background-color: #ffffff;
 }
 
-.menu-header {
-  margin-bottom: 24px;
+hr.primary {
+  border: none;
+  height: 1px;
+  background-color: var(--color-primary-200);
+}
+/* Utility Height */
+.h-100 {
+  height: 100%;
 }
 
-.menu-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #1e1e2e;
-  margin-bottom: 4px;
+.has-text-slate {
+  color: #0f172a;
 }
 
-.menu-subtitle {
-  font-size: 13px;
-  color: #6c7086;
+.font-semibold {
+  font-weight: 600;
 }
 
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+/* Custom Module Card Adjustments */
+.module-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 12px 14px;
-
-  background: white;
-  border: 1px solid #eceef5;
-  border-radius: 10px;
-
-  cursor: pointer;
-  text-align: left;
-
-  transition: 0.2s ease;
-}
-
-.menu-item:hover {
-  border-color: #89b4fa;
-  background: #f8faff;
+.module-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .icon-wrap {
-  width: 36px;
-  height: 36px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 8px;
-  background: #eef5ff;
-
-  color: #4c8bf5;
+  color: #334155;
+  font-size: 1.25rem;
 }
 
-.icon-wrap i {
-  font-size: 16px;
-}
-
-.menu-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-name {
-  font-size: 13px;
+/* Button See All Hover */
+.btn-see-all {
+  color: #475569 !important;
+  text-decoration: none !important;
   font-weight: 600;
-  color: #252535;
+  font-size: 0.8rem;
 }
 
-.menu-desc {
-  font-size: 11px;
-  color: #7c8195;
-  margin-top: 2px;
+.btn-see-all:hover {
+  color: #0f172a !important;
 }
 
-.arrow {
-  font-size: 11px;
-  color: #b5b8c5;
-  transition: 0.2s;
+/* Clamp Text untuk menjaga tinggi kartu konsisten */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.menu-item:hover .arrow {
-  color: #4c8bf5;
-  transform: translateX(3px);
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 </style>

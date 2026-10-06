@@ -26,6 +26,6 @@ onMounted(() => {
 
 <style scoped>
 .layout-root {
-  min-height: 100vh;
+  max-height: 100vh;
 }
 </style>
