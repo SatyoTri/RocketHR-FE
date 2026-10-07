@@ -14,15 +14,19 @@
         :is-open="isSidebarOpen"
       />
 
-      <main class="module-content">
-        <div v-if="userStore.loadingPermission" class="permission-loading">
-          <span class="icon is-large">
-            <i class="fas fa-spinner fa-spin fa-2x"></i>
-          </span>
-        </div>
+      <div class="content-wrapper">
+        <NavbarModule />
 
-        <router-view v-else />
-      </main>
+        <main class="module-content">
+          <div v-if="userStore.loadingPermission" class="permission-loading">
+            <span class="icon is-large">
+              <i class="fas fa-spinner fa-spin fa-2x"></i>
+            </span>
+          </div>
+
+          <router-view v-else />
+        </main>
+      </div>
     </div>
   </div>
 </template>
@@ -32,10 +36,10 @@ import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
 import SidebarModule from '@/components/~global/SidebarModule.vue';
-
 import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
 import ReportBuilderSidebar from '@/components/report/report-builder/ReportBuilderSidebar.vue';
+import NavbarModule from '@/components/~global/NavbarModule.vue';
 
 const userStore = useUserStore();
 const route = useRoute();
@@ -67,7 +71,6 @@ const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
       if (item.children && !item.to) {
         return item.children.length > 0;
       }
-
       return true;
     });
 };
@@ -125,12 +128,22 @@ const toggleSidebar = () => {
   overflow: hidden;
 }
 
+/* Wrapper Baru untuk menampung Nav & Main berdampingan dengan Sidebar */
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-top-left-radius: 12px; /* Opsional: memberikan kesan terpisah dari sidebar spt di gambar */
+}
+
 .module-content {
   flex: 1;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: 28px 32px;
+  padding: 5px 30px; /* Disesuaikan paddingnya dengan Navbar */
 }
 
 .report-builder-layout .module-content {
@@ -141,14 +154,6 @@ const toggleSidebar = () => {
 .report-builder-layout .module-body {
   min-height: 0;
   overflow: hidden;
-}
-
-.permission-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 200px;
-  color: #aaa;
 }
 
 .permission-loading {

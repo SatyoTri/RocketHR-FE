@@ -1,28 +1,30 @@
 import type { ModuleConfig } from './types';
 
+import { Building, TaskList, ClipboardCheck, Dashboard } from '@iconoir/vue';
+
 export const companyModule: ModuleConfig = {
   key: 'company',
   title: 'Company',
   description: 'Manage Company Data',
-  icon: 'fas fa-users',
+  icon: Building,
   basePath: '/company',
-  // permission: 'employee.employee-list.view',
+
   sidebar: [
     {
       label: 'Set Discipline',
-      icon: 'fas fa-tasks',
+      icon: TaskList,
       to: '/company/set-discipline',
       permission: 'company.set-discipline.view',
     },
     {
       label: 'Company Regulation',
-      icon: 'fas fa-tasks',
+      icon: ClipboardCheck,
       to: '/company/company-regulation',
       permission: 'company.company-regulation.view',
     },
     {
       label: 'Discipline',
-      icon: 'fas fa-tasks',
+      icon: TaskList,
       to: '/company/employee-discipline',
       permission: 'company.employee-discipline.view',
     },

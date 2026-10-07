@@ -95,7 +95,7 @@ const employeeData = ref<PageDto<Employee>>({
 });
 
 const columns: TableColumn<Employee>[] = [
-  { key: 'name', label: 'Full Name', sortable: true },
+  { key: 'name', label: 'Full Name', sortable: true, width: '312px' },
   {
     key: 'employmentName',
     label: 'Employee No',
@@ -104,8 +104,13 @@ const columns: TableColumn<Employee>[] = [
       params: 'employmentId',
     },
   },
-  { key: 'email', label: 'Email', sortable: true },
-  { key: 'mobilePhone1', label: 'No. Handphone', sortable: false },
+  { key: 'email', label: 'Email', sortable: true, width: '312px' },
+  {
+    key: 'mobilePhone1',
+    label: 'No. Handphone',
+    sortable: false,
+    width: '312px',
+  },
   { key: 'gender', label: 'Gender', sortable: true },
 ];
 

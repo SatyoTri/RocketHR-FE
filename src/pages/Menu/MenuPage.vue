@@ -48,7 +48,7 @@
               <div class="card-body media mb-1">
                 <div class="media-left mr-3">
                   <span class="icon is-medium icon-wrap">
-                    <i :class="module.icon || 'far fa-exclamation-square'"></i>
+                    <component :is="module.icon" :width="20" :height="20" />
                   </span>
                 </div>
                 <div class="media-content overflow-hidden">

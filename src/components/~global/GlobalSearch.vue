@@ -1,10 +1,16 @@
+<!-- Template dan Script tidak perlu banyak diubah, hanya memastikan class Bulma bekerja sempurna. -->
 <template>
-  <div class="navbar-item global-search-container" ref="searchContainer">
-    <div :class="['dropdown', { 'is-active': isDropdownOpen }]">
+  <div class="navbar-item global-search-container px-0" ref="searchContainer">
+    <div :class="['dropdown w-100', { 'is-active': isDropdownOpen }]">
       <!-- Input Search -->
       <div class="dropdown-trigger w-100">
         <div class="field w-100">
-          <p :class="['control has-icons-left', { 'is-loading': isLoading }]">
+          <p
+            :class="[
+              'control has-icons-left w-100',
+              { 'is-loading': isLoading },
+            ]"
+          >
             <input
               class="input is-rounded search-input"
               type="text"
@@ -25,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+// Script Anda tetap sama (Tidak ada perubahan)
 import { api } from '@/boot/axios';
 import { GlobalSearchResponseDto } from '@/types/global';
 import { DefaultResponse } from '@/types/response';
@@ -134,7 +141,9 @@ const goToFullSearch = () => {
 
 <style scoped>
 .global-search-container {
-  width: 400px; /* Sesuaikan dengan kebutuhan navbar Anda */
+  /* HAPUS width: 400px; */
+  width: 100%;
+  max-width: 400px; /* Gunakan max-width agar responsif mengikuti parent */
 }
 
 .w-100 {
@@ -145,6 +154,7 @@ const goToFullSearch = () => {
   background-color: #f5f6fa;
   border: none;
   box-shadow: none;
+  width: 100%; /* Pastikan input mengambil semua ruang yang tersedia */
 }
 
 .search-input:focus {

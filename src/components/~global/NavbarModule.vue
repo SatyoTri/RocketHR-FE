@@ -1,58 +1,17 @@
 <template>
-  <nav
-    class="navbar is-white px-4 py-2 is-flex is-justify-content-space-between is-align-items-center navbar-module has-background-white-bis"
-  >
-    <div class="is-flex is-align-items-center">
-      <a
-        class="button has-background-white-bis mr-2"
-        title="Toggle Sidebar"
-        @click="$emit('toggle-sidebar')"
-      >
-        <span class="icon">
-          <i class="fas fa-bars"></i>
+  <nav class="navbar-header">
+    <div class="header-titles">
+      <div class="breadcrumb">
+        <router-link to="/" class="home-link">
+          <HomeSimpleDoor class="home-icon" :width="16" />
+          <span>Home</span>
+        </router-link>
+
+        <span class="separator">/</span>
+
+        <span class="module-subtitle">
+          {{ moduleTitle }}
         </span>
-      </a>
-
-      <span class="module-badge mr-3">
-        <i :class="moduleIcon"></i>
-      </span>
-
-      <span class="has-text-weight-bold is-size-6">
-        {{ moduleTitle }}
-      </span>
-    </div>
-
-    <div class="is-flex is-align-items-center">
-      <NotificationBell />
-
-      <div class="navbar-item has-dropdown is-hoverable p-0">
-        <a class="navbar-link user-dropdown">
-          <span class="has-text-weight-semibold"> Account </span>
-        </a>
-
-        <div class="navbar-dropdown is-right">
-          <a
-            class="navbar-item has-background-white has-text-black"
-            @click.prevent="goProfile"
-          >
-            <span class="icon mr-2">
-              <i class="fas fa-user-circle"></i>
-            </span>
-            Profile
-          </a>
-
-          <hr class="navbar-divider" />
-
-          <a
-            class="navbar-item has-background-white has-text-danger"
-            @click.prevent="handleLogout"
-          >
-            <span class="icon mr-2">
-              <i class="fas fa-sign-out-alt"></i>
-            </span>
-            Logout
-          </a>
-        </div>
       </div>
     </div>
   </nav>
@@ -60,17 +19,13 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-
-import { useAuthStore } from '@/stores/authentication/auth-store';
+import { useRoute } from 'vue-router';
+import { HomeSimpleDoor } from '@iconoir/vue';
 import { getModuleByKey } from '@/config/modules';
-import NotificationBell from './NotificationBell.vue';
 
 defineEmits(['toggle-sidebar']);
 
 const route = useRoute();
-const router = useRouter();
-const authStore = useAuthStore();
 
 const moduleKey = computed(() => route.meta.moduleKey as string | undefined);
 
@@ -78,17 +33,51 @@ const moduleConfig = computed(() =>
   moduleKey.value ? getModuleByKey(moduleKey.value) : undefined
 );
 
-const moduleTitle = computed(() => moduleConfig.value?.title ?? 'HCIS');
-
-const moduleIcon = computed(() => moduleConfig.value?.icon ?? 'fas fa-th');
-
-const goProfile = () => {
-  router.push({
-    name: 'profile',
-  });
-};
-
-const handleLogout = () => {
-  authStore.signOut();
-};
+const moduleTitle = computed(() => moduleConfig.value?.title ?? 'Module');
 </script>
+
+<style scoped>
+.navbar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 28px 10px 5px 19px;
+  background: transparent;
+  position: relative;
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #374151;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+
+.home-link:hover {
+  color: #3273dc;
+}
+.separator {
+  color: #9ca3af;
+}
+
+.module-subtitle {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+</style>

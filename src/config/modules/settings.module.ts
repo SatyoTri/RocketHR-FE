@@ -1,40 +1,50 @@
 import type { ModuleConfig } from './types';
 
+import {
+  Settings,
+  NumberedListLeft,
+  Percentage,
+  UserBadgeCheck,
+  UserScan,
+  ControlSlider,
+} from '@iconoir/vue';
+
 export const settingsModule: ModuleConfig = {
   key: 'settings',
   title: 'Settings',
   description: 'Role Based Access Control',
-  icon: 'fas fa-cog',
+  icon: Settings,
   basePath: '/settings',
   // permission: 'settings.role-list.view',
+
   sidebar: [
     {
       label: 'Role',
-      icon: 'fas fa-user-tag',
+      icon: UserBadgeCheck,
       to: '/settings/role',
       permission: 'settings.role-list.view',
     },
     {
       label: 'User Role',
-      icon: 'fas fa-user-shield',
+      icon: UserScan,
       to: '/settings/user-role',
       permission: 'settings.user-role-list.view',
     },
     {
-      label: 'Letter Number Sequence ',
-      icon: 'fas fa-user-shield',
+      label: 'Letter Number Sequence',
+      icon: NumberedListLeft,
       to: '/settings/letter-sequence-number',
       permission: 'settings.letter-sequence-number.view',
     },
     {
-      label: 'Setting ',
-      icon: 'fas fa-user-shield',
+      label: 'Setting',
+      icon: ControlSlider,
       to: '/settings/setting-list',
       permission: 'settings.setting.view',
     },
     {
-      label: 'Tax Percentage ',
-      icon: 'fas fa-user-shield',
+      label: 'Tax Percentage',
+      icon: Percentage,
       to: '/settings/tax-percentage',
       permission: 'settings.tax-percentage.view',
     },

@@ -1,10 +1,10 @@
 <template>
   <div class="box p-0 custom-table-wrapper">
-    <div class="table-container mb-0">
+    <!-- Tambahkan class scrollable-table-container -->
+    <div class="table-container scrollable-table-container mb-0">
       <table class="table is-fullwidth is-hoverable is-size-7 mb-0">
         <thead>
           <tr>
-            <!-- Checkbox Header -->
             <th v-if="selectable" class="checkbox-cell">
               <label class="checkbox custom-checkbox">
                 <input
@@ -42,7 +42,9 @@
                 </span>
               </div>
             </th>
-            <th v-if="hasActions" class="has-text-centered">Action</th>
+            <th v-if="hasActions" class="has-text-centered min-w-action">
+              Action
+            </th>
           </tr>
         </thead>
 
@@ -69,6 +71,7 @@
             v-else
             v-for="(row, rowIndex) in data.content"
             :key="rowIndex"
+            class="custom-table-row"
             @click="emit('row-click', row)"
           >
             <!-- Checkbox Cell -->
@@ -88,8 +91,8 @@
               v-for="(col, colIndex) in columns"
               :key="colIndex"
               class="has-text-black"
+              :style="{ width: col.width || '200px' }"
             >
-              <!-- Using slots allows the parent to pass the 2-line "Name / Role" format -->
               <slot
                 :name="`cell-${String(col.key)}`"
                 :row="row"
@@ -118,7 +121,6 @@
             <td v-if="hasActions" class="has-text-centered" @click.stop>
               <div class="buttons is-centered mb-0">
                 <slot name="actions" :row="row">
-                  <!-- Default Action button matching the design -->
                   <button
                     class="button is-small is-outlined default-action-btn"
                   >
@@ -132,14 +134,14 @@
       </table>
     </div>
 
-    <!-- Custom Footer -->
+    <!-- Custom Footer dgn penambahan class responsif -->
     <div
-      class="table-footer is-flex is-justify-content-space-between is-align-items-center p-3"
+      class="table-footer footer-responsive is-flex is-justify-content-space-between is-align-items-center px-4 py-3"
     >
-      <div class="is-flex is-align-items-center is-size-7 has-text-grey">
-        <span class="mr-4">Page {{ pagination.page }} of {{ totalPages }}</span>
-
-        <div class="select is-small custom-dark-select mr-4">
+      <div
+        class="is-flex is-align-items-center is-size-7 has-text-grey footer-left"
+      >
+        <div class="select is-small custom-dark-select mr-4 footer-select">
           <select
             :value="pagination.rowsPerPage"
             @change="handleRowsPerPageChange"
@@ -154,39 +156,73 @@
           </select>
         </div>
 
-        <span
+        <span class="footer-info text-center"
           >Showing {{ startItem }} - {{ endItem }} of
           {{ data.totalElements }}</span
         >
       </div>
 
-      <div class="buttons has-addons mb-0 custom-pagination">
-        <button
-          class="button is-small"
-          :disabled="pagination.page === 1 || loading"
-          @click="handlePageChange(pagination.page - 1)"
-        >
-          <i class="fas fa-arrow-left"></i>
-        </button>
+      <div class="is-flex is-align-items-center footer-right">
+        <span class="mr-3 is-size-7 has-text-grey footer-page-info">
+          Page {{ pagination.page }} of {{ totalPages }}
+        </span>
 
-        <!-- Loop untuk halaman dinamis -->
-        <button
-          v-for="page in visiblePages"
-          :key="page"
-          class="button is-small"
-          :class="{ 'is-active': pagination.page === page }"
-          @click="handlePageChange(page)"
-        >
-          {{ page }}
-        </button>
+        <div class="buttons has-addons mb-0 custom-pagination">
+          <!-- First Page (<<) -->
+          <button
+            class="button is-small"
+            :disabled="pagination.page === 1 || loading"
+            @click="handlePageChange(1)"
+          >
+            <i class="fas fa-angles-left"></i>
+          </button>
 
-        <button
-          class="button is-small"
-          :disabled="data.last || loading || pagination.page === totalPages"
-          @click="handlePageChange(pagination.page + 1)"
-        >
-          <i class="fas fa-arrow-right"></i>
-        </button>
+          <!-- Previous Page (<) -->
+          <button
+            class="button is-small"
+            :disabled="pagination.page === 1 || loading"
+            @click="handlePageChange(pagination.page - 1)"
+          >
+            <i class="fas fa-angle-left"></i>
+          </button>
+
+          <!-- Render Item Halaman / Ellipsis -->
+          <template v-for="(item, idx) in paginationItems" :key="idx">
+            <button
+              v-if="typeof item === 'number'"
+              class="button is-small"
+              :class="{ 'is-active': pagination.page === item }"
+              @click="handlePageChange(item)"
+            >
+              {{ item }}
+            </button>
+            <span
+              v-else
+              class="button is-small pagination-ellipsis-btn"
+              disabled
+            >
+              ...
+            </span>
+          </template>
+
+          <!-- Next Page (>) -->
+          <button
+            class="button is-small"
+            :disabled="data.last || loading || pagination.page === totalPages"
+            @click="handlePageChange(pagination.page + 1)"
+          >
+            <i class="fas fa-angle-right"></i>
+          </button>
+
+          <!-- Last Page (>>) -->
+          <button
+            class="button is-small"
+            :disabled="data.last || loading || pagination.page === totalPages"
+            @click="handlePageChange(totalPages)"
+          >
+            <i class="fas fa-angles-right"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -226,37 +262,51 @@ const totalColumns = computed(
     (props.hasActions ? 1 : 0) +
     (props.selectable ? 1 : 0)
 );
+
 const totalPages = computed(
   () =>
     Math.ceil((props.data.totalElements || 0) / props.pagination.rowsPerPage) ||
     1
 );
 
-// Tambahkan fungsi computed untuk menghitung halaman yang ditampilkan (maksimal 5 tombol pagination berjejer)
-const visiblePages = computed(() => {
+const paginationItems = computed(() => {
   const current = props.pagination.page;
   const total = totalPages.value;
-  const delta = 2; // Menampilkan 2 halaman sebelum dan sesudah halaman aktif
-  let start = Math.max(1, current - delta);
-  let end = Math.min(total, current + delta);
 
-  // Sesuaikan jika berada di awal halaman
-  if (current - start < delta) {
-    end = Math.min(total, end + (delta - (current - start)));
-  }
-  // Sesuaikan jika berada di akhir halaman
-  if (end - current < delta) {
-    start = Math.max(1, start - (delta - (end - current)));
+  // Jika total halaman sedikit, tampilkan semua
+  if (total <= 5) {
+    return Array.from({ length: total }, (_, i) => i + 1);
   }
 
-  const pages = [];
+  const items: (number | string)[] = [];
+
+  // Selalu tampilkan halaman pertama
+  items.push(1);
+
+  if (current > 3) {
+    items.push('...');
+  }
+
+  // Tentukan range halaman di sekitar halaman aktif
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+
   for (let i = start; i <= end; i++) {
-    pages.push(i);
+    if (i !== 1 && i !== total) {
+      items.push(i);
+    }
   }
-  return pages;
+
+  if (current < total - 2) {
+    items.push('...');
+  }
+
+  // Selalu tampilkan halaman terakhir
+  items.push(total);
+
+  return items;
 });
 
-// Perbaiki error type assertion (casting sebagai T[])
 const emitSelection = () => {
   emit('selection-change', selectedRows.value as T[]);
 };
@@ -345,9 +395,19 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   box-shadow: none;
 }
 
+/* Memastikan Scroll Horizontal Aktif */
+.scrollable-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scroll di iOS */
+}
+
 .table {
   background-color: transparent;
-  table-layout: fixed;
+  table-layout: auto; /* Ubah ke auto atau berikan min-width agar tidak penyok */
+}
+
+.min-w-action {
+  min-width: 100px;
 }
 
 .table thead th {
@@ -356,6 +416,13 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   border-bottom: 1px solid #e5e7eb;
   padding: 8px 10px;
   background-color: #ffffff;
+  height: 51.73px;
+  vertical-align: middle;
+  white-space: nowrap; /* Mencegah judul kolom terpotong/turun ke bawah */
+}
+
+.table tbody tr.custom-table-row {
+  height: 51.73px;
 }
 
 .table tbody td {
@@ -363,6 +430,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   vertical-align: middle;
   padding: 7px 10px;
   border-bottom: 1px solid #f3f4f6;
+  height: 51.73px;
 }
 
 .table tbody tr:nth-child(even) {
@@ -377,11 +445,12 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   background-color: #f3f4f6;
 }
 
-/* Custom Checkbox */
 .checkbox-cell {
-  width: 32px;
-  max-width: 32px;
-  padding: 4px !important;
+  width: 68px;
+  min-width: 68px;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  vertical-align: middle;
 }
 .custom-checkbox {
   position: relative;
@@ -445,34 +514,97 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .custom-dark-select select {
-  background-color: #4b5563;
+  background-color: #555e6d;
   color: white;
   border: none;
   border-radius: 6px;
   padding: 4px 30px 4px 12px;
+  font-size: 0.75rem;
 }
 .custom-dark-select::after {
   border-color: white !important;
 }
 
+.custom-pagination {
+  display: inline-flex;
+  border: 1px solid #7c7c7c;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+
 .custom-pagination .button {
-  border-color: #d1d5db;
-  color: #374151;
-  background-color: #ffffff;
+  border: none; /* Hapus border bawaan Bulma */
+  border-right: 1px solid #dcdcdc; /* Garis pemisah antar tombol */
+  border-radius: 0 !important; /* Hapus radius per tombol */
+  background-color: transparent;
+  color: #4a4a4a;
+  height: 36px;
+  padding: 0 10px;
+  font-size: 0.85rem;
+  box-shadow: none !important;
 }
-.custom-pagination .button:first-child {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
-}
+
+/* Hapus border pemisah pada tombol paling akhir */
 .custom-pagination .button:last-child {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-right: none;
 }
+
+/* Status Hover */
+.custom-pagination .button:hover:not(:disabled) {
+  background-color: #eaeaea;
+  color: #000;
+}
+
+/* Halaman Aktif */
 .custom-pagination .button.is-active {
-  background-color: #e5e7eb;
-  font-weight: 600;
+  font-weight: 700;
+  color: #111111;
+  background-color: #f0f0f0;
 }
-.custom-pagination .button:hover {
-  background-color: #f3f4f6;
+
+/* Ellipsis (...) */
+.pagination-ellipsis-btn {
+  cursor: default !important;
+  background-color: transparent !important;
+  color: #6e6e6e !important;
+  border-right: 1px solid #dcdcdc;
+}
+
+/* Status Disabled */
+.custom-pagination .button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+/* --- RESPONSIVE CSS (MOBILE & TABLET) --- */
+@media screen and (max-width: 768px) {
+  /* Ubah layout footer menjadi stack vertikal */
+  .footer-responsive {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem !important;
+  }
+
+  .footer-left,
+  .footer-right {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .footer-select {
+    margin-right: 0 !important;
+  }
+
+  .footer-page-info {
+    margin-right: 0 !important;
+  }
+
+  /* Agar list pagination otomatis terpotong jika layar HP terlalu sempit */
+  .custom-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
 </style>

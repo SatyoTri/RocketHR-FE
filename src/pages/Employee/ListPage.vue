@@ -1,26 +1,29 @@
 ﻿<template>
   <section>
-    <div class="level mb-5">
+    <div class="mb-4">
+      <h1 class="title is-4 mb-0">Employee List</h1>
+    </div>
+
+    <div class="level mb-4">
       <div class="level-left">
-        <div>
-          <h1 class="title is-4 mb-1">Employee List</h1>
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            Filtered by All Accounts &bull; Updated a few seconds ago
+          </span>
         </div>
       </div>
 
       <div class="level-right">
-        <!-- Pencarian -->
         <div class="level-item">
           <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
         </div>
 
-        <!-- Tombol Filter -->
         <div class="level-item">
           <Button size="small" icon-left="fas fa-filter" @click="openFilter">
             Filter
           </Button>
         </div>
 
-        <!-- Tombol Refresh -->
         <div class="level-item">
           <Button
             size="small"
@@ -29,15 +32,9 @@
           />
         </div>
 
-        <!-- Tombol Add Employee -->
         <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            icon-left="fas fa-plus"
-            @click="goCreate"
-          >
-            Add Employee
+          <Button color="secondary" size="small" @click="goCreate">
+            Add
           </Button>
         </div>
       </div>

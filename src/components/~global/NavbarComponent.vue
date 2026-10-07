@@ -3,7 +3,11 @@
     <nav class="floating-navbar navbar">
       <div class="navbar-brand">
         <router-link to="/" class="navbar-item px-0">
-          <img src="../../assets/mtf-logo 1.png" alt="Logo" />
+          <img
+            src="../../assets/mtf-logo 1.png"
+            alt="Logo"
+            class="navbar-logo"
+          />
         </router-link>
       </div>
 
@@ -25,8 +29,8 @@
               aria-controls="dropdown-menu"
               @click.prevent="toggleDropdown"
             >
-              <!-- User Info -->
-              <div class="user-info mr-3 has-text-right">
+              <!-- User Info (Disembunyikan di HP menggunakan is-hidden-mobile) -->
+              <div class="user-info mr-3 has-text-right is-hidden-mobile">
                 <span
                   class="user-name is-block has-text-weight-bold is-size-7-mobile is-size-6-desktop"
                 >
@@ -52,6 +56,15 @@
           <!-- Dropdown Content -->
           <div class="dropdown-menu" id="dropdown-menu" role="menu">
             <div class="dropdown-content">
+              <!-- Profil info untuk versi mobile (opsional) -->
+              <div
+                class="dropdown-item is-hidden-tablet has-text-centered mb-2"
+              >
+                <strong>Peloy Bengkel</strong><br />
+                <span class="is-size-7 has-text-grey">Data Analyst</span>
+              </div>
+              <hr class="dropdown-divider is-hidden-tablet" />
+
               <a class="dropdown-item" @click.prevent="goProfile">
                 <span class="icon mr-2">
                   <i class="fas fa-user-circle"></i>
@@ -106,7 +119,7 @@ const goProfile = () => {
 <style scoped>
 /* Wrapper untuk floating effect */
 .navbar-wrapper {
-  padding: 0.5em 2rem;
+  padding: 0.5rem 1rem; /* Padding lebih kecil untuk mobile */
   display: flex;
   justify-content: center;
   position: sticky;
@@ -114,13 +127,13 @@ const goProfile = () => {
   z-index: 30;
 }
 
-/* Base Floating Pill Navbar dengan Bulma Override */
+/* Base Floating Pill Navbar */
 .floating-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-radius: 50px;
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1rem; /* Padding lebih kecil untuk mobile */
   width: 100%;
   max-width: 1400px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -128,12 +141,16 @@ const goProfile = () => {
   background-color: #ffffff;
 }
 
+.navbar-logo {
+  max-height: 2.5rem; /* Menjaga ukuran logo agar tidak terlalu besar di HP */
+}
+
 /* Search Container */
 .navbar-search {
   flex: 1;
   display: flex;
   justify-content: center;
-  padding: 0 2rem;
+  padding: 0 0.5rem; /* Kurangi padding antar elemen di mobile */
 }
 
 /* Styling pencarian Bulma */
@@ -142,7 +159,8 @@ const goProfile = () => {
   border-radius: 20px !important;
   background-color: #f7f8fa;
   border: 1px solid #e1e3e8;
-  min-width: 300px;
+  width: 100%;
+  min-width: 120px; /* Di mobile bisa mengecil */
   box-shadow: none;
 }
 
@@ -165,30 +183,56 @@ const goProfile = () => {
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
-  background-color: #363636; /* Bulma dark color */
+  width: 35px; /* Sedikit lebih kecil di HP */
+  height: 35px;
+  background-color: #363636;
   color: #ffffff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .status-dot {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 12px;
-  height: 12px;
-  background-color: #48c774; /* Bulma success color */
+  width: 10px;
+  height: 10px;
+  background-color: #48c774;
   border: 2px solid #ffffff;
   border-radius: 50%;
 }
 
 .user-name {
   line-height: 1.2;
+}
+
+/* --- Media Queries untuk layar Tablet & Desktop --- */
+@media screen and (min-width: 769px) {
+  .navbar-wrapper {
+    padding: 0.5rem 2rem;
+  }
+  .floating-navbar {
+    padding: 0.5rem 1.5rem;
+  }
+  .navbar-search {
+    padding: 0 2rem;
+  }
+  :deep(.custom-global-search input),
+  :deep(.custom-global-search .input) {
+    min-width: 300px; /* Kembalikan min-width 300px di layar lebar */
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+  .status-dot {
+    width: 12px;
+    height: 12px;
+  }
 }
 </style>
