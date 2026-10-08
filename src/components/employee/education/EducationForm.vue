@@ -171,10 +171,8 @@
         :disabled="!isEditMode"
         column-class="is-6"
       />
-      <div>
+      <div></div>
 
-      </div>
-      
       <!-- Asumsi bdefault adalah field penanda (seperti Yes/No/Y/N).
       Dapat disesuaikan jika komponen dropdown khusus default sudah ada -->
       <!-- <CompactField

@@ -7,7 +7,6 @@
     <header
       class="sidebar-header is-flex is-align-items-center is-justify-content-space-between px-4 py-3"
     >
-      <!-- Tambahkan is-flex is-align-items-center di sini -->
       <RouterLink
         v-if="localIsOpen"
         to="/"
@@ -21,16 +20,21 @@
       </RouterLink>
 
       <div class="header-actions is-flex is-align-items-center">
+        <!-- Tombol Search -->
         <button
           v-if="localIsOpen"
-          class="button is-ghost is-small p-1 mr-1 is-flex is-align-items-center"
+          class="button is-ghost action-btn p-1 mr-1 is-flex is-align-items-center is-justify-content-center"
+          title="Search"
+          @click="onSearchClick"
         >
-          <Search class="has-text-grey" width="20" height="20" />
+          <Search class="icon-svg" width="20" height="20" />
         </button>
+
+        <!-- Tombol Toggle Sidebar -->
         <button
-          class="button is-ghost is-small toggle-btn p-1 is-flex is-align-items-center"
+          class="button is-ghost action-btn toggle-btn p-1 is-flex is-align-items-center is-justify-content-center"
           @click="toggleSidebar"
-          title="Toggle Sidebar"
+          :title="localIsOpen ? 'Collapse Sidebar' : 'Expand Sidebar'"
         >
           <span
             class="icon is-flex is-align-items-center is-justify-content-center"
@@ -39,7 +43,7 @@
               :class="{ 'is-collapsed': !localIsOpen }"
               width="22"
               height="22"
-              class="has-text-grey"
+              class="icon-svg"
             />
           </span>
         </button>
@@ -60,7 +64,6 @@
 
     <!-- Footer -->
     <footer class="sidebar-footer p-4">
-      <!-- Notification Card -->
       <div
         v-if="localIsOpen"
         class="notification-card mb-3 p-2 is-flex is-align-items-center"
@@ -71,7 +74,6 @@
         <span class="is-size-7">Notification</span>
       </div>
 
-      <!-- User Menu Popover -->
       <div
         v-if="localIsOpen && showUserMenu"
         class="user-popover-container mb-2"
@@ -89,7 +91,6 @@
         </div>
       </div>
 
-      <!-- User Profile Card -->
       <div
         class="user-profile-card is-flex is-align-items-center p-2"
         :class="{ 'is-justify-content-center': !localIsOpen }"
@@ -124,7 +125,7 @@
 </template>
 
 <script setup lang="ts">
-import { Component, ref } from 'vue';
+import { Component, ref, watch } from 'vue';
 import type { ModuleMenuItem } from '@/config/modules';
 import SidebarTree from './SidebarTree.vue';
 import { SidebarCollapse, Search, Bell, NavArrowDown } from '@iconoir/vue';
@@ -140,14 +141,25 @@ const props = withDefaults(defineProps<Props>(), {
   isOpen: true,
 });
 
-const emit = defineEmits(['toggle']);
+const emit = defineEmits(['toggle', 'open-search']);
 
 const localIsOpen = ref(props.isOpen);
 const showUserMenu = ref(false);
 
+watch(
+  () => props.isOpen,
+  (newVal) => {
+    localIsOpen.value = newVal;
+  }
+);
+
 const toggleSidebar = () => {
   localIsOpen.value = !localIsOpen.value;
   emit('toggle', localIsOpen.value);
+};
+
+const onSearchClick = () => {
+  emit('open-search');
 };
 </script>
 
@@ -177,14 +189,30 @@ const toggleSidebar = () => {
   display: block;
 }
 
-.toggle-btn {
-  color: #9ca3af;
+/* Hover styling untuk Search & Toggle Button */
+.header-actions .action-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  height: 36px;
+  width: 36px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: all 0.2s ease;
+  color: #6b7280;
 }
 
-.toggle-btn:hover {
-  color: #4b5563;
+.header-actions .action-btn .icon-svg {
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+
+.header-actions .action-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.header-actions .action-btn:hover .icon-svg {
+  color: #111827;
 }
 
 .sidebar-content {
@@ -199,15 +227,6 @@ const toggleSidebar = () => {
 .sidebar-content::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.1);
   border-radius: 4px;
-}
-
-.header-actions .button {
-  background: transparent;
-  border: none;
-  box-shadow: none; /* Hilangkan default shadow dari bulma jika ada */
-  height: 32px; /* Samakan tingginya dengan logo */
-  width: 32px;
-  justify-content: center;
 }
 
 .notification-card {
@@ -279,6 +298,11 @@ const toggleSidebar = () => {
 .is-closed .sidebar-header {
   justify-content: center;
   padding: 1rem 0.5rem;
+}
+
+.is-closed .header-actions {
+  width: 100%;
+  justify-content: center;
 }
 
 .is-closed .sidebar-content {

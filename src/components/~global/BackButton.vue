@@ -1,8 +1,13 @@
 <template>
-  <button class="button no-border" :class="[color, size]" @click="navigateBack">
+  <button
+    class="button no-border is-ghost"
+    :class="[color, size]"
+    @click="navigateBack"
+  >
     <span class="icon" v-if="icon">
       <i :class="icon"></i>
     </span>
+    <span v-if="label">{{ label }}</span>
   </button>
 </template>
 
@@ -12,11 +17,11 @@ import { useRouter } from 'vue-router';
 const props = defineProps({
   label: {
     type: String,
-    default: 'Back',
+    default: '',
   },
   color: {
     type: String,
-    default: 'is-white',
+    default: 'primary',
   },
   size: {
     type: String,
@@ -42,3 +47,12 @@ const navigateBack = () => {
   }
 };
 </script>
+
+<style scoped>
+/* Opsional: jika butuh menghapus background & border secara tegas tanpa hover effect berlebih */
+.button.no-border {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+</style>

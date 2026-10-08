@@ -1,5 +1,5 @@
 <template>
-  <form :id="id" @submit.prevent="handleSubmit">
+  <form :id="id" @submit.prevent="handleSubmit" class="form">
     <slot></slot>
   </form>
 </template>
@@ -31,3 +31,4 @@ const handleSubmit = () => {
   }
 };
 </script>
+<style scoped></style>

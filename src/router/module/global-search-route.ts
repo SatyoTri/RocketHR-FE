@@ -1,11 +1,11 @@
 import { RouteRecordRaw } from 'vue-router';
 import { adminPermissionMeta } from '@/router/app-type';
-import PortalLayout from '@/layouts/PortalLayout.vue';
+import SearchLayout from '@/layouts/SearchLayout.vue';
 
 export const globalSearchRoutes: RouteRecordRaw[] = [
   {
     path: '/global-search',
-    component: PortalLayout,
+    component: SearchLayout,
     meta: {
       ...adminPermissionMeta,
     },

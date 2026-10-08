@@ -11,6 +11,8 @@ declare module 'vue-router' {
     permission?: string;
     /** Which module does this route belong to? */
     moduleKey?: string;
+
+    viewType?: 'table' | 'detail' | string;
   }
 }
 
@@ -28,10 +30,14 @@ const adminPrivateMeta = { public: false, appType: AppType.ADMIN };
  * @example
  * meta: { ...adminPermissionMeta('employee.employee-list.view'), moduleKey: 'employee' }
  */
-const adminPermissionMeta = (permission: string) => ({
+const adminPermissionMeta = (
+  permission: string,
+  viewType?: 'table' | 'detail' | string
+) => ({
   public: false,
   appType: AppType.ADMIN,
   permission,
+  ...(viewType && { viewType }),
 });
 
 export const ADMIN_ACCESS_TOKEN = 'admin-access-token';
