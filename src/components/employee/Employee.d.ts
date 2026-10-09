@@ -1,5 +1,6 @@
 export interface Employee {
   // Primary Info
+  id: string | null;
   employeeId: string | null;
   name: string | null;
   applicantNo: string | null;

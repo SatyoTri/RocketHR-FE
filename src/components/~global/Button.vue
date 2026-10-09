@@ -99,15 +99,18 @@ const canAccess = computed(() => hasPermission(props.permission));
 <style scoped lang="scss">
 .button.custom-btn {
   border-radius: 0.375rem;
-  font-weight: 500;
   transition: all 0.2s ease-in-out;
 
-  /* ================= PRIMARY BUTTON ================= */
+  &.is-small {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    height: 2.25rem;
+  }
+
   &.is-primary {
     background-color: var(--color-primary-500);
     border-color: var(--color-interactive-primary);
     color: var(--color-white-500);
-    font-weight: 20;
 
     &:hover,
     &.is-hovered {

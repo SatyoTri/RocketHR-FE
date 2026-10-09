@@ -52,96 +52,59 @@ const createEmptyForm = (): Employee => ({
   birthPlace: null,
   bloodType: null,
   birthDate: null,
-
   familyCardNo: null,
-
   firstName: null,
   ktpName: null,
   fullNameTitle: null,
-
   gender: 'Male',
-
   hireDate: null,
-
   lastName: null,
-
   maritalStatus: null,
-
   marriedDate: null,
   marriedPlace: null,
-
   middleName: null,
-
   mobilePhone: null,
   mobilePhone1: null,
   mobilePhone2: null,
   mobilePhone3: null,
-
   nationality: null,
-
   npwpNo: null,
   npwpDate: null,
-
   nircDate: null,
   nircExpirationDate: null,
   nircNo: null,
-
   officeMail: null,
-
   email: null,
-
   phone: null,
   phoneExt: null,
-
   religion: null,
-
   needSync: false,
-
   lastEducation: null,
-
   emergencyContactName: null,
   emergencyContactRelationship: null,
   emergencyContactPhone: null,
   emergencyContactAddress: null,
-
   noSimA: null,
   simADate: null,
   simAExpiredDate: null,
-
   noSimB: null,
   simBDate: null,
   simBExpiredDate: null,
-
   noSimC: null,
   simCDate: null,
   simCExpiredDate: null,
-
   bpjsTkNo: null,
   bpjsKesehatanNo: null,
-
   dplkMandiriNo: null,
-
   lmsSyncDate: null,
-
   peerIds: [],
-
   photoProfile: null,
-
-  username: null,
+  employmentId: null,
+  employmentName: null,
+  id: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());
-
-const formatDate = (timestamp: number | null) => {
-  if (!timestamp) return null;
-
-  const d = new Date(timestamp);
-
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
-    2,
-    '0'
-  )}-${String(d.getDate()).padStart(2, '0')}`;
-};
 
 const fetchEmployeeDetail = async (employeeId: string) => {
   loading.value = true;
@@ -153,8 +116,6 @@ const fetchEmployeeDetail = async (employeeId: string) => {
 
     Object.assign(form, {
       ...response.data,
-      birthDate: formatDate(response.data.birthDate),
-      hireDate: formatDate(response.data.hireDate),
     });
   } catch (error) {
     notify({
@@ -202,9 +163,6 @@ const toggleEditMode = async () => {
 const triggerSubmit = () => {
   const formEl = document.getElementById('employee-form') as HTMLFormElement;
   if (formEl) {
-    // requestSubmit() akan menjalankan validasi HTML5.
-    // Jika ada error (misal required kosong), proses berhenti & input merah.
-    // Jika valid, dia akan otomatis memicu event @submit.
     formEl.requestSubmit();
   } else {
     console.error("Form with id 'employee-form' not found");

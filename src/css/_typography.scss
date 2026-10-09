@@ -1,0 +1,263 @@
+$font-family-primary: 'General Sans', sans-serif;
+$font-family-secondary: 'Inter', sans-serif;
+
+$font-weights: (
+  'regular': 400,
+  'medium': 600,
+  'semibold': 700,
+  'bold': 800,
+);
+
+.font-primary {
+  font-family: $font-family-primary;
+}
+
+.font-secondary {
+  font-family: $font-family-secondary;
+}
+
+$typography-styles: (
+  'h1': (
+    'font': $font-family-primary,
+    'weight': 'semibold',
+    'size': 2rem,
+    // 32px
+    'lh': 2.5rem,
+    // 40px
+    'ls': -0.02em,
+    // -2%
+  ),
+  'h2': (
+    'font': $font-family-primary,
+    'weight': 'semibold',
+    'size': 1.75rem,
+    // 28px
+    'lh': 2.25rem,
+    // 36px
+    'ls': -0.02em,
+    // -2%
+  ),
+  'h3': (
+    'font': $font-family-primary,
+    'weight': 'semibold',
+    'size': 1.5rem,
+    // 24px
+    'lh': 2rem,
+    // 32px
+    'ls': -0.01em,
+    // -1%
+  ),
+  'h4': (
+    'font': $font-family-primary,
+    'weight': 'semibold',
+    'size': 1.25rem,
+    // 20px
+    'lh': 1.75rem,
+    // 28px
+    'ls': 0em,
+  ),
+  'h5': (
+    'font': $font-family-primary,
+    'weight': 'semibold',
+    'size': 1.125rem,
+    // 18px
+    'lh': 1.5rem,
+    // 24px
+    'ls': 0em,
+  ),
+
+  // Subtitles (Inter)
+  's1':
+    (
+      'font': $font-family-secondary,
+      'weight': 'semibold',
+      'size': 1rem,
+      // 16px
+      'lh': 1.5rem,
+      // 24px
+      'ls': 0em,
+    ),
+  's2': (
+    'font': $font-family-secondary,
+    'weight': 'semibold',
+    'size': 0.875rem,
+    // 14px
+    'lh': 1.25rem,
+    // 20px
+    'ls': 0em,
+  ),
+
+  // Body Text (Inter)
+  'b1':
+    (
+      'font': $font-family-secondary,
+      'weight': 'regular',
+      'size': 1rem,
+      // 16px
+      'lh': 1.5rem,
+      // 24px
+      'ls': 0em,
+    ),
+  'b2': (
+    'font': $font-family-secondary,
+    'weight': 'medium',
+    'size': 0.875rem,
+    // 14px
+    'lh': 1.25rem,
+    // 20px
+    'ls': 0em,
+  ),
+  'b3': (
+    'font': $font-family-secondary,
+    'weight': 'regular',
+    'size': 0.8125rem,
+    // 13px
+    'lh': 1.125rem,
+    // 18px
+    'ls': 0em,
+  ),
+  'b4': (
+    'font': $font-family-secondary,
+    'weight': 'medium',
+    'size': 0.75rem,
+    // 12px
+    'lh': 1rem,
+    // 16px
+    'ls': 0em,
+  ),
+
+  // Captions (Inter)
+  'c1':
+    (
+      'font': $font-family-secondary,
+      'weight': 'regular',
+      'size': 0.75rem,
+      // 12px
+      'lh': 1rem,
+      // 16px
+      'ls': 0em,
+    ),
+  'c2': (
+    'font': $font-family-secondary,
+    'weight': 'medium',
+    'size': 0.6875rem,
+    // 11px
+    'lh': 1rem,
+    // 16px
+    'ls': 0em,
+  ),
+  'c3': (
+    'font': $font-family-secondary,
+    'weight': 'medium',
+    'size': 0.625rem,
+    // 10px
+    'lh': 0.875rem,
+    // 14px
+    'ls': 0em,
+  ),
+
+  // Label (Inter)
+  'label':
+    (
+      'font': $font-family-secondary,
+      'weight': 'medium',
+      'size': 0.75rem,
+      // 12px
+      'lh': 1rem,
+      // 16px
+      'ls': 0em,
+    ),
+
+  // Button Fonts (Inter)
+  'btn-giant':
+    (
+      'font': $font-family-secondary,
+      'weight': 'semibold',
+      'size': 1.125rem,
+      // 18px
+      'lh': 1.5rem,
+      // 24px
+      'ls': 0em,
+    ),
+  'btn-large': (
+    'font': $font-family-secondary,
+    'weight': 'semibold',
+    'size': 1rem,
+    // 16px
+    'lh': 1.25rem,
+    // 20px
+    'ls': 0em,
+  ),
+  'btn-medium': (
+    'font': $font-family-secondary,
+    'weight': 'semibold',
+    'size': 0.875rem,
+    // 14px
+    'lh': 1rem,
+    // 16px
+    'ls': 0em,
+  ),
+  'btn-small': (
+    'font': $font-family-secondary,
+    'weight': 'semibold',
+    'size': 0.75rem,
+    // 12px
+    'lh': 1rem,
+    // 16px
+    'ls': 0em,
+  ),
+  'btn-tiny': (
+    'font': $font-family-secondary,
+    'weight': 'semibold',
+    'size': 0.625rem,
+    // 10px
+    'lh': 0.75rem,
+    // 12px
+    'ls': 0em,
+  ),
+);
+
+// 3. Reusable Typography Mixin
+@mixin text-style($variant, $custom-weight: null) {
+  $style: map-get($typography-styles, $variant);
+
+  @if $style {
+    $weight-key: if(
+      $custom-weight != null,
+      $custom-weight,
+      map-get($style, 'weight')
+    );
+
+    font-family: map-get($style, 'font');
+    font-size: map-get($style, 'size');
+    line-height: map-get($style, 'lh');
+    font-weight: map-get($font-weights, $weight-key);
+
+    @if map-has-key($style, 'ls') and map-get($style, 'ls') != 0em {
+      letter-spacing: map-get($style, 'ls');
+    }
+  } @else {
+    @warn "Typography variant '#{$variant}' tidak ditemukan di $typography-styles Map.";
+  }
+}
+
+// 4. Generate Utility Classes (.text-{variant})
+@each $name, $props in $typography-styles {
+  .text-#{$name} {
+    font-family: map-get($props, 'font');
+    font-size: map-get($props, 'size');
+    line-height: map-get($props, 'lh');
+    font-weight: map-get($font-weights, map-get($props, 'weight'));
+
+    @if map-has-key($props, 'ls') and map-get($props, 'ls') != 0em {
+      letter-spacing: map-get($props, 'ls');
+    }
+  }
+}
+
+// 5. Generate Font Weight Helper Classes (.font-{weight})
+@each $name, $weight in $font-weights {
+  .font-#{$name} {
+    font-weight: $weight;
+  }
+}

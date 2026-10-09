@@ -25,7 +25,7 @@
               Edit
             </Button>
 
-            <Button
+            <!-- <Button
               color="danger"
               light
               size="small"
@@ -35,7 +35,7 @@
               permission="employee.family.delete"
             >
               Delete
-            </Button>
+            </Button> -->
           </div>
         </template>
       </BaseTable>

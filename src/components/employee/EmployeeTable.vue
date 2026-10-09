@@ -23,17 +23,15 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
 
-            <Button
+            <!-- <Button
               color="danger"
               light
               size="small"
@@ -42,7 +40,7 @@
               @click.stop="handleDelete(row)"
             >
               Delete
-            </Button>
+            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -95,7 +93,7 @@ const employeeData = ref<PageDto<Employee>>({
 });
 
 const columns: TableColumn<Employee>[] = [
-  { key: 'name', label: 'Full Name', sortable: true, width: '312px' },
+  { key: 'name', label: 'Full Name', sortable: true },
   {
     key: 'employmentName',
     label: 'Employee No',
@@ -104,7 +102,7 @@ const columns: TableColumn<Employee>[] = [
       params: 'employmentId',
     },
   },
-  { key: 'email', label: 'Email', sortable: true, width: '312px' },
+  { key: 'email', label: 'Email', sortable: true },
   {
     key: 'mobilePhone1',
     label: 'No. Handphone',
@@ -115,7 +113,7 @@ const columns: TableColumn<Employee>[] = [
 ];
 
 const handleEdit = (row: Employee) => {
-  router.push(`/employee/${row.employeeId}/edit`);
+  router.push(`/employee/${row.id}/edit`);
 };
 
 const handleDelete = async (row: Employee) => {
@@ -161,7 +159,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 const handleDetail = (row: Employee) => {
   router.push({
     name: 'employee-detail',
-    params: { id: row.employeeId },
+    params: { id: row.id },
   });
 };
 

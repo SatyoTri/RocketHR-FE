@@ -1,6 +1,5 @@
 <template>
   <div class="box p-0 custom-table-wrapper">
-    <!-- Tambahkan class scrollable-table-container -->
     <div class="table-container scrollable-table-container mb-0">
       <table class="table is-fullwidth is-hoverable is-size-7 mb-0">
         <thead>
@@ -19,6 +18,7 @@
             <th
               v-for="(col, index) in columns"
               :key="index"
+              class="text-s1"
               :style="{
                 width: col.width,
                 cursor: col.sortable ? 'pointer' : 'default',
@@ -27,22 +27,51 @@
             >
               <div class="is-flex is-align-items-center">
                 {{ col.label }}
+                <!-- Iconoir data-transfer-both Sort Icon -->
                 <span v-if="col.sortable" class="icon is-small ml-1 sort-icon">
-                  <i
-                    class="fas fa-arrows-up-down"
-                    :class="{
-                      'is-active': pagination.sortBy === col.key,
-                      'fa-arrow-down':
-                        pagination.sortBy === col.key && pagination.descending,
-                      'fa-arrow-up':
-                        pagination.sortBy === col.key && !pagination.descending,
-                      'fa-arrows-up-down': pagination.sortBy !== col.key,
-                    }"
-                  ></i>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="iconoir-data-transfer-both"
+                  >
+                    <!-- Panah Kanan Menunjuk ke Atas (Up) -->
+                    <path
+                      d="M7 20V4M7 4L4 7M7 4L10 7"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      :class="{
+                        'is-active-arrow':
+                          pagination.sortBy === col.key &&
+                          !pagination.descending,
+                      }"
+                    />
+                    <!-- Panah Kiri Menunjuk ke Bawah (Down) -->
+                    <path
+                      d="M17 4V20M17 20L20 17M17 20L14 17"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      :class="{
+                        'is-active-arrow':
+                          pagination.sortBy === col.key &&
+                          pagination.descending,
+                      }"
+                    />
+                  </svg>
                 </span>
               </div>
             </th>
-            <th v-if="hasActions" class="has-text-centered min-w-action">
+
+            <th
+              v-if="hasActions"
+              class="has-text-centered min-w-action text-s1"
+            >
               Action
             </th>
           </tr>
@@ -52,7 +81,7 @@
           <tr v-if="loading">
             <td
               :colspan="totalColumns"
-              class="has-text-centered py-6 has-text-grey"
+              class="has-text-centered py-6 has-text-grey text-b1"
             >
               Loading data...
             </td>
@@ -61,7 +90,7 @@
           <tr v-else-if="data.content.length === 0">
             <td
               :colspan="totalColumns"
-              class="has-text-centered py-6 has-text-grey"
+              class="has-text-centered py-6 has-text-grey text-b1"
             >
               No data found.
             </td>
@@ -90,8 +119,8 @@
             <td
               v-for="(col, colIndex) in columns"
               :key="colIndex"
-              class="has-text-black"
-              :style="{ width: col.width || '200px' }"
+              class="text-b1"
+              :style="{ width: col.width || '327px' }"
             >
               <slot
                 :name="`cell-${String(col.key)}`"
@@ -100,7 +129,7 @@
               >
                 <a
                   v-if="col.redirect"
-                  class="has-text-black has-text-weight-medium is-underlined"
+                  class="is-underlined text-b1 has-text-black"
                   @click.stop="handleRedirect(col, row)"
                 >
                   {{ getCellValue(row, col) ?? '-' }}
@@ -122,7 +151,7 @@
               <div class="buttons is-centered mb-0">
                 <slot name="actions" :row="row">
                   <button
-                    class="button is-small is-outlined default-action-btn"
+                    class="button is-small is-outlined default-action-btn text-b2"
                   >
                     Edit
                   </button>
@@ -134,7 +163,7 @@
       </table>
     </div>
 
-    <!-- Custom Footer dgn penambahan class responsif -->
+    <!-- Custom Footer -->
     <div
       class="table-footer footer-responsive is-flex is-justify-content-space-between is-align-items-center px-4 py-3"
     >
@@ -156,10 +185,9 @@
           </select>
         </div>
 
-        <span class="footer-info text-center"
-          >Showing {{ startItem }} - {{ endItem }} of
-          {{ data.totalElements }}</span
-        >
+        <span class="footer-info text-center">
+          Showing {{ startItem }} - {{ endItem }} of {{ data.totalElements }}
+        </span>
       </div>
 
       <div class="is-flex is-align-items-center footer-right">
@@ -168,7 +196,6 @@
         </span>
 
         <div class="buttons has-addons mb-0 custom-pagination">
-          <!-- First Page (<<) -->
           <button
             class="button is-small"
             :disabled="pagination.page === 1 || loading"
@@ -177,7 +204,6 @@
             <i class="fas fa-angles-left"></i>
           </button>
 
-          <!-- Previous Page (<) -->
           <button
             class="button is-small"
             :disabled="pagination.page === 1 || loading"
@@ -186,7 +212,6 @@
             <i class="fas fa-angle-left"></i>
           </button>
 
-          <!-- Render Item Halaman / Ellipsis -->
           <template v-for="(item, idx) in paginationItems" :key="idx">
             <button
               v-if="typeof item === 'number'"
@@ -205,7 +230,6 @@
             </span>
           </template>
 
-          <!-- Next Page (>) -->
           <button
             class="button is-small"
             :disabled="data.last || loading || pagination.page === totalPages"
@@ -214,7 +238,6 @@
             <i class="fas fa-angle-right"></i>
           </button>
 
-          <!-- Last Page (>>) -->
           <button
             class="button is-small"
             :disabled="data.last || loading || pagination.page === totalPages"
@@ -273,21 +296,18 @@ const paginationItems = computed(() => {
   const current = props.pagination.page;
   const total = totalPages.value;
 
-  // Jika total halaman sedikit, tampilkan semua
   if (total <= 5) {
     return Array.from({ length: total }, (_, i) => i + 1);
   }
 
   const items: (number | string)[] = [];
 
-  // Selalu tampilkan halaman pertama
   items.push(1);
 
   if (current > 3) {
     items.push('...');
   }
 
-  // Tentukan range halaman di sekitar halaman aktif
   const start = Math.max(2, current - 1);
   const end = Math.min(total - 1, current + 1);
 
@@ -301,7 +321,6 @@ const paginationItems = computed(() => {
     items.push('...');
   }
 
-  // Selalu tampilkan halaman terakhir
   items.push(total);
 
   return items;
@@ -395,15 +414,14 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   box-shadow: none;
 }
 
-/* Memastikan Scroll Horizontal Aktif */
 .scrollable-table-container {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch; /* Smooth scroll di iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
 .table {
   background-color: transparent;
-  table-layout: auto; /* Ubah ke auto atau berikan min-width agar tidak penyok */
+  table-layout: auto;
 }
 
 .min-w-action {
@@ -411,14 +429,13 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .table thead th {
-  font-weight: 600;
   color: #374151;
   border-bottom: 1px solid #e5e7eb;
   padding: 8px 10px;
   background-color: #ffffff;
   height: 51.73px;
   vertical-align: middle;
-  white-space: nowrap; /* Mencegah judul kolom terpotong/turun ke bawah */
+  white-space: nowrap;
 }
 
 .table tbody tr.custom-table-row {
@@ -426,7 +443,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .table tbody td {
-  color: #4b5563;
+  color: #3d3d3d;
   vertical-align: middle;
   padding: 7px 10px;
   border-bottom: 1px solid #f3f4f6;
@@ -490,13 +507,27 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   transform: rotate(45deg);
 }
 
-/* Sort Icons */
-.sort-icon i {
-  color: #d1d5db;
-  font-size: 0.8rem;
+/* Iconoir Sort Icons Styling */
+.sort-icon {
+  display: inline-flex;
+  align-items: center;
 }
-.sort-icon i.is-active {
-  color: #374151;
+
+.iconoir-data-transfer-both path {
+  color: #9ca3af; /* Warna abu-abu default (idle) */
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+/* Panah yang sedang aktif disort (Ascending/Descending) */
+.iconoir-data-transfer-both path.is-active-arrow {
+  color: #111827; /* Warna gelap saat aktif */
+  opacity: 1;
+  stroke-width: 2; /* Menambah ketebalan sedikit saat aktif */
+}
+
+.table thead th:hover .sort-icon path {
+  color: #4b5563;
 }
 
 /* Default Action Button */
@@ -504,7 +535,6 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   border-radius: 6px;
   border-color: #d1d5db;
   color: #374151;
-  font-weight: 500;
 }
 
 /* Footer & Pagination */
@@ -534,9 +564,9 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .custom-pagination .button {
-  border: none; /* Hapus border bawaan Bulma */
-  border-right: 1px solid #dcdcdc; /* Garis pemisah antar tombol */
-  border-radius: 0 !important; /* Hapus radius per tombol */
+  border: none;
+  border-right: 1px solid #dcdcdc;
+  border-radius: 0 !important;
   background-color: transparent;
   color: #4a4a4a;
   height: 36px;
@@ -545,25 +575,21 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   box-shadow: none !important;
 }
 
-/* Hapus border pemisah pada tombol paling akhir */
 .custom-pagination .button:last-child {
   border-right: none;
 }
 
-/* Status Hover */
 .custom-pagination .button:hover:not(:disabled) {
   background-color: #eaeaea;
   color: #000;
 }
 
-/* Halaman Aktif */
 .custom-pagination .button.is-active {
   font-weight: 700;
   color: #111111;
   background-color: #f0f0f0;
 }
 
-/* Ellipsis (...) */
 .pagination-ellipsis-btn {
   cursor: default !important;
   background-color: transparent !important;
@@ -571,15 +597,13 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   border-right: 1px solid #dcdcdc;
 }
 
-/* Status Disabled */
 .custom-pagination .button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   background-color: transparent;
 }
-/* --- RESPONSIVE CSS (MOBILE & TABLET) --- */
+
 @media screen and (max-width: 768px) {
-  /* Ubah layout footer menjadi stack vertikal */
   .footer-responsive {
     flex-direction: column;
     gap: 1rem;
@@ -601,7 +625,6 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
     margin-right: 0 !important;
   }
 
-  /* Agar list pagination otomatis terpotong jika layar HP terlalu sempit */
   .custom-pagination {
     flex-wrap: wrap;
     justify-content: center;

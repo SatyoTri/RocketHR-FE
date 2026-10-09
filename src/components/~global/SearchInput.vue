@@ -1,9 +1,9 @@
 <template>
   <div class="">
     <div class="field has-addons">
-      <div class="control">
+      <div class="control is-expanded">
         <input
-          class="input is-small"
+          class="input custom-input is-small"
           type="text"
           :placeholder="placeholder"
           :value="modelValue"
@@ -12,7 +12,12 @@
         />
       </div>
       <div class="control">
-        <Button color="primary" size="small" @click="handleSearch">
+        <Button
+          color="primary"
+          size="small"
+          @click="handleSearch"
+          class="text-b3"
+        >
           Search
         </Button>
       </div>
@@ -22,6 +27,7 @@
 
 <script setup lang="ts">
 import Button from './Button.vue';
+
 withDefaults(
   defineProps<{
     modelValue: string;
@@ -46,3 +52,16 @@ const handleSearch = () => {
   emit('search');
 };
 </script>
+
+<style scoped lang="scss">
+.input.custom-input {
+  border-radius: 0.375rem;
+
+  &.is-small {
+    font-size: 0.875rem;
+    height: 2.25rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+</style>

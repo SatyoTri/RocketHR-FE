@@ -1,10 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:wght@400;500;600;700&display=swap');
+@use 'typography';
 
-body {
-  background-color: #f9f9f9;
-  font-family: 'Google Sans', 'Inter', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+// 3. Override Bulma Native CSS Variables
+:root {
+  --bulma-body-background-color: #f9f9f9;
+  --bulma-font-primary: #{typography.$font-family-primary};
 }
 
+// 4. Utility Layout
 .is-max-desktop {
   max-width: 64rem;
 }

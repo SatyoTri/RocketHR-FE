@@ -15,7 +15,7 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         path: '',
         component: () => import('@/pages/employee/EmployeeFormDetailPage.vue'),
         meta: {
-          ...adminPermissionMeta('employee.employee-list.view'),
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
           moduleKey: 'employee',
         },
       },
@@ -24,7 +24,7 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         path: 'edit',
         component: () => import('@/pages/employee/EmployeeFormDetailPage.vue'),
         meta: {
-          ...adminPermissionMeta('employee.employee-list.edit'),
+          ...adminPermissionMeta('employee.employee-list.edit', 'detail'),
           moduleKey: 'employee',
         },
       },

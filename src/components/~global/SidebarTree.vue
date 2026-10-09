@@ -1,6 +1,5 @@
 <template>
   <li class="mb-2">
-    <!-- PARENT NODE WITH CHILDREN -->
     <div v-if="hasChildren">
       <button
         type="button"
@@ -13,7 +12,7 @@
           <span v-if="item.icon" class="icon item-icon">
             <component :is="item.icon" :width="20" :height="20" />
           </span>
-          <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
+          <span v-if="isSidebarOpen" class="ml-3 nav-item-label text-b2">
             {{ item.label }}
           </span>
         </div>
@@ -37,7 +36,6 @@
       </ul>
     </div>
 
-    <!-- LEAF NODE (NO CHILDREN) -->
     <RouterLink
       v-else
       :to="item.to || '#'"
@@ -49,7 +47,7 @@
       <span v-if="item.icon" class="icon item-icon">
         <component :is="item.icon" :width="20" :height="20" />
       </span>
-      <span v-if="isSidebarOpen" class="ml-3 nav-item-label">
+      <span v-if="isSidebarOpen" class="ml-3 nav-item-label text-b2">
         {{ item.label }}
       </span>
     </RouterLink>
@@ -117,21 +115,15 @@ const toggle = () => {
   text-align: left;
 }
 
-/* Base Menu Link Styling */
 .menu-item-link {
   border-radius: 10px;
   padding: 10px 14px;
   background-color: transparent;
-  color: #9ca3af;
+  color: var(--color-text-disabled);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.4;
-  transition: all 0.2s ease;
   width: 100%;
 }
 
-/* Icon Styling */
 .item-icon {
   color: inherit;
   display: flex;
@@ -139,37 +131,25 @@ const toggle = () => {
   justify-content: center;
 }
 
-/* Text Styling */
-.nav-item-label {
-  font-size: 14px;
-  color: inherit;
-}
-
-/* Hover State */
 .menu-item-link:hover {
   background-color: #f9fafb;
   color: #4b5563;
 }
 
-/* Active State */
 .menu-item-link.is-active {
   background-color: #f3f4f6;
   border: 1px solid #e5e7eb;
-  color: #6b7280;
-  font-weight: 500;
+  color: var(--color-text-disabled);
 }
 
-/* Chevron Icon Animation */
 .arrow-icon {
   color: inherit;
-  transition: transform 0.3s ease;
 }
 
 .arrow-icon.is-open {
   transform: rotate(180deg);
 }
 
-/* Sub-menu Styling */
 .sub-menu {
   list-style: none;
   margin-top: 4px;

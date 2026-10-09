@@ -14,10 +14,8 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="employee.address.edit"
@@ -25,7 +23,7 @@
               Edit
             </Button>
 
-            <Button
+            <!-- <Button
               color="danger"
               light
               size="small"
@@ -35,7 +33,7 @@
               permission="employee.address.delete"
             >
               Delete
-            </Button>
+            </Button> -->
           </div>
         </template>
       </BaseTable>

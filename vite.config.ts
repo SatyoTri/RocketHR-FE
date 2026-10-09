@@ -9,4 +9,12 @@ export default defineConfig({
       '@global': '/src/components/~global',
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler', // atau 'modern'
+        silenceDeprecations: ['if-function', 'import', 'global-builtin'],
+      },
+    },
+  },
 });

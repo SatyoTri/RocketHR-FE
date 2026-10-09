@@ -23,7 +23,7 @@
             >
               Edit
             </Button>
-
+            <!-- 
             <Button
               color="danger"
               light
@@ -33,7 +33,7 @@
               permission="employee.training.delete"
             >
               Delete
-            </Button>
+            </Button> -->
           </div>
         </template>
       </BaseTable>
