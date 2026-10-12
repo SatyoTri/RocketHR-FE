@@ -13,6 +13,8 @@ declare module 'vue-router' {
     moduleKey?: string;
 
     viewType?: 'table' | 'detail' | string;
+
+    breadcump?: string;
   }
 }
 

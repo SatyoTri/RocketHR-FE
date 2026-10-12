@@ -290,6 +290,14 @@ defineExpose({ validate });
   padding: 0 0.65rem;
   border-radius: 4px;
 }
+
+.compact-input:disabled {
+  background-color: var(--color-grey-50);
+  border-color: #dbdbdb; /* Warna border abu-abu */
+  cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
+  opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
+}
+
 .compact-input:focus,
 .compact-input.is-focused {
   border-color: #0176d3;

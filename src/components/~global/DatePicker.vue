@@ -145,4 +145,10 @@ defineExpose({ validate });
 .compact-input.is-danger {
   border-color: #f14668;
 }
+.compact-input:disabled {
+  background-color: var(--color-grey-50);
+  border-color: #dbdbdb;
+  cursor: not-allowed;
+  opacity: 1;
+}
 </style>

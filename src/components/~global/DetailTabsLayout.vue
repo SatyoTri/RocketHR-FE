@@ -26,7 +26,6 @@
           <Button
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             v-if="canShow(actions.edit)"
             @click="actions.edit?.execute()"
           >
@@ -35,9 +34,8 @@
 
           <Button
             v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
-            color="info"
+            color="secondary"
             size="small"
-            icon-left="fas fa-save"
             @click="actions.save?.execute()"
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
@@ -45,9 +43,8 @@
 
           <Button
             v-if="canShow(actions.clone) && !isEditMode && !isCreateMode"
-            color="success"
+            color="secondary"
             size="small"
-            icon-left="fas fa-copy"
             @click="actions.clone?.execute()"
           >
             Clone

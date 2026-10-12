@@ -5,25 +5,25 @@
         label="No NIK"
         v-model="form.nircNo"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <DatePicker
         label="NIK Date"
         v-model="form.nircDate"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactField
         label="NPWP"
         v-model="form.npwpNo"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactField
         label="No KK"
         v-model="form.familyCardNo"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactField
         label="BPJS Tenaga Kerja"

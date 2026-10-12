@@ -249,7 +249,7 @@ defineExpose({
     },
     clone: {
       visible: true,
-      permission: 'employee.employee-list.clone',
+      permission: 'employee.employee-list.view',
       execute: handleClone,
     },
   },

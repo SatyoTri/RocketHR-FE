@@ -124,6 +124,13 @@ defineExpose({ validate });
   resize: vertical;
 }
 
+.compact-textarea:disabled {
+  background-color: var(--color-grey-50);
+  border-color: #dbdbdb; /* Warna border abu-abu */
+  cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
+  opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
+}
+
 .compact-textarea:focus {
   border-color: #0176d3;
   box-shadow: 0 0 0 1px #0176d3;

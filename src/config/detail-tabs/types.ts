@@ -28,8 +28,11 @@ export interface DetailTabsConfig {
     detail: string;
     /** Route name for edit mode (e.g. 'employee-edit') */
     edit?: string;
-    /** Route name for create mode (e.g. 'employee-create') */
+    /** Route name for cre
+     * ate mode (e.g. 'employee-create') */
     create?: string;
+
+    clone?: string;
   };
 
   /** Tab definitions */

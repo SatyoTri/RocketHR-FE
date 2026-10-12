@@ -38,6 +38,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.education.view', 'detail'),
       moduleKey: 'employee',
+      breadcump: 'Education Detail',
     },
   },
   {

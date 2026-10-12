@@ -5,6 +5,11 @@
       :form="form"
       :isEditMode="isEditMode"
     />
+    <DrivingInformation
+      ref="drivingInfoRef"
+      :form="form"
+      :is-edit-mode="isEditMode"
+    />
     <EmployeeFormContactInfo
       ref="contactInfoRef"
       :form="form"
@@ -14,11 +19,6 @@
       ref="documentInfoRef"
       :form="form"
       :isEditMode="isEditMode"
-    />
-    <DrivingInformation
-      ref="drivingInfoRef"
-      :form="form"
-      :is-edit-mode="isEditMode"
     />
     <EmployeeOfficeInformation
       ref="officeInfoRef"

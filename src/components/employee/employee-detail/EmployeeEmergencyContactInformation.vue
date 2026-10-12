@@ -5,25 +5,25 @@
         label="Emergency Contact Name"
         v-model="form.emergencyContactName"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactField
         label="Emergency Contact Phone"
         v-model="form.emergencyContactPhone"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactField
         label="Emergency Contact Relationship"
         v-model="form.emergencyContactRelationship"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-4"
       />
       <CompactTextArea
         label="Emergency Contact Address"
         v-model="form.emergencyContactAddress"
         :disabled="!isEditMode"
-        column-class="is-3"
+        column-class="is-12"
       />
     </div>
   </CollabsibleSection>

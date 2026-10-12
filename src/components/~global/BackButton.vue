@@ -1,18 +1,20 @@
 <template>
   <button
     class="button no-border is-ghost"
-    :class="[color, size]"
+    :class="[colorClass, size]"
     @click="navigateBack"
   >
     <span class="icon" v-if="icon">
-      <i :class="icon"></i>
+      <ArrowLeft />
     </span>
     <span v-if="label">{{ label }}</span>
   </button>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { ArrowLeft } from '@iconoir/vue';
 
 const props = defineProps({
   label: {
@@ -21,7 +23,7 @@ const props = defineProps({
   },
   color: {
     type: String,
-    default: 'primary',
+    default: '',
   },
   size: {
     type: String,
@@ -29,7 +31,7 @@ const props = defineProps({
   },
   icon: {
     type: String,
-    default: 'fas fa-arrow-left',
+    default: 'iconoir-arrow-left',
   },
   fallbackRoute: {
     type: [String, Object],
@@ -38,6 +40,10 @@ const props = defineProps({
 });
 
 const router = useRouter();
+
+const colorClass = computed(() => {
+  return props.color ? `is-${props.color}` : 'is-primary';
+});
 
 const navigateBack = () => {
   if (window.history.state && window.history.state.back) {
@@ -49,10 +55,15 @@ const navigateBack = () => {
 </script>
 
 <style scoped>
-/* Opsional: jika butuh menghapus background & border secara tegas tanpa hover effect berlebih */
 .button.no-border {
   border: none;
   background-color: transparent;
   box-shadow: none;
+  color: var(--color-primary-500);
+}
+
+.button.no-border:hover {
+  color: var(--color-primary-600);
+  background-color: var(--color-bg-hover);
 }
 </style>

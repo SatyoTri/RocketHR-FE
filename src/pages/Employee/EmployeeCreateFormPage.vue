@@ -135,7 +135,9 @@ const createEmptyForm = (): Employee => ({
 
   photoProfile: null,
 
-  username: null,
+  employmentId: null,
+  employmentName: null,
+  id: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());

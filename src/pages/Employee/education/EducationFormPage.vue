@@ -2,9 +2,10 @@
   <div>
     <div class="level mb-5">
       <div class="level-left">
-        <BackButton></BackButton>
-        <div>
-          <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
+        <!-- Container Flex untuk Tombol Back dan Title -->
+        <div class="is-flex is-align-items-center" style="gap: 12px">
+          <BackButton />
+          <h1 class="title is-4 mb-0">{{ pageTitle }}</h1>
         </div>
       </div>
 

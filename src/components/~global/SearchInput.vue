@@ -16,7 +16,7 @@
           color="primary"
           size="small"
           @click="handleSearch"
-          class="text-b3"
+          class="text-b"
         >
           Search
         </Button>

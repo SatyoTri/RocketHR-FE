@@ -387,6 +387,15 @@ defineExpose({ validate });
   border: 1px solid #dbdbdb;
 }
 
+.single-trigger.is-disabled {
+  background-color: var(--color-grey-50);
+  border-color: #dbdbdb;
+  color: #7a7a7a;
+  cursor: not-allowed;
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .trigger-text {
   flex-grow: 1;
   white-space: nowrap;
@@ -407,12 +416,6 @@ defineExpose({ validate });
 
 .clear-icon:hover {
   color: #f14668 !important;
-}
-
-.single-trigger.is-disabled {
-  background: #f5f5f5;
-  color: #7a7a7a;
-  cursor: not-allowed;
 }
 
 .single-trigger.is-danger {

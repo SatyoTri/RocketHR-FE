@@ -1,7 +1,7 @@
 ﻿<template>
   <section>
     <div class="mb-4">
-      <h1 class="title is-4 mb-0">Employee List</h1>
+      <h5 class="title text-h3 mb-0">Employee List</h5>
     </div>
 
     <div class="level mb-4">

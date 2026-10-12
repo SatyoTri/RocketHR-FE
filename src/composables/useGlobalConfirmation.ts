@@ -5,51 +5,62 @@ export interface ConfirmOptions {
   message?: string;
   confirmText?: string;
   cancelText?: string;
-  type?: string;
+  type?: string; // Menyimpan kelas seperti 'is-danger', 'is-warning', dll.
+  showInput?: boolean;
+  inputValue?: string;
+  inputPlaceholder?: string;
+  inputHint?: string;
+  verticalButtons?: boolean;
 }
 
-interface ConfirmState {
+export interface ConfirmState extends ConfirmOptions {
   isOpen: boolean;
-  title: string;
-  message: string;
-  confirmText: string;
-  cancelText: string;
-  type: string;
-  resolvePromise: ((value: boolean) => void) | null;
+  resolve?: (value: any) => void;
+  reject?: (reason?: any) => void;
 }
 
 const state = reactive<ConfirmState>({
   isOpen: false,
   title: '',
   message: '',
-  confirmText: 'Confirm',
+  confirmText: 'Ok',
   cancelText: 'Cancel',
-  type: 'is-primary',
-  resolvePromise: null,
+  type: '',
+  showInput: false,
+  inputValue: '',
+  inputPlaceholder: '',
+  inputHint: '',
+  verticalButtons: false,
 });
 
 export function useConfirmDialog() {
-  const confirm = (options: ConfirmOptions): Promise<boolean> => {
-    state.title = options.title || 'Confirm Action';
-    state.message = options.message || 'Are you sure you want to proceed?';
-    state.confirmText = options.confirmText || 'Confirm';
-    state.cancelText = options.cancelText || 'Cancel';
-    state.type = options.type || 'is-primary';
-    state.isOpen = true;
-
-    return new Promise((resolve) => {
-      state.resolvePromise = resolve;
+  const confirm = (options: ConfirmOptions): Promise<any> => {
+    return new Promise((resolve, reject) => {
+      state.title = options.title || '';
+      state.message = options.message || '';
+      state.confirmText = options.confirmText ?? 'Simpan';
+      state.cancelText = options.cancelText ?? 'Cancel';
+      state.type = options.type || '';
+      state.showInput = options.showInput || false;
+      state.inputValue = options.inputValue || '';
+      state.inputPlaceholder = options.inputPlaceholder || 'Tulis disini...';
+      state.inputHint = options.inputHint || '';
+      state.verticalButtons = options.verticalButtons || false;
+      state.resolve = resolve;
+      state.reject = reject;
+      state.isOpen = true;
     });
   };
 
-  const accept = () => {
+  const accept = (data?: any) => {
     state.isOpen = false;
-    if (state.resolvePromise) state.resolvePromise(true);
+    // Mengembalikan nilai input jika showInput aktif, atau boolean true jika konfirmasi biasa
+    state.resolve?.(state.showInput ? data ?? state.inputValue : true);
   };
 
   const cancel = () => {
     state.isOpen = false;
-    if (state.resolvePromise) state.resolvePromise(false);
+    state.resolve?.(false);
   };
 
   return { state, confirm, accept, cancel };

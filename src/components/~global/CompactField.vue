@@ -212,13 +212,12 @@ defineExpose({ validate });
   border-radius: 4px;
 }
 
-/* Ketiak input dalam kondisi disabled */
 .compact-input:disabled {
-  background-color: #f5f5f5; /* Warna dasar abu-abu terang */
-  color: #7a7a7a; /* Warna teks sedikit redup agar tetap readable */
-  border-color: #dbdbdb; /* Warna border abu-abu */
-  cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
-  opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
+  background-color: var(--color-grey-50);
+  border-color: #dbdbdb;
+  cursor: not-allowed;
+  opacity: 1;
+  color: var(--color-grey-500);
 }
 
 .compact-input:focus {
