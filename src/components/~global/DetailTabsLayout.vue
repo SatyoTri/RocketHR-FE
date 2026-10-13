@@ -51,6 +51,18 @@
           </Button>
 
           <Button
+            v-for="action in visibleCustomActions"
+            :key="action.id"
+            :color="action.color ?? 'secondary'"
+            size="small"
+            :icon-left="action.iconLeft"
+            :loading="action.loading"
+            @click="action.execute()"
+          >
+            {{ action.label }}
+          </Button>
+
+          <Button
             v-if="canShow(actions.delete)"
             color="danger"
             size="small"
@@ -85,7 +97,11 @@ import BaseTabs from '@/components/~global/BaseTabs.vue';
 import BackButton from '@/components/~global/BackButton.vue';
 
 import type { DetailTabsConfig, TabItem } from '@/config/detail-tabs/types';
-import { PageAction, useChildActions } from '@/composables/useChildActions';
+import {
+  type CustomPageAction,
+  type PageAction,
+  useChildActions,
+} from '@/composables/useChildActions';
 import { usePermission } from '@/composables/permission';
 
 const props = defineProps<{
@@ -128,6 +144,14 @@ const isEditMode = computed(
   () =>
     !!props.config.routeNames.edit &&
     route.name === props.config.routeNames.edit
+);
+
+const visibleCustomActions = computed(() =>
+  (actions.value.customActions ?? []).filter(
+    (action: CustomPageAction) =>
+      canShow(action) &&
+      (!action.detailOnly || (!isEditMode.value && !isCreateMode.value))
+  )
 );
 
 const hiddenRoutes = computed(() => {

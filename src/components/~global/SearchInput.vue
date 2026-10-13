@@ -56,6 +56,7 @@ const handleSearch = () => {
 <style scoped lang="scss">
 .input.custom-input {
   border-radius: 0.375rem;
+  background-color: #ffffff;
 
   &.is-small {
     font-size: 0.875rem;

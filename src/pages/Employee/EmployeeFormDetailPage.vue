@@ -40,7 +40,7 @@ const { notify } = useNotify();
 
 const loading = ref(false);
 const saving = ref(false);
-// const employeeFormDetailRef = ref<any>(null);
+const generatingCv = ref(false);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
@@ -236,6 +236,50 @@ const handleClone = async () => {
   });
 };
 
+const generateCv = async () => {
+  const employeeId = form.employeeId || form.id;
+
+  if (!employeeId) {
+    notify({
+      type: 'error',
+      message: 'Unable to generate a CV without an employee ID.',
+    });
+    return;
+  }
+
+  generatingCv.value = true;
+
+  try {
+    const pdf = await api.get<Blob>(
+      `/api/hcadmin/employees/${encodeURIComponent(employeeId)}/cv`,
+      { responseType: 'blob' }
+    );
+    const url = URL.createObjectURL(pdf);
+    const link = document.createElement('a');
+    const safeId = employeeId.replace(/[^A-Za-z0-9_-]/g, '_');
+
+    link.href = url;
+    link.download = `employee-cv-${safeId || 'employee'}.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    notify({
+      type: 'success',
+      message: 'Employee CV downloaded successfully.',
+    });
+  } catch (error) {
+    console.error('Failed to generate employee CV:', error);
+    notify({
+      type: 'error',
+      message: 'Failed to generate employee CV. Please try again.',
+    });
+  } finally {
+    generatingCv.value = false;
+  }
+};
+
 defineExpose({
   actions: {
     edit: {
@@ -252,6 +296,21 @@ defineExpose({
       permission: 'employee.employee-list.view',
       execute: handleClone,
     },
+    customActions: [
+      {
+        id: 'generate-cv',
+        label: 'Generate CV',
+        color: 'secondary',
+        iconLeft: 'fas fa-file-pdf',
+        visible: true,
+        permission: 'employee.employee-list.view',
+        detailOnly: true,
+        get loading() {
+          return generatingCv.value;
+        },
+        execute: generateCv,
+      },
+    ],
   },
 });
 

@@ -12,3 +12,25 @@
 .is-max-desktop {
   max-width: 64rem;
 }
+
+input,
+textarea,
+select,
+.input,
+.textarea,
+.select {
+  color-scheme: light;
+  background-color: transparent;
+  color: #000000;
+  border-color: #e2e2e2;
+
+  &::placeholder {
+    color: #a0a0a0;
+    opacity: 1;
+  }
+}
+
+// 4. Utility Layout
+.is-max-desktop {
+  max-width: 64rem;
+}

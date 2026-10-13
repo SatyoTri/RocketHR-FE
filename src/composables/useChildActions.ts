@@ -3,7 +3,23 @@ import { ref, watch, type Ref } from 'vue';
 export interface PageAction {
   visible: boolean;
   permission?: string;
+  loading?: boolean;
   execute: () => void | Promise<void>;
+}
+
+export interface CustomPageAction extends PageAction {
+  id: string;
+  label: string;
+  color?:
+    | 'primary'
+    | 'secondary'
+    | 'link'
+    | 'info'
+    | 'success'
+    | 'warning'
+    | 'danger';
+  iconLeft?: string;
+  detailOnly?: boolean;
 }
 
 export interface ChildActions {
@@ -12,6 +28,7 @@ export interface ChildActions {
   clone?: PageAction;
   delete?: PageAction;
   create?: PageAction;
+  customActions?: CustomPageAction[];
 }
 
 export function useChildActions(childRef: Ref<any>) {

@@ -52,7 +52,7 @@ import EmployeeEmergencyContactInformation from './employee-detail/EmployeeEmerg
 import AppForm from '../~global/AppForm.vue';
 import HistoryTable from '../history/HistoryTable.vue';
 
-const props = defineProps<{
+defineProps<{
   form: Employee;
   isEditMode: boolean;
 }>();
