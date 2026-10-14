@@ -33,6 +33,12 @@ export const employeeModule: ModuleConfig = {
       permission: 'employee.employee-list.view',
     },
     {
+      label: 'Applicants Awaiting Generation',
+      icon: User,
+      to: '/employee/applicants/not-generated',
+      permission: 'employee.employee-list.view',
+    },
+    {
       label: 'Education',
       icon: GraduationCap,
       to: '/employee/education/',

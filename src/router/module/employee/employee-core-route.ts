@@ -21,6 +21,15 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    name: 'employee-applicants-not-generated',
+    path: 'applicants/not-generated',
+    component: () => import('@/pages/employee/ApplicantNotGeneratedPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.view'),
+      moduleKey: 'employee',
+    },
+  },
+  {
     name: 'employee-create',
     path: 'create',
     component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
