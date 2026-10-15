@@ -1,46 +1,21 @@
 <template>
   <section>
-    <div
-      v-if="errorMessage"
-      class="notification is-danger is-light"
-      role="alert"
-    >
-      <p>{{ errorMessage }}</p>
-      <Button class="mt-3" color="danger" size="small" @click="refreshTable">
-        Retry
-      </Button>
-    </div>
-
     <BaseTable
       ref="tableRef"
-      v-show="!errorMessage && (loading || applicantData.content.length > 0)"
       v-model:pagination="pagination"
       :columns="columns"
       :data="applicantData"
       :loading="loading"
       :selectable="false"
       @request="onRequest"
+      @row-click="handleDetail"
     />
-
-    <div
-      v-if="
-        !errorMessage &&
-        !loading &&
-        hasLoaded &&
-        applicantData.content.length === 0
-      "
-      class="notification is-light has-text-centered"
-      role="status"
-    >
-      No applicants are awaiting generation.
-    </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import BaseTable from '@/components/~global/BaseTable.vue';
-import Button from '@/components/~global/Button.vue';
 import type {
   PageDto,
   PaginationDto,
@@ -49,6 +24,7 @@ import type {
 } from '@/types/pagination/pagination';
 import type { ApplicantNotGenerated } from './ApplicantNotGenerated';
 import { paginationRequest } from '@/types/pagination/apiHelper';
+import { useRouter } from 'vue-router';
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -59,10 +35,10 @@ const props = defineProps<{
   filterIds?: string;
 }>();
 
+const router = useRouter();
+
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(true);
-const hasLoaded = ref(false);
-const errorMessage = ref('');
 
 const pagination = ref<PaginationDto>({
   sortBy: 'id',
@@ -105,7 +81,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   try {
     const response = await paginationRequest<ApplicantNotGenerated>(
-      '/api/hcadmin/irc-applicants/not-generated',
+      '/api/hcadmin/irc-applicants',
       tablePropsRequest
     );
 
@@ -115,6 +91,13 @@ const onRequest = async (tableProps: TableRequestDto) => {
   } finally {
     loading.value = false;
   }
+};
+
+const handleDetail = (row: ApplicantNotGenerated) => {
+  router.push({
+    name: 'applicant-detail',
+    params: { id: row.id },
+  });
 };
 
 const refreshTable = () => {

@@ -194,8 +194,8 @@ export const useAuthStore = defineStore('auth', {
           await userStore.loadMyPermission();
         }
 
-        await notificationStore.loadUnreadCount();
-        void notificationStore.connectSSE();
+        // await notificationStore.loadUnreadCount();
+        // void notificationStore.connectSSE();
 
         this.isSessionInitialized = true;
       } catch (error) {

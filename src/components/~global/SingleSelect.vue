@@ -429,4 +429,39 @@ defineExpose({ validate });
   font-size: 0.8rem;
   padding: 0.375rem 1rem;
 }
+.compact-dropdown-content,
+.dropdown-content {
+  background-color: #ffffff !important;
+  box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1),
+    0 0px 0 1px rgba(10, 10, 10, 0.02);
+}
+
+/* Styling item option */
+.compact-dropdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  padding: 0.375rem 1rem;
+  color: #363636 !important; /* Warna teks gelap */
+  background-color: #ffffff;
+}
+
+/* Efek saat item di-hover */
+.compact-dropdown-item:hover {
+  background-color: #f5f5f5 !important; /* Latar belakang abu-abu terang saat hover */
+  color: #363636 !important;
+}
+
+/* Item yang sedang terpilih */
+.compact-dropdown-item.has-background-light {
+  background-color: #eff5fb !important; /* Warna highlight lembut untuk item aktif */
+  color: #2977c9 !important;
+}
+
+/* Mencegah teks "No data found" atau "Loading" ikut menghitam */
+.dropdown-item {
+  color: #363636;
+  background-color: #ffffff;
+}
 </style>
