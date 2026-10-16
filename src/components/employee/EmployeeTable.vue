@@ -77,7 +77,7 @@ const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
 
 const pagination = ref<PaginationDto>({
-  sortBy: 'name',
+  sortBy: 'createdDate',
   descending: false,
   page: 1,
   rowsPerPage: 10,

@@ -17,6 +17,7 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
           moduleKey: 'employee',
+          breadcrumb: 'Employee Detail',
         },
       },
       {
@@ -33,14 +34,22 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         path: 'education',
         component: () =>
           import('@/pages/employee/education/EmployeeEducationTable.vue'),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Education',
+        },
       },
       {
         name: 'employee-address',
         path: 'address',
         component: () =>
           import('@/pages/employee/address/EmployeeAddressListPage.vue'),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Address',
+        },
       },
       {
         name: 'employee-certification',
@@ -49,21 +58,33 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
           import(
             '@/pages/employee/certification/EmployeeCertificationListPage.vue'
           ),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Certification',
+        },
       },
       {
         name: 'employee-family',
         path: 'family',
         component: () =>
           import('@/pages/employee/family/EmployeeFamilyListPage.vue'),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Family',
+        },
       },
       {
         name: 'employee-training',
         path: 'training',
         component: () =>
           import('@/pages/employee/training/EmployeeTrainingListPage.vue'),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Training',
+        },
       },
       {
         name: 'employee-work-experience',
@@ -72,7 +93,11 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
           import(
             '@/pages/employee/work-experience/EmployeeWorkExperienceListPage.vue'
           ),
-        meta: { moduleKey: 'employee' },
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Work Experience',
+        },
       },
     ],
   },

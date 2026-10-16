@@ -46,7 +46,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode || isLocked"
-        :required="false"
+        :rules="[required]"
         :initial-label="form.directSpvName"
       />
 
@@ -73,6 +73,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
         :initial-label="form.Company?.name"
       />
 
@@ -99,6 +100,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
         :initial-label="form.grade?.name"
       />
 
@@ -112,6 +114,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
         :initial-label="form.AttendanceGroup?.name"
       />
 
@@ -141,6 +144,7 @@
         :searchable="true"
         :disabled="!isEditMode || isLocked"
         :initial-label="form.homeBaseLocation?.name"
+        :rules="[required]"
       />
 
       <SingleSelect
@@ -154,14 +158,31 @@
         :searchable="true"
         :disabled="!isEditMode || isLocked"
         :initial-label="form.CompanyOffice?.name"
+        :rules="[required]"
       />
 
-      <CompactField
+      <Dropdown
         label="Employee Status"
         v-model="form.employeeStatus"
-        placeholder="e.g. Permanent / Contract"
         column-class="is-6"
         :disabled="!isEditMode || isLocked"
+        :options="employeeStatusOptions"
+        :initial-label="form.employeeStatus"
+        :rules="[required]"
+      />
+
+      <SingleSelect
+        v-if="isOutsource"
+        label="Company OS"
+        v-model="form.companyOsId"
+        url="/api/hcadmin/companies"
+        label-key="name"
+        value-key="id"
+        placeholder="type to search company"
+        column-class="is-6"
+        :searchable="true"
+        :disabled="!isEditMode || isLocked"
+        :initial-label="form.companyOs?.name"
         :rules="[required]"
       />
 
@@ -171,6 +192,7 @@
         placeholder="Enter Recruitment Placement"
         column-class="is-6"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
       />
 
       <DatePicker
@@ -178,6 +200,43 @@
         v-model="form.effectiveDate"
         column-class="is-6"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
+      />
+
+      <DatePicker
+        v-if="requiresContractDates"
+        label="Start Date Contract"
+        v-model="form.startDateContract"
+        column-class="is-6"
+        :disabled="!isEditMode || isLocked"
+        :rules="[required]"
+      />
+
+      <DatePicker
+        v-if="requiresContractDates"
+        label="End Date Contract"
+        v-model="form.endDateContract"
+        column-class="is-6"
+        :disabled="!isEditMode || isLocked"
+        :rules="[required]"
+      />
+
+      <DatePicker
+        v-if="requiresProbationEndDate"
+        label="End Date Probation"
+        v-model="form.endDateProbationDate"
+        column-class="is-6"
+        :disabled="!isEditMode || isLocked"
+        :rules="[required]"
+      />
+
+      <DatePicker
+        v-if="requiresOfficialEndDate"
+        label="Official End Date"
+        v-model="form.officialEndDate"
+        column-class="is-6"
+        :disabled="!isEditMode || isLocked"
+        :rules="[required]"
       />
 
       <CompactField
@@ -186,6 +245,8 @@
         placeholder="0"
         column-class="is-6"
         :disabled="!isEditMode || isLocked"
+        numeric-only
+        :rules="[required]"
       />
 
       <CompactField
@@ -210,6 +271,7 @@
         placeholder="e.g. TK/0"
         column-class="is-6"
         :disabled="!isEditMode || isLocked"
+        :rules="[required]"
       />
 
       <CompactTextArea
@@ -224,16 +286,19 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import CompactField from '@/components/~global/CompactField.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
 
-import { ApplicantDetail } from './applicant';
+import type { ApplicantDetail } from './applicant';
+import { EmployeeStatus } from '@/components/employment/employment';
 import useValidation from '@/composables/validation';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 
-defineProps<{
+const props = defineProps<{
   form: ApplicantDetail;
   isEditMode: boolean;
   isCreateMode: boolean;
@@ -245,4 +310,19 @@ defineEmits<{
 }>();
 
 const { required } = useValidation();
+const employeeStatusOptions = Object.values(EmployeeStatus).map((value) => ({
+  label: value,
+  value,
+}));
+const status = computed(
+  () => props.form.employeeStatus?.toLowerCase().replace(/\s+/g, '') ?? ''
+);
+const isOutsource = computed(() => status.value.includes('outsource'));
+const requiresContractDates = computed(() => status.value.includes('contract'));
+const requiresProbationEndDate = computed(() =>
+  status.value.includes('probation')
+);
+const requiresOfficialEndDate = computed(() =>
+  status.value.includes('trainee')
+);
 </script>

@@ -27,6 +27,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.address.view'),
       moduleKey: 'employee',
+      breadcrumb: 'Address Detail',
     },
   },
   {

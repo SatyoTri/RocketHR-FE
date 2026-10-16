@@ -13,9 +13,10 @@
           <Button
             color="success"
             size="small"
+            type="submit"
+            form="applicant-detail-form"
             icon-left="fas fa-user-plus"
             :loading="generating"
-            @click="handleGenerateEmployee"
             permission="employee.employee-list.create"
           >
             Generate Employee
@@ -53,8 +54,11 @@ import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
-import IrcApplicantForm from '@/components/employee/irc-applicant/IrcApplicantForm.vue'; // Component form/view yang sudah dibuat
-import { ApplicantDetail } from '@/components/employee/generate-employee/applicant-detail/applicant';
+import type {
+  ApplicantDetail,
+  GenerateEmployeeRequest,
+  GenerateEmployeeResponse,
+} from '@/components/employee/generate-employee/applicant-detail/applicant';
 import ApplicantDetailForm from '@/components/employee/generate-employee/applicant-detail/ApplicantDetailForm.vue';
 
 const route = useRoute();
@@ -117,6 +121,11 @@ const createEmptyForm = (): ApplicantDetail => ({
   recruitmentPlacement: undefined,
   bankAccountName: undefined,
   taxstatus: undefined,
+  startDateContract: undefined,
+  endDateContract: undefined,
+  endDateProbationDate: undefined,
+  officialEndDate: undefined,
+  companyOsId: undefined,
 
   workLocation: undefined,
   homeBaseLocation: undefined,
@@ -163,25 +172,60 @@ const handleGenerateEmployee = async () => {
   generating.value = true;
 
   try {
-    const id = route.params.id as string;
+    const id = route.params.id;
+    if (typeof id !== 'string' || !id) {
+      throw new Error('Applicant ID is missing.');
+    }
 
-    await api.post(`/api/hcadmin/irc-applicants/${id}/generate-employee`);
+    const request: GenerateEmployeeRequest = {
+      employeeStatus: form.employeeStatus,
+      effectiveDate: form.effectiveDate,
+      startDateContract: form.startDateContract,
+      endDateContract: form.endDateContract,
+      endDateProbationDate: form.endDateProbationDate,
+      officialEndDate: form.officialEndDate,
+      companyOsId: form.companyOsId,
+      offeringLetterNo: form.offeringLetterNo,
+      remark: form.remark,
+      directSpvId: form.directSpvId,
+      directSpvName: form.directSpvName,
+      workLocationId: form.workLocationId,
+      homeBaseLocationId: form.homeBaseLocationId,
+      bankAccountNo: form.bankAccountNo,
+      salary: form.salary,
+      remarkSalary: form.remarkSalary,
+      companyId: form.companyId,
+      attendanceGroupId: form.attendanceGroupId,
+      indirectSpvId: form.indirectSpvId,
+      companyOfficeId: form.companyOfficeId,
+      gradeId: form.gradeId,
+      recruitmentPlacement: form.recruitmentPlacement,
+      bankAccountName: form.bankAccountName,
+      taxstatus: form.taxstatus,
+    };
+    const response = await api.post<
+      DefaultResponse<GenerateEmployeeResponse>
+    >(`/api/hcadmin/irc-applicants/${id}/generate`, request);
 
     notify({
       type: 'success',
-      message: 'Employee generated successfully.',
+      message: `Employee ${response.data.employeeNo} generated successfully.`,
     });
 
     router.push({
       name: 'irc-applicant-list',
     });
-  } catch (e) {
+  } catch (error) {
     notify({
       type: 'error',
-      message: 'Failed to generate employee.',
+      message:
+        error &&
+        typeof error === 'object' &&
+        'message' in error &&
+        typeof error.message === 'string'
+          ? error.message
+          : 'Failed to generate employee.',
     });
-
-    console.error(e);
   } finally {
     generating.value = false;
   }

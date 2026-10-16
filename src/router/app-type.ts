@@ -14,7 +14,7 @@ declare module 'vue-router' {
 
     viewType?: 'table' | 'detail' | string;
 
-    breadcump?: string;
+    breadcrumb?: string;
   }
 }
 

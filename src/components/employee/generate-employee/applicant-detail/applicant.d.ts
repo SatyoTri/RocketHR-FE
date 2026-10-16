@@ -73,9 +73,14 @@ export interface ApplicantDetail {
   workLocationId?: string;
   homeBaseLocationId?: string;
   employeeStatus: string;
-  effectiveDate?: string;
+  effectiveDate?: string | number | Date;
+  startDateContract?: string | number | Date;
+  endDateContract?: string | number | Date;
+  endDateProbationDate?: string | number | Date;
+  officialEndDate?: string | number | Date;
+  companyOsId?: string;
   bankAccountNo?: string;
-  salary?: number;
+  salary?: number | string;
   remarkSalary?: string;
   companyId?: string;
   positionId?: string;
@@ -95,4 +100,39 @@ export interface ApplicantDetail {
   CompanyOffice?: WorkLocation;
   grade?: Grade;
   Company?: Company;
+  companyOs?: Company;
+}
+
+export interface GenerateEmployeeRequest {
+  employeeStatus: string;
+  effectiveDate?: string | number | Date;
+  startDateContract?: string | number | Date;
+  endDateContract?: string | number | Date;
+  endDateProbationDate?: string | number | Date;
+  officialEndDate?: string | number | Date;
+  companyOsId?: string;
+  offeringLetterNo?: string;
+  remark?: string;
+  directSpvId?: string;
+  directSpvName?: string;
+  workLocationId?: string;
+  homeBaseLocationId?: string;
+  bankAccountNo?: string;
+  salary?: number | string;
+  remarkSalary?: string;
+  companyId?: string;
+  positionId?: string;
+  attendanceGroupId?: string;
+  indirectSpvId?: string;
+  companyOfficeId?: string;
+  gradeId?: string;
+  recruitmentPlacement?: string;
+  bankAccountName?: string;
+  taxstatus?: string;
+}
+
+export interface GenerateEmployeeResponse {
+  employeeNo: string;
+  employeeId: string;
+  employmentId: string;
 }
