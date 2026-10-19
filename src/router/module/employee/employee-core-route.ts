@@ -25,7 +25,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     path: 'applicants/not-generated',
     component: () =>
       import(
-        '@/pages/Employee/generate-employee/ApplicantNotGeneratedPage.vue'
+        '@/pages/employee/generate-employee/ApplicantNotGeneratedPage.vue'
       ),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view'),
@@ -36,7 +36,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     name: 'applicant-detail',
     path: 'applicants/:id',
     component: () =>
-      import('@/pages/Employee/generate-employee/ApplicantDetailFormPage.vue'),
+      import('@/pages/employee/generate-employee/ApplicantDetailFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view', 'detail'),
       moduleKey: 'employee',

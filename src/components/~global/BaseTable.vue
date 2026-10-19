@@ -101,7 +101,6 @@
             v-for="(row, rowIndex) in data.content"
             :key="rowIndex"
             class="custom-table-row"
-            @click="emit('row-click', row)"
           >
             <!-- Checkbox Cell -->
             <td v-if="selectable" class="checkbox-cell" @click.stop>

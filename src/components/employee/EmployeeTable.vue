@@ -30,17 +30,6 @@
             >
               Edit
             </Button>
-
-            <!-- <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -62,6 +51,8 @@ import BaseTable from '../~global/BaseTable.vue';
 import { useRouter } from 'vue-router';
 import Button from '../~global/Button.vue';
 
+import type { EmployeeFilterValues } from './EmployeeFilter.vue';
+
 const router = useRouter();
 
 type BaseTableExpose = {
@@ -71,6 +62,11 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword?: string;
   filterIds?: string;
+  filters?: EmployeeFilterValues;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -93,10 +89,19 @@ const employeeData = ref<PageDto<Employee>>({
 });
 
 const columns: TableColumn<Employee>[] = [
-  { key: 'name', label: 'Full Name', sortable: true },
+  {
+    key: 'name',
+    label: 'Full Name',
+    sortable: true,
+    redirect: {
+      routeName: 'employee-detail',
+      params: 'id',
+    },
+  },
   {
     key: 'employmentName',
     label: 'Employee No',
+    sortable: true,
     redirect: {
       routeName: 'employment-detail',
       params: 'employmentId',
@@ -104,7 +109,7 @@ const columns: TableColumn<Employee>[] = [
   },
   { key: 'email', label: 'Email', sortable: true },
   {
-    key: 'mobilePhone1',
+    key: 'mobilePhone',
     label: 'No. Handphone',
     sortable: false,
     width: '312px',
@@ -116,17 +121,8 @@ const handleEdit = (row: Employee) => {
   router.push(`/employee/${row.id}/edit`);
 };
 
-const handleDelete = async (row: Employee) => {
-  if (
-    confirm(`Are you sure you want to delete employee ${row.fullNameTitle}?`)
-  ) {
-    //logic here
-  }
-};
-
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
-
   const searchParams = new URLSearchParams();
 
   if (props.searchKeyword) {
@@ -136,6 +132,15 @@ const onRequest = async (tableProps: TableRequestDto) => {
   if (props.filterIds) {
     searchParams.append('ids', props.filterIds);
   }
+
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (Array.isArray(value) && value.length > 0) {
+      // UBAH DI SINI: Gabungkan array menjadi satu string dengan pemisah koma
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -147,8 +152,8 @@ const onRequest = async (tableProps: TableRequestDto) => {
       '/api/hcadmin/employees',
       tablePropsRequest
     );
-
     employeeData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -175,6 +180,14 @@ watch(
       refreshTable();
     }
   }
+);
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
 );
 
 defineExpose({

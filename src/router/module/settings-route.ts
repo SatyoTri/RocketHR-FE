@@ -19,7 +19,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-list',
         path: 'role',
-        component: () => import('@/pages/Role/RoleListPage.vue'),
+        component: () => import('@/pages/role/RoleListPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.view'),
           ...adminPrivateMeta,
@@ -29,7 +29,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-create',
         path: 'role/create',
-        component: () => import('@/pages/Role/RoleFormPage.vue'),
+        component: () => import('@/pages/role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.create'),
           ...adminPrivateMeta,
@@ -39,7 +39,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-detail',
         path: 'role/:id',
-        component: () => import('@/pages/Role/RoleFormPage.vue'),
+        component: () => import('@/pages/role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.view'),
           ...adminPrivateMeta,
@@ -49,7 +49,7 @@ const settingsRoutes: RouteRecordRaw[] = [
       {
         name: 'role-edit',
         path: 'role/:id/edit',
-        component: () => import('@/pages/Role/RoleFormPage.vue'),
+        component: () => import('@/pages/role/RoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.role-list.edit'),
           ...adminPrivateMeta,

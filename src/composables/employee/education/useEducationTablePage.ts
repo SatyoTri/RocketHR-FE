@@ -6,7 +6,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -20,6 +20,8 @@ type EducationTablePageOptions = {
   listRouteName: string;
   detailRouteName: string;
   employeeDetailRouteName?: string;
+  employeeScopedDetailRouteName?: string;
+  employeeScopedEditRouteName?: string;
   editRouteName: string;
   apiPath: string;
   defaultColumns?: TableColumn<EducationDto>[];
@@ -27,6 +29,7 @@ type EducationTablePageOptions = {
 
 export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const router = useRouter();
+  const route = useRoute();
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
 
@@ -51,7 +54,22 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   });
 
   const columns = options.defaultColumns ?? [
-    { key: 'educationCode', label: 'Education No', sortable: false },
+    {
+      key: 'educationCode',
+      label: 'Education No',
+      sortable: false,
+      redirect: {
+        routeName:
+          options.employeeScopedDetailRouteName ?? options.detailRouteName,
+        params: (row) =>
+          options.employeeScopedDetailRouteName && route.params.id
+            ? {
+                id: String(route.params.id),
+                educationId: String(row.id),
+              }
+            : { id: String(row.id) },
+      },
+    },
     {
       key: 'fullName',
       label: 'Full Name',
@@ -69,8 +87,14 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
   const handleEdit = (row: EducationDto) => {
     router.push({
-      name: options.editRouteName,
-      params: { id: row.id },
+      name:
+        options.employeeScopedEditRouteName && route.params.id
+          ? options.employeeScopedEditRouteName
+          : options.editRouteName,
+      params:
+        options.employeeScopedEditRouteName && route.params.id
+          ? { id: route.params.id, educationId: row.id }
+          : { id: row.id },
     });
   };
 
@@ -135,8 +159,14 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
   const handleDetail = (row: EducationDto) => {
     router.push({
-      name: options.detailRouteName,
-      params: { id: row.id },
+      name:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? options.employeeScopedDetailRouteName
+          : options.detailRouteName,
+      params:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? { id: route.params.id, educationId: row.id }
+          : { id: row.id },
     });
   };
 

@@ -10,6 +10,7 @@ type EducationFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  educationIdParam?: string;
 };
 
 const getRouteValue = (value: string | string[] | undefined) => {
@@ -34,6 +35,11 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
   const { notify } = useNotify();
 
   const isCreateMode = computed(() => route.name === options.createRouteName);
+
+  const educationId = () => {
+    const param = route.params[options.educationIdParam ?? 'id'];
+    return getRouteValue(param as string | string[] | undefined);
+  };
 
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
@@ -120,7 +126,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
   };
 
   const toggleEditMode = async () => {
-    const educationId = route.params.id as string | undefined;
+    const currentEducationId = educationId();
 
     if (isEditMode.value) {
       const isConfirmed = await confirm({
@@ -136,16 +142,16 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
         return;
       }
 
-      if (educationId) {
-        void fetchEducationDetail(educationId);
+      if (currentEducationId) {
+        void fetchEducationDetail(currentEducationId);
       }
 
       router.back();
     } else {
-      if (educationId) {
+      if (currentEducationId) {
         router.push({
           name: options.editRouteName,
-          params: { id: educationId },
+          params: route.params,
         });
       }
     }
@@ -184,8 +190,11 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
           ...(targetParams ? { params: targetParams } : {}),
         });
       } else {
-        const educationId = route.params.id as string;
-        await api.put(`/api/hcadmin/educations/${educationId}`, form);
+        const currentEducationId = educationId();
+        await api.put(
+          `/api/hcadmin/educations/${currentEducationId}`,
+          form
+        );
         notify({ type: 'success', message: 'Changes saved successfully!' });
 
         router.back();
@@ -238,10 +247,10 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
       return;
     }
 
-    const educationId = route.params.id as string | undefined;
+    const currentEducationId = educationId();
 
-    if (educationId) {
-      void fetchEducationDetail(educationId);
+    if (currentEducationId) {
+      void fetchEducationDetail(currentEducationId);
     }
   });
 

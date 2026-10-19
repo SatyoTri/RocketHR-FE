@@ -15,8 +15,32 @@
           {{ moduleTitle }}
         </router-link>
 
+        <!-- Context-specific breadcrumb levels, such as employee education detail -->
+        <template v-if="route.meta.breadcrumbParents?.length">
+          <template
+            v-for="parent in route.meta.breadcrumbParents"
+            :key="parent.routeName"
+          >
+            <span class="separator">/</span>
+            <router-link
+              :to="{
+                name: parent.routeName,
+                params: { id: route.params.id },
+              }"
+              class="breadcrumb-link text-b2"
+            >
+              {{ parent.label }}
+            </router-link>
+          </template>
+
+          <span class="separator">/</span>
+          <span class="module-subtitle text-b2">
+            {{ route.meta.breadcrumb ?? 'Detail' }}
+          </span>
+        </template>
+
         <!-- Level 3: List Page / Current Menu -->
-        <template v-if="currentMenu">
+        <template v-else-if="currentMenu">
           <span class="separator">/</span>
 
           <!-- Jika di halaman detail, List Page dirender sebagai clickable link -->
@@ -35,7 +59,12 @@
         </template>
 
         <!-- Level 4: Detail Page (hanya muncul saat viewType === 'detail') -->
-        <template v-if="route.meta.viewType === 'detail'">
+        <template
+          v-if="
+            route.meta.viewType === 'detail' &&
+            !route.meta.breadcrumbParents?.length
+          "
+        >
           <span class="separator">/</span>
 
           <span class="module-subtitle text-b2">

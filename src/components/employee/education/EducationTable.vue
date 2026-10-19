@@ -57,6 +57,8 @@ const props = defineProps<{
 
 const route = useRoute();
 
+const isEducationEmployee = route.name === 'education-employee';
+
 const {
   tableRef,
   loading,
@@ -71,8 +73,16 @@ const {
   refreshTable,
 } = useEducationTablePage({
   listRouteName: 'employee-education',
-  detailRouteName: 'employee-education-detail',
+  detailRouteName: isEducationEmployee
+    ? 'employee-profile-education-detail'
+    : 'employee-education-detail',
   editRouteName: 'employee-education-edit',
+  employeeScopedDetailRouteName: isEducationEmployee
+    ? 'employee-profile-education-detail'
+    : undefined,
+  employeeScopedEditRouteName: isEducationEmployee
+    ? 'employee-profile-education-edit'
+    : undefined,
   employeeDetailRouteName: 'employee-detail',
   apiPath:
     route.name === 'education-employee' && route.params.id

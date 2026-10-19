@@ -14,8 +14,8 @@ import {
 
 export const employeeModule: ModuleConfig = {
   key: 'employee',
-  title: 'Employee',
-  description: 'Manage employee data',
+  title: 'Personal',
+  description: 'Manage personal data',
   icon: Dashboard,
   basePath: '/employee',
 
@@ -27,7 +27,7 @@ export const employeeModule: ModuleConfig = {
       permission: 'employee.employee-list.view',
     },
     {
-      label: 'Employee',
+      label: 'Personal List',
       icon: User,
       to: '/employee/list',
       permission: 'employee.employee-list.view',

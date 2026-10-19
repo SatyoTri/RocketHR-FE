@@ -17,7 +17,7 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
           moduleKey: 'employee',
-          breadcrumb: 'Employee Detail',
+          breadcrumb: 'Personal Detail',
         },
       },
       {
@@ -37,7 +37,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Education',
+          breadcrumb: 'Employee Education',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
       {
@@ -100,5 +103,35 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         },
       },
     ],
+  },
+  {
+    name: 'employee-profile-education-detail',
+    path: ':id/education/:educationId',
+    component: () =>
+      import('@/pages/employee/education/EmployeeEducationFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.education.view', 'detail'),
+      breadcrumb: 'Education Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Education', routeName: 'education-employee' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-education-edit',
+    path: ':id/education/:educationId/edit',
+    component: () =>
+      import('@/pages/employee/education/EmployeeEducationFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.education.edit', 'detail'),
+      breadcrumb: 'Education Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Education', routeName: 'education-employee' },
+      ],
+    },
   },
 ];
