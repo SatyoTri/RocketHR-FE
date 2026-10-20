@@ -5,7 +5,7 @@ const useValidation = () => {
   };
 
   const required = (
-    value: string | number | null | undefined
+    value: string | number | Date | null | undefined
   ): string | boolean => {
     return (
       (value !== null && value !== undefined && value !== '') || 'Required'

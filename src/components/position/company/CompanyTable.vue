@@ -90,7 +90,15 @@ const companyData = ref<PageDto<Company>>({
 });
 
 const columns: TableColumn<Company>[] = [
-  { key: 'companyCode', label: 'Company Code', sortable: true },
+  {
+    key: 'companyCode',
+    label: 'Company Code',
+    sortable: true,
+    redirect: {
+      routeName: 'company-detail',
+      params: 'id',
+    },
+  },
   { key: 'name', label: 'Company Name', sortable: true },
   { key: 'companyType', label: 'Type', sortable: true },
   { key: 'companyEmail', label: 'Email', sortable: true },

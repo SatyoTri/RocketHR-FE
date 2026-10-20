@@ -6,7 +6,6 @@
         type="email"
         v-model="form.email"
         :disabled="!isEditMode"
-        :rules="[required]"
         column-class="is-4"
       />
 

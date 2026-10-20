@@ -6,7 +6,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -17,7 +17,9 @@ type BaseTableExpose = { requestServerInteraction(): void };
 type AddressTablePageOptions = {
   listRouteName: string;
   detailRouteName: string;
+  employeeScopedDetailRouteName?: string;
   editRouteName: string;
+  employeeScopedEditRouteName?: string;
   apiPath: string;
   defaultColumns?: TableColumn<Address>[];
   searchKeyword?: string;
@@ -25,6 +27,7 @@ type AddressTablePageOptions = {
 
 export const useAddressTablePage = (options: AddressTablePageOptions) => {
   const router = useRouter();
+  const route = useRoute();
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
 
@@ -49,7 +52,22 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   });
 
   const columns = options.defaultColumns ?? [
-    { key: 'addressCode', label: 'Address No', sortable: false },
+    {
+      key: 'addressCode',
+      label: 'Address No',
+      sortable: false,
+      redirect: {
+        routeName:
+          options.employeeScopedDetailRouteName ?? options.detailRouteName,
+        params: (row) =>
+          options.employeeScopedDetailRouteName && route.params.id
+            ? {
+                id: String(route.params.id),
+                addressId: String(row.id),
+              }
+            : { id: String(row.id) },
+      },
+    },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
     { key: 'address', label: 'Address', sortable: false },
     { key: 'primaryFlag', label: 'Address Status', sortable: false },
@@ -59,7 +77,16 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   ];
 
   const handleEdit = (row: Address) => {
-    router.push({ name: options.editRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedEditRouteName && route.params.id
+          ? options.employeeScopedEditRouteName
+          : options.editRouteName,
+      params:
+        options.employeeScopedEditRouteName && route.params.id
+          ? { id: String(route.params.id), addressId: String(row.id) }
+          : { id: String(row.id) },
+    });
   };
 
   const handleDelete = async (row: Address) => {
@@ -75,7 +102,10 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
 
     try {
       await api.delete(`/api/hcadmin/addresses/${row.id}`);
-      notify({ type: 'success', message: 'Address data deleted successfully.' });
+      notify({
+        type: 'success',
+        message: 'Address data deleted successfully.',
+      });
       refreshTable();
     } catch (error: any) {
       notify({
@@ -114,7 +144,16 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   };
 
   const handleDetail = (row: Address) => {
-    router.push({ name: options.detailRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? options.employeeScopedDetailRouteName
+          : options.detailRouteName,
+      params:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? { id: String(route.params.id), addressId: String(row.id) }
+          : { id: String(row.id) },
+    });
   };
 
   const refreshTable = () => {

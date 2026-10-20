@@ -4,6 +4,7 @@
       ref="personalInfoRef"
       :form="form"
       :isEditMode="isEditMode"
+      @photo-selected="$emit('photo-selected', $event)"
     />
     <DrivingInformation
       ref="drivingInfoRef"
@@ -57,5 +58,5 @@ defineProps<{
   isEditMode: boolean;
 }>();
 
-defineEmits(['submit']);
+defineEmits(['submit', 'photo-selected']);
 </script>

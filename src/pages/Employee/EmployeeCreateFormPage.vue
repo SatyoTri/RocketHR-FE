@@ -25,6 +25,7 @@
     <EmployeeFormDetail
       ref="employeeFormDetailRef"
       @submit="handleSave"
+      @photo-selected="pendingPhotoFile = $event"
       :form="form"
       :is-edit-mode="true"
     />
@@ -44,11 +45,13 @@ import type { Employee } from '@/components/employee/Employee';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
+import { uploadEmployeePhoto } from '@/components/employee/uploadEmployeePhoto';
 
 const router = useRouter();
 
 const saving = ref(false);
 const employeeFormDetailRef = ref<any>(null);
+const pendingPhotoFile = ref<File | null>(null);
 
 const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
@@ -138,6 +141,7 @@ const createEmptyForm = (): Employee => ({
   employmentId: null,
   employmentName: null,
   id: null,
+  fkpRequestId: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());
@@ -154,8 +158,26 @@ const handleSave = async () => {
 
   saving.value = true;
 
+  let createdEmployee: Employee | null = null;
+
   try {
-    await api.post('/api/hcadmin/employees', form);
+    const response = await api.post<Employee>('/api/hcadmin/employees', form);
+    createdEmployee = response;
+
+    if (pendingPhotoFile.value) {
+      if (!response.id) {
+        notify({
+          type: 'error',
+          message:
+            'Employee created, but the profile photo could not be uploaded because the employee ID was not returned.',
+        });
+        router.push({ name: 'employee-list' });
+        return;
+      }
+
+      await uploadEmployeePhoto(response.id, pendingPhotoFile.value);
+      pendingPhotoFile.value = null;
+    }
 
     notify({
       type: 'success',
@@ -166,12 +188,28 @@ const handleSave = async () => {
       name: 'employee-list',
     });
   } catch (error) {
-    const err = error as Error;
-    notify({
-      type: 'error',
-      message: err.message || 'Failed to create new employee data.',
-    });
     console.error(error);
+    if (createdEmployee) {
+      notify({
+        type: 'error',
+        message:
+          'Employee created, but the profile photo could not be uploaded. You can upload it from the employee edit page.',
+      });
+      if (createdEmployee.id) {
+        router.push({
+          name: 'employee-detail',
+          params: { id: createdEmployee.id },
+        });
+      } else {
+        router.push({ name: 'employee-list' });
+      }
+    } else {
+      const err = error as Error;
+      notify({
+        type: 'error',
+        message: err.message || 'Failed to create new employee data.',
+      });
+    }
   } finally {
     saving.value = false;
   }

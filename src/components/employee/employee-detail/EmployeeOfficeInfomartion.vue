@@ -6,6 +6,7 @@
         v-model="form.officeMail"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <DatePicker
         label="Hire Date"
@@ -13,6 +14,7 @@
         v-model="form.hireDate"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactField
         label="Pension Date"
@@ -30,6 +32,9 @@ import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import { computed } from 'vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import useValidation from '@/composables/validation.js';
+
+const { required } = useValidation();
 
 const props = defineProps<{
   form: Employee;

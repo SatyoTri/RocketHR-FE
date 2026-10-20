@@ -10,6 +10,12 @@ type AddressFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  addressIdParam?: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') return value;
+  return Array.isArray(value) ? value[0] ?? '' : '';
 };
 
 export const useAddressFormPage = (options: AddressFormPageOptions) => {
@@ -26,6 +32,13 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
+  const addressId = () =>
+    getRouteValue(
+      route.params[options.addressIdParam ?? 'id'] as
+        | string
+        | string[]
+        | undefined
+    );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Address';
@@ -85,9 +98,9 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
   };
 
   const toggleEditMode = async () => {
-    const addressId = route.params.id as string | undefined;
+    const currentAddressId = addressId();
 
-    if (!addressId) return;
+    if (!currentAddressId) return;
 
     if (isEditMode.value) {
       const isConfirmed = await confirm({
@@ -101,12 +114,12 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
 
       if (!isConfirmed) return;
 
-      void fetchAddressDetail(addressId);
+      void fetchAddressDetail(currentAddressId);
       router.back();
     } else {
       router.push({
         name: options.editRouteName,
-        params: { id: addressId },
+        params: route.params,
       });
     }
   };
@@ -139,8 +152,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
           router.push({ name: options.listRouteName });
         }
       } else {
-        const addressId = route.params.id as string;
-        await api.put(`/api/hcadmin/addresses/${addressId}`, form);
+        await api.put(`/api/hcadmin/addresses/${addressId()}`, form);
         notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
@@ -177,9 +189,9 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
       return;
     }
 
-    const addressId = route.params.id as string | undefined;
-    if (addressId) {
-      void fetchAddressDetail(addressId);
+    const currentAddressId = addressId();
+    if (currentAddressId) {
+      void fetchAddressDetail(currentAddressId);
     }
   });
 

@@ -64,4 +64,6 @@ export interface Employee {
   employmentId?: string | null;
   photoProfile: string | null;
   peerIds: number[];
+  fkpRequestId: string | null;
+  fkpRequestName?: string | null;
 }

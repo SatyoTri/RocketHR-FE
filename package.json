@@ -18,6 +18,7 @@
     "@ckeditor/ckeditor5-vue": "^8.2.0",
     "@fortawesome/fontawesome-free": "^7.3.0",
     "@iconoir/vue": "^7.12.1",
+    "@vuepic/vue-datepicker": "^14.0.0",
     "axios": "^1.2.1",
     "bulma": "^1.0.4",
     "pinia": "^2.0.11",

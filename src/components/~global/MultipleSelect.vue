@@ -49,102 +49,110 @@
             </div>
           </div>
 
-          <div class="dropdown-menu" style="width: 100%; z-index: 50">
-            <div class="dropdown-content compact-dropdown-content">
-              <div v-if="searchable" class="dropdown-item">
-                <div
-                  class="control has-icons-left"
-                  :class="{ 'is-loading': loading }"
-                >
-                  <input
-                    v-model="searchQuery"
-                    class="input compact-input"
-                    type="text"
-                    placeholder="Search..."
-                    @click.stop
-                    @keydown.enter.prevent
-                  />
-
-                  <span class="icon is-small is-left">
-                    <i class="fas fa-search"></i>
-                  </span>
-                </div>
-              </div>
-
-              <hr
-                v-if="searchable"
-                class="dropdown-divider"
-                style="margin: 0.2rem 0"
-              />
-
-              <div
-                v-if="mappedOptions.length > 0"
-                class="dropdown-item action-buttons"
-              >
-                <a
-                  href="#"
-                  @click.stop.prevent="selectAll"
-                  class="has-text-info"
-                  >Select All</a
-                >
-                <a
-                  href="#"
-                  @click.stop.prevent="clearAll"
-                  class="has-text-danger"
-                  >Clear All</a
-                >
-              </div>
-              <hr
-                v-if="mappedOptions.length > 0"
-                class="dropdown-divider"
-                style="margin: 0.2rem 0"
-              />
-
-              <div
-                style="max-height: 250px; overflow-y: auto"
-                @scroll="handleScroll"
-              >
-                <a
-                  v-for="option in mappedOptions"
-                  :key="option.value"
-                  href="#"
-                  class="dropdown-item compact-dropdown-item"
-                  :class="{
-                    'has-background-light': isSelected(option.value),
-                  }"
-                  @click.stop.prevent="toggleOption(option)"
-                >
-                  <span>
-                    {{ option.label }}
-                  </span>
-
-                  <span
-                    v-if="isSelected(option.value)"
-                    class="icon is-small has-text-grey"
+          <Teleport to="body">
+            <div
+              v-if="isOpen"
+              ref="menuRef"
+              class="dropdown-menu teleported-dropdown-menu"
+              :style="menuStyle"
+            >
+              <div class="dropdown-content compact-dropdown-content">
+                <div v-if="searchable" class="dropdown-item search-container">
+                  <div
+                    class="control has-icons-left"
+                    :class="{ 'is-loading': loading }"
                   >
-                    <i class="fas fa-check"></i>
-                  </span>
-                </a>
+                    <input
+                      v-model="searchQuery"
+                      class="input compact-input"
+                      type="text"
+                      placeholder="Search..."
+                      @click.stop
+                      @keydown.enter.prevent
+                    />
 
-                <div
-                  v-if="loading && options.length > 0"
-                  class="dropdown-item has-text-centered"
-                >
-                  <span class="icon is-small has-text-grey">
-                    <i class="fas fa-circle-notch fa-spin"></i>
-                  </span>
+                    <span class="icon is-small is-left">
+                      <i class="fas fa-search"></i>
+                    </span>
+                  </div>
                 </div>
 
+                <hr
+                  v-if="searchable"
+                  class="dropdown-divider"
+                  style="margin: 0.2rem 0"
+                />
+
                 <div
-                  v-if="!loading && options.length === 0"
-                  class="dropdown-item has-text-grey"
-                  style="font-size: 0.8rem"
+                  v-if="mappedOptions.length > 0"
+                  class="dropdown-item action-buttons"
                 >
-                  No data found
+                  <a
+                    href="#"
+                    @click.stop.prevent="selectAll"
+                    class="has-text-info"
+                    >Select All</a
+                  >
+                  <a
+                    href="#"
+                    @click.stop.prevent="clearAll"
+                    class="has-text-danger"
+                    >Clear All</a
+                  >
+                </div>
+                <hr
+                  v-if="mappedOptions.length > 0"
+                  class="dropdown-divider"
+                  style="margin: 0.2rem 0"
+                />
+
+                <div
+                  class="options-scroll-container"
+                  :style="{ maxHeight: optionsMaxHeight }"
+                  @scroll="handleScroll"
+                >
+                  <a
+                    v-for="option in mappedOptions"
+                    :key="option.value"
+                    href="#"
+                    class="dropdown-item compact-dropdown-item"
+                    :class="{
+                      'has-background-light': isSelected(option.value),
+                    }"
+                    @click.stop.prevent="toggleOption(option)"
+                  >
+                    <span>
+                      {{ option.label }}
+                    </span>
+
+                    <span
+                      v-if="isSelected(option.value)"
+                      class="icon is-small has-text-grey"
+                    >
+                      <i class="fas fa-check"></i>
+                    </span>
+                  </a>
+
+                  <div
+                    v-if="loading && options.length > 0"
+                    class="dropdown-item has-text-centered"
+                  >
+                    <span class="icon is-small has-text-grey">
+                      <i class="fas fa-circle-notch fa-spin"></i>
+                    </span>
+                  </div>
+
+                  <div
+                    v-if="!loading && options.length === 0"
+                    class="dropdown-item has-text-grey"
+                    style="font-size: 0.8rem"
+                  >
+                    No data found
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Teleport>
         </div>
       </div>
       <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
@@ -163,6 +171,7 @@ import {
   nextTick,
 } from 'vue';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
+import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
 
 const props = defineProps<{
   label?: string;
@@ -228,6 +237,12 @@ defineExpose({ validate });
 
 const { isOpen, options, loading, searchQuery, toggleDropdown, handleScroll } =
   usePaginatedSelect(props.url, props.labelKey);
+const dropdownRef = ref<HTMLElement | null>(null);
+const { menuRef, menuStyle, optionsMaxHeight } = useDropdownMenuPosition(
+  dropdownRef,
+  isOpen,
+  () => (props.searchable ? 120 : 65)
+);
 
 watch(isOpen, async (newVal, oldVal) => {
   if (oldVal === true && newVal === false) {
@@ -365,13 +380,12 @@ const clearAll = async () => {
   validate();
 };
 
-const dropdownRef = ref<HTMLElement | null>(null);
-
 const handleClickOutside = (event: MouseEvent) => {
+  const target = event.target as Node;
   if (
     isOpen.value &&
-    dropdownRef.value &&
-    !dropdownRef.value.contains(event.target as Node)
+    !dropdownRef.value?.contains(target) &&
+    !menuRef.value?.contains(target)
   ) {
     isOpen.value = false;
   }
@@ -393,6 +407,24 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.teleported-dropdown-menu {
+  display: block;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.search-container {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+.options-scroll-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
 .compact-field {
   margin-bottom: 0.4rem;
 }

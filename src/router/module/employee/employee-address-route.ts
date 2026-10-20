@@ -16,7 +16,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     path: 'address/create',
     component: () => import('@/pages/employee/address/AddressFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.address.create'),
+      ...adminPermissionMeta('employee.address.create', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -25,7 +25,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     path: 'address/:id',
     component: () => import('@/pages/employee/address/AddressFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.address.view'),
+      ...adminPermissionMeta('employee.address.view', 'detail'),
       moduleKey: 'employee',
       breadcrumb: 'Address Detail',
     },
@@ -35,7 +35,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     path: 'address/:id/edit',
     component: () => import('@/pages/employee/address/AddressFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.address.edit'),
+      ...adminPermissionMeta('employee.address.edit', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -45,7 +45,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/address/EmployeeAdressFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.address.create'),
+      ...adminPermissionMeta('employee.address.create', 'detail'),
       moduleKey: 'employee',
     },
   },

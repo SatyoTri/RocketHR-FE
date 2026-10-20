@@ -54,7 +54,7 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
-
+const isEmployeeAddress = route.name === 'employee-address';
 const {
   tableRef,
   loading,
@@ -69,8 +69,16 @@ const {
   refreshTable,
 } = useAddressTablePage({
   listRouteName: 'employee-address',
-  detailRouteName: 'address-detail',
+  detailRouteName: isEmployeeAddress
+    ? 'employee-address-detail'
+    : 'address-detail',
+  employeeScopedDetailRouteName: isEmployeeAddress
+    ? 'employee-address-detail'
+    : undefined,
   editRouteName: 'address-edit',
+  employeeScopedEditRouteName: isEmployeeAddress
+    ? 'employee-address-edit'
+    : undefined,
   apiPath:
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/addresses/employee/${route.params.id}`

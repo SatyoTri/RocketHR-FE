@@ -52,66 +52,69 @@
             </div>
           </div>
 
-          <div
-            class="dropdown-menu"
-            role="menu"
-            style="width: 100%; z-index: 50"
-          >
-            <div class="dropdown-content compact-dropdown-content">
-              <div v-if="searchable" class="dropdown-item">
-                <div class="control has-icons-left">
-                  <input
-                    v-model="searchQuery"
-                    class="input compact-input"
-                    type="text"
-                    placeholder="Search..."
-                    @click.stop
-                    @keydown.enter.prevent
-                  />
-
-                  <span class="icon is-small is-left">
-                    <i class="fas fa-search"></i>
-                  </span>
+          <Teleport to="body">
+            <div
+              v-if="isOpen"
+              ref="menuRef"
+              class="dropdown-menu custom-dropdown-menu"
+              :style="menuStyle"
+            >
+              <div class="dropdown-content compact-dropdown-content">
+                <div v-if="searchable" class="dropdown-item search-container">
+                  <div class="control has-icons-left">
+                    <input
+                      v-model="searchQuery"
+                      class="input compact-input"
+                      type="text"
+                      placeholder="Search..."
+                      autocomplete="off"
+                      @click.stop
+                      @keydown.enter.prevent
+                    />
+                    <span class="icon is-small is-left">
+                      <i class="fas fa-search"></i>
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <hr
-                v-if="searchable"
-                class="dropdown-divider"
-                style="margin: 0.2rem 0"
-              />
-
-              <div style="max-height: 250px; overflow-y: auto">
-                <a
-                  v-for="option in filteredOptions"
-                  :key="option.value"
-                  href="#"
-                  class="dropdown-item compact-dropdown-item"
-                  :class="{
-                    'has-background-light': option.value === modelValue,
-                  }"
-                  @click.prevent="selectOption(option)"
-                >
-                  <span>{{ option.label }}</span>
-
-                  <span
-                    v-if="option.value === modelValue"
-                    class="icon is-small has-text-grey"
-                  >
-                    <i class="fas fa-check"></i>
-                  </span>
-                </a>
+                <hr v-if="searchable" class="dropdown-divider" />
 
                 <div
-                  v-if="!filteredOptions.length"
-                  class="dropdown-item has-text-grey"
-                  style="font-size: 0.8rem"
+                  class="options-scroll-container"
+                  :style="{ maxHeight: optionsMaxHeight }"
+                  @wheel.stop
+                  @touchmove.stop
                 >
-                  No data found
+                  <a
+                    v-for="option in filteredOptions"
+                    :key="option.value"
+                    href="#"
+                    class="dropdown-item compact-dropdown-item"
+                    :class="{
+                      'has-background-light': option.value === modelValue,
+                    }"
+                    @click.prevent="selectOption(option)"
+                  >
+                    <span>{{ option.label }}</span>
+
+                    <span
+                      v-if="option.value === modelValue"
+                      class="icon is-small has-text-grey"
+                    >
+                      <i class="fas fa-check"></i>
+                    </span>
+                  </a>
+
+                  <div
+                    v-if="filteredOptions.length === 0"
+                    class="dropdown-item has-text-grey"
+                  >
+                    No data found
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Teleport>
         </div>
       </div>
       <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
@@ -121,6 +124,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, inject, nextTick } from 'vue';
+import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
 
 const props = defineProps<{
   modelValue: string | number | null | undefined;
@@ -177,6 +181,11 @@ const defaultValueKey = computed(() => props.valueKey || 'value');
 const isOpen = ref(false);
 const dropdownRef = ref<HTMLElement | null>(null);
 const searchQuery = ref('');
+const { menuRef, menuStyle, optionsMaxHeight } = useDropdownMenuPosition(
+  dropdownRef,
+  isOpen,
+  () => (props.searchable ? 58 : 8)
+);
 
 const mappedOptions = computed(() => {
   return props.options.map((item) => ({
@@ -187,12 +196,16 @@ const mappedOptions = computed(() => {
 });
 
 const filteredOptions = computed(() => {
-  if (!searchQuery.value) return mappedOptions.value;
+  const keyword = searchQuery.value.trim().toLowerCase();
 
-  const keyword = searchQuery.value.toLowerCase();
+  if (!keyword) {
+    return mappedOptions.value;
+  }
 
   return mappedOptions.value.filter((option) =>
-    String(option.label).toLowerCase().includes(keyword)
+    String(option.label ?? '')
+      .toLowerCase()
+      .includes(keyword)
   );
 });
 
@@ -243,12 +256,14 @@ const clearSelection = async () => {
 };
 
 const handleClickOutside = (event: MouseEvent) => {
-  if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
-    if (isOpen.value) {
-      isOpen.value = false;
-      searchQuery.value = '';
-      validate();
-    }
+  const target = event.target as Node;
+  const clickedTrigger = dropdownRef.value?.contains(target);
+  const clickedMenu = menuRef.value?.contains(target);
+
+  if (isOpen.value && !clickedTrigger && !clickedMenu) {
+    isOpen.value = false;
+    searchQuery.value = '';
+    validate();
   }
 };
 
@@ -272,18 +287,56 @@ defineExpose({ validate });
 </script>
 
 <style scoped>
+.custom-dropdown-menu {
+  position: fixed;
+  display: block;
+  z-index: 1000;
+  padding-top: 4px;
+  overflow: hidden;
+}
+
+.dropdown-content.compact-dropdown-content {
+  padding: 0;
+  background-color: #ffffff !important;
+  box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1),
+    0 0 0 1px rgba(10, 10, 10, 0.02);
+}
+
+/* 2. Buat search bar tetap di atas saat di-scroll */
+.search-container {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #ffffff !important;
+  padding: 0.5rem 0.75rem;
+}
+
+.search-container .control {
+  width: 100%;
+}
+
+.options-scroll-container {
+  max-height: 150px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- Style Pendukung Lainnya --- */
 .dropdown {
   width: 100%;
 }
+
 .compact-field {
   margin-bottom: 0.4rem;
 }
+
 .compact-label {
   font-size: 0.72rem;
   font-weight: 600;
   color: #000;
   margin-bottom: 0.25rem;
 }
+
 .compact-input {
   min-height: 32px;
   font-size: 0.8rem;
@@ -291,11 +344,13 @@ defineExpose({ validate });
   border-radius: 4px;
 }
 
-.compact-input:disabled {
-  background-color: var(--color-grey-50);
-  border-color: #dbdbdb; /* Warna border abu-abu */
-  cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
-  opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
+.compact-input:disabled,
+.single-trigger.is-disabled {
+  background-color: var(--color-grey-50, #f5f5f5);
+  border-color: #dbdbdb;
+  color: #7a7a7a;
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 .compact-input:focus,
@@ -310,11 +365,15 @@ defineExpose({ validate });
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  background: #fff;
+  background-color: #fff;
   border: 1px solid #dbdbdb;
   padding-right: 0.5rem;
   min-height: 32px;
   user-select: none;
+}
+
+.single-trigger.is-danger {
+  border-color: #f14668;
 }
 
 .trigger-text {
@@ -326,6 +385,7 @@ defineExpose({ validate });
 }
 
 .trigger-icons {
+  display: ter;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -336,34 +396,36 @@ defineExpose({ validate });
   border-radius: 50%;
   pointer-events: auto;
 }
+
 .clear-icon:hover {
   color: #f14668 !important;
 }
+
 .chevron-icon {
   pointer-events: none;
 }
 
-.single-trigger.is-disabled {
-  background: #f5f5f5;
-  border-color: #f5f5f5;
-  color: #7a7a7a;
-  cursor: not-allowed;
-}
-.single-trigger.is-danger {
-  border-color: #f14668;
-}
-.compact-dropdown-content {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
 .compact-dropdown-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 0.8rem;
   padding: 0.375rem 1rem;
+  color: #363636 !important;
+  background-color: #ffffff;
 }
+
 .compact-dropdown-item:hover {
-  background: #f5f5f5;
+  background-color: #f5f5f5 !important;
+}
+
+.compact-dropdown-item.has-background-light {
+  background-color: #eff5fb !important;
+  color: #2977c9 !important;
+}
+
+.compact-dropdown-content .dropdown-divider {
+  margin: 0.2rem 0;
+  background-color: #ededed;
 }
 </style>

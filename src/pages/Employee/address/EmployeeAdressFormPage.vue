@@ -87,7 +87,8 @@ const {
   handleClone,
 } = useAddressFormPage({
   createRouteName: 'employee-address-create',
-  editRouteName: 'address-edit',
+  editRouteName: 'employee-address-edit',
   listRouteName: 'address-list',
+  addressIdParam: 'addressId',
 });
 </script>

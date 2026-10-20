@@ -17,6 +17,7 @@
       v-else
       :form="form"
       @submit="handleSave"
+      @photo-selected="pendingPhotoFile = $event"
       :isEditMode="isEditMode || isCreateMode"
     />
   </div>
@@ -31,6 +32,7 @@ import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
+import { uploadEmployeePhoto } from '@/components/employee/uploadEmployeePhoto';
 
 const route = useRoute();
 const router = useRouter();
@@ -41,6 +43,7 @@ const { notify } = useNotify();
 const loading = ref(false);
 const saving = ref(false);
 const generatingCv = ref(false);
+const pendingPhotoFile = ref<File | null>(null);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
@@ -108,6 +111,7 @@ const form = reactive<Employee>(createEmptyForm());
 
 const fetchEmployeeDetail = async (employeeId: string) => {
   loading.value = true;
+  pendingPhotoFile.value = null;
 
   try {
     const response = await api.get<DefaultResponse<Employee>>(
@@ -182,10 +186,49 @@ const handleSave = async () => {
   if (!confirmed) return;
 
   saving.value = true;
+  let employeeDataSaved = false;
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/employees', form);
+      const createResponse = await api.post<Employee>(
+        '/api/hcadmin/employees',
+        form
+      );
+      const createdEmployee = createResponse;
+      employeeDataSaved = true;
+
+      if (pendingPhotoFile.value) {
+        if (!createdEmployee.id) {
+          notify({
+            type: 'error',
+            message:
+              'Employee created, but the profile photo could not be uploaded because the employee ID was not returned.',
+          });
+          router.push({ name: 'employee-list' });
+          return;
+        }
+
+        try {
+          const updatedEmployee = await uploadEmployeePhoto(
+            createdEmployee.id,
+            pendingPhotoFile.value
+          );
+          form.photoProfile = updatedEmployee.photoProfile;
+          pendingPhotoFile.value = null;
+        } catch (error) {
+          console.error('Failed to upload employee profile photo:', error);
+          notify({
+            type: 'error',
+            message:
+              'Employee created, but the profile photo could not be uploaded. You can upload it from the employee edit page.',
+          });
+          router.push({
+            name: 'employee-detail',
+            params: { id: createdEmployee.id },
+          });
+          return;
+        }
+      }
 
       notify({
         type: 'success',
@@ -199,6 +242,16 @@ const handleSave = async () => {
       const employeeId = route.params.id as string;
 
       await api.put(`/api/hcadmin/employees/${employeeId}`, form);
+      employeeDataSaved = true;
+
+      if (pendingPhotoFile.value) {
+        const updatedEmployee = await uploadEmployeePhoto(
+          employeeId,
+          pendingPhotoFile.value
+        );
+        form.photoProfile = updatedEmployee.photoProfile;
+        pendingPhotoFile.value = null;
+      }
 
       notify({
         type: 'success',
@@ -212,6 +265,14 @@ const handleSave = async () => {
         },
       });
     }
+  } catch (error) {
+    console.error('Failed to save employee:', error);
+    notify({
+      type: 'error',
+      message: employeeDataSaved
+        ? 'Employee data was saved, but the profile photo upload failed. Please try again.'
+        : 'Failed to save employee data.',
+    });
   } finally {
     saving.value = false;
   }

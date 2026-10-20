@@ -6,6 +6,7 @@
         v-model="form.nircNo"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <DatePicker
         label="NIK Date"
@@ -18,12 +19,14 @@
         v-model="form.npwpNo"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactField
         label="No KK"
         v-model="form.familyCardNo"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactField
         label="BPJS Tenaga Kerja"
@@ -52,7 +55,9 @@ import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import useValidation from '@/composables/validation.js';
 
+const { required } = useValidation();
 const props = defineProps<{
   form: Employee;
   isEditMode: boolean;

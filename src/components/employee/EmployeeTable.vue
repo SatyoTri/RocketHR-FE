@@ -74,7 +74,7 @@ const loading = ref(false);
 
 const pagination = ref<PaginationDto>({
   sortBy: 'createdDate',
-  descending: false,
+  descending: true,
   page: 1,
   rowsPerPage: 10,
 });

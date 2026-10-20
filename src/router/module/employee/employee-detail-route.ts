@@ -51,7 +51,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Address',
+          breadcrumb: 'Employee Address',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
       {
@@ -64,7 +67,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Certification',
+          breadcrumb: 'Employee Certification',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
       {
@@ -75,7 +81,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Family',
+          breadcrumb: 'Employeee Family',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
       {
@@ -86,7 +95,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Training',
+          breadcrumb: 'Employe Training',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
       {
@@ -99,7 +111,10 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           moduleKey: 'employee',
           ...adminPermissionMeta('employee.employee-list.view', 'detail'),
-          breadcrumb: 'Work Experience',
+          breadcrumb: 'Employee Work Experience',
+          breadcrumbParents: [
+            { label: 'Personal Detail', routeName: 'employee-detail' },
+          ],
         },
       },
     ],
@@ -131,6 +146,36 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
       breadcrumbParents: [
         { label: 'Personal Detail', routeName: 'employee-detail' },
         { label: 'Education', routeName: 'education-employee' },
+      ],
+    },
+  },
+  {
+    name: 'employee-address-detail',
+    path: ':id/address/:addressId',
+    component: () =>
+      import('@/pages/employee/address/EmployeeAdressFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.address.view', 'detail'),
+      breadcrumb: 'Address Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Education', routeName: 'education-employee' },
+      ],
+    },
+  },
+  {
+    name: 'employee-address-edit',
+    path: ':id/address/:addressId/edit',
+    component: () =>
+      import('@/pages/employee/address/EmployeeAdressFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.address.edit', 'detail'),
+      breadcrumb: 'Address Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Address', routeName: 'employee-address' },
       ],
     },
   },

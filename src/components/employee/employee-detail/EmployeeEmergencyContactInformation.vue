@@ -6,18 +6,21 @@
         v-model="form.emergencyContactName"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactField
         label="Emergency Contact Phone"
         v-model="form.emergencyContactPhone"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactField
         label="Emergency Contact Relationship"
         v-model="form.emergencyContactRelationship"
         :disabled="!isEditMode"
         column-class="is-4"
+        :rules="[required]"
       />
       <CompactTextArea
         label="Emergency Contact Address"
@@ -35,6 +38,9 @@ import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import { computed } from 'vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import useValidation from '@/composables/validation.js';
+
+const { required } = useValidation();
 
 const props = defineProps<{
   form: Employee;
