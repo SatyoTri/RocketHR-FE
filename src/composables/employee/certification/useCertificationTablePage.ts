@@ -6,7 +6,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -18,7 +18,9 @@ type BaseTableExpose = { requestServerInteraction(): void };
 type CertificationTablePageOptions = {
   listRouteName: string;
   detailRouteName: string;
+  employeeScopedDetailRouteName?: string;
   editRouteName: string;
+  employeeScopedEditRouteName?: string;
   apiPath: string;
   defaultColumns?: TableColumn<CertificationDto>[];
   searchKeyword?: string;
@@ -28,6 +30,7 @@ export const useCertificationTablePage = (
   options: CertificationTablePageOptions
 ) => {
   const router = useRouter();
+  const route = useRoute();
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
 
@@ -52,7 +55,22 @@ export const useCertificationTablePage = (
   });
 
   const columns = options.defaultColumns ?? [
-    { key: 'name', label: 'Certification Name', sortable: true },
+    {
+      key: 'name',
+      label: 'Certification Name',
+      sortable: true,
+      redirect: {
+        routeName:
+          options.employeeScopedDetailRouteName ?? options.detailRouteName,
+        params: (row) =>
+          options.employeeScopedDetailRouteName && route.params.id
+            ? {
+                id: String(route.params.id),
+                certificationId: String(row.id),
+              }
+            : { id: String(row.id) },
+      },
+    },
     { key: 'type', label: 'Type', sortable: false },
     { key: 'principle', label: 'Principle', sortable: false },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
@@ -65,7 +83,19 @@ export const useCertificationTablePage = (
   ];
 
   const handleEdit = (row: CertificationDto) => {
-    router.push({ name: options.editRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedEditRouteName && route.params.id
+          ? options.employeeScopedEditRouteName
+          : options.editRouteName,
+      params:
+        options.employeeScopedEditRouteName && route.params.id
+          ? {
+              id: String(route.params.id),
+              certificationId: String(row.id),
+            }
+          : { id: String(row.id) },
+    });
   };
 
   const handleDelete = async (row: CertificationDto) => {
@@ -123,7 +153,19 @@ export const useCertificationTablePage = (
   };
 
   const handleDetail = (row: CertificationDto) => {
-    router.push({ name: options.detailRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? options.employeeScopedDetailRouteName
+          : options.detailRouteName,
+      params:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? {
+              id: String(route.params.id),
+              certificationId: String(row.id),
+            }
+          : { id: String(row.id) },
+    });
   };
 
   const refreshTable = () => {

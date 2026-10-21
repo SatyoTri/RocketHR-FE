@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -11,6 +11,7 @@ import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { Address } from '@/components/employee/address/address';
+import type { AddressFilterValues } from '@/components/employee/address/AddressFilter.vue';
 
 type BaseTableExpose = { requestServerInteraction(): void };
 
@@ -23,6 +24,7 @@ type AddressTablePageOptions = {
   apiPath: string;
   defaultColumns?: TableColumn<Address>[];
   searchKeyword?: string;
+  onRefreshed?: (timestamp: number) => void;
 };
 
 export const useAddressTablePage = (options: AddressTablePageOptions) => {
@@ -34,6 +36,15 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   const tableRef = ref<BaseTableExpose | null>(null);
   const loading = ref(false);
   const searchKeyword = ref(options.searchKeyword ?? '');
+
+  const filters = ref<AddressFilterValues>({
+    addressCode: [],
+    employeeName: [],
+    address: '',
+    type: '',
+    phone: '',
+    zipCode: '',
+  });
 
   const pagination = ref<PaginationDto>({
     sortBy: 'createdDate',
@@ -68,12 +79,20 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
             : { id: String(row.id) },
       },
     },
-    { key: 'employeeName', label: 'Employee Name', sortable: false },
+    {
+      key: 'employeeName',
+      label: 'Employee Name',
+      sortable: false,
+      redirect: {
+        routeName: 'employee-detail',
+        params: 'employeeId',
+      },
+    },
     { key: 'address', label: 'Address', sortable: false },
     { key: 'primaryFlag', label: 'Address Status', sortable: false },
     { key: 'type', label: 'Address Type', sortable: false },
     { key: 'phone', label: 'Phone', sortable: false },
-    { key: 'zipCode', label: 'Portal Code', sortable: false },
+    { key: 'zipCode', label: 'Postal Code', sortable: false },
   ];
 
   const handleEdit = (row: Address) => {
@@ -121,9 +140,24 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
 
     const searchParams = new URLSearchParams();
 
-    if (searchKeyword.value) {
-      searchParams.append('search', searchKeyword.value);
+    if (searchKeyword.value.trim()) {
+      searchParams.append('search', searchKeyword.value.trim());
     }
+
+    // 1. Search Keyword Parameter
+    Object.entries(filters.value).forEach(([field, value]) => {
+      if (Array.isArray(value) && value.length > 0) {
+        const values = value
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+
+        if (values.length > 0) {
+          searchParams.append(field, values.join(','));
+        }
+      } else if (typeof value === 'string' && value.trim()) {
+        searchParams.append(field, value.trim());
+      }
+    });
 
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
@@ -136,6 +170,7 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
         tablePropsRequest
       );
       addressData.value = response.data;
+      options.onRefreshed?.(Date.now());
     } catch (error) {
       console.error('Failed to fetch address data', error);
     } finally {
@@ -161,6 +196,14 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
     tableRef.value?.requestServerInteraction();
   };
 
+  watch(
+    filters,
+    () => {
+      refreshTable();
+    },
+    { deep: true }
+  );
+
   onMounted(() => {
     tableRef.value?.requestServerInteraction();
   });
@@ -172,6 +215,7 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
     addressData,
     columns,
     searchKeyword,
+    filters,
     handleEdit,
     handleDelete,
     onRequest,

@@ -82,7 +82,8 @@ const {
   handleClone,
 } = useCertificationFormPage({
   createRouteName: 'employee-certification-create',
-  editRouteName: 'certification-edit',
+  editRouteName: 'employee-profile-certification-edit',
   listRouteName: 'certification',
+  certificationIdParam: 'certificationId',
 });
 </script>

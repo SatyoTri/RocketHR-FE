@@ -10,6 +10,12 @@ type FamilyFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  familyIdParam?: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') return value;
+  return Array.isArray(value) ? value[0] ?? '' : '';
 };
 
 export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
@@ -28,6 +34,13 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
+  const familyId = () =>
+    getRouteValue(
+      route.params[options.familyIdParam ?? 'id'] as
+        | string
+        | string[]
+        | undefined
+    );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Family';
@@ -112,9 +125,9 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
   };
 
   const toggleEditMode = async () => {
-    const familyId = route.params.id as string | undefined;
+    const currentFamilyId = familyId();
 
-    if (!familyId) return;
+    if (!currentFamilyId) return;
 
     if (isEditMode.value) {
       const isConfirmed = await confirm({
@@ -128,12 +141,12 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
       if (!isConfirmed) return;
 
-      void fetchFamilyDetail(familyId);
+      void fetchFamilyDetail(currentFamilyId);
       router.back();
     } else {
       router.push({
         name: options.editRouteName,
-        params: { id: familyId },
+        params: route.params,
       });
     }
   };
@@ -169,9 +182,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
           });
         }
       } else {
-        const familyId = route.params.id as string;
-
-        await api.put(`/api/hcadmin/families/${familyId}`, form);
+        await api.put(`/api/hcadmin/families/${familyId()}`, form);
 
         notify({
           type: 'success',
@@ -200,6 +211,9 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
 
     router.push({
       name: options.createRouteName,
+      ...(options.familyIdParam && route.params.id
+        ? { params: { id: String(route.params.id) } }
+        : {}),
       state: {
         clonedData: JSON.stringify({ ...form }),
       },
@@ -218,10 +232,10 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
       return;
     }
 
-    const familyId = route.params.id as string | undefined;
+    const currentFamilyId = familyId();
 
-    if (familyId) {
-      void fetchFamilyDetail(familyId);
+    if (currentFamilyId) {
+      void fetchFamilyDetail(currentFamilyId);
     }
   });
 

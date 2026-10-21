@@ -10,6 +10,12 @@ type TrainingFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  trainingIdParam?: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') return value;
+  return Array.isArray(value) ? value[0] ?? '' : '';
 };
 
 export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
@@ -26,6 +32,13 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
+  const trainingId = () =>
+    getRouteValue(
+      route.params[options.trainingIdParam ?? 'id'] as
+        | string
+        | string[]
+        | undefined
+    );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Training';
@@ -77,7 +90,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
   };
 
   const toggleEditMode = async () => {
-    const id = route.params.id as string | undefined;
+    const id = trainingId();
 
     if (!id) return;
 
@@ -96,7 +109,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
       void fetchTrainingDetail(id);
       router.back();
     } else {
-      router.push({ name: options.editRouteName, params: { id } });
+      router.push({ name: options.editRouteName, params: route.params });
     }
   };
 
@@ -128,7 +141,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
           router.push({ name: options.listRouteName });
         }
       } else {
-        const id = route.params.id as string;
+        const id = trainingId();
         await api.put(`/api/hcadmin/trainings/${id}`, form);
         notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
@@ -152,6 +165,9 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
 
     router.push({
       name: options.createRouteName,
+      ...(options.trainingIdParam && route.params.id
+        ? { params: { id: String(route.params.id) } }
+        : {}),
       state: { clonedData: JSON.stringify({ ...form }) },
     });
   };
@@ -167,7 +183,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
       return;
     }
 
-    const id = route.params.id as string | undefined;
+    const id = trainingId();
     if (id) {
       void fetchTrainingDetail(id);
     }

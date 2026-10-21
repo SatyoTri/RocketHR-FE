@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -11,6 +11,7 @@ import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { EducationDto } from '@/components/employee/education/education';
+import type { EducationFilterValues } from '@/components/employee/education/EducationFilter.vue';
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -25,6 +26,7 @@ type EducationTablePageOptions = {
   editRouteName: string;
   apiPath: string;
   defaultColumns?: TableColumn<EducationDto>[];
+  onRefreshed?: (timestamp: number) => void;
 };
 
 export const useEducationTablePage = (options: EducationTablePageOptions) => {
@@ -36,6 +38,12 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const tableRef = ref<BaseTableExpose | null>(null);
   const loading = ref(false);
   const searchKeyword = ref('');
+  const filters = ref<EducationFilterValues>({
+    educationCode: [],
+    fullName: [],
+    faculty: '',
+    major: '',
+  });
 
   const pagination = ref<PaginationDto>({
     sortBy: 'createdDate',
@@ -107,9 +115,7 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
       type: 'is-danger',
     });
 
-    if (!isConfirmed) {
-      return;
-    }
+    if (!isConfirmed) return;
 
     try {
       await api.delete(`/api/hcadmin/educations/${row.id}`);
@@ -134,9 +140,26 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
     const searchParams = new URLSearchParams();
 
-    if (searchKeyword.value) {
-      searchParams.append('search', searchKeyword.value);
+    // Search keyword
+    if (searchKeyword.value.trim()) {
+      searchParams.append('search', searchKeyword.value.trim());
     }
+
+    // Semua filter diproses secara dinamis
+    Object.entries(filters.value).forEach(([field, value]) => {
+      if (Array.isArray(value) && value.length > 0) {
+        // Multiple values dikirim sebagai string dipisahkan koma
+        const values = value
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+
+        if (values.length > 0) {
+          searchParams.append(field, values.join(','));
+        }
+      } else if (typeof value === 'string' && value.trim()) {
+        searchParams.append(field, value.trim());
+      }
+    });
 
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
@@ -150,8 +173,9 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
       );
 
       educationData.value = response.data;
+      options.onRefreshed?.(Date.now());
     } catch (error) {
-      console.error('Gagal mengambil data', error);
+      console.error('Gagal mengambil data edukasi', error);
     } finally {
       loading.value = false;
     }
@@ -175,6 +199,15 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     tableRef.value?.requestServerInteraction();
   };
 
+  // Otomatis refresh tabel saat filter diubah
+  watch(
+    filters,
+    () => {
+      refreshTable();
+    },
+    { deep: true }
+  );
+
   onMounted(() => {
     tableRef.value?.requestServerInteraction();
   });
@@ -186,6 +219,7 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     educationData,
     columns,
     searchKeyword,
+    filters,
     handleEdit,
     handleDelete,
     onRequest,

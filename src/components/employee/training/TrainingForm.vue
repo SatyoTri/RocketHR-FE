@@ -13,6 +13,7 @@
         :disabled="!isEditMode || !isCreateMode || isLocked"
         :required="false"
         :initial-label="form.employeeName"
+        redirect-route-name="employee-detail"
       />
 
       <CompactField

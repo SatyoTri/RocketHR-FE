@@ -179,4 +179,126 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
       ],
     },
   },
+  {
+    name: 'employee-profile-family-detail',
+    path: ':id/family/:familyId',
+    component: () => import('@/pages/employee/family/EmployeFamilyForm.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.family.view', 'detail'),
+      breadcrumb: 'Family Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Family', routeName: 'employee-family' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-family-edit',
+    path: ':id/family/:familyId/edit',
+    component: () => import('@/pages/employee/family/EmployeFamilyForm.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.family.edit', 'detail'),
+      breadcrumb: 'Family Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Family', routeName: 'employee-family' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-training-detail',
+    path: ':id/training/:trainingId',
+    component: () =>
+      import('@/pages/employee/training/EmployeeTrainingFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.training.view', 'detail'),
+      breadcrumb: 'Training Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Training', routeName: 'employee-training' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-training-edit',
+    path: ':id/training/:trainingId/edit',
+    component: () =>
+      import('@/pages/employee/training/EmployeeTrainingFormPage.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.training.edit', 'detail'),
+      breadcrumb: 'Training Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Training', routeName: 'employee-training' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-work-experience-detail',
+    path: ':id/experience/:workExperienceId',
+    component: () =>
+      import(
+        '@/pages/employee/work-experience/EmployeeWorkExperienceFormPage.vue'
+      ),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.work-experience.view', 'detail'),
+      breadcrumb: 'Work Experience Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Work Experience', routeName: 'employee-work-experience' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-work-experience-edit',
+    path: ':id/experience/:workExperienceId/edit',
+    component: () =>
+      import(
+        '@/pages/employee/work-experience/EmployeeWorkExperienceFormPage.vue'
+      ),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.work-experience.edit', 'detail'),
+      breadcrumb: 'Work Experience Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Work Experience', routeName: 'employee-work-experience' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-certification-detail',
+    path: ':id/certification/:certificationId',
+    component: () =>
+      import('@/pages/employee/certification/EmployeeCertificationForm.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.certification.view', 'detail'),
+      breadcrumb: 'Certification Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Certification', routeName: 'employee-certification' },
+      ],
+    },
+  },
+  {
+    name: 'employee-profile-certification-edit',
+    path: ':id/certification/:certificationId/edit',
+    component: () =>
+      import('@/pages/employee/certification/EmployeeCertificationForm.vue'),
+    meta: {
+      moduleKey: 'employee',
+      ...adminPermissionMeta('employee.certification.edit', 'detail'),
+      breadcrumb: 'Certification Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Certification', routeName: 'employee-certification' },
+      ],
+    },
+  },
 ];

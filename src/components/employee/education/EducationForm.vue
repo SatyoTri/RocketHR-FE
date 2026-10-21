@@ -1,187 +1,199 @@
 <template>
   <AppForm id="education-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <CompactField
-        v-if="!isEditMode"
-        label="Education Code"
-        v-model="form.educationCode"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-12"
-      />
-      <SingleSelect
-        label="Employee"
-        v-model="form.employeeId"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="employeeId"
-        placeholder="Type to search employees..."
-        column-class="is-12"
-        :searchable="true"
-        :disabled="isEmployeeSelectDisabled"
-        :rules="[required]"
-        :initial-label="form.fullName"
-        redirect-route-name="employee-detail"
-      />
+    <CollabsibleSection title="Education Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          v-if="!isEditMode"
+          label="Education Code"
+          v-model="form.educationCode"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+        />
+        <SingleSelect
+          label="Employee"
+          v-model="form.employeeId"
+          url="/api/hcadmin/employees"
+          label-key="name"
+          value-key="id"
+          placeholder="Type to search employees..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="isEmployeeSelectDisabled"
+          :rules="[required]"
+          :initial-label="form.fullName"
+          redirect-route-name="employee-detail"
+        />
 
-      <CompactField
-        label="Institution Name"
-        v-model="form.institutionName"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Institution Name"
+          v-model="form.institutionName"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+        />
 
-      <Dropdown
-        label="Education Type"
-        v-model="form.educationType"
-        :options="educationTypeOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-        :initial-label="form.educationType"
-      />
+        <Dropdown
+          label="Education Type"
+          v-model="form.educationType"
+          :options="educationTypeOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+          :initial-label="form.educationType"
+        />
 
-      <CompactField
-        label="Faculty"
-        v-model="form.faculty"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Faculty"
+          v-model="form.faculty"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Major"
-        v-model="form.major"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Major"
+          v-model="form.major"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Specialization"
-        v-model="form.specialization"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Specialization"
+          v-model="form.specialization"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Skill Ability"
-        v-model="form.skillAbility"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Skill Ability"
+          v-model="form.skillAbility"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Country"
-        v-model="form.country"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CheckBox
+          label="Is Default"
+          v-model="form.isDefault"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactField
-        label="State/Province"
-        v-model="form.stateOrProvince"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+    <CollabsibleSection title="Location" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Country"
+          v-model="form.country"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="City"
-        v-model="form.city"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="State/Province"
+          v-model="form.stateOrProvince"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <Dropdown
-        label="Start Month"
-        v-model="form.startMonth"
-        :options="monthOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-3"
-        :initial-label="form.startMonth"
-      />
+        <CompactField
+          label="City"
+          v-model="form.city"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <Dropdown
-        label="Start Year"
-        v-model="form.startYear"
-        :options="yearOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-3"
-      />
+    <CollabsibleSection title="Education Period" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <Dropdown
+          label="Start Month"
+          v-model="form.startMonth"
+          :options="monthOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-3"
+          :initial-label="form.startMonth"
+        />
 
-      <Dropdown
-        label="End Month"
-        v-model="form.endMonth"
-        :options="monthOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-3"
-      />
+        <Dropdown
+          label="Start Year"
+          v-model="form.startYear"
+          :options="yearOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <Dropdown
-        label="End Year"
-        v-model="form.endYear"
-        :options="yearOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-3"
-      />
+        <Dropdown
+          label="End Month"
+          v-model="form.endMonth"
+          :options="monthOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-3"
+          :initial-label="form.endMonth"
+        />
 
-      <CompactField
-        label="GPA Scale"
-        v-model="form.gpaScale"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <Dropdown
+          label="End Year"
+          v-model="form.endYear"
+          :options="yearOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactField
-        label="GPA"
-        v-model="form.gpa"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+    <CollabsibleSection title="Academic & Certification" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="GPA Scale"
+          v-model="form.gpaScale"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <CompactField
-        label="Desertation Title"
-        v-model="form.desertationTitle"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <CompactField
+          label="GPA"
+          v-model="form.gpa"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <CompactField
-        label="Certification No"
-        v-model="form.certificationNo"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Certification No"
+          v-model="form.certificationNo"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <CompactField
-        label="Certificate Date"
-        v-model="form.certificateDate"
-        type="date"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
-      <div></div>
+        <CompactField
+          label="Certificate Date"
+          v-model="form.certificateDate"
+          type="date"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <!-- Asumsi bdefault adalah field penanda (seperti Yes/No/Y/N).
-      Dapat disesuaikan jika komponen dropdown khusus default sudah ada -->
-      <!-- <CompactField
-      label="Default Education (Y/N)"
-      v-model="form.bdefault"
-      :disabled="!isEditMode"
-      column-class="is-12"
-      /> -->
-    </div>
+        <CompactField
+          label="Dissertation Title"
+          v-model="form.desertationTitle"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
   <HistoryTable
     v-if="!isEditMode && form.id"
@@ -206,6 +218,8 @@ import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
 import type { Employee } from '../Employee';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CheckBox from '@/components/~global/CheckBox.vue';
+import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
 
 const props = withDefaults(
   defineProps<{

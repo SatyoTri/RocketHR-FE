@@ -10,6 +10,12 @@ type CertificationFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  certificationIdParam?: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') return value;
+  return Array.isArray(value) ? value[0] ?? '' : '';
 };
 
 export const useCertificationFormPage = (
@@ -28,6 +34,13 @@ export const useCertificationFormPage = (
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
+  const certificationId = () =>
+    getRouteValue(
+      route.params[options.certificationIdParam ?? 'id'] as
+        | string
+        | string[]
+        | undefined
+    );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Certification';
@@ -83,7 +96,7 @@ export const useCertificationFormPage = (
   };
 
   const toggleEditMode = async () => {
-    const id = route.params.id as string | undefined;
+    const id = certificationId();
 
     if (!id) return;
 
@@ -102,7 +115,7 @@ export const useCertificationFormPage = (
       void fetchCertificationDetail(id);
       router.back();
     } else {
-      router.push({ name: options.editRouteName, params: { id } });
+      router.push({ name: options.editRouteName, params: route.params });
     }
   };
 
@@ -134,7 +147,7 @@ export const useCertificationFormPage = (
           router.push({ name: options.listRouteName });
         }
       } else {
-        const id = route.params.id as string;
+        const id = certificationId();
         await api.put(`/api/hcadmin/certifications/${id}`, form);
         notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
@@ -158,6 +171,9 @@ export const useCertificationFormPage = (
 
     router.push({
       name: options.createRouteName,
+      ...(options.certificationIdParam && route.params.id
+        ? { params: { id: String(route.params.id) } }
+        : {}),
       state: { clonedData: JSON.stringify({ ...form }) },
     });
   };
@@ -172,7 +188,7 @@ export const useCertificationFormPage = (
       return;
     }
 
-    const id = route.params.id as string | undefined;
+    const id = certificationId();
     if (id) {
       void fetchCertificationDetail(id);
     }

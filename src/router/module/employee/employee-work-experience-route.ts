@@ -18,7 +18,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.work-experience.create'),
+      ...adminPermissionMeta('employee.work-experience.create', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -28,7 +28,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.work-experience.view'),
+      ...adminPermissionMeta('employee.work-experience.view', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -38,7 +38,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/work-experience/WorkExperienceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.work-experience.edit'),
+      ...adminPermissionMeta('employee.work-experience.edit', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -50,7 +50,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
         '@/pages/employee/work-experience/EmployeeWorkExperienceFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employee.work-experience.create'),
+      ...adminPermissionMeta('employee.work-experience.create', 'detail'),
       moduleKey: 'employee',
     },
   },

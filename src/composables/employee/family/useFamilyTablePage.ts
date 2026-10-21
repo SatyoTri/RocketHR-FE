@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -6,31 +6,43 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { FamilyDto } from '@/components/employee/family/family';
+import type { FamilyFilterValues } from '@/components/employee/family/FamilyFilter.vue';
 
 type BaseTableExpose = { requestServerInteraction(): void };
 
 type FamilyTablePageOptions = {
   listRouteName: string;
   detailRouteName: string;
+  employeeScopedDetailRouteName?: string;
   editRouteName: string;
+  employeeScopedEditRouteName?: string;
   apiPath: string;
   defaultColumns?: TableColumn<FamilyDto>[];
   searchKeyword?: string;
+  onRefreshed?: (timestamp: number) => void;
 };
 
 export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
   const router = useRouter();
+  const route = useRoute();
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
 
   const tableRef = ref<BaseTableExpose | null>(null);
   const loading = ref(false);
   const searchKeyword = ref(options.searchKeyword ?? '');
+
+  const filters = ref<FamilyFilterValues>({
+    name: '',
+    employeeName: [],
+    relationship: '',
+    username: '',
+  });
 
   const pagination = ref<PaginationDto>({
     sortBy: 'createdDate',
@@ -49,14 +61,35 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
   });
 
   const columns = options.defaultColumns ?? [
-    { key: 'name', label: 'Family Name', sortable: false },
+    {
+      key: 'name',
+      label: 'Family Name',
+      sortable: false,
+      redirect: {
+        routeName:
+          options.employeeScopedDetailRouteName ?? options.detailRouteName,
+        params: (row) =>
+          options.employeeScopedDetailRouteName && route.params.id
+            ? { id: String(route.params.id), familyId: String(row.id) }
+            : { id: String(row.id) },
+      },
+    },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
     { key: 'relationship', label: 'Relationship', sortable: false },
     { key: 'username', label: 'Employee No', sortable: false },
   ];
 
   const handleEdit = (row: FamilyDto) => {
-    router.push({ name: options.editRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedEditRouteName && route.params.id
+          ? options.employeeScopedEditRouteName
+          : options.editRouteName,
+      params:
+        options.employeeScopedEditRouteName && route.params.id
+          ? { id: String(route.params.id), familyId: String(row.id) }
+          : { id: String(row.id) },
+    });
   };
 
   const handleDelete = async (row: FamilyDto) => {
@@ -88,9 +121,25 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
 
     const searchParams = new URLSearchParams();
 
+    // 1. Search Keyword
     if (searchKeyword.value) {
       searchParams.append('search', searchKeyword.value);
     }
+
+    Object.entries(filters.value).forEach(([field, value]) => {
+      if (Array.isArray(value) && value.length > 0) {
+        // Multiple values dikirim sebagai string dipisahkan koma
+        const values = value
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+
+        if (values.length > 0) {
+          searchParams.append(field, values.join(','));
+        }
+      } else if (typeof value === 'string' && value.trim()) {
+        searchParams.append(field, value.trim());
+      }
+    });
 
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
@@ -103,6 +152,7 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
         tablePropsRequest
       );
       familyData.value = response.data;
+      options.onRefreshed?.(Date.now());
     } catch (error) {
       console.error('Failed to fetch family data', error);
     } finally {
@@ -111,13 +161,30 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
   };
 
   const handleDetail = (row: FamilyDto) => {
-    router.push({ name: options.detailRouteName, params: { id: row.id } });
+    router.push({
+      name:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? options.employeeScopedDetailRouteName
+          : options.detailRouteName,
+      params:
+        options.employeeScopedDetailRouteName && route.params.id
+          ? { id: String(route.params.id), familyId: String(row.id) }
+          : { id: String(row.id) },
+    });
   };
 
   const refreshTable = () => {
     pagination.value.page = 1;
     tableRef.value?.requestServerInteraction();
   };
+
+  watch(
+    filters,
+    () => {
+      refreshTable();
+    },
+    { deep: true }
+  );
 
   onMounted(() => {
     tableRef.value?.requestServerInteraction();
@@ -130,6 +197,7 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
     familyData,
     columns,
     searchKeyword,
+    filters,
     handleEdit,
     handleDelete,
     onRequest,

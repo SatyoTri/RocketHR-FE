@@ -19,23 +19,11 @@
               size="small"
               icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="employee.work-experience.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
-
-            <!-- <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="employee.work-experience.delete"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -48,14 +36,21 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import type { WorkExperienceFilterValues } from '@/components/employee/workexperience/WorkExperienceFilter.vue';
 import { useWorkExperienceTablePage } from '@/composables/employee/workexperience/useWorkExperienceTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: WorkExperienceFilterValues;
   employeeId?: string;
 }>();
 
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
+}>();
+
 const route = useRoute();
+const isEmployeeWorkExperience = route.name === 'employee-work-experience';
 
 const {
   tableRef,
@@ -64,6 +59,7 @@ const {
   workExperienceData,
   columns,
   searchKeyword,
+  filters,
   handleEdit,
   handleDelete,
   onRequest,
@@ -72,11 +68,18 @@ const {
 } = useWorkExperienceTablePage({
   listRouteName: 'work-experience',
   detailRouteName: 'work-experience-detail',
+  employeeScopedDetailRouteName: isEmployeeWorkExperience
+    ? 'employee-profile-work-experience-detail'
+    : undefined,
   editRouteName: 'work-experience-edit',
+  employeeScopedEditRouteName: isEmployeeWorkExperience
+    ? 'employee-profile-work-experience-edit'
+    : undefined,
   apiPath:
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/workexperiences/employee/${route.params.id}`
       : '/api/hcadmin/workexperiences',
+  onRefreshed: (timestamp) => emit('refreshed', timestamp),
 });
 
 watch(
@@ -85,6 +88,16 @@ watch(
     searchKeyword.value = value;
   },
   { immediate: true }
+);
+
+watch(
+  () => props.filters,
+  (value) => {
+    if (value) {
+      filters.value = value;
+    }
+  },
+  { deep: true, immediate: true }
 );
 
 defineExpose({ refreshTable });

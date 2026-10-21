@@ -4,7 +4,8 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import type { EducationDto } from '@/components/employee/education/education';
-import type { DefaultResponse } from '@/types/response';
+import type { ApiError, DefaultResponse } from '@/types/response';
+import { getApiErrorMessage } from '@/utils/api-error';
 
 type EducationFormPageOptions = {
   createRouteName: string;
@@ -89,6 +90,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
     desertationTitle: null,
     bdefault: 'false',
     syncDate: null,
+    isDefault: false,
   });
 
   const form = reactive<EducationDto>(createEmptyForm());
@@ -175,7 +177,10 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
 
     try {
       if (isCreateMode.value) {
-        await api.post('/api/hcadmin/educations', form);
+        await api.post<DefaultResponse<EducationDto>>(
+          '/api/hcadmin/educations',
+          form
+        );
         notify({
           type: 'success',
           message: 'Education data created successfully!',
@@ -191,20 +196,16 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
         });
       } else {
         const currentEducationId = educationId();
-        await api.put(
-          `/api/hcadmin/educations/${currentEducationId}`,
-          form
-        );
+        await api.put(`/api/hcadmin/educations/${currentEducationId}`, form);
         notify({ type: 'success', message: 'Changes saved successfully!' });
 
         router.back();
       }
-    } catch (error) {
+    } catch (error: unknown) {
       notify({
         type: 'error',
-        message: 'Failed to save education data. Please check your input.',
+        message: getApiErrorMessage(error) || 'Failed to save education data.',
       });
-      console.error('Failed to save education data', error);
     } finally {
       saving.value = false;
     }

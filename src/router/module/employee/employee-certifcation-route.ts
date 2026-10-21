@@ -18,7 +18,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/certification/CertificationForm.vue'),
     meta: {
-      ...adminPermissionMeta('employee.certification.create'),
+      ...adminPermissionMeta('employee.certification.create', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -28,7 +28,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/certification/CertificationForm.vue'),
     meta: {
-      ...adminPermissionMeta('employee.certification.view'),
+      ...adminPermissionMeta('employee.certification.view', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -38,7 +38,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/certification/CertificationForm.vue'),
     meta: {
-      ...adminPermissionMeta('employee.certification.edit'),
+      ...adminPermissionMeta('employee.certification.edit', 'detail'),
       moduleKey: 'employee',
     },
   },
@@ -48,7 +48,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employee/certification/EmployeeCertificationForm.vue'),
     meta: {
-      ...adminPermissionMeta('employee.certification.create'),
+      ...adminPermissionMeta('employee.certification.create', 'detail'),
       moduleKey: 'employee',
     },
   },

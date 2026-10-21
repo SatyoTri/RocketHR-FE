@@ -19,6 +19,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.education.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Education Create',
     },
   },
   {

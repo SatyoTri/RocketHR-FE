@@ -87,7 +87,8 @@ const {
   handleClone,
 } = useFamilyFormPage({
   createRouteName: 'employee-family-create',
-  editRouteName: 'family-edit',
+  editRouteName: 'employee-profile-family-edit',
   listRouteName: 'family',
+  familyIdParam: 'familyId',
 });
 </script>

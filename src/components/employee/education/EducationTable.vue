@@ -19,23 +19,11 @@
               size="small"
               icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="employee.education.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
-
-            <!-- <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="employee.education.delete"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -48,15 +36,20 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import type { EducationFilterValues } from '@/components/employee/education/EducationFilter.vue';
 import { useEducationTablePage } from '@/composables/employee/education/useEducationTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: EducationFilterValues;
   employeeId?: string;
 }>();
 
-const route = useRoute();
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
+}>();
 
+const route = useRoute();
 const isEducationEmployee = route.name === 'education-employee';
 
 const {
@@ -66,6 +59,7 @@ const {
   educationData,
   columns,
   searchKeyword,
+  filters,
   handleEdit,
   handleDelete,
   onRequest,
@@ -88,6 +82,7 @@ const {
     route.name === 'education-employee' && route.params.id
       ? `/api/hcadmin/educations/employee/${route.params.id}`
       : '/api/hcadmin/educations',
+  onRefreshed: (timestamp) => emit('refreshed', timestamp),
 });
 
 watch(
@@ -96,6 +91,16 @@ watch(
     searchKeyword.value = value;
   },
   { immediate: true }
+);
+
+watch(
+  () => props.filters,
+  (value) => {
+    if (value) {
+      filters.value = value;
+    }
+  },
+  { deep: true, immediate: true }
 );
 
 defineExpose({

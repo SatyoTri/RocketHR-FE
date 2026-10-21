@@ -54,6 +54,7 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
+const isEmployeeTraining = route.name === 'employee-training';
 
 const {
   tableRef,
@@ -70,7 +71,13 @@ const {
 } = useTrainingTablePage({
   listRouteName: 'training',
   detailRouteName: 'training-detail',
+  employeeScopedDetailRouteName: isEmployeeTraining
+    ? 'employee-profile-training-detail'
+    : undefined,
   editRouteName: 'training-edit',
+  employeeScopedEditRouteName: isEmployeeTraining
+    ? 'employee-profile-training-edit'
+    : undefined,
   apiPath:
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/trainings/employee/${route.params.id}`

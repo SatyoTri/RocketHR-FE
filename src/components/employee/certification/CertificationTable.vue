@@ -56,6 +56,7 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
+const isEmployeeCertification = route.name === 'employee-certification';
 
 const {
   tableRef,
@@ -72,7 +73,13 @@ const {
 } = useCertificationTablePage({
   listRouteName: 'certification',
   detailRouteName: 'certification-detail',
+  employeeScopedDetailRouteName: isEmployeeCertification
+    ? 'employee-profile-certification-detail'
+    : undefined,
   editRouteName: 'certification-edit',
+  employeeScopedEditRouteName: isEmployeeCertification
+    ? 'employee-profile-certification-edit'
+    : undefined,
   apiPath:
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/certifications/employee/${route.params.id}`

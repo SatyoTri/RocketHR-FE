@@ -10,6 +10,12 @@ type WorkExperienceFormPageOptions = {
   createRouteName: string;
   editRouteName: string;
   listRouteName: string;
+  workExperienceIdParam?: string;
+};
+
+const getRouteValue = (value: string | string[] | undefined) => {
+  if (typeof value === 'string') return value;
+  return Array.isArray(value) ? value[0] ?? '' : '';
 };
 
 export const useWorkExperienceFormPage = (
@@ -28,6 +34,13 @@ export const useWorkExperienceFormPage = (
   const isEditMode = computed(
     () => isCreateMode.value || route.name === options.editRouteName
   );
+  const workExperienceId = () =>
+    getRouteValue(
+      route.params[options.workExperienceIdParam ?? 'id'] as
+        | string
+        | string[]
+        | undefined
+    );
 
   const pageTitle = computed(() => {
     if (isCreateMode.value) return 'Create Work Experience';
@@ -85,7 +98,7 @@ export const useWorkExperienceFormPage = (
   };
 
   const toggleEditMode = async () => {
-    const id = route.params.id as string | undefined;
+    const id = workExperienceId();
 
     if (!id) return;
 
@@ -104,7 +117,7 @@ export const useWorkExperienceFormPage = (
       void fetchWorkExperienceDetail(id);
       router.back();
     } else {
-      router.push({ name: options.editRouteName, params: { id } });
+      router.push({ name: options.editRouteName, params: route.params });
     }
   };
 
@@ -136,7 +149,7 @@ export const useWorkExperienceFormPage = (
           router.push({ name: options.listRouteName });
         }
       } else {
-        const id = route.params.id as string;
+        const id = workExperienceId();
         await api.put(`/api/hcadmin/workexperiences/${id}`, form);
         notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
@@ -161,6 +174,9 @@ export const useWorkExperienceFormPage = (
 
     router.push({
       name: options.createRouteName,
+      ...(options.workExperienceIdParam && route.params.id
+        ? { params: { id: String(route.params.id) } }
+        : {}),
       state: { clonedData: JSON.stringify({ ...form }) },
     });
   };
@@ -176,7 +192,7 @@ export const useWorkExperienceFormPage = (
       return;
     }
 
-    const id = route.params.id as string | undefined;
+    const id = workExperienceId();
     if (id) {
       void fetchWorkExperienceDetail(id);
     }

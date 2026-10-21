@@ -35,6 +35,7 @@ export interface EducationDto extends AbstractBaseDto {
   bdefault: string | null;
   syncDate: string | null;
   educationCode?: string | null;
+  isDefault?: boolean;
 }
 
 export enum EducationType {

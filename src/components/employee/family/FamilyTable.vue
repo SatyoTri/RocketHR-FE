@@ -19,23 +19,11 @@
               size="small"
               icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="employee.family.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
-
-            <!-- <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="employee.family.delete"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -48,14 +36,21 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import type { FamilyFilterValues } from '@/components/employee/family/FamilyFilter.vue';
 import { useFamilyTablePage } from '@/composables/employee/family/useFamilyTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: FamilyFilterValues;
   employeeId?: string;
 }>();
 
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
+}>();
+
 const route = useRoute();
+const isEmployeeFamily = route.name === 'employee-family';
 
 const {
   tableRef,
@@ -64,6 +59,7 @@ const {
   familyData,
   columns,
   searchKeyword,
+  filters,
   handleEdit,
   handleDelete,
   onRequest,
@@ -72,11 +68,18 @@ const {
 } = useFamilyTablePage({
   listRouteName: 'family',
   detailRouteName: 'family-detail',
+  employeeScopedDetailRouteName: isEmployeeFamily
+    ? 'employee-profile-family-detail'
+    : undefined,
   editRouteName: 'family-edit',
+  employeeScopedEditRouteName: isEmployeeFamily
+    ? 'employee-profile-family-edit'
+    : undefined,
   apiPath:
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/families/employee/${route.params.id}`
       : '/api/hcadmin/families',
+  onRefreshed: (timestamp) => emit('refreshed', timestamp),
 });
 
 watch(
@@ -85,6 +88,16 @@ watch(
     searchKeyword.value = value;
   },
   { immediate: true }
+);
+
+watch(
+  () => props.filters,
+  (value) => {
+    if (value) {
+      filters.value = value;
+    }
+  },
+  { deep: true, immediate: true }
 );
 
 defineExpose({ refreshTable });

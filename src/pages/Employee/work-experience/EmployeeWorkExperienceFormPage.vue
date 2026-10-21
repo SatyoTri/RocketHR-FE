@@ -91,7 +91,8 @@ const {
   handleClone,
 } = useWorkExperienceFormPage({
   createRouteName: 'employee-work-experience-create',
-  editRouteName: 'work-experience-edit',
+  editRouteName: 'employee-profile-work-experience-edit',
   listRouteName: 'work-experience',
+  workExperienceIdParam: 'workExperienceId',
 });
 </script>

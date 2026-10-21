@@ -1,97 +1,103 @@
 <template>
   <AppForm id="address-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <SingleSelect
-        label="Employee"
-        v-model="form.employeeId"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="employeeId"
-        placeholder="Type to search employees..."
-        column-class="is-12"
-        :searchable="true"
-        :disabled="!isEditMode || !isCreateMode || isLocked"
-        :rules="[required]"
-        :initial-label="form.employeeName"
-      />
+    <CollabsibleSection title="Address Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <SingleSelect
+          label="Full Name"
+          v-model="form.employeeId"
+          url="/api/hcadmin/employees"
+          label-key="name"
+          value-key="id"
+          placeholder="Type to search employees..."
+          column-class="is-12"
+          :searchable="true"
+          :disabled="!isEditMode || !isCreateMode || isLocked"
+          :rules="[required]"
+          :initial-label="form.employeeName"
+          redirect-route-name="employee-detail"
+        />
 
-      <CompactTextArea
-        label="Address"
-        v-model="form.address"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-12"
-      />
+        <CompactTextArea
+          label="Address"
+          v-model="form.address"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-12"
+        />
 
-      <Dropdown
-        label="Address Type"
-        v-model="form.type"
-        :options="addressTypeOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-        :initial-label="form.type"
-      />
+        <Dropdown
+          label="Stay Status"
+          v-model="form.stayStatus"
+          :options="stayStatusOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-4"
+          :initial-label="form.stayStatus"
+        />
 
-      <Dropdown
-        label="Stay Status"
-        v-model="form.stayStatus"
-        :options="stayStatusOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-6"
-        :initial-label="form.stayStatus"
-      />
+        <Dropdown
+          label="Address Type"
+          v-model="form.type"
+          :options="addressTypeOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-4"
+          :initial-label="form.type"
+        />
 
-      <CompactField
-        label="Country"
-        v-model="form.country"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <Dropdown
+          label="Address Status"
+          v-model="form.primaryFlag"
+          :options="primaryFlagOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-4"
+          :initial-label="form.primaryFlag"
+        />
+      </div>
+    </CollabsibleSection>
+    <CollabsibleSection title="Location Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Country"
+          v-model="form.country"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Province"
-        v-model="form.province"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="Province"
+          v-model="form.province"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="City"
-        v-model="form.city"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="City"
+          v-model="form.city"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Zip Code"
-        v-model="form.zipCode"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="Zip Code"
+          v-model="form.zipCode"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Phone"
-        v-model="form.phone"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
-
-      <Dropdown
-        label="Primary Address"
-        v-model="form.primaryFlag"
-        :options="primaryFlagOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-4"
-        :initial-label="form.primaryFlag"
-      />
-    </div>
+        <CompactField
+          label="Phone"
+          v-model="form.phone"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
   <HistoryTable
     v-if="!isEditMode && form.id"
@@ -113,6 +119,7 @@ import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
 
 defineProps<{
   form: Address;

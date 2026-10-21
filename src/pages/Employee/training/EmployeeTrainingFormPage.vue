@@ -82,7 +82,8 @@ const {
   handleClone,
 } = useTrainingFormPage({
   createRouteName: 'employee-training-create',
-  editRouteName: 'training-edit',
+  editRouteName: 'employee-profile-training-edit',
   listRouteName: 'training',
+  trainingIdParam: 'trainingId',
 });
 </script>
