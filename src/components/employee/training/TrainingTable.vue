@@ -23,17 +23,6 @@
             >
               Edit
             </Button>
-            <!-- 
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              @click.stop="handleDelete(row)"
-              permission="employee.training.delete"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -46,11 +35,17 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import type { TrainingFilterValues } from '@/components/employee/training/TrainingFilter.vue';
 import { useTrainingTablePage } from '@/composables/employee/training/useTrainingTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: TrainingFilterValues;
   employeeId?: string;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const route = useRoute();
@@ -63,6 +58,7 @@ const {
   trainingData,
   columns,
   searchKeyword,
+  filters,
   handleEdit,
   handleDelete,
   onRequest,
@@ -82,6 +78,7 @@ const {
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/trainings/employee/${route.params.id}`
       : '/api/hcadmin/trainings',
+  onRefreshed: (timestamp) => emit('refreshed', timestamp),
 });
 
 watch(
@@ -90,6 +87,16 @@ watch(
     searchKeyword.value = value;
   },
   { immediate: true }
+);
+
+watch(
+  () => props.filters,
+  (value) => {
+    if (value) {
+      filters.value = value;
+    }
+  },
+  { deep: true, immediate: true }
 );
 
 defineExpose({ refreshTable });

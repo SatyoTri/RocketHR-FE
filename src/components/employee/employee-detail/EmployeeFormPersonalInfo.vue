@@ -152,6 +152,7 @@
             column-class="is-6"
             :options="maritalStatusOptions"
             :rules="[required]"
+            :initial-label="form.maritalStatus"
           />
 
           <Dropdown
@@ -277,12 +278,12 @@ const maritalStatusOptions = [
     value: 'Married',
   },
   {
-    label: 'Widower (Female)',
-    value: 'Widower (Female)',
+    label: 'Widower (Male)',
+    value: 'Widower (Male)',
   },
   {
-    label: 'Widow (Male)',
-    value: 'Widow (Male)',
+    label: 'Widow (Female)',
+    value: 'Widow (Female)',
   },
 ];
 

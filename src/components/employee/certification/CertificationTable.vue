@@ -24,18 +24,6 @@
             >
               Edit
             </Button>
-
-            <!-- <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="employee.certification.delete"
-            >
-              Delete
-            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -48,11 +36,17 @@ import { watch } from 'vue';
 import { useRoute } from 'vue-router';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import type { CertificationFilterValues } from '@/components/employee/certification/CertificationFilter.vue';
 import { useCertificationTablePage } from '@/composables/employee/certification/useCertificationTablePage';
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: CertificationFilterValues;
   employeeId?: string;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const route = useRoute();
@@ -65,6 +59,7 @@ const {
   certificationData,
   columns,
   searchKeyword,
+  filters,
   handleEdit,
   handleDelete,
   onRequest,
@@ -84,6 +79,7 @@ const {
     route.params.id && typeof route.params.id === 'string'
       ? `/api/hcadmin/certifications/employee/${route.params.id}`
       : '/api/hcadmin/certifications',
+  onRefreshed: (timestamp) => emit('refreshed', timestamp),
 });
 
 watch(
@@ -92,6 +88,16 @@ watch(
     searchKeyword.value = value;
   },
   { immediate: true }
+);
+
+watch(
+  () => props.filters,
+  (value) => {
+    if (value) {
+      filters.value = value;
+    }
+  },
+  { deep: true, immediate: true }
 );
 
 defineExpose({ refreshTable });

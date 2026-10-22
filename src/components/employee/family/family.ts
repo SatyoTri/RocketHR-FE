@@ -47,7 +47,7 @@ export enum MaritalStatusEnum {
 
 export enum AliveStatusEnum {
   ALIVE = 'Alive',
-  DECEASED = 'Deceased',
+  DECEASED = 'Passed Away',
 }
 
 export enum NationalityEnum {

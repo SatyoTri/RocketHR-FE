@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -11,6 +11,7 @@ import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { CertificationDto } from '@/components/employee/certification/certification';
+import type { CertificationFilterValues } from '@/components/employee/certification/CertificationFilter.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
 
 type BaseTableExpose = { requestServerInteraction(): void };
@@ -24,6 +25,7 @@ type CertificationTablePageOptions = {
   apiPath: string;
   defaultColumns?: TableColumn<CertificationDto>[];
   searchKeyword?: string;
+  onRefreshed?: (timestamp: number) => void;
 };
 
 export const useCertificationTablePage = (
@@ -37,6 +39,13 @@ export const useCertificationTablePage = (
   const tableRef = ref<BaseTableExpose | null>(null);
   const loading = ref(false);
   const searchKeyword = ref(options.searchKeyword ?? '');
+
+  const filters = ref<CertificationFilterValues>({
+    name: '',
+    type: '',
+    principle: '',
+    employeeName: [],
+  });
 
   const pagination = ref<PaginationDto>({
     sortBy: 'createdDate',
@@ -73,12 +82,26 @@ export const useCertificationTablePage = (
     },
     { key: 'type', label: 'Type', sortable: false },
     { key: 'principle', label: 'Principle', sortable: false },
-    { key: 'employeeName', label: 'Employee Name', sortable: false },
-    { key: 'date', label: 'Certification Date', sortable: false, 
-      field: (row) => useDateFormat(row.date, 'DD MM YYYY')
+    {
+      key: 'employeeName',
+      label: 'Employee Name',
+      sortable: false,
+      redirect: {
+        routeName: 'employee-detail',
+        params: 'employeeId',
+      },
     },
-    { key: 'expired', label: 'Expired Date', sortable: false,
-      field: (row) => useDateFormat(row.date, 'DD MM YYYY')
+    {
+      key: 'date',
+      label: 'Certification Date',
+      sortable: false,
+      field: (row) => useDateFormat(row.date, 'DD MM YYYY'),
+    },
+    {
+      key: 'expired',
+      label: 'Expired Date',
+      sortable: false,
+      field: (row) => useDateFormat(row.expired, 'DD MM YYYY'),
     },
   ];
 
@@ -130,9 +153,26 @@ export const useCertificationTablePage = (
 
     const searchParams = new URLSearchParams();
 
+    // 1. Search Keyword
     if (searchKeyword.value) {
       searchParams.append('search', searchKeyword.value);
     }
+
+    // 2. Query Filters
+    Object.entries(filters.value).forEach(([field, value]) => {
+      if (Array.isArray(value) && value.length > 0) {
+        // Multiple values dikirim sebagai string dipisahkan koma
+        const values = value
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+
+        if (values.length > 0) {
+          searchParams.append(field, values.join(','));
+        }
+      } else if (typeof value === 'string' && value.trim()) {
+        searchParams.append(field, value.trim());
+      }
+    });
 
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
@@ -145,6 +185,7 @@ export const useCertificationTablePage = (
         tablePropsRequest
       );
       certificationData.value = response.data;
+      options.onRefreshed?.(Date.now());
     } catch (error) {
       console.error('Failed to fetch certification data', error);
     } finally {
@@ -173,6 +214,14 @@ export const useCertificationTablePage = (
     tableRef.value?.requestServerInteraction();
   };
 
+  watch(
+    filters,
+    () => {
+      refreshTable();
+    },
+    { deep: true }
+  );
+
   onMounted(() => {
     tableRef.value?.requestServerInteraction();
   });
@@ -184,6 +233,7 @@ export const useCertificationTablePage = (
     certificationData,
     columns,
     searchKeyword,
+    filters,
     handleEdit,
     handleDelete,
     onRequest,

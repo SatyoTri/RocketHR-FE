@@ -1,4 +1,4 @@
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -11,6 +11,7 @@ import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { TrainingDto } from '@/components/employee/training/training';
+import type { TrainingFilterValues } from '@/components/employee/training/TrainingFilter.vue';
 
 type BaseTableExpose = { requestServerInteraction(): void };
 
@@ -23,6 +24,7 @@ type TrainingTablePageOptions = {
   apiPath: string;
   defaultColumns?: TableColumn<TrainingDto>[];
   searchKeyword?: string;
+  onRefreshed?: (timestamp: number) => void;
 };
 
 export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
@@ -34,6 +36,13 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
   const tableRef = ref<BaseTableExpose | null>(null);
   const loading = ref(false);
   const searchKeyword = ref(options.searchKeyword ?? '');
+
+  const filters = ref<TrainingFilterValues>({
+    trainingCode: [],
+    trainingCourse: '',
+    trainingInstitution: '',
+    employeeName: [],
+  });
 
   const pagination = ref<PaginationDto>({
     sortBy: 'createdDate',
@@ -54,7 +63,7 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
   const columns = options.defaultColumns ?? [
     {
       key: 'trainingCode',
-      label: 'Training Cde',
+      label: 'Training Code',
       sortable: false,
       redirect: {
         routeName:
@@ -67,7 +76,15 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     },
     { key: 'trainingCourse', label: 'Training Course', sortable: true },
     { key: 'trainingInstitution', label: 'Institution', sortable: true },
-    { key: 'employeeName', label: 'Employee Name', sortable: false },
+    {
+      key: 'employeeName',
+      label: 'Employee Name',
+      sortable: false,
+      redirect: {
+        routeName: 'employee-detail',
+        params: 'employeeId',
+      },
+    },
   ];
 
   const handleEdit = (row: TrainingDto) => {
@@ -96,7 +113,10 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
 
     try {
       await api.delete(`/api/hcadmin/trainings/${row.id}`);
-      notify({ type: 'success', message: 'Training data deleted successfully.' });
+      notify({
+        type: 'success',
+        message: 'Training data deleted successfully.',
+      });
       refreshTable();
     } catch (error: any) {
       notify({
@@ -112,10 +132,25 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
 
     const searchParams = new URLSearchParams();
 
+    // 1. Search Keyword
     if (searchKeyword.value) {
       searchParams.append('search', searchKeyword.value);
     }
 
+    // 2. Query Filters
+    Object.entries(filters.value).forEach(([field, value]) => {
+      if (Array.isArray(value) && value.length > 0) {
+        const values = value
+          .filter((item) => typeof item === 'string' && item.trim())
+          .map((item) => item.trim());
+
+        if (values.length > 0) {
+          searchParams.append(field, values.join(','));
+        }
+      } else if (typeof value === 'string' && value.trim()) {
+        searchParams.append(field, value.trim());
+      }
+    });
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
       params: searchParams,
@@ -127,6 +162,7 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
         tablePropsRequest
       );
       trainingData.value = response.data;
+      options.onRefreshed?.(Date.now());
     } catch (error) {
       console.error('Failed to fetch training data', error);
     } finally {
@@ -152,6 +188,14 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     tableRef.value?.requestServerInteraction();
   };
 
+  watch(
+    filters,
+    () => {
+      refreshTable();
+    },
+    { deep: true }
+  );
+
   onMounted(() => {
     tableRef.value?.requestServerInteraction();
   });
@@ -163,6 +207,7 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     trainingData,
     columns,
     searchKeyword,
+    filters,
     handleEdit,
     handleDelete,
     onRequest,
