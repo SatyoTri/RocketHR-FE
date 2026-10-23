@@ -6,7 +6,7 @@
         v-model="form.employeeId"
         url="/api/hcadmin/employees"
         label-key="name"
-        value-key="employeeId"
+        value-key="id"
         placeholder="Type to search employees..."
         column-class="is-12"
         :searchable="true"
@@ -61,11 +61,16 @@
         column-class="is-6"
       />
 
-      <CompactField
-        label="File Path"
-        v-model="form.filePath"
+      <!-- PENGGUNAAN KOMPONEN GLOBAL BARU -->
+      <CompactFileUpload
+        label="Certification File"
+        :file="selectedFile"
+        :file-path="form.filePath"
         :disabled="!isEditMode"
+        modal-title="Upload Certification File"
+        modal-subtitle="Select the certification file to upload."
         column-class="is-12"
+        @update:file="handleFileChange"
       />
 
       <CompactTextArea
@@ -76,6 +81,7 @@
       />
     </div>
   </AppForm>
+
   <HistoryTable
     v-if="!isEditMode && form.id"
     type="employee"
@@ -87,18 +93,23 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
-import type { CertificationDto } from './certification';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CompactFileUpload from '@/components/~global/CompactFileUpload.vue';
+import type { CertificationDto } from './certification';
 
 const { required } = useValidation();
 
-defineEmits(['submit']);
+const emit = defineEmits<{
+  (event: 'submit'): void;
+  (event: 'update:file', file: File | null): void;
+}>();
 
 defineProps<{
   form: CertificationDto;
@@ -106,6 +117,13 @@ defineProps<{
   isCreateMode: boolean;
   isLocked?: boolean;
 }>();
+
+const selectedFile = ref<File | null>(null);
+
+const handleFileChange = (file: File) => {
+  selectedFile.value = file;
+  emit('update:file', file);
+};
 </script>
 
 <style scoped></style>

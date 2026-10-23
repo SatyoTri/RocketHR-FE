@@ -26,6 +26,7 @@ export const useCertificationFormPage = (
   const loading = ref(false);
   const saving = ref(false);
   const isLocked = ref(false);
+  const certificationFile = ref<File | null>(null);
 
   const { confirm } = useConfirmDialog();
   const { notify } = useNotify();
@@ -112,6 +113,7 @@ export const useCertificationFormPage = (
 
       if (!isConfirmed) return;
 
+      certificationFile.value = null;
       void fetchCertificationDetail(id);
       router.back();
     } else {
@@ -134,22 +136,48 @@ export const useCertificationFormPage = (
     saving.value = true;
 
     try {
-      if (isCreateMode.value) {
-        await api.post('/api/hcadmin/certifications', form);
-        notify({
-          type: 'success',
-          message: 'Certification data created successfully!',
-        });
+      const file = certificationFile.value;
+      const savedCertificationId = certificationId();
 
-        if (form.employeeId) {
-          router.back();
-        } else {
-          router.push({ name: options.listRouteName });
-        }
+      // 1. Buat FormData untuk menggabungkan JSON Part dan File Part
+      const formData = new FormData();
+
+      // Part 'data': JSON DTO dibungkus sebagai Blob application/json
+      formData.append(
+        'data',
+        new Blob([JSON.stringify(form)], { type: 'application/json' })
+      );
+
+      // Part 'file': File opsional
+      if (file) {
+        formData.append('file', file);
+      }
+
+      // 2. Cukup 1x Hit Request ke Backend
+      if (isCreateMode.value) {
+        await api.post('/api/hcadmin/certifications', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
       } else {
-        const id = certificationId();
-        await api.put(`/api/hcadmin/certifications/${id}`, form);
-        notify({ type: 'success', message: 'Changes saved successfully!' });
+        await api.put(
+          `/api/hcadmin/certifications/${savedCertificationId}`,
+          formData,
+          {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          }
+        );
+      }
+
+      notify({
+        type: 'success',
+        message: isCreateMode.value
+          ? 'Certification data created successfully!'
+          : 'Changes saved successfully!',
+      });
+
+      if (isCreateMode.value && !form.employeeId) {
+        router.push({ name: options.listRouteName });
+      } else {
         router.back();
       }
     } catch (error) {
@@ -178,6 +206,10 @@ export const useCertificationFormPage = (
     });
   };
 
+  const setCertificationFile = (file: File | null) => {
+    certificationFile.value = file;
+  };
+
   onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
@@ -202,6 +234,7 @@ export const useCertificationFormPage = (
     isEditMode,
     isLocked,
     form,
+    setCertificationFile,
     toggleEditMode,
     handleSave,
     handleClone,

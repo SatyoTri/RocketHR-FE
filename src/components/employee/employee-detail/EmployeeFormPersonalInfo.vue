@@ -1,6 +1,6 @@
 <template>
   <CollabsibleSection
-    title="Personal Information"
+    title="Employee Information"
     description="Description"
     :default-open="true"
   >
@@ -9,11 +9,14 @@
         <ProfilePhoto
           :src="photoProfileUrl"
           alt="Employee Profile Photo"
-          :is-edit-mode="isEditMode"
           @edit-click="isUploadModalOpen = true"
         />
         <FileUploadModal
           :is-open="isUploadModalOpen"
+          title="Upload Profile Photo"
+          subtitle="Select a profile photo to upload."
+          accept="image/png, image/jpeg, image/jpg"
+          hint="JPG or PNG (max 2MB)"
           @close="isUploadModalOpen = false"
           @upload="handleFileUpload"
         />
@@ -84,6 +87,34 @@
             column-class="is-6"
           />
 
+          <CompactField
+            label="Initial Name"
+            v-model="form.initialName"
+            :disabled="!isEditMode"
+            column-class="is-6"
+          />
+
+          <CompactField
+            label="Nickname"
+            v-model="form.nickname"
+            :disabled="!isEditMode"
+            column-class="is-6"
+          />
+
+          <CompactField
+            label="Salutation"
+            v-model="form.salutation"
+            :disabled="!isEditMode"
+            column-class="is-6"
+          />
+
+          <CompactField
+            label="Applicant No"
+            v-model="form.applicantNo"
+            :disabled="!isEditMode"
+            column-class="is-6"
+          />
+
           <Dropdown
             label="Gender"
             v-model="form.gender"
@@ -105,39 +136,8 @@
             :options="bloodTypeOptions"
           />
 
-          <CompactField
-            label="Place of Birth"
-            v-model="form.birthPlace"
-            :disabled="!isEditMode"
-            column-class="is-6"
-          />
-
-          <DatePicker
-            label="Date of Birth"
-            v-model="form.birthDate"
-            :disabled="!isEditMode"
-            column-class="is-6"
-            :rules="[required]"
-          />
-
-          <CompactField
-            label="Age"
-            :model-value="calculatedAge"
-            :disabled="true"
-            column-class="is-6"
-          />
-
           <Dropdown
-            label="Religion"
-            v-model="form.religion"
-            :disabled="!isEditMode"
-            column-class="is-6"
-            :options="religionOptions"
-            :rules="[required]"
-          />
-
-          <Dropdown
-            label="Highest Education"
+            label="Last Education"
             v-model="form.lastEducation"
             :disabled="!isEditMode"
             column-class="is-6"
@@ -146,25 +146,28 @@
           />
 
           <Dropdown
-            label="Marital Status"
-            v-model="form.maritalStatus"
+            label="Education Title"
+            v-model="form.educationTitle"
             :disabled="!isEditMode"
             column-class="is-6"
-            :options="maritalStatusOptions"
-            :rules="[required]"
-            :initial-label="form.maritalStatus"
+            :options="educationOptions"
+            searchable
           />
 
           <Dropdown
-            label="Nationality"
-            v-model="form.nationality"
+            label="Education Title 2"
+            v-model="form.educationTitle2"
             :disabled="!isEditMode"
             column-class="is-6"
-            :options="[
-              { value: 'WNI', label: 'WNI' },
-              { value: 'WNA', label: 'WNA' },
-            ]"
-            :rules="[required]"
+            :options="educationOptions"
+            searchable
+          />
+
+          <CompactField
+            label="Perform Value"
+            v-model="form.performValue"
+            :disabled="!isEditMode"
+            column-class="is-6"
           />
 
           <SingleSelect
@@ -186,12 +189,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import CollabsibleSection from './CollabsibleSection.vue';
 import { Employee } from '../Employee';
 import useValidation from '@/composables/validation';
-import DatePicker from '@/components/~global/DatePicker.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import ProfilePhoto from '@/components/~global/file-upload/ProfilePhoto.vue';
 import FileUploadModal from '@/components/~global/file-upload/FileUploadModal.vue';
@@ -200,6 +202,7 @@ import { useStorage } from '@/composables/useStorage';
 import { useNotify } from '@/composables/notify';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import { BloodTypeEnum } from '../family/family.js';
+import { uploadEmployeePhoto } from '../uploadEmployeePhoto.js';
 
 const props = defineProps<{
   form: Employee;
@@ -268,73 +271,10 @@ const educationOptions = [
   },
 ];
 
-const maritalStatusOptions = [
-  {
-    label: 'Unmaried',
-    value: 'Unmaried',
-  },
-  {
-    label: 'Married',
-    value: 'Married',
-  },
-  {
-    label: 'Widower (Male)',
-    value: 'Widower (Male)',
-  },
-  {
-    label: 'Widow (Female)',
-    value: 'Widow (Female)',
-  },
-];
-
-const religionOptions = [
-  {
-    label: 'Buddha',
-    value: 'Buddha',
-  },
-  {
-    label: 'Katolik',
-    value: 'Katolik',
-  },
-  {
-    label: 'Hindu',
-    value: 'Hindu',
-  },
-  {
-    label: 'Islam',
-    value: 'Islam',
-  },
-  {
-    label: 'Khonghucu',
-    value: 'Khonghucu',
-  },
-];
-
 const bloodTypeOptions = Object.values(BloodTypeEnum).map((item) => ({
   value: item,
   label: String(item).replace(/_/g, ' '),
 }));
-
-const calculatedAge = computed({
-  get() {
-    if (!props.form.birthDate) return '';
-
-    const today = new Date();
-    const birthDateObj = new Date(props.form.birthDate);
-
-    if (isNaN(birthDateObj.getTime())) return '';
-
-    let age = today.getFullYear() - birthDateObj.getFullYear();
-    const m = today.getMonth() - birthDateObj.getMonth();
-
-    if (m < 0 || (m === 0 && today.getDate() < birthDateObj.getDate())) {
-      age--;
-    }
-
-    return age;
-  },
-  set(value) {},
-});
 
 const isUploadModalOpen = ref(false);
 const isCropModalOpen = ref(false);
@@ -389,7 +329,7 @@ const handleFileUpload = (file: File) => {
   // props.form.photoFile = file;
 };
 
-const handleCropSuccess = (finalCroppedUrl: string) => {
+const handleCropSuccess = async (finalCroppedUrl: string) => {
   const [metadata, encodedImage] = finalCroppedUrl.split(',');
   const contentType = metadata?.match(/^data:(.+);base64$/)?.[1];
 
@@ -409,22 +349,31 @@ const handleCropSuccess = (finalCroppedUrl: string) => {
       type: contentType,
     });
 
-    photoProfileUrl.value = finalCroppedUrl;
-    emit('photo-selected', photoFile);
+    if (props.form.id || props.form.employeeId) {
+      const targetId = (props.form.id || props.form.employeeId) as string;
+
+      const updatedEmployee = await uploadEmployeePhoto(targetId, photoFile);
+
+      props.form.photoProfile = updatedEmployee.photoProfile;
+
+      notify({
+        type: 'success',
+        message: 'Profile photo updated successfully!',
+      });
+    } else {
+      photoProfileUrl.value = finalCroppedUrl;
+      emit('photo-selected', photoFile);
+    }
   } catch (error) {
-    console.error('Failed to prepare cropped employee profile photo:', error);
+    console.error('Failed to upload employee profile photo:', error);
     notify({
       type: 'error',
-      message: 'Unable to prepare the cropped profile photo.',
+      message: 'Failed to upload profile photo. Please try again.',
     });
-    return;
+  } finally {
+    // Tutup modal crop & kurangi memory leak
+    isCropModalOpen.value = false;
   }
-
-  // 2. Tutup modal crop
-  isCropModalOpen.value = false;
-
-  // 3. Bersihkan memori URL sementara
-  // tempImageUrl.value = undefined;
 };
 
 onBeforeUnmount(() => {

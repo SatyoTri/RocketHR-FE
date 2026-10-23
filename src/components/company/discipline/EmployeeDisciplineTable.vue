@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -68,7 +68,8 @@ type BaseTableExpose = {
 };
 
 const props = defineProps<{
-  searchKeyword: string;
+  searchKeyword?: string;
+  filterIds?: string;
   employmentId?: string;
   disciplineId?: string;
 }>();
@@ -172,10 +173,13 @@ const handleDelete = async (row: EmployeeDiscipline) => {
     });
 
     refreshTable();
-  } catch (error: any) {
+  } catch (error: unknown) {
     notify({
       type: 'error',
-      message: error.message || 'Failed to delete Employee Discipline',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Failed to delete Employee Discipline',
     });
 
     console.error(error);
@@ -187,8 +191,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   const searchParams = new URLSearchParams();
 
-  if (props.searchKeyword) {
+  if (props.searchKeyword && !props.filterIds) {
     searchParams.append('search', props.searchKeyword);
+  }
+
+  if (props.filterIds) {
+    searchParams.append('ids', props.filterIds);
   }
 
   if (props.employmentId) {
@@ -231,6 +239,15 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filterIds,
+  (newValue, oldValue) => {
+    if (newValue !== oldValue) {
+      refreshTable();
+    }
+  }
+);
 
 defineExpose({
   refreshTable,

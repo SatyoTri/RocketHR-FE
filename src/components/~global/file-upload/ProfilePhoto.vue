@@ -9,15 +9,24 @@
         :class="imgClass"
         @error="handleError"
       />
-    </div>
 
-    <!-- Tombol edit hanya muncul jika sedang dalam mode edit -->
-    <div v-if="isEditMode" class="action-wrapper">
-      <button
-        type="button"
-        class="button is-small is-outlined is-link"
-        @click="$emit('edit-click')"
-      >
+      <!-- Tombol Edit Image melayang di pojok kiri bawah -->
+      <button type="button" class="edit-image-btn" @click="$emit('edit-click')">
+        <!-- Icon Image / Picture -->
+        <svg
+          class="btn-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
         <span>Edit Image</span>
       </button>
     </div>
@@ -32,20 +41,17 @@ const props = withDefaults(
   defineProps<{
     src?: string | null;
     alt?: string;
-    isEditMode?: boolean; // Prop baru untuk mode edit
     wrapperClass?: string;
     imgClass?: string;
   }>(),
   {
     src: null,
     alt: 'Profile Photo',
-    isEditMode: false,
     wrapperClass: '',
     imgClass: '',
   }
 );
 
-// Daftarkan event yang akan dikirim ke parent
 defineEmits(['edit-click']);
 
 const currentSrc = ref(props.src || defaultAvatar);
@@ -66,22 +72,21 @@ const handleError = () => {
 
 <style scoped>
 .profile-photo-container {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
-  flex-direction: column; /* Susun atas-bawah */
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
-  gap: 1rem; /* Memberikan jarak antara foto dan tombol */
-  padding-bottom: 1.5rem; /* Memberikan jarak ekstra agar foto terangkat sedikit ke atas dari dasar */
 }
 
 .image-wrapper {
+  position: relative; /* Penting agar tombol melayang relatif terhadap area gambar */
   width: 100%;
-  flex-grow: 1; /* Mengisi sisa ruang di atas tombol */
+  height: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-end; /* Memastikan foto tetap memijak garis imajiner di dalam wrappernya */
+  align-items: flex-end;
   overflow: hidden;
   border-radius: 8px;
 }
@@ -93,9 +98,43 @@ const handleError = () => {
   object-position: bottom center;
 }
 
-.action-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100%;
+/* Styling Tombol Edit Image */
+.edit-image-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: rgba(
+    60,
+    60,
+    60,
+    0.65
+  ); /* Transparan gelap seperti di gambar */
+  backdrop-filter: blur(4px); /* Efek blur halus di belakang tombol */
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  z-index: 10;
+}
+
+.edit-image-btn:hover {
+  background-color: rgba(40, 40, 40, 0.85);
+}
+
+.edit-image-btn:active {
+  transform: scale(0.97);
+}
+
+.btn-icon {
+  width: 14px;
+  height: 14px;
+  stroke: #ffffff;
 }
 </style>

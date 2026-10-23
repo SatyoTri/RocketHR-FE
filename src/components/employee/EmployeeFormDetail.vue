@@ -6,6 +6,11 @@
       :isEditMode="isEditMode"
       @photo-selected="$emit('photo-selected', $event)"
     />
+    <EmployeeInformation
+      ref="employeInfoRef"
+      :form="form"
+      :isEditMode="isEditMode"
+    />
     <DrivingInformation
       ref="drivingInfoRef"
       :form="form"
@@ -18,6 +23,18 @@
     />
     <EmployeeFormDocumentInfo
       ref="documentInfoRef"
+      :form="form"
+      :isEditMode="isEditMode"
+    />
+
+    <InsuranceInformation
+      ref="insuranceInforRef"
+      :form="form"
+      :isEditMode="isEditMode"
+    />
+
+    <PassportInformation
+      ref="passportInfoRef"
       :form="form"
       :isEditMode="isEditMode"
     />
@@ -52,6 +69,9 @@ import DrivingInformation from './employee-detail/DrivingInformation.vue';
 import EmployeeEmergencyContactInformation from './employee-detail/EmployeeEmergencyContactInformation.vue';
 import AppForm from '../~global/AppForm.vue';
 import HistoryTable from '../history/HistoryTable.vue';
+import EmployeeInformation from './employee-detail/EmployeeInformation.vue';
+import InsuranceInformation from './employee-detail/InsuranceInformation.vue';
+import PassportInformation from './employee-detail/PassportInformation.vue';
 
 defineProps<{
   form: Employee;

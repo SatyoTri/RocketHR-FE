@@ -10,7 +10,7 @@ export interface GlobalSearchResultItem {
 
 export interface GlobalSearchSection {
   type: string;
-  label: string;
+  label?: string;
   title: string;
   count: number;
   hasMore: boolean;

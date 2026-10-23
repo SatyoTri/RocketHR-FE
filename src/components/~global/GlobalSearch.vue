@@ -33,33 +33,15 @@
 <script setup lang="ts">
 // Script Anda tetap sama (Tidak ada perubahan)
 import { api } from '@/boot/axios';
-import { GlobalSearchResponseDto } from '@/types/global';
+import { GlobalSearchResponseDto, GlobalSearchSection } from '@/types/global';
 import { DefaultResponse } from '@/types/response';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
 
-interface SearchData {
-  id: string;
-  name?: string;
-  employeeName?: string;
-  email?: string;
-  positionName?: string;
-  departmentName?: string;
-  employeeStatus?: string;
-}
-
-interface SearchSection {
-  type: string;
-  label: string;
-  count: number;
-  hasMore: boolean;
-  data: SearchData[];
-}
-
 const searchQuery = ref('');
-const searchResults = ref<SearchSection[]>([]);
+const searchResults = ref<GlobalSearchSection[]>([]);
 const isLoading = ref(false);
 const isDropdownOpen = ref(false);
 const searchContainer = ref<HTMLElement | null>(null);

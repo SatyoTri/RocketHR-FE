@@ -23,7 +23,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
@@ -40,7 +40,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             icon-left="fas fa-copy"
             :loading="saving"
@@ -65,6 +65,7 @@
       @submit="handleSave"
       :isEditMode="isEditMode"
       :is-create-mode="isCreateMode"
+      @update:file="setCertificationFile"
     />
   </div>
 </template>
@@ -82,6 +83,7 @@ const {
   isCreateMode,
   isEditMode,
   form,
+  setCertificationFile,
   toggleEditMode,
   handleSave,
   handleClone,

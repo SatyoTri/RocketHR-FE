@@ -24,7 +24,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             icon-left="fas fa-save"
             :loading="saving"
@@ -41,7 +41,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             icon-left="fas fa-copy"
             :loading="saving"

@@ -24,7 +24,6 @@
           <div class="buttons are-small">
             <Button
               color="secondary"
-              size="small"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
             >

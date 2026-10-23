@@ -49,6 +49,7 @@ const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
 
 const createEmptyForm = (): Employee => ({
+  id: null,
   employeeId: null,
   name: null,
   applicantNo: null,
@@ -83,10 +84,49 @@ const createEmptyForm = (): Employee => ({
   religion: null,
   needSync: false,
   lastEducation: null,
+
+  // Personal Info & Additional Details (Field Baru)
+  initialName: null,
+  nickname: null,
+  salutation: null,
+  educationTitle: null,
+  performValue: null,
+  hobby: null,
+  workInterest: null,
+  race: null,
+  dialect: null,
+
+  // Personal Dates (Field Baru)
+  anniversaryDate: null,
+  divorceDate: null,
+  dplkMandiriDate: null,
+
+  // Healthcare & Facilities (Field Baru)
+  faskesTingkatSatu: null,
+  faskesDokterGigi: null,
+  facility: null,
+
+  // Passport (Field Baru)
+  passportId: null,
+  passportNo: null,
+  passportDate: null,
+  passportExpiryDate: null,
+
+  // Employment Dates (Field Baru)
+  officialEndDate: null,
+  prePensionDate: null,
+
+  // Strengths & Weaknesses (Field Baru)
+  strongPoint: null,
+  weakPoint: null,
+
+  // Emergency Contact
   emergencyContactName: null,
   emergencyContactRelationship: null,
   emergencyContactPhone: null,
   emergencyContactAddress: null,
+
+  // SIM Data
   noSimA: null,
   simADate: null,
   simAExpiredDate: null,
@@ -96,15 +136,21 @@ const createEmptyForm = (): Employee => ({
   noSimC: null,
   simCDate: null,
   simCExpiredDate: null,
+
+  // Insurance & Others
   bpjsTkNo: null,
   bpjsKesehatanNo: null,
   dplkMandiriNo: null,
   lmsSyncDate: null,
+
+  // User & Relations
   peerIds: [],
   photoProfile: null,
   employmentId: null,
   employmentName: null,
-  id: null,
+  fkpRequestId: null,
+  fkpRequestName: null,
+  educationTitle2: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());
@@ -186,72 +232,22 @@ const handleSave = async () => {
   if (!confirmed) return;
 
   saving.value = true;
-  let employeeDataSaved = false;
 
   try {
     if (isCreateMode.value) {
-      const createResponse = await api.post<Employee>(
-        '/api/hcadmin/employees',
-        form
-      );
-      const createdEmployee = createResponse;
-      employeeDataSaved = true;
-
-      if (pendingPhotoFile.value) {
-        if (!createdEmployee.id) {
-          notify({
-            type: 'error',
-            message:
-              'Employee created, but the profile photo could not be uploaded because the employee ID was not returned.',
-          });
-          router.push({ name: 'employee-list' });
-          return;
-        }
-
-        try {
-          const updatedEmployee = await uploadEmployeePhoto(
-            createdEmployee.id,
-            pendingPhotoFile.value
-          );
-          form.photoProfile = updatedEmployee.photoProfile;
-          pendingPhotoFile.value = null;
-        } catch (error) {
-          console.error('Failed to upload employee profile photo:', error);
-          notify({
-            type: 'error',
-            message:
-              'Employee created, but the profile photo could not be uploaded. You can upload it from the employee edit page.',
-          });
-          router.push({
-            name: 'employee-detail',
-            params: { id: createdEmployee.id },
-          });
-          return;
-        }
-      }
+      await api.post('/api/hcadmin/employees', form);
 
       notify({
         type: 'success',
         message: 'Employee data created successfully!',
       });
 
-      router.push({
-        name: 'employee-list',
-      });
+      router.push({ name: 'employee-list' });
     } else {
       const employeeId = route.params.id as string;
 
+      // Hanya menyimpan data form utama (tanpa upload foto)
       await api.put(`/api/hcadmin/employees/${employeeId}`, form);
-      employeeDataSaved = true;
-
-      if (pendingPhotoFile.value) {
-        const updatedEmployee = await uploadEmployeePhoto(
-          employeeId,
-          pendingPhotoFile.value
-        );
-        form.photoProfile = updatedEmployee.photoProfile;
-        pendingPhotoFile.value = null;
-      }
 
       notify({
         type: 'success',
@@ -260,18 +256,14 @@ const handleSave = async () => {
 
       router.push({
         name: 'employee-detail',
-        params: {
-          id: employeeId,
-        },
+        params: { id: employeeId },
       });
     }
   } catch (error) {
     console.error('Failed to save employee:', error);
     notify({
       type: 'error',
-      message: employeeDataSaved
-        ? 'Employee data was saved, but the profile photo upload failed. Please try again.'
-        : 'Failed to save employee data.',
+      message: 'Failed to save employee data.',
     });
   } finally {
     saving.value = false;

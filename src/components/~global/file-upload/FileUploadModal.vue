@@ -43,6 +43,9 @@
               upload
             </p>
             <p class="help-text mt-1">{{ hint }}</p>
+            <p v-if="fileError" class="help is-danger mt-2">
+              {{ fileError }}
+            </p>
           </div>
         </div>
 
@@ -139,9 +142,9 @@ const props = withDefaults(
   }>(),
   {
     title: 'Add New File',
-    subtitle: 'Select a profile photo to upload.',
-    accept: 'image/png, image/jpeg, image/jpg',
-    hint: 'JPG or PNG (max 2MB)',
+    subtitle: 'Select a file to upload.',
+    accept: '*/*',
+    hint: 'Any file type',
   }
 );
 
@@ -150,6 +153,7 @@ const emit = defineEmits(['close', 'upload']);
 const fileInput = ref<HTMLInputElement | null>(null);
 const isDragging = ref(false);
 const selectedFile = ref<File | null>(null);
+const fileError = ref('');
 
 // State untuk progress bar
 const uploadProgress = ref(0);
@@ -184,6 +188,29 @@ const handleFileSelect = (event: Event) => {
 
 // Proses file dan jalankan animasi progress bar
 const validateAndSetFile = (file: File) => {
+  const acceptedTypes = props.accept
+    .split(',')
+    .map((type) => type.trim().toLowerCase())
+    .filter(Boolean);
+  const fileName = file.name.toLowerCase();
+  const isAccepted =
+    acceptedTypes.includes('*/*') ||
+    acceptedTypes.some((type) => {
+      if (type.startsWith('.')) return fileName.endsWith(type);
+      if (type.endsWith('/*')) return file.type.startsWith(type.slice(0, -1));
+      return file.type.toLowerCase() === type;
+    });
+
+  if (!isAccepted) {
+    selectedFile.value = null;
+    uploadProgress.value = 0;
+    if (progressInterval) clearInterval(progressInterval);
+    if (fileInput.value) fileInput.value.value = '';
+    fileError.value = `Unsupported file type. ${props.hint}`;
+    return;
+  }
+
+  fileError.value = '';
   selectedFile.value = file;
   simulateUpload();
 };
@@ -212,6 +239,7 @@ const simulateUpload = () => {
 
 const removeFile = () => {
   selectedFile.value = null;
+  fileError.value = '';
   uploadProgress.value = 0;
   if (progressInterval) clearInterval(progressInterval);
   if (fileInput.value) fileInput.value.value = '';

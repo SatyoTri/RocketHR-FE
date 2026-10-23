@@ -15,7 +15,6 @@
           <div class="buttons are-small">
             <Button
               color="secondary"
-              size="small"
               data-testid="btn-edit"
               permission="employee.address.edit"
               @click.stop="handleEdit(row)"

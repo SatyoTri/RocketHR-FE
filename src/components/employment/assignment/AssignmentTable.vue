@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -68,7 +68,8 @@ type BaseTableExpose = {
 };
 
 const props = defineProps<{
-  searchKeyword: string;
+  searchKeyword?: string;
+  filterIds?: string;
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -166,10 +167,11 @@ const handleDelete = async (row: Assignment) => {
     });
 
     refreshTable();
-  } catch (error: any) {
+  } catch (error: unknown) {
     notify({
       type: 'error',
-      message: error.message || 'Failed to delete Assignment',
+      message:
+        error instanceof Error ? error.message : 'Failed to delete Assignment',
     });
 
     console.error(error);
@@ -181,8 +183,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   const searchParams = new URLSearchParams();
 
-  if (props.searchKeyword) {
+  if (props.searchKeyword && !props.filterIds) {
     searchParams.append('search', props.searchKeyword);
+  }
+
+  if (props.filterIds) {
+    searchParams.append('ids', props.filterIds);
   }
 
   const tablePropsRequest: TableRequestDto = {
@@ -217,6 +223,15 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filterIds,
+  (newValue, oldValue) => {
+    if (newValue !== oldValue) {
+      refreshTable();
+    }
+  }
+);
 
 defineExpose({
   refreshTable,

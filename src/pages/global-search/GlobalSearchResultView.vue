@@ -103,15 +103,16 @@
         <header class="card-header dark-header">
           <p class="card-header-title has-text-white is-size-6">
             <span class="icon mr-2">
-              <i class="far fa-user"></i>
+              <i class="fas fa-list"></i>
             </span>
             {{ section.title }}
           </p>
           <button
+            v-if="entityListRoutes[section.type]"
             class="button is-text has-text-white show-more-btn"
             @click="handleShowMore(section.type)"
           >
-            <span>Show More</span>
+            <span>Open table</span>
             <span class="icon is-small">
               <i class="fas fa-arrow-right"></i>
             </span>
@@ -137,6 +138,38 @@
               :filter-ids="section.data.map((item) => item.id).join(',')"
             />
           </div>
+
+          <div v-else-if="section.type === 'ASSIGNMENT'">
+            <AssignmentTable
+              :filter-ids="section.data.map((item) => item.id).join(',')"
+            />
+          </div>
+
+          <div v-else-if="section.type === 'EMPLOYEE_DISCIPLINE'">
+            <EmployeeDisciplineTable
+              :filter-ids="section.data.map((item) => item.id).join(',')"
+            />
+          </div>
+
+          <div v-else class="table-container">
+            <table class="table is-fullwidth is-hoverable mb-0">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>ID</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="(item, index) in section.data"
+                  :key="`${item.id}-${index}`"
+                >
+                  <td>{{ item.name || item.employeeNo || item.letterNo || '-' }}</td>
+                  <td>{{ item.id }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -150,6 +183,8 @@ import { useRoute, useRouter } from 'vue-router';
 import EmployeeTable from '@/components/employee/EmployeeTable.vue';
 import EmploymentTable from '@/components/employment/EmploymentTable.vue';
 import EmployeePayrollTable from '@/components/employment/employee-payroll/EmployeePayrollTable.vue';
+import AssignmentTable from '@/components/employment/assignment/AssignmentTable.vue';
+import EmployeeDisciplineTable from '@/components/company/discipline/EmployeeDisciplineTable.vue';
 import { GlobalSearchResponseDto, GlobalSearchSection } from '@/types/global';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
@@ -163,6 +198,36 @@ const searchInput = ref('');
 const searchResults = ref<GlobalSearchSection[]>([]);
 const isLoading = ref(false);
 const selectedCategory = ref<string>('ALL');
+
+const entityListRoutes: Record<string, string> = {
+  EMPLOYEE: 'employee-list',
+  EMPLOYMENT: 'employment',
+  EMPLOYEE_PAYROLL: 'employee-payroll',
+  ASSIGNMENT: 'assignment',
+  EMPLOYEE_DISCIPLINE: 'employee-discipline',
+  BANK: 'bank',
+  BRANCH_CLASS: 'branch-class',
+  COMPANY: 'company',
+  COST_CENTER: 'cost-center',
+  ELEMENT_VALUE_CODE: 'element-value-code',
+  GRADE: 'grade',
+  GROUP_LOCATION: 'group-location',
+  JOB_FAMILY: 'job-family',
+  JOB_TITLE: 'job-title',
+  JOB_TITLE_GROUP: 'job-title-group',
+  MPP: 'mpp',
+  MPP_DETAIL: 'mpp-details',
+  MPP_TRANSACTION: 'mpp-transaction',
+  ORGANIZATION: 'organization',
+  ORGANIZATION_GROUP: 'organization-group',
+  POSITION: 'position',
+  POSITION_GROUP: 'position-group',
+  PAYROLL_ELEMENT: 'payroll-element',
+  PAYROLL_PERIOD: 'payroll-period',
+  REGIONAL: 'regional',
+  TAX_LOCATION: 'tax-location',
+  WORK_LOCATION: 'work-location',
+};
 
 const totalAllResults = computed(() => {
   return searchResults.value.reduce((acc, curr) => acc + curr.count, 0);
@@ -210,10 +275,11 @@ const clearSearch = () => {
   searchInput.value = '';
 };
 
-/* Memilih/mengaktifkan tab kategori sesuai dengan modul section yang diklik */
 const handleShowMore = (type: string) => {
-  selectedCategory.value = type;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const routeName = entityListRoutes[type];
+  if (routeName) {
+    router.push({ name: routeName });
+  }
 };
 
 onMounted(() => {

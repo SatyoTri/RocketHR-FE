@@ -36,6 +36,42 @@ export interface Employee {
   needSync: boolean;
   lastEducation: string | null;
 
+  // Personal Info & Additional Details (Field Baru)
+  initialName: string | null;
+  nickname: string | null;
+  salutation: string | null;
+  educationTitle: string | null;
+  educationTitle2: string | null;
+  performValue: string | null;
+  hobby: string | null;
+  workInterest: string | null;
+  race: string | null;
+  dialect: string | null;
+
+  // Personal Dates (Field Baru)
+  anniversaryDate: number | null;
+  divorceDate: number | null;
+  dplkMandiriDate: number | null;
+
+  // Healthcare & Facilities (Field Baru)
+  faskesTingkatSatu: string | null;
+  faskesDokterGigi: string | null;
+  facility: string | null;
+
+  // Passport (Field Baru)
+  passportId: string | null;
+  passportNo: string | null;
+  passportDate: number | null;
+  passportExpiryDate: number | null;
+
+  // Employment Dates (Field Baru)
+  officialEndDate: number | null;
+  prePensionDate: number | null;
+
+  // Strengths & Weaknesses (Field Baru)
+  strongPoint: string | null;
+  weakPoint: string | null;
+
   // Emergency Contact
   emergencyContactName: string | null;
   emergencyContactRelationship: string | null;

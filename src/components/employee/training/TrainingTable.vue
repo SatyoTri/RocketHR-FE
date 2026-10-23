@@ -14,10 +14,7 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
-              size="small"
-              icon-left="fas fa-pen"
+              color="secondary"
               @click.stop="handleEdit(row)"
               permission="employee.training.edit"
             >
