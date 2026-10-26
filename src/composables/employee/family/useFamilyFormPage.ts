@@ -78,6 +78,17 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     zipCode: null,
     phone: null,
     email: null,
+
+    // Field Baru
+    childOrder: null,
+    medicalStatus: null,
+    lastEducation: null,
+    divorceDate: null,
+    remark: null,
+    npwpNo: null,
+    passportNo: null,
+    faskesTingkatSatu: null,
+    faskesDokterGigi: null,
   });
 
   const form = reactive<FamilyDto>(createEmptyForm());

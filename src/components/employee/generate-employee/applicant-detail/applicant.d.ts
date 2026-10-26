@@ -73,12 +73,12 @@ export interface ApplicantDetail {
   workLocationId?: string;
   homeBaseLocationId?: string;
   employeeStatus: string;
-  effectiveDate?: string | number | Date;
-  startDateContract?: string | number | Date;
-  endDateContract?: string | number | Date;
-  endDateProbationDate?: string | number | Date;
-  officialEndDate?: string | number | Date;
-  companyOsId?: string;
+  effectiveDate?: string | number | Date | null;
+  startDateContract?: string | number | Date | null;
+  endDateContract?: string | number | Date | null;
+  endDateProbationDate?: string | number | Date | null;
+  officialEndDate?: string | number | Date | null;
+  companyOsId?: string | null;
   bankAccountNo?: string;
   salary?: number | string;
   remarkSalary?: string;
@@ -91,6 +91,10 @@ export interface ApplicantDetail {
   recruitmentPlacement?: string;
   bankAccountName?: string;
   taxstatus?: string;
+
+  // Field tambahan khusus Trainee
+  programType?: string | null;
+  batchProgram?: string | null;
 
   workLocation?: WorkLocation;
   homeBaseLocation?: WorkLocation;
@@ -105,12 +109,12 @@ export interface ApplicantDetail {
 
 export interface GenerateEmployeeRequest {
   employeeStatus: string;
-  effectiveDate?: string | number | Date;
-  startDateContract?: string | number | Date;
-  endDateContract?: string | number | Date;
-  endDateProbationDate?: string | number | Date;
-  officialEndDate?: string | number | Date;
-  companyOsId?: string;
+  effectiveDate?: string | number | Date | null;
+  startDateContract?: string | number | Date | null;
+  endDateContract?: string | number | Date | null;
+  endDateProbationDate?: string | number | Date | null;
+  officialEndDate?: string | number | Date | null;
+  companyOsId?: string | null;
   offeringLetterNo?: string;
   remark?: string;
   directSpvId?: string;
@@ -129,6 +133,10 @@ export interface GenerateEmployeeRequest {
   recruitmentPlacement?: string;
   bankAccountName?: string;
   taxstatus?: string;
+
+  // Field tambahan khusus Trainee untuk payload API
+  programType?: string | null;
+  batchProgram?: string | null;
 }
 
 export interface GenerateEmployeeResponse {

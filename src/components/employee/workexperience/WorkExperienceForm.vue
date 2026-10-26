@@ -1,92 +1,101 @@
 <template>
   <AppForm id="work-experience-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <SingleSelect
-        label="Employee"
-        v-model="form.employeeId"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="id"
-        placeholder="Type to search employees..."
-        column-class="is-12"
-        :searchable="true"
-        :disabled="!isEditMode || !isCreateMode || isLocked"
-        :required="false"
-        :initial-label="form.employeeName"
-      />
+    <!-- 1. Employment Detail -->
+    <CollabsibleSection title="Employment Detail" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <SingleSelect
+          label="Employee"
+          v-model="form.employeeId"
+          url="/api/hcadmin/employees"
+          label-key="name"
+          value-key="id"
+          placeholder="Type to search employees..."
+          column-class="is-12"
+          :searchable="true"
+          :disabled="!isEditMode || !isCreateMode || isLocked"
+          :required="false"
+          :initial-label="form.employeeName"
+        />
 
-      <CompactField
-        label="Company Name"
-        v-model="form.companyName"
-        :disabled="!isEditMode"
-        required
-        column-class="is-6"
-      />
+        <Dropdown
+          label="Start Year"
+          v-model="form.startYear"
+          :options="yearOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Job Title"
-        v-model="form.jobTittle"
-        :disabled="!isEditMode"
-        required
-        column-class="is-6"
-      />
+        <CompactField
+          label="Job Title"
+          v-model="form.jobTittle"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+        />
 
-      <Dropdown
-        label="Start Year"
-        v-model="form.startYear"
-        :options="yearOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <Dropdown
+          label="End Year"
+          v-model="form.endYear"
+          :options="yearOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <Dropdown
-        label="End Year"
-        v-model="form.endYear"
-        :options="yearOptions"
-        label-key="label"
-        value-key="value"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+    <!-- 2. Company Information -->
+    <CollabsibleSection title="Company Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Company Phone"
+          v-model="form.companyPhone"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Company Phone"
-        v-model="form.companyPhone"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactTextArea
+          label="Company Address"
+          v-model="form.companyAddress"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactTextArea
-        label="Company Address"
-        v-model="form.companyAddress"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+    <!-- 3. Job Description & Employment Exit -->
+    <CollabsibleSection
+      title="Job Description & Employment Exit"
+      :default-open="true"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <CompactTextArea
+          label="Job Description"
+          v-model="form.jobDescription"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
 
-      <CompactTextArea
-        label="Job Description"
-        v-model="form.jobDescription"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <CompactField
+          label="Achievement"
+          v-model="form.achievement"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Achievement"
-        v-model="form.achievement"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
-
-      <CompactField
-        label="Resignation Reason"
-        v-model="form.resignationReason"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
-    </div>
+        <CompactField
+          label="Resignation Reason"
+          v-model="form.resignationReason"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
+
   <HistoryTable
     v-if="!isEditMode && form.id"
     type="employee"
@@ -100,12 +109,23 @@
 <script setup lang="ts">
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
-
-import { WorkExperienceDto } from './work-experience';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
+
+import { WorkExperienceDto } from './work-experience';
+import { GenderEnum } from '../family/family.js';
+
+defineProps<{
+  form: WorkExperienceDto;
+  isEditMode: boolean;
+  isCreateMode: boolean;
+  isLocked?: boolean;
+}>();
+
+defineEmits(['submit']);
 
 const currentYear = new Date().getFullYear();
 
@@ -118,14 +138,10 @@ const yearOptions = Array.from({ length: 50 }, (_, i) => {
   };
 });
 
-defineEmits(['submit']);
-
-defineProps<{
-  form: WorkExperienceDto;
-  isEditMode: boolean;
-  isCreateMode: boolean;
-  isLocked?: boolean;
-}>();
+const genderOptions = Object.values(GenderEnum).map((item) => ({
+  value: item,
+  label: String(item).replace(/_/g, ' '),
+}));
 </script>
 
 <style scoped></style>

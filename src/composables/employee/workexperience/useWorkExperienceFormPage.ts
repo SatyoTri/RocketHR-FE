@@ -5,6 +5,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import type { DefaultResponse } from '@/types/response';
 import type { WorkExperienceDto } from '@/components/employee/workexperience/work-experience';
+import { getApiErrorMessage } from '@/utils/api-error';
 
 type WorkExperienceFormPageOptions = {
   createRouteName: string;
@@ -154,10 +155,11 @@ export const useWorkExperienceFormPage = (
         notify({ type: 'success', message: 'Changes saved successfully!' });
         router.back();
       }
-    } catch (error) {
+    } catch (error: unknown) {
       notify({
         type: 'error',
         message:
+          getApiErrorMessage(error) ||
           'Failed to save work experience data. Please check your input.',
       });
       console.error('Failed to save work experience', error);

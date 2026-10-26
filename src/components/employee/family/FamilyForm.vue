@@ -1,9 +1,11 @@
 <template>
   <AppForm id="family-form" @submit="$emit('submit')">
+    <!-- 1. Family Information -->
     <CollabsibleSection title="Family Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
+        <!-- Row 1 -->
         <SingleSelect
-          label="Employe Name"
+          label="Employee Name"
           v-model="form.employeeId"
           url="/api/hcadmin/employees"
           label-key="name"
@@ -28,7 +30,7 @@
         />
 
         <Dropdown
-          label="Relationship"
+          label="Family Relationship"
           v-model="form.relationship"
           :options="relationshipOptions"
           label-key="label"
@@ -39,6 +41,7 @@
           :initial-label="form.relationship"
         />
 
+        <!-- Row 2 -->
         <Dropdown
           label="Gender"
           v-model="form.gender"
@@ -46,22 +49,43 @@
           label-key="label"
           value-key="value"
           :disabled="!isEditMode"
+          required
           column-class="is-4"
           :initial-label="form.gender"
         />
 
-        <DatePicker
-          label="Birth Date"
-          v-model="form.birthDate"
+        <CompactField
+          label="Child Order"
+          v-model="form.childOrder"
+          type="number"
           :disabled="!isEditMode"
-          type="date"
           column-class="is-4"
         />
 
+        <Dropdown
+          label="Family Blood Type"
+          v-model="form.bloodType"
+          :options="bloodTypeOptions"
+          :disabled="!isEditMode"
+          column-class="is-4"
+          :initial-label="form.bloodType"
+        />
+
+        <!-- Row 3 -->
         <CompactField
-          label="Birth Place"
+          label="Family Birth Place"
           v-model="form.birthPlace"
           :disabled="!isEditMode"
+          required
+          column-class="is-4"
+        />
+
+        <DatePicker
+          label="Family Date of Birth"
+          v-model="form.birthDate"
+          :disabled="!isEditMode"
+          type="date"
+          required
           column-class="is-4"
         />
 
@@ -72,66 +96,12 @@
           label-key="label"
           value-key="value"
           :disabled="!isEditMode"
-          column-class="is-6"
+          required
+          column-class="is-4"
           :initial-label="form.nationality"
         />
 
-        <Dropdown
-          label="Blood Type"
-          v-model="form.bloodType"
-          :options="bloodTypeOptions"
-          :disabled="!isEditMode"
-          column-class="is-6"
-          :initial-label="form.bloodType"
-        />
-
-        <CompactField
-          label="Occupation"
-          v-model="form.occupation"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-      </div>
-    </CollabsibleSection>
-
-    <CollabsibleSection title="Family Status & Dependency" :default-open="true">
-      <div class="columns is-multiline is-variable is-1">
-        <Dropdown
-          label="Marital Status"
-          v-model="form.maritalStatus"
-          :options="maritalStatusOptions"
-          label-key="label"
-          value-key="value"
-          :disabled="!isEditMode"
-          column-class="is-6"
-          :initial-label="form.maritalStatus"
-        />
-
-        <DatePicker
-          label="Married Date"
-          v-model="form.marriedDate"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
-        <CompactField
-          label="Dependent No"
-          v-model="form.dependentNo"
-          type="number"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
-        <Dropdown
-          label="Covered"
-          v-model="form.isCovered"
-          :options="booleanOptions"
-          label-key="label"
-          value-key="value"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
+        <!-- Row 4 -->
         <Dropdown
           label="Alive Status"
           v-model="form.aliveStatus"
@@ -139,66 +109,155 @@
           label-key="label"
           value-key="value"
           :disabled="!isEditMode"
-          column-class="is-6"
+          required
+          column-class="is-4"
           :initial-label="form.aliveStatus"
         />
 
         <DatePicker
-          label="Decease Date"
+          label="Family Decease Date"
           v-model="form.deceaseDate"
           type="date"
           :disabled="!isEditMode"
-          column-class="is-6"
+          column-class="is-4"
+        />
+
+        <CompactField
+          label="Family Medical Status"
+          v-model="form.medicalStatus"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <!-- Row 5 -->
+        <CompactField
+          label="Family Occupation"
+          v-model="form.occupation"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <CompactField
+          label="Family Last Education"
+          v-model="form.lastEducation"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <Dropdown
+          label="Marital Status"
+          v-model="form.maritalStatus"
+          :options="maritalStatusOptions"
+          label-key="label"
+          value-key="value"
+          :disabled="!isEditMode"
+          required
+          column-class="is-4"
+          :initial-label="form.maritalStatus"
+        />
+
+        <!-- Row 6 -->
+        <DatePicker
+          label="Married Date"
+          v-model="form.marriedDate"
+          type="date"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <DatePicker
+          label="Divorce Date"
+          v-model="form.divorceDate"
+          type="date"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <div class="column is-4"></div>
+
+        <!-- Row 7 -->
+        <CompactTextArea
+          label="Remark"
+          v-model="form.remark"
+          type="textarea"
+          :disabled="!isEditMode"
+          column-class="is-12"
         />
       </div>
     </CollabsibleSection>
 
-    <CollabsibleSection title="Identification Information" :default-open="true">
+    <!-- 2. Family Identity Card Information -->
+    <CollabsibleSection
+      title="Family Identity Card Information"
+      :default-open="true"
+    >
       <div class="columns is-multiline is-variable is-1">
         <CompactField
-          label="NIK"
+          label="No. KK"
+          v-model="form.familyCardNo"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+        />
+
+        <CompactField
+          label="No. NIK"
           v-model="form.nik"
           :disabled="!isEditMode"
           column-class="is-6"
         />
 
         <CompactField
-          label="Family Card No"
-          v-model="form.familyCardNo"
+          label="No. NPWP"
+          v-model="form.npwpNo"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactField
+          label="No. Passport"
+          v-model="form.passportNo"
           :disabled="!isEditMode"
           column-class="is-6"
         />
       </div>
     </CollabsibleSection>
 
-    <CollabsibleSection title="Contact & Address" :default-open="true">
+    <!-- 3. Address Information -->
+    <CollabsibleSection title="Address Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
-        <CompactField
-          label="Address"
-          v-model="form.address"
-          :disabled="!isEditMode"
-          column-class="is-12"
-        />
-
         <CompactField
           label="City"
           v-model="form.city"
           :disabled="!isEditMode"
-          column-class="is-3"
+          column-class="is-6"
         />
 
         <CompactField
           label="Zip Code"
           v-model="form.zipCode"
           :disabled="!isEditMode"
-          column-class="is-3"
+          column-class="is-6"
         />
 
+        <CompactField
+          label="Family Address"
+          v-model="form.address"
+          type="textarea"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
+      </div>
+    </CollabsibleSection>
+
+    <!-- 4. Contact Information -->
+    <CollabsibleSection title="Contact Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
         <CompactField
           label="Phone"
           v-model="form.phone"
           :disabled="!isEditMode"
-          column-class="is-3"
+          column-class="is-6"
         />
 
         <CompactField
@@ -206,11 +265,43 @@
           v-model="form.email"
           type="email"
           :disabled="!isEditMode"
-          column-class="is-3"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
+
+    <!-- 5. Insurance Information -->
+    <CollabsibleSection title="Insurance Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Faskes Tingkat Satu"
+          v-model="form.faskesTingkatSatu"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CompactField
+          label="Faskes Dokter Gigi"
+          v-model="form.faskesDokterGigi"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
+
+    <!-- 6. System Information (Optional / Readonly) -->
+    <CollabsibleSection title="System Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="External ID"
+          v-model="form.id"
+          :disabled="true"
+          column-class="is-12"
         />
       </div>
     </CollabsibleSection>
   </AppForm>
+
   <HistoryTable
     v-if="!isEditMode && form.id"
     type="employee"
@@ -225,6 +316,11 @@
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
+import AppForm from '@/components/~global/AppForm.vue';
+import useValidation from '@/composables/validation';
+import HistoryTable from '@/components/history/HistoryTable.vue';
+import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 import {
   FamilyDto,
@@ -235,11 +331,7 @@ import {
   NationalityEnum,
   BloodTypeEnum,
 } from './family';
-import AppForm from '@/components/~global/AppForm.vue';
-import useValidation from '@/composables/validation';
-import HistoryTable from '@/components/history/HistoryTable.vue';
-import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
-import DatePicker from '@/components/~global/DatePicker.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 
 defineProps<{
   form: FamilyDto;
@@ -283,17 +375,4 @@ const bloodTypeOptions = Object.values(BloodTypeEnum).map((item) => ({
   value: item,
   label: String(item).replace(/_/g, ' '),
 }));
-
-const booleanOptions = [
-  {
-    value: true,
-    label: 'Yes',
-  },
-  {
-    value: false,
-    label: 'No',
-  },
-];
 </script>
-
-<style scoped></style>

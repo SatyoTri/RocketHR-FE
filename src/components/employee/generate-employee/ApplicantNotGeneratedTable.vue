@@ -57,7 +57,12 @@ const applicantData = ref<PageDto<ApplicantNotGenerated>>({
 });
 
 const columns: TableColumn<ApplicantNotGenerated>[] = [
-  { key: 'applicantNo', label: 'Applicant No.', sortable: false },
+  {
+    key: 'applicantNo',
+    label: 'Applicant No.',
+    sortable: false,
+    redirect: { routeName: 'applicant-detail', params: 'id' },
+  },
   { key: 'fullName', label: 'Full Name', sortable: false },
 ];
 

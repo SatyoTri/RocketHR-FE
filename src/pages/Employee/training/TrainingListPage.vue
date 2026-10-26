@@ -8,7 +8,8 @@
       <div class="level-left">
         <div class="level-item">
           <span class="is-size-7 has-text-grey">
-            {{ filterSummary }} &bull; {{ updatedLabel }}
+            {{ filterSummary }} &bull;
+            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
           </span>
         </div>
       </div>
@@ -47,11 +48,20 @@
           <Button
             color="secondary"
             size="small"
-            icon-left="fas fa-plus"
             permission="employee.training.create"
             @click="goCreate"
           >
             Add Training
+          </Button>
+        </div>
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            @click="triggerBulkDelete"
+            permission="employee.training.delete"
+          >
+            Delete
           </Button>
         </div>
       </div>
@@ -74,6 +84,7 @@ import TrainingTable from '@/components/employee/training/TrainingTable.vue';
 import TrainingFilter from '@/components/employee/training/TrainingFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
+import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'training-create' });
@@ -117,28 +128,9 @@ const filterSummary = computed(() => {
     : 'Filtered by All Trainings';
 });
 
-const updatedLabel = computed(() => {
-  if (lastRefreshedAt.value === null) return 'Not updated yet';
-
-  const seconds = Math.max(
-    0,
-    Math.floor((currentTime.value - lastRefreshedAt.value) / 1000)
-  );
-
-  if (seconds < 5) return 'Updated just now';
-  if (seconds < 60) return `Updated ${seconds} seconds ago`;
-
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60)
-    return `Updated ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
-
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24)
-    return `Updated ${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
-
-  const days = Math.floor(hours / 24);
-  return `Updated ${days} ${days === 1 ? 'day' : 'days'} ago`;
-});
+const triggerBulkDelete = () => {
+  tableComponentRef.value?.handleBulkDelete();
+};
 
 const applyFilters = (filters: TrainingFilterValues) => {
   trainingFilters.value = filters;

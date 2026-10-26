@@ -121,6 +121,56 @@ export const useCertificationTablePage = (
     });
   };
 
+  const selectedRows = ref<CertificationDto[]>([]);
+
+  const handleBulkDelete = async () => {
+    if (selectedRows.value.length === 0) {
+      notify({
+        type: 'warning',
+        message: 'Please select at least one certification record to delete.',
+      });
+      return;
+    }
+
+    const isConfirmed = await confirm({
+      title: 'Bulk Delete Certification Records',
+      message: `Are you sure you want to delete ${selectedRows.value.length} selected certification records?`,
+      confirmText: 'Yes, Delete All',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      loading.value = true;
+      const idsToDelete = selectedRows.value.map((row) => row.id);
+
+      await api.delete('/api/hcadmin/certifications/bulk-deletes', {
+        data: { ids: idsToDelete },
+      });
+
+      notify({
+        type: 'success',
+        message: `${selectedRows.value.length} certification records deleted successfully.`,
+      });
+
+      selectedRows.value = [];
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message:
+          error.response?.data?.message ||
+          error.message ||
+          'Failed to delete certification records.',
+      });
+      console.error(error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const handleDelete = async (row: CertificationDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Certification',
@@ -234,7 +284,9 @@ export const useCertificationTablePage = (
     columns,
     searchKeyword,
     filters,
+    selectedRows,
     handleEdit,
+    handleBulkDelete,
     handleDelete,
     onRequest,
     handleDetail,

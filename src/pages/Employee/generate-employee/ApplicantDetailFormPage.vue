@@ -203,9 +203,10 @@ const handleGenerateEmployee = async () => {
       bankAccountName: form.bankAccountName,
       taxstatus: form.taxstatus,
     };
-    const response = await api.post<
-      DefaultResponse<GenerateEmployeeResponse>
-    >(`/api/hcadmin/irc-applicants/${id}/generate`, request);
+    const response = await api.post<DefaultResponse<GenerateEmployeeResponse>>(
+      `/api/hcadmin/irc-applicants/${id}/generate`,
+      request
+    );
 
     notify({
       type: 'success',
@@ -213,7 +214,7 @@ const handleGenerateEmployee = async () => {
     });
 
     router.push({
-      name: 'irc-applicant-list',
+      name: 'employee-applicants-not-generated',
     });
   } catch (error) {
     notify({

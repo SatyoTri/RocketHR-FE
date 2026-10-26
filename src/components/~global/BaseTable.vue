@@ -251,7 +251,7 @@
 </template>
 
 <script setup lang="ts" generic="T">
-import { computed, ref, PropType } from 'vue';
+import { computed, ref, watch, PropType } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -267,16 +267,27 @@ const props = defineProps({
   pagination: { type: Object as PropType<PaginationDto>, required: true },
   hasActions: { type: Boolean, default: false },
   selectable: { type: Boolean, default: true },
+  selected: { type: Array as PropType<T[]>, default: () => [] },
 });
 
 const emit = defineEmits<{
   (e: 'update:pagination', val: PaginationDto): void;
+  (e: 'update:selected', val: T[]): void;
   (e: 'request', requestProps: TableRequestDto): void;
   (e: 'row-click', row: T): void;
   (e: 'selection-change', selected: T[]): void;
 }>();
 
-const selectedRows = ref<T[]>([]);
+const selectedRows = ref<T[]>([...props.selected]);
+
+// Sinkronkan state lokal jika prop selected dari luar berubah (misal di-reset ke [])
+watch(
+  () => props.selected,
+  (newVal) => {
+    selectedRows.value = [...newVal];
+  },
+  { deep: true }
+);
 
 const totalColumns = computed(
   () =>
@@ -326,6 +337,7 @@ const paginationItems = computed(() => {
 });
 
 const emitSelection = () => {
+  emit('update:selected', selectedRows.value as T[]);
   emit('selection-change', selectedRows.value as T[]);
 };
 
@@ -513,16 +525,15 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .iconoir-data-transfer-both path {
-  color: #9ca3af; /* Warna abu-abu default (idle) */
+  color: #9ca3af;
   opacity: 0.6;
   transition: all 0.2s ease;
 }
 
-/* Panah yang sedang aktif disort (Ascending/Descending) */
 .iconoir-data-transfer-both path.is-active-arrow {
-  color: #111827; /* Warna gelap saat aktif */
+  color: #111827;
   opacity: 1;
-  stroke-width: 2; /* Menambah ketebalan sedikit saat aktif */
+  stroke-width: 2;
 }
 
 .table thead th:hover .sort-icon path {

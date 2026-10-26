@@ -106,6 +106,56 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     });
   };
 
+  const selectedRows = ref<EducationDto[]>([]);
+
+  const handleBulkDelete = async () => {
+    if (selectedRows.value.length === 0) {
+      notify({
+        type: 'warning',
+        message: 'Please select at least one education record to delete.',
+      });
+      return;
+    }
+
+    const isConfirmed = await confirm({
+      title: 'Bulk Delete Education Records',
+      message: `Are you sure you want to delete ${selectedRows.value.length} selected education records?`,
+      confirmText: 'Yes, Delete All',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      loading.value = true;
+      const idsToDelete = selectedRows.value.map((row) => row.id);
+
+      await api.delete('/api/hcadmin/educations/bulk-deletes', {
+        data: { ids: idsToDelete },
+      });
+
+      notify({
+        type: 'success',
+        message: `${selectedRows.value.length} education records deleted successfully.`,
+      });
+
+      selectedRows.value = [];
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message:
+          error.response?.data?.message ||
+          error.message ||
+          'Failed to delete education records.',
+      });
+      console.error(error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const handleDelete = async (row: EducationDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Education Record',
@@ -222,6 +272,8 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     filters,
     handleEdit,
     handleDelete,
+    handleBulkDelete,
+    selectedRows,
     onRequest,
     handleDetail,
     refreshTable,

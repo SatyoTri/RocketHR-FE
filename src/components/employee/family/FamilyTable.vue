@@ -4,10 +4,12 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRows"
         :columns="columns"
         :data="familyData"
         :loading="loading"
         :has-actions="true"
+        :selectable="true"
         @request="onRequest"
         @row-click="handleDetail"
       >
@@ -57,8 +59,10 @@ const {
   columns,
   searchKeyword,
   filters,
+  selectedRows,
   handleEdit,
   handleDelete,
+  handleBulkDelete,
   onRequest,
   handleDetail,
   refreshTable,
@@ -97,5 +101,5 @@ watch(
   { deep: true, immediate: true }
 );
 
-defineExpose({ refreshTable });
+defineExpose({ refreshTable, handleBulkDelete, selectedRows });
 </script>

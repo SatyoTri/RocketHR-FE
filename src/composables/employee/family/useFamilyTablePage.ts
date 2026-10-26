@@ -92,6 +92,56 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
     });
   };
 
+  const selectedRows = ref<FamilyDto[]>([]);
+
+  const handleBulkDelete = async () => {
+    if (selectedRows.value.length === 0) {
+      notify({
+        type: 'warning',
+        message: 'Please select at least one family record to delete.',
+      });
+      return;
+    }
+
+    const isConfirmed = await confirm({
+      title: 'Bulk Delete Family Records',
+      message: `Are you sure you want to delete ${selectedRows.value.length} selected family records?`,
+      confirmText: 'Yes, Delete All',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      loading.value = true;
+      const idsToDelete = selectedRows.value.map((row) => row.id);
+
+      await api.delete('/api/hcadmin/families/bulk-deletes', {
+        data: { ids: idsToDelete },
+      });
+
+      notify({
+        type: 'success',
+        message: `${selectedRows.value.length} family records deleted successfully.`,
+      });
+
+      selectedRows.value = [];
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message:
+          error.response?.data?.message ||
+          error.message ||
+          'Failed to delete family records.',
+      });
+      console.error(error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const handleDelete = async (row: FamilyDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Family Record',
@@ -198,8 +248,10 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
     columns,
     searchKeyword,
     filters,
+    selectedRows,
     handleEdit,
     handleDelete,
+    handleBulkDelete,
     onRequest,
     handleDetail,
     refreshTable,

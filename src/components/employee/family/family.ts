@@ -23,6 +23,17 @@ export interface FamilyDto {
   zipCode: string | null;
   phone: string | null;
   email: string | null;
+
+  // New fields
+  childOrder: number | null;
+  medicalStatus: string | null;
+  lastEducation: string | null;
+  divorceDate: string | null;
+  remark: string | null;
+  npwpNo: string | null;
+  passportNo: string | null;
+  faskesTingkatSatu: string | null;
+  faskesDokterGigi: string | null;
 }
 
 export enum FamilyRelationshipEnum {

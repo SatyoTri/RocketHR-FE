@@ -5,6 +5,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import type { DefaultResponse } from '@/types/response';
 import type { CertificationDto } from '@/components/employee/certification/certification';
+import { getApiErrorMessage } from '@/utils/api-error';
 
 type CertificationFormPageOptions = {
   createRouteName: string;
@@ -180,10 +181,12 @@ export const useCertificationFormPage = (
       } else {
         router.back();
       }
-    } catch (error) {
+    } catch (error: unknown) {
       notify({
         type: 'error',
-        message: 'Failed to save certification data. Please check your input.',
+        message:
+          getApiErrorMessage(error) ||
+          'Failed to save certification data. Please check your input.',
       });
       console.error('Failed to save certification', error);
     } finally {

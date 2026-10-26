@@ -4,10 +4,12 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRows"
         :columns="columns"
         :data="employeeData"
         :loading="loading"
         :has-actions="true"
+        :selectable="true"
         @request="onRequest"
         @row-click="handleDetail"
       >
@@ -51,8 +53,13 @@ import { useRouter } from 'vue-router';
 import Button from '../~global/Button.vue';
 
 import type { EmployeeFilterValues } from './EmployeeFilter.vue';
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 const router = useRouter();
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -66,10 +73,12 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   refreshed: [timestamp: number];
+  'selection-change': [selectedRows: Employee[]];
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
+const selectedRows = ref<Employee[]>([]);
 
 const pagination = ref<PaginationDto>({
   sortBy: 'createdDate',
@@ -134,7 +143,6 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   Object.entries(props.filters ?? {}).forEach(([field, value]) => {
     if (Array.isArray(value) && value.length > 0) {
-      // UBAH DI SINI: Gabungkan array menjadi satu string dengan pemisah koma
       searchParams.append(field, value.join(','));
     } else if (typeof value === 'string' && value.trim()) {
       searchParams.append(field, value.trim());
@@ -152,9 +160,64 @@ const onRequest = async (tableProps: TableRequestDto) => {
       tablePropsRequest
     );
     employeeData.value = response.data;
+    selectedRows.value = []; // Reset pilihan saat fetch data baru
     emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
+  } finally {
+    loading.value = false;
+  }
+};
+
+const handleBulkDelete = async () => {
+  const count = selectedRows.value.length;
+
+  if (!count) {
+    notify({
+      type: 'warning',
+      message: 'Please select at least one employee to delete.',
+    });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Delete Employees',
+    message: `Are you sure you want to delete ${count} selected employee${
+      count > 1 ? 's' : ''
+    }?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    loading.value = true;
+
+    const ids = selectedRows.value.map((item) => item.id);
+
+    await api.delete('/api/hcadmin/employees/bulk-deletes', {
+      data: { ids },
+    });
+
+    notify({
+      type: 'success',
+      message: `${count} employee${count > 1 ? 's' : ''} deleted successfully.`,
+    });
+
+    selectedRows.value = [];
+    refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message:
+        error.response?.data?.message ||
+        error.message ||
+        'Failed to delete employees.',
+    });
+
+    console.error(error);
   } finally {
     loading.value = false;
   }
@@ -171,6 +234,14 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  selectedRows,
+  (newVal) => {
+    emit('selection-change', newVal);
+  },
+  { deep: true }
+);
 
 watch(
   () => props.filterIds,
@@ -191,6 +262,7 @@ watch(
 
 defineExpose({
   refreshTable,
+  handleBulkDelete,
 });
 
 onMounted(() => {

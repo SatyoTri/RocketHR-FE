@@ -108,6 +108,56 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
     });
   };
 
+  const selectedRows = ref<Address[]>([]);
+
+  const handleBulkDelete = async () => {
+    if (selectedRows.value.length === 0) {
+      notify({
+        type: 'warning',
+        message: 'Please select at least one address record to delete.',
+      });
+      return;
+    }
+
+    const isConfirmed = await confirm({
+      title: 'Bulk Delete Address Records',
+      message: `Are you sure you want to delete ${selectedRows.value.length} selected address records?`,
+      confirmText: 'Yes, Delete All',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      loading.value = true;
+      const idsToDelete = selectedRows.value.map((row) => row.id);
+
+      await api.delete('/api/hcadmin/addresses/bulk-deletes', {
+        data: { ids: idsToDelete },
+      });
+
+      notify({
+        type: 'success',
+        message: `${selectedRows.value.length} address records deleted successfully.`,
+      });
+
+      selectedRows.value = [];
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message:
+          error.response?.data?.message ||
+          error.message ||
+          'Failed to delete address records.',
+      });
+      console.error(error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const handleDelete = async (row: Address) => {
     const isConfirmed = await confirm({
       title: 'Delete Address Record',
@@ -218,6 +268,8 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
     filters,
     handleEdit,
     handleDelete,
+    handleBulkDelete,
+    selectedRows,
     onRequest,
     handleDetail,
     refreshTable,

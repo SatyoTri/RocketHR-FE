@@ -104,6 +104,56 @@ export const useWorkExperienceTablePage = (
     });
   };
 
+  const selectedRows = ref<WorkExperienceDto[]>([]);
+
+  const handleBulkDelete = async () => {
+    if (selectedRows.value.length === 0) {
+      notify({
+        type: 'warning',
+        message: 'Please select at least one work experience record to delete.',
+      });
+      return;
+    }
+
+    const isConfirmed = await confirm({
+      title: 'Bulk Delete Work Experience Records',
+      message: `Are you sure you want to delete ${selectedRows.value.length} selected work experience records?`,
+      confirmText: 'Yes, Delete All',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      loading.value = true;
+      const idsToDelete = selectedRows.value.map((row) => row.id);
+
+      await api.delete('/api/hcadmin/workexperiences/bulk-deletes', {
+        data: { ids: idsToDelete },
+      });
+
+      notify({
+        type: 'success',
+        message: `${selectedRows.value.length} work experience records deleted successfully.`,
+      });
+
+      selectedRows.value = [];
+      refreshTable();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message:
+          error.response?.data?.message ||
+          error.message ||
+          'Failed to delete work experience records.',
+      });
+      console.error(error);
+    } finally {
+      loading.value = false;
+    }
+  };
+
   const handleDelete = async (row: WorkExperienceDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Work Experience',
@@ -223,8 +273,10 @@ export const useWorkExperienceTablePage = (
     columns,
     searchKeyword,
     filters,
+    selectedRows,
     handleEdit,
     handleDelete,
+    handleBulkDelete,
     onRequest,
     handleDetail,
     refreshTable,
