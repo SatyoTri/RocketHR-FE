@@ -60,6 +60,8 @@ import type {
   GenerateEmployeeResponse,
 } from '@/components/employee/generate-employee/applicant-detail/applicant';
 import ApplicantDetailForm from '@/components/employee/generate-employee/applicant-detail/ApplicantDetailForm.vue';
+import { Company } from '@/components/position/company/company';
+import { ApiResponse, PageDto } from '@/types/pagination/pagination';
 
 const route = useRoute();
 const router = useRouter();
@@ -157,6 +159,32 @@ const fetchDetail = async (id: string) => {
   }
 };
 
+const autoSelectCompany = async () => {
+  if (form.companyId) return;
+
+  try {
+    const response = await api.get<ApiResponse<Company>>(
+      '/api/hcadmin/companies',
+      {
+        params: {
+          page: 0,
+          size: 10,
+        },
+      }
+    );
+
+    const companyPage: PageDto<Company> = response.data;
+    const companies = companyPage.content;
+
+    if (companyPage.totalElements === 1 && companies[0]?.id != null) {
+      form.companyId = companies[0].id;
+      form.Company = companies[0];
+    }
+  } catch (error) {
+    console.error('Failed to load companies:', error);
+  }
+};
+
 const handleGenerateEmployee = async () => {
   const ok = await confirm({
     title: 'Generate Employee',
@@ -232,11 +260,15 @@ const handleGenerateEmployee = async () => {
   }
 };
 
-onMounted(() => {
+onMounted(async () => {
   const id = route.params.id as string;
 
   if (id) {
-    fetchDetail(id);
+    await fetchDetail(id);
+  }
+
+  if (!form.companyId) {
+    await autoSelectCompany();
   }
 });
 </script>

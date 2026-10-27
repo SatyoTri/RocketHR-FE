@@ -1,0 +1,30 @@
+<template>
+  <section>
+    <AssignmentTable
+      ref="tableComponentRef"
+      :search-keyword="searchKeyword"
+      :employment-id="employmentId"
+    />
+  </section>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
+
+import AssignmentTable from '@/components/employment/assignment/AssignmentTable.vue';
+const router = useRouter();
+const route = useRoute();
+const goCreate = () => router.push({ name: 'assignment-create' });
+
+const searchKeyword = ref('');
+const employmentId = computed(() => route.params.id as string | undefined);
+
+const tableComponentRef = ref<InstanceType<typeof AssignmentTable> | null>(
+  null
+);
+
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
+</script>

@@ -190,15 +190,12 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
     const searchParams = new URLSearchParams();
 
-    // Search keyword
     if (searchKeyword.value.trim()) {
       searchParams.append('search', searchKeyword.value.trim());
     }
 
-    // Semua filter diproses secara dinamis
     Object.entries(filters.value).forEach(([field, value]) => {
       if (Array.isArray(value) && value.length > 0) {
-        // Multiple values dikirim sebagai string dipisahkan koma
         const values = value
           .filter((item) => typeof item === 'string' && item.trim())
           .map((item) => item.trim());

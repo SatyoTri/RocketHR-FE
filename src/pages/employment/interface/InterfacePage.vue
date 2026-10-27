@@ -32,22 +32,28 @@
       </div>
     </div>
 
-    <InterfaceTable ref="tableComponentRef" :search-keyword="searchKeyword" />
+    <InterfaceTable
+      ref="tableComponentRef"
+      :search-keyword="searchKeyword"
+      :employment-id="employmentId"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 
 import InterfaceTable from '@/components/employment/interface/InterfaceTable.vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'interface-create' });
 
 const searchKeyword = ref('');
+const employmentId = computed(() => route.params.id as string | undefined);
 
 const tableComponentRef = ref<InstanceType<typeof InterfaceTable> | null>(null);
 

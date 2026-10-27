@@ -9,7 +9,6 @@
         :loading="loading"
         :has-actions="true"
         @request="onRequest"
-        @row-click="handleDetail"
       >
         <template #actions="{ row }">
           <div class="buttons are-small">
@@ -19,8 +18,8 @@
               size="small"
               icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="employment.assignment.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
@@ -31,8 +30,8 @@
               size="small"
               icon-left="fas fa-trash"
               data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
               permission="employment.assignment.delete"
+              @click.stop="handleDelete(row)"
             >
               Delete
             </Button>
@@ -44,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,8 +51,9 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { Assignment } from './assignment';
+import type { AssignmentFilterValues } from '@/components/employment/assignment/AssignmentFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -62,6 +62,11 @@ import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
+const route = useRoute();
+
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-assignment'
+);
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -69,7 +74,13 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword?: string;
+  employmentId?: string;
   filterIds?: string;
+  filters?: AssignmentFilterValues;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -96,6 +107,10 @@ const columns: TableColumn<Assignment>[] = [
     key: 'name',
     label: 'Assignment No',
     sortable: true,
+    redirect: {
+      routeName: 'assignment-detail',
+      params: 'id',
+    },
   },
   {
     key: 'actionType',
@@ -154,9 +169,7 @@ const handleDelete = async (row: Assignment) => {
     type: 'is-danger',
   });
 
-  if (!isConfirmed) {
-    return;
-  }
+  if (!isConfirmed) return;
 
   try {
     await api.delete(`/api/hcadmin/assignments/${row.id}`);
@@ -187,8 +200,32 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('search', props.searchKeyword);
   }
 
+  if (isEmploymentDetail.value && props.employmentId) {
+    searchParams.append('employmentId', props.employmentId);
+  }
+
   if (props.filterIds) {
     searchParams.append('ids', props.filterIds);
+  }
+
+  // Parameter Filter Dinamis
+  if (props.filters) {
+    if (props.filters.assignmentNo?.length) {
+      props.filters.assignmentNo.forEach((no) =>
+        searchParams.append('assignmentNo', no)
+      );
+    }
+    if (props.filters.actionType?.trim()) {
+      searchParams.append('actionType', props.filters.actionType.trim());
+    }
+    if (props.filters.employmentNo?.length) {
+      props.filters.employmentNo.forEach((empNo) =>
+        searchParams.append('employmentNo', empNo)
+      );
+    }
+    if (props.filters.letterNumber?.trim()) {
+      searchParams.append('letterNumber', props.filters.letterNumber.trim());
+    }
   }
 
   const tablePropsRequest: TableRequestDto = {
@@ -203,6 +240,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     assignmentData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -210,19 +248,18 @@ const onRequest = async (tableProps: TableRequestDto) => {
   }
 };
 
-const handleDetail = (row: Assignment) => {
-  router.push({
-    name: 'assignment-detail',
-    params: {
-      id: row.id,
-    },
-  });
-};
-
 const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
 
 watch(
   () => props.filterIds,

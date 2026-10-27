@@ -35,22 +35,25 @@
     <EmployeePayrollTable
       ref="tableComponentRef"
       :search-keyword="searchKeyword"
+      :employment-id="employmentId"
     />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 
 import EmployeePayrollTable from '@/components/employment/employee-payroll/EmployeePayrollTable.vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'employee-payroll-create' });
 
 const searchKeyword = ref('');
+const employmentId = computed(() => route.params.id as string | undefined);
 
 const tableComponentRef = ref<InstanceType<typeof EmployeePayrollTable> | null>(
   null

@@ -14,7 +14,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
             permission="employment.month-to-date-detail.edit"
           >
@@ -25,7 +24,6 @@
             v-if="isEditMode"
             color="info"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="month-to-date-detail-form"
@@ -42,7 +40,6 @@
             v-if="!isEditMode"
             color="success"
             size="small"
-            icon-left="fas fa-copy"
             @click="handleClone"
             permission="employment.month-to-date-detail.clone"
           >

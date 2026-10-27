@@ -14,7 +14,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
             permission="employee.family.edit"
           >
@@ -25,7 +24,6 @@
             v-if="isEditMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="family-form"
@@ -38,7 +36,6 @@
             v-if="!isEditMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-copy"
             :loading="saving"
             @click="handleClone"
             permission="employee.family.clone"

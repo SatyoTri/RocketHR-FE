@@ -14,7 +14,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
             permission="settings.letter-sequence-number.edit"
           >
@@ -25,7 +24,6 @@
             v-if="isEditMode"
             color="info"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="letter-sequence-number-form"
@@ -42,7 +40,6 @@
             v-if="!isEditMode"
             color="success"
             size="small"
-            icon-left="fas fa-copy"
             @click="handleClone"
             permission="settings.letter-sequence-number.clone"
           >

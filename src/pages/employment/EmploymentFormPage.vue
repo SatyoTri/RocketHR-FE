@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="level mb-5">
+    <div v-if="!isInTabs" class="level mb-5">
       <div class="level-left">
         <BackButton />
 
@@ -15,7 +15,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
             permission="employment.employment.edit"
           >
@@ -26,7 +25,6 @@
             v-if="isEditMode"
             color="info"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="employment-form"
@@ -43,7 +41,6 @@
             v-if="!isEditMode"
             color="success"
             size="small"
-            icon-left="fas fa-copy"
             @click="handleClone"
             permission="employment.employment.clone"
           >
@@ -71,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import Button from '@/components/~global/Button.vue';
@@ -99,6 +96,10 @@ const isCreateMode = computed(() => route.name === 'employment-create');
 
 const isEditMode = computed(
   () => isCreateMode.value || route.name === 'employment-edit'
+);
+
+const isInTabs = computed(() =>
+  route.matched.some((record) => record.name === 'employment-detail-layout')
 );
 
 const pageTitle = computed(() => {
@@ -313,5 +314,35 @@ onMounted(() => {
   if (id) {
     fetchDetail(id);
   }
+});
+
+watch(
+  () => route.params.id,
+  (id, previousId) => {
+    if (typeof id === 'string' && id !== previousId && !isCreateMode.value) {
+      fetchDetail(id);
+    }
+  }
+);
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'employment.employment.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'employment.employment.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'employment.employment.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+  },
 });
 </script>

@@ -96,6 +96,10 @@ const columns: TableColumn<EmployeeElement>[] = [
     key: 'name',
     label: 'No',
     sortable: true,
+    redirect: {
+      routeName: 'employee-element-detail',
+      params: 'id',
+    },
   },
   {
     key: 'employmentId',

@@ -14,7 +14,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
             permission="payroll.element.edit"
           >
@@ -25,7 +24,6 @@
             v-if="isEditMode"
             color="info"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="payroll-element-form"
@@ -40,7 +38,6 @@
             v-if="!isEditMode"
             color="success"
             size="small"
-            icon-left="fas fa-copy"
             @click="handleClone"
             permission="payroll.element.clone"
           >

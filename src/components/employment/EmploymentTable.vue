@@ -19,8 +19,8 @@
               size="small"
               icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="employment.employment.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
             </Button>
@@ -31,8 +31,8 @@
               size="small"
               icon-left="fas fa-trash"
               data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
               permission="employment.employment.delete"
+              @click.stop="handleDelete(row)"
             >
               Delete
             </Button>
@@ -52,6 +52,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { Employment } from './employment';
+import type { EmploymentFilterValues } from '@/components/employment/EmploymentFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -70,6 +71,11 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword?: string;
   filterIds?: string;
+  filters?: EmploymentFilterValues;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -96,6 +102,22 @@ const columns: TableColumn<Employment>[] = [
     key: 'name',
     label: 'Employment No',
     sortable: true,
+    redirect: {
+      routeName: 'employment-detail',
+      params: 'id',
+    },
+  },
+  {
+    key: 'employeeName',
+    label: 'Employee Name',
+    sortable: true,
+    field: (row) => row.employee?.name,
+    redirect: {
+      routeName: 'employee-detail',
+      params: (row) => ({
+        id: row.employee?.id,
+      }),
+    },
   },
   {
     key: 'effectiveDate',
@@ -159,9 +181,7 @@ const handleDelete = async (row: Employment) => {
     type: 'is-danger',
   });
 
-  if (!isConfirmed) {
-    return;
-  }
+  if (!isConfirmed) return;
 
   try {
     await api.delete(`/api/hcadmin/employments/${row.id}`);
@@ -177,7 +197,6 @@ const handleDelete = async (row: Employment) => {
       type: 'error',
       message: error.message || 'Failed to delete Employment',
     });
-
     console.error(error);
   }
 };
@@ -195,6 +214,15 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('ids', props.filterIds);
   }
 
+  // Handle Dynamic Filter Props
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    }
+  });
+
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
     params: searchParams,
@@ -207,6 +235,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     employmentData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch employment data', error);
   } finally {
@@ -227,6 +256,14 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
 
 watch(
   () => props.filterIds,

@@ -23,23 +23,119 @@ export const employementListRoutes: RouteRecordRaw[] = [
     },
   },
   {
-    name: 'employment-edit',
-    path: 'employment-list/:id/edit',
-    component: () => import('@/pages/employment/EmploymentFormPage.vue'),
-    meta: {
-      ...adminPermissionMeta('employment.employment.edit'),
-      ...adminPrivateMeta,
-      moduleKey: 'employment',
-    },
-  },
-  {
-    name: 'employment-detail',
+    name: 'employment-detail-layout',
     path: 'employment-list/:id',
-    component: () => import('@/pages/employment/EmploymentFormPage.vue'),
+    component: () => import('@/pages/employment/EmploymentTabs.vue'),
     meta: {
       ...adminPermissionMeta('employment.employment.view'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
     },
+    children: [
+      {
+        name: 'employment-detail',
+        path: '',
+        component: () => import('@/pages/employment/EmploymentFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.employment.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-edit',
+        path: 'edit',
+        component: () => import('@/pages/employment/EmploymentFormPage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.employment.edit'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-assignment',
+        path: 'assignment',
+        component: () =>
+          import('@/pages/employment/assignment/EmploymentAssigmentPage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.assignment.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-employee-payroll',
+        path: 'employee-payroll',
+        component: () =>
+          import('@/pages/employment/employee-payroll/EmployeePayrollPage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.employee-payroll.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-year-to-date-header',
+        path: 'year-to-date-header',
+        component: () =>
+          import(
+            '@/pages/employment/year-to-date-header/YearToDateHeaderPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('employment.year-to-date-header.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-month-to-date-header',
+        path: 'month-to-date-header',
+        component: () =>
+          import(
+            '@/pages/employment/month-to-date-header/MonthToDateHeaderPage.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('employment.month-to-date-header.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-employee-element',
+        path: 'employee-element',
+        component: () =>
+          import(
+            '@/pages/employment/employee-element/EmployeeElementTable.vue'
+          ),
+        meta: {
+          ...adminPermissionMeta('employment.employee-element.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-interface',
+        path: 'interface',
+        component: () =>
+          import('@/pages/employment/interface/InterfacePage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.interface.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-severance',
+        path: 'severance',
+        component: () =>
+          import('@/pages/employment/severance/SeverancePage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.severance.view'),
+          moduleKey: 'employment',
+        },
+      },
+      {
+        name: 'employment-discipline',
+        path: 'discipline',
+        component: () =>
+          import('@/pages/company/discipline/EmployeeDisciplinePage.vue'),
+        meta: {
+          ...adminPermissionMeta('company.employee-discipline.view'),
+          moduleKey: 'employment',
+        },
+      },
+    ],
   },
 ];

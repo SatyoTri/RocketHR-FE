@@ -171,11 +171,12 @@ const showTabs = computed(() => {
 });
 
 const currentTab = computed(() => {
-  return (
-    props.config.tabs.find((tab) => tab.route === route.name)?.id ??
-    props.config.tabs[0]?.id ??
-    ''
-  );
+  const activeTab = props.config.tabs.find((tab) => tab.route === route.name);
+  if (activeTab) return activeTab.id;
+
+  if (route.name === props.config.routeNames.detail) return '';
+
+  return props.config.tabs[0]?.id ?? '';
 });
 
 const changeTab = (tab: TabItem) => {

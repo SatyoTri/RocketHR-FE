@@ -14,7 +14,6 @@
             v-if="!isCreateMode"
             color="secondary"
             size="small"
-            icon-left="fas fa-edit"
             @click="toggleEditMode"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
@@ -22,9 +21,8 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             type="submit"
             form="certification-form"
@@ -34,9 +32,8 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
-            icon-left="fas fa-copy"
             :loading="saving"
             @click="handleClone"
           >

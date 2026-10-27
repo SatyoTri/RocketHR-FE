@@ -31,7 +31,6 @@
           <Button
             color="success"
             size="small"
-            icon-left="fas fa-save"
             :loading="saving"
             @click="handleSaveReport"
           >

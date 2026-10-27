@@ -35,22 +35,25 @@
     <EmployeeDisciplineTable
       ref="tableComponentRef"
       :search-keyword="searchKeyword"
+      :employment-id="employmentId"
     />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 
 import EmployeeDisciplineTable from '@/components/company/discipline/EmployeeDisciplineTable.vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'employee-discipline-create' });
 
 const searchKeyword = ref('');
+const employmentId = computed(() => route.params.id as string | undefined);
 
 const tableComponentRef = ref<InstanceType<
   typeof EmployeeDisciplineTable

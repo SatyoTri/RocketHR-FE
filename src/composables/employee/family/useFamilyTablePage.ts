@@ -76,7 +76,6 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
     },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
     { key: 'relationship', label: 'Relationship', sortable: false },
-    { key: 'username', label: 'Employee No', sortable: false },
   ];
 
   const handleEdit = (row: FamilyDto) => {

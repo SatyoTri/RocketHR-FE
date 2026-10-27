@@ -13,24 +13,16 @@
           v-if="!isCreateMode"
           color="secondary"
           size="small"
-          icon-left="fas fa-edit"
           @click="toggleEditMode"
         >
           {{ isEditMode ? 'Cancel' : 'Edit' }}
         </Button>
-        <Button
-          color="info"
-          size="small"
-          icon-left="fas fa-save"
-          :loading="saving"
-          @click="handleSave"
-        >
+        <Button color="info" size="small" :loading="saving" @click="handleSave">
           {{ isCreateMode ? 'Create' : 'Save' }}
         </Button>
         <Button
           color="success"
           size="small"
-          icon-left="fas fa-save"
           :loading="saving"
           @click="handleSave"
         >

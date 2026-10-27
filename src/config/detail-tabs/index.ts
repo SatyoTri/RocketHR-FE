@@ -2,6 +2,7 @@ export type { DetailTabsConfig } from './types';
 
 import type { DetailTabsConfig } from './types';
 import { employeeDetailTabs } from './employee-detail.tabs';
+import { employmentDetailTabs } from './employement-detail.tab';
 
 /**
  * Registry of all detail tab configs.
@@ -9,6 +10,7 @@ import { employeeDetailTabs } from './employee-detail.tabs';
  */
 const DETAIL_TABS_REGISTRY: DetailTabsConfig[] = [
   employeeDetailTabs,
+  employmentDetailTabs,
   // Add more here:
   // assetDetailTabs,
   // payrollDetailTabs,

@@ -1,20 +1,49 @@
 <template>
   <section>
-    <div class="level mb-5">
+    <div class="mb-4">
+      <h5 class="title text-h3 mb-0">Employment List</h5>
+    </div>
+
+    <div class="level mb-4">
       <div class="level-left">
-        <div>
-          <h1 class="title is-4 mb-1">Employment List</h1>
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            {{ filterSummary }} &bull; {{ updatedLabel }}
+          </span>
         </div>
       </div>
 
       <div class="level-right">
-        <div class="level-item mr-3" style="width: 220px"></div>
-
-        <div class="level-item mr-3">
+        <div class="level-item">
           <SearchInput
             v-model="searchKeyword"
-            @search="triggerTableSearch"
             placeholder="Search Employment..."
+            @search="triggerTableSearch"
+          />
+        </div>
+
+        <div class="level-item filter-button-wrapper">
+          <Button
+            size="small"
+            icon-left="fas fa-filter"
+            @click="isFilterOpen = true"
+          >
+            Filter
+          </Button>
+          <EmploymentFilter
+            :open="isFilterOpen"
+            :filters="employmentFilters"
+            @close="isFilterOpen = false"
+            @apply="applyFilters"
+            @clear="clearFilters"
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            size="small"
+            icon-left="fas fa-sync-alt"
+            @click="triggerTableSearch"
           />
         </div>
 
@@ -23,8 +52,8 @@
             color="secondary"
             size="small"
             icon-left="fas fa-plus"
-            @click="goCreate"
             permission="employment.employment.create"
+            @click="goCreate"
           >
             Add Employment
           </Button>
@@ -32,34 +61,116 @@
       </div>
     </div>
 
-    <EmploymentTable ref="tableComponentRef" :search-keyword="searchKeyword" />
+    <EmploymentTable
+      ref="tableComponentRef"
+      :search-keyword="searchKeyword"
+      :filters="employmentFilters"
+      @refreshed="handleTableRefreshed"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-
+import type { EmploymentFilterValues } from '@/components/employment/EmploymentFilter.vue';
+import EmploymentTable from '@/components/employment/EmploymentTable.vue';
+import EmploymentFilter from '@/components/employment/EmploymentFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 
-import EmploymentTable from '@/components/employment/EmploymentTable.vue';
-
 const router = useRouter();
-
-const goCreate = () => {
-  router.push({
-    name: 'employment-create',
-  });
-};
+const goCreate = () => router.push({ name: 'employment-create' });
 
 const searchKeyword = ref('');
+const appliedSearchKeyword = ref('');
+const isFilterOpen = ref(false);
+const lastRefreshedAt = ref<number | null>(null);
+const currentTime = ref(Date.now());
+
+let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
+
+const emptyEmploymentFilters = (): EmploymentFilterValues => ({
+  employmentNo: [],
+  employeeName: [],
+  employeeStatus: '',
+});
+
+const employmentFilters = ref<EmploymentFilterValues>(emptyEmploymentFilters());
 
 const tableComponentRef = ref<InstanceType<typeof EmploymentTable> | null>(
   null
 );
 
 const triggerTableSearch = () => {
+  appliedSearchKeyword.value = searchKeyword.value.trim();
   tableComponentRef.value?.refreshTable();
 };
+
+const filterSummary = computed(() => {
+  const filters = employmentFilters.value;
+  const activeFilters = [
+    ...(filters.employmentNo?.length ? ['Employment No'] : []),
+    ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employeeStatus?.trim() ? ['Employee Status'] : []),
+    ...(appliedSearchKeyword.value ? ['Search'] : []),
+  ];
+
+  return activeFilters.length
+    ? `Filtered by ${activeFilters.join(', ')}`
+    : 'Filtered by All Employments';
+});
+
+const updatedLabel = computed(() => {
+  if (lastRefreshedAt.value === null) return 'Not updated yet';
+
+  const seconds = Math.max(
+    0,
+    Math.floor((currentTime.value - lastRefreshedAt.value) / 1000)
+  );
+
+  if (seconds < 5) return 'Updated just now';
+  if (seconds < 60) return `Updated ${seconds} seconds ago`;
+
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60)
+    return `Updated ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24)
+    return `Updated ${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+
+  const days = Math.floor(hours / 24);
+  return `Updated ${days} ${days === 1 ? 'day' : 'days'} ago`;
+});
+
+const applyFilters = (filters: EmploymentFilterValues) => {
+  employmentFilters.value = filters;
+  isFilterOpen.value = false;
+};
+
+const clearFilters = () => {
+  employmentFilters.value = emptyEmploymentFilters();
+};
+
+const handleTableRefreshed = (timestamp: number) => {
+  lastRefreshedAt.value = timestamp;
+  currentTime.value = Date.now();
+};
+
+onMounted(() => {
+  relativeTimeTimer = setInterval(() => {
+    currentTime.value = Date.now();
+  }, 1000);
+});
+
+onBeforeUnmount(() => {
+  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
+});
 </script>
+
+<style scoped>
+.filter-button-wrapper {
+  position: relative;
+}
+</style>

@@ -12,7 +12,6 @@
         <Button
           color="info"
           size="small"
-          icon-left="fas fa-save"
           :loading="saving"
           type="submit"
           form="employee-form"
@@ -57,91 +56,108 @@ const { confirm } = useConfirmDialog();
 const { notify } = useNotify();
 
 const createEmptyForm = (): Employee => ({
+  id: null,
   employeeId: null,
   name: null,
   applicantNo: null,
   birthPlace: null,
   bloodType: null,
   birthDate: null,
-
   familyCardNo: null,
-
   firstName: null,
   ktpName: null,
   fullNameTitle: null,
-
   gender: 'Male',
-
   hireDate: null,
-
   lastName: null,
-
   maritalStatus: null,
-
   marriedDate: null,
   marriedPlace: null,
-
   middleName: null,
-
   mobilePhone: null,
   mobilePhone1: null,
   mobilePhone2: null,
   mobilePhone3: null,
-
   nationality: null,
-
   npwpNo: null,
   npwpDate: null,
-
   nircDate: null,
   nircExpirationDate: null,
   nircNo: null,
-
   officeMail: null,
-
   email: null,
-
   phone: null,
   phoneExt: null,
-
   religion: null,
-
   needSync: false,
-
   lastEducation: null,
 
+  // Personal Info & Additional Details (Field Baru)
+  initialName: null,
+  nickname: null,
+  salutation: null,
+  educationTitle: null,
+  performValue: null,
+  hobby: null,
+  workInterest: null,
+  race: null,
+  dialect: null,
+
+  // Personal Dates (Field Baru)
+  anniversaryDate: null,
+  divorceDate: null,
+  dplkMandiriDate: null,
+
+  // Healthcare & Facilities (Field Baru)
+  faskesTingkatSatu: null,
+  faskesDokterGigi: null,
+  facility: null,
+
+  // Passport (Field Baru)
+  passportId: null,
+  passportNo: null,
+  passportDate: null,
+  passportExpiryDate: null,
+
+  // Employment Dates (Field Baru)
+  officialEndDate: null,
+  prePensionDate: null,
+
+  // Strengths & Weaknesses (Field Baru)
+  strongPoint: null,
+  weakPoint: null,
+
+  // Emergency Contact
   emergencyContactName: null,
   emergencyContactRelationship: null,
   emergencyContactPhone: null,
   emergencyContactAddress: null,
 
+  // SIM Data
   noSimA: null,
   simADate: null,
   simAExpiredDate: null,
-
   noSimB: null,
   simBDate: null,
   simBExpiredDate: null,
-
   noSimC: null,
   simCDate: null,
   simCExpiredDate: null,
 
+  // Insurance & Others
   bpjsTkNo: null,
   bpjsKesehatanNo: null,
-
   dplkMandiriNo: null,
-
   lmsSyncDate: null,
 
+  // User & Relations
   peerIds: [],
-
   photoProfile: null,
-
   employmentId: null,
   employmentName: null,
-  id: null,
   fkpRequestId: null,
+  fkpRequestName: null,
+  educationTitle2: null,
 });
 
 const form = reactive<Employee>(createEmptyForm());
