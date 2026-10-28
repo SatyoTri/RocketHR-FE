@@ -18,6 +18,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.address.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Address Create',
     },
   },
   {
@@ -37,6 +38,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.address.edit', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Address Edit',
     },
   },
   {
@@ -47,6 +49,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.address.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Address Create',
     },
   },
 ];

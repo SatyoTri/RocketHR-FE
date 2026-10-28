@@ -25,7 +25,7 @@
         <div class="level-item filter-button-wrapper">
           <Button
             size="small"
-            icon-left="fas fa-filter"
+            :icon-left-component="Filter"
             @click="isFilterOpen = true"
           >
             Filter
@@ -42,7 +42,7 @@
         <div class="level-item">
           <Button
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             @click="triggerTableSearch"
           />
         </div>
@@ -78,6 +78,7 @@ import EmploymentTable from '@/components/employment/EmploymentTable.vue';
 import EmploymentFilter from '@/components/employment/EmploymentFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
+import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employment-create' });

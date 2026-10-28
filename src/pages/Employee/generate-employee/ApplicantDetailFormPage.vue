@@ -4,14 +4,14 @@
       <div class="level-left">
         <BackButton />
         <div>
-          <h1 class="title is-4 mb-1">IRC Applicant Detail</h1>
+          <h1 class="title is-4 mb-1">Applicant Detail</h1>
         </div>
       </div>
 
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
-            color="success"
+            color="secondary"
             size="small"
             type="submit"
             form="applicant-detail-form"

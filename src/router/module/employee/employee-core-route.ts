@@ -40,6 +40,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.employee-list.view', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Generate Employee Detail',
     },
   },
   {
@@ -47,8 +48,9 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     path: 'create',
     component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employee.employee-list.create'),
+      ...adminPermissionMeta('employee.employee-list.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Personal Create',
     },
   },
 ];

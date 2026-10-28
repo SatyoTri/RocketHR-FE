@@ -1,5 +1,8 @@
 <template>
-  <CollabsibleSection title="Office Contact Information" :default-open="true">
+  <CollabsibleSection
+    title="Emergency Contact Information"
+    :default-open="true"
+  >
     <div class="columns is-multiline is-variable is-1">
       <CompactField
         label="Emergency Contact Name"
@@ -14,6 +17,7 @@
         :disabled="!isEditMode"
         column-class="is-4"
         :rules="[required]"
+        type="number"
       />
       <CompactField
         label="Emergency Contact Relationship"

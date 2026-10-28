@@ -1,7 +1,7 @@
 <template>
   <section>
     <div class="mb-4">
-      <h5 class="title text-h3 mb-0">Applicants Awaiting Generation</h5>
+      <h5 class="title text-h3 mb-0">Applicants</h5>
     </div>
 
     <div class="level mb-4">
@@ -13,7 +13,7 @@
         <div class="level-item">
           <Button
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             aria-label="Refresh applicants"
             @click="refreshApplicants"
           >
@@ -35,6 +35,7 @@ import { ref } from 'vue';
 import Button from '@/components/~global/Button.vue';
 import ApplicantNotGeneratedTable from '@/components/employee/generate-employee/ApplicantNotGeneratedTable.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
+import { Refresh } from '@iconoir/vue';
 
 const searchKeyword = ref('');
 

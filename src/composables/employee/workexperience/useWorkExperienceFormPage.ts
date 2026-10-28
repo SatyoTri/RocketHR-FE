@@ -64,6 +64,9 @@ export const useWorkExperienceFormPage = (
     companyPhone: null,
     resignationReason: null,
     username: null,
+    lastSalary: null,
+    salaryType: null,
+    startSalary: null,
   });
 
   const form = reactive<WorkExperienceDto>(createEmptyForm());

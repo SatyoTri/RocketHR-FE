@@ -1,11 +1,11 @@
-$font-family-primary: 'General Sans', sans-serif;
+$font-family-primary: 'Google Sans', sans-serif;
 $font-family-secondary: 'Inter', sans-serif;
 
 $font-weights: (
   'regular': 400,
-  'medium': 600,
-  'semibold': 700,
-  'bold': 800,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
 );
 
 .font-primary {
@@ -244,14 +244,7 @@ $typography-styles: (
 // 4. Generate Utility Classes (.text-{variant})
 @each $name, $props in $typography-styles {
   .text-#{$name} {
-    font-family: map-get($props, 'font');
-    font-size: map-get($props, 'size');
-    line-height: map-get($props, 'lh');
-    font-weight: map-get($font-weights, map-get($props, 'weight'));
-
-    @if map-has-key($props, 'ls') and map-get($props, 'ls') != 0em {
-      letter-spacing: map-get($props, 'ls');
-    }
+    @include text-style($name);
   }
 }
 

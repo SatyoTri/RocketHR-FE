@@ -18,6 +18,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.family.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Family Create',
     },
   },
   {
@@ -27,6 +28,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.family.view', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Family Detail',
     },
   },
   {
@@ -36,6 +38,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.family.edit', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Family Edit',
     },
   },
   {
@@ -45,6 +48,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.family.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Family Create',
     },
   },
 ];

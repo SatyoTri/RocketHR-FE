@@ -170,7 +170,7 @@ function parseManualDate(value: string): Date | null {
 
   const date = new Date(year, month - 1, day);
 
-  // Mencegah rollover otomatis, misalnya 31 Februari menjadi Maret.
+  // Tolak tanggal yang tidak valid, misalnya 31 Februari.
   if (
     date.getFullYear() !== year ||
     date.getMonth() !== month - 1 ||
@@ -200,22 +200,46 @@ watch(
 
 function handleManualInput(event: Event) {
   const target = event.target as HTMLInputElement;
-  inputText.value = target.value;
+
+  // Ambil angka saja dan batasi maksimal 8 digit: DDMMYYYY.
+  const digits = target.value.replace(/\D/g, '').slice(0, 8);
+
+  // Format otomatis DD/MM/YYYY saat pengguna mengetik.
+  let formatted = digits;
+
+  if (digits.length > 2) {
+    formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  }
+
+  if (digits.length > 4) {
+    formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(
+      4
+    )}`;
+  }
+
+  inputText.value = formatted;
+  target.value = formatted;
   errorMessage.value = '';
 
-  const parsed = parseManualDate(inputText.value);
+  // Proses tanggal setelah 8 digit lengkap dan valid.
+  if (digits.length === 8) {
+    const parsed = parseManualDate(formatted);
 
-  if (parsed) {
-    emit(
-      'update:modelValue',
-      new Date(
-        parsed.getFullYear(),
-        parsed.getMonth(),
-        parsed.getDate()
-      ).getTime()
-    );
-    syncVisibleMonth(parsed);
-  } else if (inputText.value.trim() === '') {
+    if (parsed) {
+      emit(
+        'update:modelValue',
+        new Date(
+          parsed.getFullYear(),
+          parsed.getMonth(),
+          parsed.getDate()
+        ).getTime()
+      );
+
+      syncVisibleMonth(parsed);
+    } else {
+      errorMessage.value = 'Tanggal tidak valid. Gunakan format DD/MM/YYYY.';
+    }
+  } else if (digits.length === 0) {
     emit('update:modelValue', null);
   }
 }

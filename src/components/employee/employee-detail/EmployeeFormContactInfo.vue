@@ -14,6 +14,7 @@
         v-model="form.phone"
         :disabled="!isEditMode"
         column-class="is-4"
+        type="number"
       />
 
       <CompactField
@@ -21,6 +22,7 @@
         v-model="form.phoneExt"
         :disabled="!isEditMode"
         column-class="is-4"
+        type="number"
       />
 
       <CompactField
@@ -29,6 +31,7 @@
         :disabled="!isEditMode"
         :rules="[required]"
         column-class="is-4"
+        type="number"
       />
 
       <CompactField
@@ -36,6 +39,7 @@
         v-model="form.mobilePhone2"
         :disabled="!isEditMode"
         column-class="is-4"
+        type="number"
       />
 
       <CompactField
@@ -43,6 +47,7 @@
         v-model="form.mobilePhone3"
         :disabled="!isEditMode"
         column-class="is-4"
+        type="number"
       />
     </div>
   </CollabsibleSection>

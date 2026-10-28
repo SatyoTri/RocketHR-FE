@@ -39,6 +39,7 @@
           required
           column-class="is-4"
           :initial-label="form.relationship"
+          :rules="[required]"
         />
 
         <!-- Row 2 -->
@@ -52,6 +53,7 @@
           required
           column-class="is-4"
           :initial-label="form.gender"
+          :rules="[required]"
         />
 
         <CompactField
@@ -78,6 +80,7 @@
           :disabled="!isEditMode"
           required
           column-class="is-4"
+          :rules="[required]"
         />
 
         <DatePicker
@@ -87,6 +90,7 @@
           type="date"
           required
           column-class="is-4"
+          :rules="[required]"
         />
 
         <Dropdown
@@ -99,6 +103,7 @@
           required
           column-class="is-4"
           :initial-label="form.nationality"
+          :rules="[required]"
         />
 
         <!-- Row 4 -->
@@ -154,6 +159,7 @@
           required
           column-class="is-4"
           :initial-label="form.maritalStatus"
+          :rules="[required]"
         />
 
         <!-- Row 6 -->
@@ -198,6 +204,7 @@
           :disabled="!isEditMode"
           required
           column-class="is-6"
+          :rules="[required]"
         />
 
         <CompactField
@@ -258,6 +265,7 @@
           v-model="form.phone"
           :disabled="!isEditMode"
           column-class="is-6"
+          type="number"
         />
 
         <CompactField

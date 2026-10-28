@@ -4,8 +4,10 @@
 
 // 3. Override Bulma Native CSS Variables
 :root {
-  --bulma-body-background-color: #f9f9f9;
-  --bulma-font-primary: #{typography.$font-family-primary};
+  --bulma-body-background-color: var(--color-bg-page);
+  --bulma-family-primary: #{typography.$font-family-secondary};
+  --bulma-family-secondary: #{typography.$font-family-primary};
+  --bulma-title-family: #{typography.$font-family-primary};
 }
 
 // 4. Utility Layout
@@ -20,17 +22,12 @@ select,
 .textarea,
 .select {
   color-scheme: light;
-  background-color: transparent;
-  color: #000000;
-  border-color: #e2e2e2;
+  background-color: var(--color-bg-input);
+  color: var(--color-text-body);
+  border-color: var(--color-border-default);
 
   &::placeholder {
-    color: #a0a0a0;
+    color: var(--color-text-placeholder);
     opacity: 1;
   }
-}
-
-// 4. Utility Layout
-.is-max-desktop {
-  max-width: 64rem;
 }

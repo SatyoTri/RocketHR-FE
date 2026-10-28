@@ -2,6 +2,20 @@
   <CollabsibleSection title="Office Information" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
+        label="Facility"
+        v-model="form.facility"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <DatePicker
+        label="Official End Date"
+        v-model="form.officialEndDate"
+        :disabled="!isEditMode"
+        column-class="is-4"
+      />
+
+      <CompactField
         label="Office Email"
         v-model="form.officeMail"
         :disabled="!isEditMode"
@@ -20,6 +34,12 @@
         label="Pension Date"
         :model-value="calculatedPensionDate"
         :disabled="true"
+        column-class="is-4"
+      />
+      <DatePicker
+        label="Pension Date"
+        :v-mode="form.prePensionDate"
+        :disabled="!isEditMode"
         column-class="is-4"
       />
     </div>

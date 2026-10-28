@@ -22,7 +22,6 @@
   --bulma-text-light: var(--color-text-secondary);
   --bulma-text-strong: var(--color-text-heading);
 
-  // Modern Enterprise Radius
-  --bulma-radius: 0.375rem;
-  --bulma-radius-large: 0.5rem;
+  --bulma-radius: var(--radius-control);
+  --bulma-radius-large: var(--radius-container);
 }

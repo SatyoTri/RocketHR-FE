@@ -20,6 +20,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.work-experience.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Work Experience Create',
     },
   },
   {
@@ -30,6 +31,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.work-experience.view', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Work Experience Detail',
     },
   },
   {
@@ -40,6 +42,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.work-experience.edit', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Work Experience Edit',
     },
   },
   {
@@ -52,6 +55,7 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.work-experience.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Work Experience Create',
     },
   },
 ];

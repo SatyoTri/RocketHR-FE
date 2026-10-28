@@ -25,7 +25,7 @@
         <div class="level-item filter-button-wrapper">
           <Button
             size="small"
-            icon-left="fas fa-filter"
+            :icon-left-component="Filter"
             @click="isFilterOpen = true"
           >
             Filter
@@ -42,7 +42,7 @@
         <div class="level-item">
           <Button
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             @click="triggerTableSearch"
           />
         </div>

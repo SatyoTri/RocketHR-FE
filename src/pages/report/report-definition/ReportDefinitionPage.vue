@@ -22,7 +22,7 @@
           <Button
             color="secondary"
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             @click="triggerTableSearch"
           >
             Refresh Data

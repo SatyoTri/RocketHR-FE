@@ -7,23 +7,35 @@
     :disabled="disabled || loading"
     v-if="canAccess"
   >
-    <span v-if="iconLeft && !loading" class="icon">
-      <i :class="iconLeft"></i>
+    <span v-if="(iconLeft || iconLeftComponent) && !loading" class="icon">
+      <component
+        v-if="iconLeftComponent"
+        :is="iconLeftComponent"
+        :width="18"
+        :height="18"
+      />
+      <i v-else :class="iconLeft"></i>
     </span>
 
     <span v-if="$slots.default">
       <slot />
     </span>
 
-    <span v-if="iconRight && !loading" class="icon">
-      <i :class="iconRight"></i>
+    <span v-if="(iconRight || iconRightComponent) && !loading" class="icon">
+      <component
+        v-if="iconRightComponent"
+        :is="iconRightComponent"
+        :width="18"
+        :height="18"
+      />
+      <i v-else :class="iconRight"></i>
     </span>
   </button>
 </template>
 
 <script setup lang="ts">
 import { usePermission } from '@/composables/permission';
-import { computed } from 'vue';
+import { computed, type Component } from 'vue';
 
 defineOptions({
   inheritAttrs: false,
@@ -44,7 +56,6 @@ type ButtonColor =
   | 'ghost';
 
 type ButtonSize = '' | 'small' | 'medium' | 'large';
-
 type ButtonType = 'button' | 'submit' | 'reset';
 
 interface Props {
@@ -53,6 +64,8 @@ interface Props {
   type?: ButtonType;
   iconLeft?: string;
   iconRight?: string;
+  iconLeftComponent?: Component;
+  iconRightComponent?: Component;
   loading?: boolean;
   disabled?: boolean;
   outlined?: boolean;
@@ -82,7 +95,6 @@ const buttonClasses = computed(() => [
     'is-small': props.size === 'small',
     'is-medium': props.size === 'medium',
     'is-large': props.size === 'large',
-
     'is-light': props.light,
     'is-outlined': props.outlined,
     'is-rounded': props.rounded,

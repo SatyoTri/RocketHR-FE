@@ -7,7 +7,7 @@
           <Button
             color="white"
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             :loading="loading"
             @click="refreshTable"
           >

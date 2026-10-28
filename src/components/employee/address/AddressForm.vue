@@ -17,23 +17,16 @@
           redirect-route-name="employee-detail"
         />
 
-        <CompactTextArea
-          label="Address"
-          v-model="form.address"
-          :disabled="!isEditMode"
-          :rules="[required]"
-          column-class="is-12"
-        />
-
         <Dropdown
-          label="Stay Status"
-          v-model="form.stayStatus"
-          :options="stayStatusOptions"
+          label="Address Status"
+          v-model="form.primaryFlag"
+          :options="primaryFlagOptions"
           label-key="label"
           value-key="value"
           :disabled="!isEditMode"
           column-class="is-4"
-          :initial-label="form.stayStatus"
+          :initial-label="form.primaryFlag"
+          :rules="[required]"
         />
 
         <Dropdown
@@ -49,14 +42,23 @@
         />
 
         <Dropdown
-          label="Address Status"
-          v-model="form.primaryFlag"
-          :options="primaryFlagOptions"
+          label="Stay Status"
+          v-model="form.stayStatus"
+          :options="stayStatusOptions"
           label-key="label"
           value-key="value"
           :disabled="!isEditMode"
           column-class="is-4"
-          :initial-label="form.primaryFlag"
+          :initial-label="form.stayStatus"
+          :rules="[required]"
+        />
+
+        <CompactTextArea
+          label="Address"
+          v-model="form.address"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-12"
         />
       </div>
     </CollabsibleSection>
@@ -87,14 +89,15 @@
           label="Zip Code"
           v-model="form.zipCode"
           :disabled="!isEditMode"
-          column-class="is-4"
+          column-class="is-6"
+          :rules="[required]"
         />
 
         <CompactField
           label="Phone"
           v-model="form.phone"
           :disabled="!isEditMode"
-          column-class="is-4"
+          column-class="is-6"
         />
       </div>
     </CollabsibleSection>

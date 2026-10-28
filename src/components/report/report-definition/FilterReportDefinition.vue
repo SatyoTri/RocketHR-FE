@@ -90,7 +90,7 @@
       <Button
         color="primary"
         size="small"
-        icon-left="fas fa-filter"
+        :icon-left-component="Filter"
         @click="applyFilters"
       >
         Apply Filters

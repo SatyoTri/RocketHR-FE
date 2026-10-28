@@ -1,64 +1,68 @@
+```vue
 <template>
   <nav class="navbar-header">
     <div class="header-titles">
       <div class="breadcrumb">
-        <!-- Level 1: Home -->
-        <router-link to="/" class="home-link">
+        <!-- Home -->
+        <router-link to="/" class="breadcrumb-link home-link">
           <HomeSimpleDoor class="home-icon" :width="18" />
-          <span class="text-b2">Home</span>
+          <span>Home</span>
         </router-link>
 
         <span class="separator">/</span>
 
-        <!-- Level 2: Module Title -->
+        <!-- Module Title -->
         <router-link :to="moduleListPath" class="breadcrumb-link">
           {{ moduleTitle }}
         </router-link>
 
-        <!-- Context-specific breadcrumb levels, such as employee education detail -->
+        <!-- Context-specific breadcrumb parents -->
         <template v-if="route.meta.breadcrumbParents?.length">
           <template
             v-for="parent in route.meta.breadcrumbParents"
             :key="parent.routeName"
           >
             <span class="separator">/</span>
+
             <router-link
               :to="{
                 name: parent.routeName,
                 params: { id: route.params.id },
               }"
-              class="breadcrumb-link text-b2"
+              class="breadcrumb-link"
             >
               {{ parent.label }}
             </router-link>
           </template>
 
+          <!-- Active page -->
           <span class="separator">/</span>
-          <span class="module-subtitle text-b2">
+
+          <span class="breadcrumb-current">
             {{ route.meta.breadcrumb ?? 'Detail' }}
           </span>
         </template>
 
-        <!-- Level 3: List Page / Current Menu -->
+        <!-- Current menu -->
         <template v-else-if="currentMenu">
           <span class="separator">/</span>
 
-          <!-- Jika di halaman detail, List Page dirender sebagai clickable link -->
+          <!-- Parent menu is clickable on detail pages -->
           <router-link
             v-if="route.meta.viewType === 'detail'"
             :to="currentMenu.to"
-            class="breadcrumb-link text-b2"
+            class="breadcrumb-link"
           >
             {{ currentMenu.label }}
           </router-link>
 
-          <!-- Jika di halaman list/menu biasa, dirender sebagai teks aktif (bukan link) -->
-          <span v-else class="module-subtitle text-b2">
+          <!-- Active menu page -->
+          <span v-else class="breadcrumb-current">
             {{ currentMenu.label }}
           </span>
         </template>
 
-        <!-- Level 4: Detail Page (hanya muncul saat viewType === 'detail') -->
+        <!-- Detail page without breadcrumb parents -->
         <template
           v-if="
             route.meta.viewType === 'detail' &&
@@ -67,7 +71,7 @@
         >
           <span class="separator">/</span>
 
-          <span class="module-subtitle text-b2">
+          <span class="breadcrumb-current">
             {{ route.meta.breadcrumb ?? 'Detail' }}
           </span>
         </template>
@@ -90,34 +94,40 @@ const moduleConfig = computed(() =>
   moduleKey.value ? getModuleByKey(moduleKey.value) : undefined
 );
 
+// Module title
 const moduleTitle = computed(() => moduleConfig.value?.title ?? 'Module');
 
-// Mencari menu item yang cocok
+// Find the current menu, including nested children
 const currentMenu = computed(() => {
   const menus = moduleConfig.value?.sidebar ?? [];
 
+  const normalizePath = (path: string) => path.replace(/\/+$/, '') || '/';
+
+  const currentPath = normalizePath(route.path);
+
   const findMenu = (items: ModuleMenuItem[]): ModuleMenuItem | undefined => {
-    const currentPath = route.path.replace(/\/+$/, '') || '/';
-
     for (const item of items) {
-      const resolvedMenuPath = item.to.replace(/\/+$/, '') || '/';
+      const menuPath = normalizePath(item.to);
 
-      // 1. Cek exact match lebih dahulu
-      if (resolvedMenuPath === currentPath) {
+      // 1. Exact path match
+      if (menuPath === currentPath) {
         return item;
       }
 
-      // 2. Cek submenu jika ada
+      // 2. Search nested menu items
       if (item.children?.length) {
         const child = findMenu(item.children);
-        if (child) return child;
+
+        if (child) {
+          return child;
+        }
       }
 
-      // 3. Jika di halaman detail, gunakan prefix matching agar parent/list page tetap terdeteksi
+      // 3. Parent menu matching for detail pages
       if (
         route.meta.viewType === 'detail' &&
-        resolvedMenuPath !== '/' &&
-        currentPath.startsWith(resolvedMenuPath)
+        menuPath !== '/' &&
+        currentPath.startsWith(`${menuPath}/`)
       ) {
         return item;
       }
@@ -129,12 +139,11 @@ const currentMenu = computed(() => {
   return findMenu(menus);
 });
 
+// Module landing/list path
 const moduleListPath = computed(() => {
   const config = moduleConfig.value;
 
-  if (!config) return '/';
-
-  return config.sidebar[0]?.to ?? '/';
+  return config?.sidebar[0]?.to ?? '/';
 });
 </script>
 
@@ -162,27 +171,44 @@ const moduleListPath = computed(() => {
   font-size: 0.875rem;
 }
 
-.home-link,
-.breadcrumb-link {
+/*
+ * All inactive breadcrumbs use exactly the same color.
+ * Explicitly override global utility classes such as text-b2.
+ */
+.breadcrumb .breadcrumb-link,
+.breadcrumb .breadcrumb-link:visited,
+.breadcrumb .home-link,
+.breadcrumb .home-link:visited {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--color-text-disabled);
+  color: #9ca3af !important;
+  font-size: 0.875rem;
+  font-weight: 400;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.home-link:hover,
-.breadcrumb-link:hover {
-  color: #3273dc;
+/* Hover only */
+.breadcrumb .breadcrumb-link:hover,
+.breadcrumb .home-link:hover {
+  color: #3273dc !important;
 }
 
-.separator {
-  color: #9ca3af;
-}
-
-.module-subtitle {
-  color: var(--color-text-disabled);
+/* Current/active page */
+.breadcrumb .breadcrumb-current {
+  display: inline-flex;
+  align-items: center;
+  color: #111827 !important;
   font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Slash separators */
+.breadcrumb .separator {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 </style>
+```

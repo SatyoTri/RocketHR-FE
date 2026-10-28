@@ -51,16 +51,17 @@
         />
 
         <SingleSelect
-          label="Company Os"
+          label="Company OS"
           v-model="form.companyOsId"
-          url="/api/hcadmin/companies"
+          url="/api/hcadmin/companyos"
           label-key="name"
           value-key="id"
-          placeholder="Type to search company..."
+          placeholder="Select company OS"
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
           :initial-label="form.companyOs?.name"
+          :rules="[required]"
         />
 
         <Dropdown

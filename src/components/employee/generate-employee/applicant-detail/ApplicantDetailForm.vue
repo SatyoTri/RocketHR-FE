@@ -79,7 +79,7 @@
           v-if="showCompanyOS"
           label="Company OS"
           v-model="form.companyOsId"
-          url="/api/hcadmin/companies"
+          url="/api/hcadmin/companyos"
           label-key="name"
           value-key="id"
           placeholder="Select company OS"

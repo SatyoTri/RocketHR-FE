@@ -20,6 +20,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.certification.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Certification Create',
     },
   },
   {
@@ -30,6 +31,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.certification.view', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Certification Detail',
     },
   },
   {
@@ -40,6 +42,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.certification.edit', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Certification Edit',
     },
   },
   {
@@ -50,6 +53,7 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.certification.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Certification Create',
     },
   },
 ];

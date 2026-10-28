@@ -22,7 +22,7 @@
         <div class="level-item filter-button-wrapper">
           <Button
             size="small"
-            icon-left="fas fa-filter"
+            :icon-left-component="Filter"
             @click="isFilterOpen = true"
           >
             Filter
@@ -39,7 +39,7 @@
         <div class="level-item">
           <Button
             size="small"
-            icon-left="fas fa-sync-alt"
+            :icon-left-component="Refresh"
             @click="triggerTableSearch"
           />
         </div>
@@ -85,6 +85,7 @@ import CertificationFilter from '@/components/employee/certification/Certificati
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
+import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'certification-create' });

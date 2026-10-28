@@ -18,6 +18,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.training.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Training Create',
     },
   },
   {
@@ -27,6 +28,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.training.view', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Training Detail',
     },
   },
   {
@@ -36,6 +38,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.training.edit', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Training Edit',
     },
   },
   {
@@ -46,6 +49,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.training.create', 'detail'),
       moduleKey: 'employee',
+      breadcrumb: 'Training Create',
     },
   },
 ];

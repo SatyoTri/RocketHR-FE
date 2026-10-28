@@ -10,6 +10,7 @@
         v-model="form.birthPlace"
         :disabled="!isEditMode"
         column-class="is-6"
+        :rules="[required]"
       />
 
       <DatePicker
@@ -91,7 +92,6 @@
         v-model="form.marriedDate"
         :disabled="!isEditMode"
         column-class="is-6"
-        :rules="[required]"
       />
 
       <CompactField
@@ -106,7 +106,6 @@
         v-model="form.anniversaryDate"
         :disabled="!isEditMode"
         column-class="is-6"
-        :rules="[required]"
       />
 
       <DatePicker
@@ -114,7 +113,6 @@
         v-model="form.divorceDate"
         :disabled="!isEditMode"
         column-class="is-6"
-        :rules="[required]"
       />
     </div>
   </CollabsibleSection>

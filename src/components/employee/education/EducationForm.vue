@@ -7,7 +7,6 @@
           label="Education Code"
           v-model="form.educationCode"
           :disabled="!isEditMode"
-          :rules="[required]"
           column-class="is-4"
         />
         <SingleSelect
@@ -130,6 +129,7 @@
           value-key="value"
           :disabled="!isEditMode"
           column-class="is-3"
+          :rules="[required]"
         />
 
         <Dropdown
@@ -151,6 +151,7 @@
           value-key="value"
           :disabled="!isEditMode"
           column-class="is-3"
+          :rules="[required]"
         />
       </div>
     </CollabsibleSection>

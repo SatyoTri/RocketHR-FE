@@ -15,4 +15,7 @@ export interface WorkExperienceDto {
   companyPhone: string | null;
   createdDate?: string | null;
   modifiedDate?: string | null;
+  lastSalary?: number | null;
+  startSalary?: number | null;
+  salaryType?: string | null;
 }

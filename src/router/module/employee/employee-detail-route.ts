@@ -27,6 +27,7 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employee.employee-list.edit', 'detail'),
           moduleKey: 'employee',
+          breadcrumb: 'Personal Edit',
         },
       },
       {
