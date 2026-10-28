@@ -89,8 +89,8 @@ const getConfirmButtonClass = (type?: string) => {
 
 /* Modal Card Box sesuai Desain */
 .modal-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-white-100);
+  border: 1px solid var(--color-grey-200);
   border-radius: 16px;
   padding: 24px;
   width: 100%;
@@ -104,15 +104,15 @@ const getConfirmButtonClass = (type?: string) => {
 
 /* Typography Title & Message */
 .modal-title {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #1f2937;
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-grey-800);
   margin: 0 0 6px 0;
 }
 
 .modal-message {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-500);
   margin: 0;
   line-height: 1.4;
 }
@@ -128,18 +128,18 @@ const getConfirmButtonClass = (type?: string) => {
 .modal-input {
   width: 100%;
   padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  background-color: #f9fafb;
-  font-size: 0.875rem;
-  color: #1f2937;
+  border-radius: var(--radius-container);
+  border: 1px solid var(--color-grey-200);
+  background-color: var(--color-grey-50);
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-800);
   outline: none;
   box-sizing: border-box;
 }
 
 .modal-hint {
-  font-size: 0.75rem;
-  color: #9ca3af;
+  font-size: var(--font-size-c1);
+  color: var(--color-grey-400);
   margin: 0;
 }
 
@@ -166,9 +166,9 @@ const getConfirmButtonClass = (type?: string) => {
 .btn {
   flex: 1;
   padding: 10px 16px;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  border-radius: var(--radius-container);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
   transition: all 0.2s;
   border: 1px solid transparent;
@@ -176,36 +176,36 @@ const getConfirmButtonClass = (type?: string) => {
 
 /* Default Dark/Gray Button (seperti gambar) */
 .btn-primary {
-  background-color: #555555;
-  color: #ffffff;
-  border-color: #555555;
+  background-color: var(--color-primary-500);
+  color: var(--color-white-100);
+  border-color: var(--color-primary-500);
 }
 
 .btn-primary:hover {
-  background-color: #333333;
-  border-color: #333333;
+  background-color: var(--color-grey-700);
+  border-color: var(--color-grey-700);
 }
 
 /* Style saat type dikirim sebagai 'is-danger' */
 .btn-primary.is-danger {
-  background-color: #dc2626;
-  border-color: #dc2626;
-  color: #ffffff;
+  background-color: var(--color-interactive-danger);
+  border-color: var(--color-interactive-danger);
+  color: var(--color-white-100);
 }
 
 .btn-primary.is-danger:hover {
-  background-color: #b91c1c;
-  border-color: #b91c1c;
+  background-color: var(--color-interactive-danger-hover);
+  border-color: var(--color-interactive-danger-hover);
 }
 
 /* Outline Secondary Button */
 .btn-secondary {
-  background-color: #ffffff;
-  color: #374151;
-  border-color: #d1d5db;
+  background-color: var(--color-white-100);
+  color: var(--color-grey-600);
+  border-color: var(--color-grey-300);
 }
 
 .btn-secondary:hover {
-  background-color: #f3f4f6;
+  background-color: var(--color-grey-100);
 }
 </style>

@@ -110,11 +110,11 @@ const canAccess = computed(() => hasPermission(props.permission));
 
 <style scoped lang="scss">
 .button.custom-btn {
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   transition: all 0.2s ease-in-out;
 
   &.is-small {
-    font-size: 0.875rem;
+    font-size: var(--font-size-b2);
     padding: 0.375rem 0.75rem;
     height: 2.25rem;
   }

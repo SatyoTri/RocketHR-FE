@@ -4,12 +4,15 @@
   // Shape
   --radius-control: 0.375rem;
   --radius-container: 0.5rem;
+  --radius-large: 0.75rem;
 
   // Interactive / Action
   --color-interactive-primary: var(--color-grey-500);
   --color-interactive-primary-hover: var(--color-blue-600);
   --color-interactive-primary-pressed: var(--color-blue-700);
   --color-interactive-primary-disabled: var(--color-grey-300);
+  --color-interactive-danger: var(--color-red-600);
+  --color-interactive-danger-hover: var(--color-red-700);
   --color-interactive-secondary: var(--color-white-100);
   --color-interactive-secondary-hover: var(--color-blue-50);
   --color-interactive-secondary-pressed: var(--color-blue-100);

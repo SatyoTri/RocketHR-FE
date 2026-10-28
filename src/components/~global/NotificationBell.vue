@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 }
 
 .notification-button:hover {
-  background-color: #f5f5f5;
+  background-color: var(--color-grey-50);
 }
 
 .notification-badge {
@@ -344,10 +344,10 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background-color: #f14668;
+  background-color: var(--color-red-500);
   color: white;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: var(--font-size-c3);
+  font-weight: var(--font-weight-semibold);
   border: 2px solid white;
 }
 
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
   padding: 0;
   z-index: 1000;
   background: white;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-grey-200);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -382,15 +382,15 @@ onBeforeUnmount(() => {
   gap: 12px;
   padding: 14px 16px;
   cursor: pointer;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--color-grey-100);
 }
 
 .notification-item:hover {
-  background-color: #f8f9fa;
+  background-color: var(--color-grey-50);
 }
 
 .notification-item.is-unread {
-  background-color: #f5faff;
+  background-color: var(--color-blue-50);
 }
 
 .notification-icon {
@@ -401,7 +401,7 @@ onBeforeUnmount(() => {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #f5f5f5;
+  background-color: var(--color-grey-50);
 }
 
 .notification-content {
@@ -411,22 +411,22 @@ onBeforeUnmount(() => {
 
 .notification-title {
   margin: 0;
-  font-size: 14px;
-  color: #111827;
+  font-size: var(--font-size-b2);
+  color: var(--color-primary-800);
 }
 
 .notification-message {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--font-size-b3);
   line-height: 1.4;
-  color: #6b7280;
+  color: var(--color-grey-500);
   word-break: break-word;
 }
 
 .notification-date {
   margin: 6px 0 0;
-  font-size: 11px;
-  color: #9ca3af;
+  font-size: var(--font-size-c2);
+  color: var(--color-grey-400);
 }
 
 .notification-unread-dot {
@@ -435,7 +435,7 @@ onBeforeUnmount(() => {
   height: 8px;
   margin-top: 6px;
   border-radius: 50%;
-  background-color: #2b73e8;
+  background-color: var(--color-blue-600);
 }
 
 .notification-empty {
@@ -467,10 +467,10 @@ onBeforeUnmount(() => {
   width: 300px;
   padding: 12px 16px;
   background-color: white;
-  border-left: 4px solid #3e8ed0; /* Warna garis indikator info */
+  border-left: 4px solid var(--color-blue-600); /* Warna garis indikator info */
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   pointer-events: auto; /* Aktifkan klik pada box ini sendiri */
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .toast-content {

@@ -137,8 +137,8 @@ const goProfile = () => {
   width: 100%;
   max-width: 1400px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e8eaf0;
-  background-color: #ffffff;
+  border: 1px solid var(--color-grey-100);
+  background-color: var(--color-white-100);
 }
 
 .navbar-logo {
@@ -157,8 +157,8 @@ const goProfile = () => {
 :deep(.custom-global-search input),
 :deep(.custom-global-search .input) {
   border-radius: 20px !important;
-  background-color: #f7f8fa;
-  border: 1px solid #e1e3e8;
+  background-color: var(--color-grey-50);
+  border: 1px solid var(--color-grey-200);
   width: 100%;
   min-width: 120px; /* Di mobile bisa mengecil */
   box-shadow: none;
@@ -185,14 +185,14 @@ const goProfile = () => {
 .avatar {
   width: 35px; /* Sedikit lebih kecil di HP */
   height: 35px;
-  background-color: #363636;
-  color: #ffffff;
+  background-color: var(--color-grey-700);
+  color: var(--color-white-100);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-b1);
 }
 
 .status-dot {
@@ -201,8 +201,8 @@ const goProfile = () => {
   right: 0;
   width: 10px;
   height: 10px;
-  background-color: #48c774;
-  border: 2px solid #ffffff;
+  background-color: var(--color-green-500);
+  border: 2px solid var(--color-white-100);
   border-radius: 50%;
 }
 
@@ -228,7 +228,7 @@ const goProfile = () => {
   .avatar {
     width: 40px;
     height: 40px;
-    font-size: 1.1rem;
+    font-size: var(--font-size-h5);
   }
   .status-dot {
     width: 12px;

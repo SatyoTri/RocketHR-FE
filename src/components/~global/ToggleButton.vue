@@ -76,9 +76,9 @@ function onChange(event: Event) {
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
@@ -112,7 +112,7 @@ function onChange(event: Event) {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--color-grey-300);
   transition: 0.2s ease-in-out;
 }
 
@@ -135,7 +135,7 @@ function onChange(event: Event) {
 
 /* Active State */
 input:checked + .slider {
-  background-color: #0176d3;
+  background-color: var(--color-blue-600);
 }
 
 input:checked + .slider:before {
@@ -144,7 +144,7 @@ input:checked + .slider:before {
 
 /* Focus State */
 input:focus + .slider {
-  box-shadow: 0 0 0 1px #0176d3;
+  box-shadow: 0 0 0 1px var(--color-blue-600);
 }
 
 /* Disabled State */
@@ -158,8 +158,8 @@ input:focus + .slider {
 }
 
 .switch-text {
-  font-size: 0.8rem;
-  color: #363636;
+  font-size: var(--font-size-b3);
+  color: var(--color-grey-700);
   user-select: none;
 }
 </style>

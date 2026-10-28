@@ -68,23 +68,23 @@ const formattedDate = computed(() => {
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
 .compact-input {
   height: 32px;
   min-height: 32px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .read-only-box {
-  background-color: #f5f5f5;
-  border: 1px solid #e8e8e8;
+  background-color: var(--color-grey-50);
+  border: 1px solid var(--color-grey-100);
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -98,6 +98,6 @@ const formattedDate = computed(() => {
 }
 
 .employee-link:hover {
-  color: #3273dc !important;
+  color: var(--color-blue-600) !important;
 }
 </style>

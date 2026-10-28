@@ -88,7 +88,7 @@ const handleError = () => {
   justify-content: center;
   align-items: flex-end;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius-container);
 }
 
 .profile-photo {
@@ -114,11 +114,11 @@ const handleError = () => {
     0.65
   ); /* Transparan gelap seperti di gambar */
   backdrop-filter: blur(4px); /* Efek blur halus di belakang tombol */
-  color: #ffffff;
+  color: var(--color-white-100);
   border: none;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
   z-index: 10;
@@ -135,6 +135,6 @@ const handleError = () => {
 .btn-icon {
   width: 14px;
   height: 14px;
-  stroke: #ffffff;
+  stroke: var(--color-white-100);
 }
 </style>

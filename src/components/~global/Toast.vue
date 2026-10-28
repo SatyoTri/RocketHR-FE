@@ -95,40 +95,40 @@ const handleAction = (action: NotificationAction, id: number) => {
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   border: 1.5px solid currentColor;
-  background-color: #fff;
+  background-color: var(--color-bg-surface);
   transition: all 0.3s ease;
 }
 
 .toast-default {
-  background-color: #f8f9fa;
-  border-color: #6c757d;
-  color: #495057;
+  background-color: var(--color-bg-surface-secondary);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-body);
 }
 
 .toast-success {
-  background-color: #f0fdf4;
-  border-color: #4ade80;
-  color: #16a34a;
+  background-color: var(--color-bg-success);
+  border-color: var(--color-border-success);
+  color: var(--color-text-success);
 }
 
 .toast-info {
-  background-color: #f0f9ff;
-  border-color: #38bdf8;
-  color: #0284c7;
+  background-color: var(--color-bg-info);
+  border-color: var(--color-border-info);
+  color: var(--color-text-link);
 }
 
 .toast-warning {
-  background-color: #fffbeb;
-  border-color: #facc15;
-  color: #d97706;
+  background-color: var(--color-bg-warning);
+  border-color: var(--color-border-warning);
+  color: var(--color-text-warning);
 }
 
 .toast-danger {
-  background-color: #fef2f2;
-  border-color: #f87171;
-  color: #dc2626;
+  background-color: var(--color-bg-danger);
+  border-color: var(--color-border-danger);
+  color: var(--color-text-danger);
 }
 
 .toast-icon {
@@ -146,14 +146,14 @@ const handleAction = (action: NotificationAction, id: number) => {
 }
 
 .toast-title {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-b1);
   line-height: 1.2;
 }
 
 .toast-description {
-  font-size: 0.875rem;
-  color: #6b7280;
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-500);
 }
 
 .toast-actions {
@@ -167,8 +167,8 @@ const handleAction = (action: NotificationAction, id: number) => {
   background: none;
   border: none;
   padding: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
@@ -177,7 +177,7 @@ const handleAction = (action: NotificationAction, id: number) => {
 }
 
 .toast-actions .btn-secondary {
-  color: #9ca3af;
+  color: var(--color-grey-400);
 }
 
 .toast-enter-active,

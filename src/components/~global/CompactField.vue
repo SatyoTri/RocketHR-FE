@@ -198,34 +198,34 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-heading);
   margin-bottom: 0.25rem;
 }
 
 .compact-input {
   height: 32px;
   min-height: 32px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .compact-input:disabled {
   background-color: var(--color-grey-50);
-  border-color: #dbdbdb;
+  border-color: var(--color-grey-200);
   cursor: not-allowed;
   opacity: 1;
-  color: var(--color-grey-500);
+  color: var(--color-text-disabled);
 }
 
 .compact-input:focus {
-  border-color: #0176d3;
-  box-shadow: 0 0 0 1px #0176d3;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
 }
 
 .compact-input.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-border-danger);
 }
 </style>

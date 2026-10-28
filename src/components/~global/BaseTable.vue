@@ -419,8 +419,8 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 
 <style scoped>
 .custom-table-wrapper {
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-container);
   overflow: hidden;
   box-shadow: none;
 }
@@ -440,10 +440,10 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .table thead th {
-  color: #374151;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--color-grey-600);
+  border-bottom: 1px solid var(--color-grey-200);
   padding: 8px 10px;
-  background-color: #ffffff;
+  background-color: var(--color-white-100);
   height: 51.73px;
   vertical-align: middle;
   white-space: nowrap;
@@ -454,23 +454,23 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .table tbody td {
-  color: #3d3d3d;
+  color: var(--color-primary-600);
   vertical-align: middle;
   padding: 7px 10px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-grey-100);
   height: 51.73px;
 }
 
 .table tbody tr:nth-child(even) {
-  background-color: #f9fafb;
+  background-color: var(--color-grey-50);
 }
 
 .table tbody tr:nth-child(odd) {
-  background-color: #ffffff;
+  background-color: var(--color-white-100);
 }
 
 .table tbody tr:hover {
-  background-color: #f3f4f6;
+  background-color: var(--color-grey-100);
 }
 
 .checkbox-cell {
@@ -497,13 +497,13 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   left: 0;
   height: 20px;
   width: 20px;
-  background-color: #fff;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  background-color: var(--color-white-100);
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 .custom-checkbox input:checked ~ .checkmark {
-  background-color: #f3f4f6;
+  background-color: var(--color-grey-100);
 }
 .custom-checkbox input:checked ~ .checkmark:after {
   content: '';
@@ -513,7 +513,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   top: 2px;
   width: 6px;
   height: 12px;
-  border: solid #4b5563;
+  border: solid var(--color-grey-600);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -525,41 +525,41 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .iconoir-data-transfer-both path {
-  color: #9ca3af;
+  color: var(--color-grey-400);
   opacity: 0.6;
   transition: all 0.2s ease;
 }
 
 .iconoir-data-transfer-both path.is-active-arrow {
-  color: #111827;
+  color: var(--color-primary-800);
   opacity: 1;
   stroke-width: 2;
 }
 
 .table thead th:hover .sort-icon path {
-  color: #4b5563;
+  color: var(--color-grey-600);
 }
 
 /* Default Action Button */
 .default-action-btn {
-  border-radius: 6px;
-  border-color: #d1d5db;
-  color: #374151;
+  border-radius: var(--radius-control);
+  border-color: var(--color-grey-300);
+  color: var(--color-grey-600);
 }
 
 /* Footer & Pagination */
 .table-footer {
-  background-color: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  background-color: var(--color-grey-50);
+  border-top: 1px solid var(--color-grey-200);
 }
 
 .custom-dark-select select {
-  background-color: #555e6d;
+  background-color: var(--color-grey-600);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 4px 30px 4px 12px;
-  font-size: 0.75rem;
+  font-size: var(--font-size-c1);
 }
 .custom-dark-select::after {
   border-color: white !important;
@@ -567,21 +567,21 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 
 .custom-pagination {
   display: inline-flex;
-  border: 1px solid #7c7c7c;
-  border-radius: 8px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: var(--radius-container);
   overflow: hidden;
-  background-color: #f8f8f8;
+  background-color: var(--color-grey-50);
 }
 
 .custom-pagination .button {
   border: none;
-  border-right: 1px solid #dcdcdc;
+  border-right: 1px solid var(--color-grey-200);
   border-radius: 0 !important;
   background-color: transparent;
-  color: #4a4a4a;
+  color: var(--color-grey-600);
   height: 36px;
   padding: 0 10px;
-  font-size: 0.85rem;
+  font-size: var(--font-size-b2);
   box-shadow: none !important;
 }
 
@@ -590,21 +590,21 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .custom-pagination .button:hover:not(:disabled) {
-  background-color: #eaeaea;
-  color: #000;
+  background-color: var(--color-grey-100);
+  color: var(--color-primary-900);
 }
 
 .custom-pagination .button.is-active {
-  font-weight: 700;
-  color: #111111;
-  background-color: #f0f0f0;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-800);
+  background-color: var(--color-grey-100);
 }
 
 .pagination-ellipsis-btn {
   cursor: default !important;
   background-color: transparent !important;
-  color: #6e6e6e !important;
-  border-right: 1px solid #dcdcdc;
+  color: var(--color-grey-500) !important;
+  border-right: 1px solid var(--color-grey-200);
 }
 
 .custom-pagination .button:disabled {

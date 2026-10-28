@@ -45,7 +45,7 @@ const handleClick = (tab: TabItem) => {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-grey-200);
   gap: 1.5rem;
 }
 
@@ -58,21 +58,21 @@ const handleClick = (tab: TabItem) => {
 .custom-tab-link {
   display: inline-flex;
   align-items: center;
-  color: #9ca3af;
-  font-weight: 500;
-  font-size: 0.875rem;
+  color: var(--color-grey-400);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-b2);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .custom-tab-item:hover .custom-tab-link {
-  color: #4b5563;
+  color: var(--color-grey-600);
 }
 
 /* Style State Aktif */
 .custom-tab-item.is-active .custom-tab-link {
-  color: #111827;
-  font-weight: 700;
+  color: var(--color-primary-800);
+  font-weight: var(--font-weight-bold);
 }
 
 .custom-tab-item.is-active::after {
@@ -82,7 +82,7 @@ const handleClick = (tab: TabItem) => {
   left: 0;
   right: 0;
   height: 2px;
-  background-color: #374151;
+  background-color: var(--color-grey-600);
   border-radius: 2px 2px 0 0;
 }
 </style>

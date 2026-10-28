@@ -229,9 +229,9 @@ const retry = () => {
   gap: 8px;
   margin: 0 0 8px;
   padding: 6px 8px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  color: #9ca3af;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-control);
+  color: var(--color-grey-400);
 }
 
 .option-search input {
@@ -239,8 +239,8 @@ const retry = () => {
   min-width: 0;
   border: 0;
   outline: 0;
-  color: #374151;
-  font-size: 13px;
+  color: var(--color-grey-600);
+  font-size: var(--font-size-b3);
 }
 
 .options-list {
@@ -254,8 +254,8 @@ const retry = () => {
   align-items: center;
   gap: 8px;
   padding: 8px 4px;
-  color: #6b7280;
-  font-size: 14px;
+  color: var(--color-grey-500);
+  font-size: var(--font-size-b2);
   cursor: pointer;
 }
 
@@ -265,8 +265,8 @@ const retry = () => {
 
 .options-status {
   padding: 10px 4px;
-  color: #9ca3af;
-  font-size: 12px;
+  color: var(--color-grey-400);
+  font-size: var(--font-size-c1);
   text-align: center;
 }
 
@@ -284,8 +284,8 @@ const retry = () => {
   flex: 0 0 18px;
   width: 18px;
   height: 18px;
-  border: 1px solid #9ca3af;
-  border-radius: 4px;
+  border: 1px solid var(--color-grey-400);
+  border-radius: var(--radius-control);
   outline: none;
   cursor: pointer;
   position: relative;
@@ -293,8 +293,8 @@ const retry = () => {
 }
 
 .custom-checkbox:checked {
-  background-color: #22c55e;
-  border-color: #22c55e;
+  background-color: var(--color-green-500);
+  border-color: var(--color-green-500);
 }
 
 .custom-checkbox:checked::after {

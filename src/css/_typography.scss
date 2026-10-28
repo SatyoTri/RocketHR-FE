@@ -217,6 +217,17 @@ $typography-styles: (
   ),
 );
 
+:root {
+  @each $name, $props in $typography-styles {
+    --font-size-#{$name}: #{map-get($props, 'size')};
+    --line-height-#{$name}: #{map-get($props, 'lh')};
+  }
+
+  @each $name, $weight in $font-weights {
+    --font-weight-#{$name}: #{$weight};
+  }
+}
+
 // 3. Reusable Typography Mixin
 @mixin text-style($variant, $custom-weight: null) {
   $style: map-get($typography-styles, $variant);
@@ -229,9 +240,9 @@ $typography-styles: (
     );
 
     font-family: map-get($style, 'font');
-    font-size: map-get($style, 'size');
-    line-height: map-get($style, 'lh');
-    font-weight: map-get($font-weights, $weight-key);
+    font-size: var(--font-size-#{$variant});
+    line-height: var(--line-height-#{$variant});
+    font-weight: var(--font-weight-#{$weight-key});
 
     @if map-has-key($style, 'ls') and map-get($style, 'ls') != 0em {
       letter-spacing: map-get($style, 'ls');
@@ -251,6 +262,6 @@ $typography-styles: (
 // 5. Generate Font Weight Helper Classes (.font-{weight})
 @each $name, $weight in $font-weights {
   .font-#{$name} {
-    font-weight: $weight;
+    font-weight: var(--font-weight-#{$name});
   }
 }

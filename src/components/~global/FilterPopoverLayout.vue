@@ -138,8 +138,8 @@ watch(
 .filter-card {
   width: 300px;
   background: white;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-container);
+  border: 1px solid var(--color-grey-200);
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
@@ -148,7 +148,7 @@ watch(
 }
 .filter-header {
   padding: 12px 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-grey-200);
 }
 .search-box {
   position: relative;
@@ -158,27 +158,27 @@ watch(
 .search-icon {
   position: absolute;
   left: 12px;
-  color: #9ca3af;
-  font-size: 14px;
+  color: var(--color-grey-400);
+  font-size: var(--font-size-b2);
 }
 .search-input {
   width: 100%;
   padding: 8px 12px 8px 32px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-control);
   outline: none;
-  font-size: 14px;
-  color: #374151;
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-600);
 }
 .search-input:focus {
-  border-color: #9ca3af;
+  border-color: var(--color-grey-400);
 }
 .filter-body {
   max-height: 400px;
   overflow-y: auto;
 }
 .filter-group {
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-grey-100);
 }
 .group-header {
   width: 100%;
@@ -189,13 +189,13 @@ watch(
   cursor: pointer;
   border: 0;
   background: transparent;
-  color: #6b7280;
-  font-size: 14px;
-  font-weight: 500;
+  color: var(--color-grey-500);
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
   text-align: left;
 }
 .group-header:hover {
-  background-color: #f9fafb;
+  background-color: var(--color-grey-50);
 }
 .group-content {
   position: relative;
@@ -203,22 +203,22 @@ watch(
 }
 .filter-footer {
   padding: 16px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--color-grey-200);
 }
 .btn-dark {
   width: 100%;
-  background-color: #52525b;
+  background-color: var(--color-grey-700);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 8px 16px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--font-size-b2);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
   transition: background-color 0.2s;
 }
 .btn-dark:hover {
-  background-color: #3f3f46;
+  background-color: var(--color-grey-700);
 }
 .mt-2 {
   margin-top: 8px;
@@ -226,8 +226,8 @@ watch(
 .empty-state {
   padding: 16px;
   text-align: center;
-  color: #9ca3af;
-  font-size: 14px;
+  color: var(--color-grey-400);
+  font-size: var(--font-size-b2);
 }
 
 /* CSS Tree Item & Checkbox (Jika diperlukan oleh komponen child) */
@@ -237,8 +237,8 @@ watch(
   justify-content: space-between;
   align-items: center;
   padding: 8px 0 8px 24px;
-  font-size: 14px;
-  color: #6b7280;
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-500);
 }
 :deep(.tree-item::before) {
   content: '';
@@ -247,8 +247,8 @@ watch(
   top: -12px;
   bottom: 50%;
   width: 12px;
-  border-left: 1px solid #d1d5db;
-  border-bottom: 1px solid #d1d5db;
+  border-left: 1px solid var(--color-grey-300);
+  border-bottom: 1px solid var(--color-grey-300);
   border-bottom-left-radius: 6px;
 }
 :deep(.tree-item:not(:last-child)::after) {
@@ -257,6 +257,6 @@ watch(
   left: 4px;
   top: 50%;
   bottom: -12px;
-  border-left: 1px solid #d1d5db;
+  border-left: 1px solid var(--color-grey-300);
 }
 </style>

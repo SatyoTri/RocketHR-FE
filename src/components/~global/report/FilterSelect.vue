@@ -334,7 +334,7 @@ defineExpose({ validate });
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: #fff;
+  background-color: var(--color-white-100);
 }
 
 .options-scroll-container {
@@ -346,24 +346,24 @@ defineExpose({ validate });
   margin-bottom: 0.4rem;
 }
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 .compact-input {
   min-height: 32px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 .single-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  background: #fff;
-  border: 1px solid #dbdbdb;
+  background: var(--color-white-100);
+  border: 1px solid var(--color-grey-200);
 }
 .trigger-text {
   flex-grow: 1;
@@ -381,21 +381,21 @@ defineExpose({ validate });
   border-radius: 50%;
 }
 .clear-icon:hover {
-  color: #f14668 !important;
+  color: var(--color-red-500) !important;
 }
 .single-trigger.is-disabled {
-  background: #f5f5f5;
-  color: #7a7a7a;
+  background: var(--color-grey-50);
+  color: var(--color-grey-500);
   cursor: not-allowed;
 }
 .single-trigger.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-red-500);
 }
 .compact-dropdown-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0.375rem 1rem;
 }
 </style>

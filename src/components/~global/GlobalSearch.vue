@@ -133,21 +133,21 @@ const goToFullSearch = () => {
 }
 
 .search-input {
-  background-color: #f5f6fa;
+  background-color: var(--color-grey-50);
   border: none;
   box-shadow: none;
   width: 100%; /* Pastikan input mengambil semua ruang yang tersedia */
 }
 
 .search-input:focus {
-  background-color: #ffffff;
-  border: 1px solid #3e8ed0;
+  background-color: var(--color-white-100);
+  border: 1px solid var(--color-blue-600);
 }
 
 .search-results {
   max-height: 400px;
   overflow-y: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-container);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   padding: 0.5rem 0;
 }
@@ -158,7 +158,7 @@ const goToFullSearch = () => {
 }
 
 .result-item:hover {
-  background-color: #f0f4f8;
+  background-color: var(--color-blue-50);
 }
 
 .dropdown-divider {

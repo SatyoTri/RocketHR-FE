@@ -87,8 +87,8 @@ const onFileChange = (event: Event) => {
 <style scoped>
 .image-preview {
   height: 130px;
-  border: 1px solid #dbdbdb;
-  border-radius: 6px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-control);
 
   display: flex;
   align-items: center;

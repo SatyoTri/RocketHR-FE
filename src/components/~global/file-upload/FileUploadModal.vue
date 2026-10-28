@@ -56,7 +56,7 @@
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#3b82f6"
+              stroke="var(--color-blue-500)"
               class="file-svg"
             >
               <path
@@ -262,11 +262,11 @@ const submitFile = () => {
 .custom-modal-card {
   width: 100%;
   max-width: 500px;
-  border-radius: 12px;
+  border-radius: var(--radius-large);
 }
 
 .custom-box {
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   padding: 1.5rem;
 }
 
@@ -277,8 +277,8 @@ const submitFile = () => {
 }
 
 .close-btn {
-  border: 1px solid #dbdbdb;
-  border-radius: 8px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-container);
   width: 36px;
   height: 36px;
   display: flex;
@@ -288,31 +288,31 @@ const submitFile = () => {
 
 /* State 1: Dropzone Area */
 .dropzone-area {
-  border: 2px dashed #d1d5db;
-  border-radius: 12px;
+  border: 2px dashed var(--color-grey-300);
+  border-radius: var(--radius-large);
   padding: 3rem 1.5rem;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  background-color: #fafafa;
+  background-color: var(--color-grey-50);
 }
 
 .dropzone-area:hover,
 .dropzone-area.is-dragging {
-  border-color: #3e8ed0;
-  background-color: #f0f8ff;
+  border-color: var(--color-blue-600);
+  background-color: var(--color-blue-50);
 }
 
 .upload-icon {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
   display: block;
-  color: #4a4a4a;
+  color: var(--color-grey-600);
 }
 
 .help-text {
-  color: #9ca3af;
-  font-size: 0.85rem;
+  color: var(--color-grey-400);
+  font-size: var(--font-size-b2);
 }
 
 /* State 2: Upload Progress Card */
@@ -322,9 +322,9 @@ const submitFile = () => {
   align-items: flex-start;
   gap: 1rem;
   padding: 1.25rem;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background-color: #ffffff;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--radius-container);
+  background-color: var(--color-white-100);
 }
 
 .file-icon-wrapper {
@@ -353,9 +353,9 @@ const submitFile = () => {
 }
 
 .file-name {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #1f2937;
+  font-size: var(--font-size-b1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-grey-800);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis; /* Menambahkan ... jika nama file kepanjangan */
@@ -366,7 +366,7 @@ const submitFile = () => {
   background: none;
   border: none;
   cursor: pointer;
-  color: #4b5563;
+  color: var(--color-grey-600);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -375,15 +375,15 @@ const submitFile = () => {
 }
 
 .remove-file-btn:hover {
-  color: #111827;
+  color: var(--color-primary-800);
 }
 
 .file-meta {
   display: flex;
   justify-content: space-between; /* Mendorong persentase ke paling kanan */
   align-items: center;
-  font-size: 0.85rem;
-  color: #9ca3af;
+  font-size: var(--font-size-b2);
+  color: var(--color-grey-400);
   margin-bottom: 0.75rem; /* Jarak antara text meta dan progress bar */
 }
 
@@ -393,20 +393,20 @@ const submitFile = () => {
 }
 
 .upload-percentage {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .progress-track {
   width: 100%;
   height: 6px;
-  background-color: #e5e7eb;
+  background-color: var(--color-grey-200);
   border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background-color: #4ade80; /* Hijau progress bar */
+  background-color: var(--color-green-400); /* Hijau progress bar */
   border-radius: 999px;
   transition: width 0.2s ease-in-out;
 }
@@ -422,23 +422,23 @@ const submitFile = () => {
 }
 
 .cancel-btn {
-  border-radius: 8px;
-  border: 1px solid #4a4a4a;
-  font-weight: 500;
+  border-radius: var(--radius-container);
+  border: 1px solid var(--color-grey-600);
+  font-weight: var(--font-weight-medium);
 }
 
 .continue-btn {
-  border-radius: 8px;
-  background-color: #555555;
+  border-radius: var(--radius-container);
+  background-color: var(--color-primary-500);
   color: white;
   border: none;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   transition: all 0.2s ease;
 }
 
 .continue-btn[disabled] {
-  background-color: #e5e7eb;
-  color: #9ca3af;
+  background-color: var(--color-grey-200);
+  color: var(--color-grey-400);
   cursor: not-allowed;
 }
 </style>

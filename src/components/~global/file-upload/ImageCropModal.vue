@@ -293,11 +293,11 @@ onBeforeUnmount(() => {
 .custom-modal-card {
   width: 100%;
   max-width: 500px;
-  border-radius: 12px;
+  border-radius: var(--radius-large);
 }
 
 .custom-box {
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   padding: 1.5rem;
 }
 
@@ -308,8 +308,8 @@ onBeforeUnmount(() => {
 }
 
 .close-btn {
-  border: 1px solid #dbdbdb;
-  border-radius: 8px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-container);
   width: 36px;
   height: 36px;
   display: flex;
@@ -323,13 +323,13 @@ onBeforeUnmount(() => {
 .crop-area-wrapper {
   width: 100%;
   height: 480px;
-  background-color: #d1d5db;
+  background-color: var(--color-grey-300);
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .crop-container {
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
   transform: translate(-50%, -50%);
   width: 320px;
   height: 420px;
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   box-shadow: 0 0 0 9999px rgba(209, 213, 219, 0.85);
   pointer-events: none;
   border: 2px solid transparent;
@@ -375,13 +375,13 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #ffffff; /* Background putih bersih */
+  background-color: var(--color-white-100); /* Background putih bersih */
 }
 
 .preview-container {
   width: 320px; /* Ukuran persis seperti crop mask */
   height: 420px;
-  border-radius: 12px;
+  border-radius: var(--radius-large);
   overflow: hidden; /* Potong gambar yang keluar dari frame */
   display: flex;
   justify-content: center;
@@ -409,27 +409,27 @@ onBeforeUnmount(() => {
 }
 
 .outline-btn {
-  border-radius: 8px;
-  border: 1px solid #4a4a4a;
-  color: #363636;
-  font-weight: 500;
+  border-radius: var(--radius-container);
+  border: 1px solid var(--color-grey-600);
+  color: var(--color-grey-700);
+  font-weight: var(--font-weight-medium);
   background-color: transparent;
 }
 
 .outline-btn:hover {
-  background-color: #f5f5f5;
+  background-color: var(--color-grey-50);
 }
 
 .dark-btn {
-  border-radius: 8px;
-  background-color: #555555;
+  border-radius: var(--radius-container);
+  background-color: var(--color-primary-500);
   color: white;
   border: none;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .dark-btn:hover {
-  background-color: #404040;
+  background-color: var(--color-grey-700);
   color: white;
 }
 </style>

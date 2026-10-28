@@ -233,15 +233,15 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
 .ckeditor-wrapper :deep(.ck-editor__editable) {
   min-height: 120px;
-  font-size: 0.8rem; /* Font size compact */
+  font-size: var(--font-size-b3); /* Font size compact */
   border-bottom-left-radius: 4px !important;
   border-bottom-right-radius: 4px !important;
 }
@@ -253,15 +253,15 @@ defineExpose({ validate });
 
 .ckeditor-wrapper.is-danger :deep(.ck-toolbar),
 .ckeditor-wrapper.is-danger :deep(.ck-editor__editable) {
-  border-color: #f14668 !important;
+  border-color: var(--color-red-500) !important;
 }
 
 .ckeditor-wrapper :deep(.ck-editor__editable.ck-focused) {
-  border-color: #0176d3 !important;
-  box-shadow: 0 0 0 1px #0176d3 !important;
+  border-color: var(--color-blue-600) !important;
+  box-shadow: 0 0 0 1px var(--color-blue-600) !important;
 }
 .ckeditor-wrapper.is-danger :deep(.ck-editor__editable.ck-focused) {
-  border-color: #f14668 !important;
-  box-shadow: 0 0 0 1px #f14668 !important;
+  border-color: var(--color-red-500) !important;
+  box-shadow: 0 0 0 1px var(--color-red-500) !important;
 }
 </style>

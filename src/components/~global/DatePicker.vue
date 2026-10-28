@@ -568,9 +568,9 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-heading);
   margin-bottom: 0.25rem;
 }
 
@@ -590,22 +590,22 @@ defineExpose({ validate });
   height: 32px;
   min-height: 32px;
   padding: 0 2rem 0 0.65rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-b3);
 }
 
 .compact-input:focus {
-  border-color: #0176d3;
-  box-shadow: 0 0 0 1px #0176d3;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
 }
 
 .compact-input.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-border-danger);
 }
 
 .compact-input:disabled {
-  background-color: var(--color-grey-50, #f5f5f5);
-  border-color: #dbdbdb;
+  background-color: var(--color-bg-disabled);
+  border-color: var(--color-grey-200);
   cursor: not-allowed;
   opacity: 1;
 }
@@ -615,12 +615,12 @@ defineExpose({ validate });
   right: 0.65rem;
   width: 16px;
   height: 16px;
-  color: #666;
+  color: var(--color-grey-500);
   cursor: pointer;
 }
 
 .calendar-icon.is-disabled {
-  color: #a0a0a0;
+  color: var(--color-grey-400);
   cursor: not-allowed;
 }
 
@@ -637,17 +637,17 @@ defineExpose({ validate });
 
 .library-calendar :deep(.dp__main) {
   --dp-font-family: inherit;
-  --dp-font-size: 0.85rem;
+  --dp-font-size: var(--font-size-b2);
   --dp-cell-size: 38px;
   --dp-cell-padding: 0px;
   --dp-border-radius: 50%;
-  --dp-primary-color: #f40d0d;
-  --dp-background-color: #fff;
-  --dp-text-color: #333333;
+  --dp-primary-color: var(--color-interactive-link);
+  --dp-background-color: var(--color-bg-surface);
+  --dp-text-color: var(--color-text-body);
   --dp-border-color: transparent;
   --dp-menu-border-color: transparent;
-  --dp-hover-color: #f5f5f5;
-  --dp-secondary-color: #c0c0c0;
+  --dp-hover-color: var(--color-bg-hover);
+  --dp-secondary-color: var(--color-text-helper);
 }
 
 /* Hapus garis bawah pada nama-nama hari */
@@ -657,17 +657,17 @@ defineExpose({ validate });
 
 /* Gaya teks bulan dan tahun di header */
 .library-calendar :deep(.dp__month_year_row) {
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #222;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-h5);
+  color: var(--color-grey-800);
   margin-bottom: 8px;
 }
 
 /* Gaya teks nama hari (Sun, Mon, Tue) */
 .library-calendar :deep(.dp__calendar_header_item) {
-  color: #757575;
-  font-weight: 600;
-  font-size: 0.85rem;
+  color: var(--color-grey-500);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-b2);
   padding: 8px 0;
 }
 
@@ -684,25 +684,25 @@ defineExpose({ validate });
   gap: 8px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--color-grey-100);
 }
 
 .calendar-action {
   padding: 5px 8px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   background: transparent;
-  color: #333;
-  font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--color-grey-700);
+  font-size: var(--font-size-b3);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
 .calendar-action:hover {
-  background: #f5f5f5;
+  background: var(--color-bg-hover);
 }
 
 .calendar-clear {
-  color: #888;
+  color: var(--color-grey-400);
 }
 </style>

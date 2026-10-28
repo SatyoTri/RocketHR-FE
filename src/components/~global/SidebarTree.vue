@@ -132,13 +132,13 @@ const toggle = () => {
 }
 
 .menu-item-link:hover {
-  background-color: #f9fafb;
-  color: #4b5563;
+  background-color: var(--color-grey-50);
+  color: var(--color-grey-600);
 }
 
 .menu-item-link.is-active {
-  background-color: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-grey-100);
+  border: 1px solid var(--color-grey-200);
   color: var(--color-text-disabled);
 }
 

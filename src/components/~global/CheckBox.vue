@@ -111,9 +111,9 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
   display: block;
 }
@@ -137,7 +137,7 @@ defineExpose({ validate });
 }
 
 .compact-checkbox-input.is-danger {
-  outline: 1px solid #f14668;
+  outline: 1px solid var(--color-red-500);
   outline-offset: 1px;
 }
 </style>

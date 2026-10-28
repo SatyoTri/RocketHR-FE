@@ -386,7 +386,7 @@ defineExpose({ validate });
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: #fff;
+  background-color: var(--color-white-100);
 }
 
 .options-scroll-container {
@@ -399,17 +399,17 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
 .compact-input {
   min-height: 32px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .single-trigger {
@@ -417,14 +417,14 @@ defineExpose({ validate });
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
-  background: #fff;
-  border: 1px solid #dbdbdb;
+  background: var(--color-white-100);
+  border: 1px solid var(--color-grey-200);
 }
 
 .single-trigger.is-disabled {
   background-color: var(--color-grey-50);
-  border-color: #dbdbdb;
-  color: #7a7a7a;
+  border-color: var(--color-grey-200);
+  color: var(--color-grey-500);
   cursor: not-allowed;
   opacity: 1;
   pointer-events: auto;
@@ -449,23 +449,23 @@ defineExpose({ validate });
 }
 
 .clear-icon:hover {
-  color: #f14668 !important;
+  color: var(--color-red-500) !important;
 }
 
 .single-trigger.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-red-500);
 }
 
 .compact-dropdown-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0.375rem 1rem;
 }
 .compact-dropdown-content,
 .dropdown-content {
-  background-color: #ffffff !important;
+  background-color: var(--color-white-100) !important;
   box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1),
     0 0px 0 1px rgba(10, 10, 10, 0.02);
 }
@@ -475,27 +475,27 @@ defineExpose({ validate });
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0.375rem 1rem;
-  color: #363636 !important; /* Warna teks gelap */
-  background-color: #ffffff;
+  color: var(--color-grey-700) !important; /* Warna teks gelap */
+  background-color: var(--color-white-100);
 }
 
 /* Efek saat item di-hover */
 .compact-dropdown-item:hover {
-  background-color: #f5f5f5 !important; /* Latar belakang abu-abu terang saat hover */
-  color: #363636 !important;
+  background-color: var(--color-grey-50) !important; /* Latar belakang abu-abu terang saat hover */
+  color: var(--color-grey-700) !important;
 }
 
 /* Item yang sedang terpilih */
 .compact-dropdown-item.has-background-light {
-  background-color: #eff5fb !important; /* Warna highlight lembut untuk item aktif */
-  color: #2977c9 !important;
+  background-color: var(--color-blue-50) !important; /* Warna highlight lembut untuk item aktif */
+  color: var(--color-blue-600) !important;
 }
 
 /* Mencegah teks "No data found" atau "Loading" ikut menghitam */
 .dropdown-item {
-  color: #363636;
-  background-color: #ffffff;
+  color: var(--color-grey-700);
+  background-color: var(--color-white-100);
 }
 </style>

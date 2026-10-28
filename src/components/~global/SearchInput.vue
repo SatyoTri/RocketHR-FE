@@ -55,11 +55,11 @@ const handleSearch = () => {
 
 <style scoped lang="scss">
 .input.custom-input {
-  border-radius: 0.375rem;
-  background-color: #ffffff;
+  border-radius: var(--radius-control);
+  background-color: var(--color-white-100);
 
   &.is-small {
-    font-size: 0.875rem;
+    font-size: var(--font-size-b2);
     height: 2.25rem;
     padding-left: 0.75rem;
     padding-right: 0.75rem;

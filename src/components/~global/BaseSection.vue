@@ -16,6 +16,6 @@ defineProps<{
 
 <style scoped>
 .border-bottom {
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid var(--color-grey-50);
 }
 </style>

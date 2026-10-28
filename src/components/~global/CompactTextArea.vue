@@ -110,33 +110,33 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-heading);
   margin-bottom: 0.25rem;
 }
 
 .compact-textarea {
   min-height: 80px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0.5rem 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   resize: vertical;
 }
 
 .compact-textarea:disabled {
   background-color: var(--color-grey-50);
-  border-color: #dbdbdb; /* Warna border abu-abu */
+  border-color: var(--color-grey-200); /* Warna border abu-abu */
   cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
   opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
 }
 
 .compact-textarea:focus {
-  border-color: #0176d3;
-  box-shadow: 0 0 0 1px #0176d3;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
 }
 
 .compact-textarea.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-border-danger);
 }
 </style>

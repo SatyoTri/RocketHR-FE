@@ -319,9 +319,9 @@ defineExpose({ validate });
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
@@ -331,9 +331,9 @@ defineExpose({ validate });
   align-items: center;
   justify-content: space-between;
   padding: 0.4rem 0.65rem;
-  background-color: #ffffff;
-  border: 1px solid #dbdbdb;
-  border-radius: 4px;
+  background-color: var(--color-white-100);
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-control);
   min-height: 38px;
 }
 
@@ -345,7 +345,7 @@ defineExpose({ validate });
 }
 
 .file-icon {
-  font-size: 1.1rem;
+  font-size: var(--font-size-h5);
   display: flex;
   align-items: center;
 }
@@ -357,9 +357,9 @@ defineExpose({ validate });
 }
 
 .file-name {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #363636;
+  font-size: var(--font-size-b3);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-grey-700);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -367,8 +367,8 @@ defineExpose({ validate });
 }
 
 .file-source-tag {
-  font-size: 0.65rem;
-  color: #888888;
+  font-size: var(--font-size-c3);
+  color: var(--color-grey-400);
   line-height: 1;
 }
 
@@ -384,20 +384,20 @@ defineExpose({ validate });
   align-items: center;
   justify-content: space-between;
   padding: 0.35rem 0.65rem;
-  background-color: #f9f9f9;
-  border: 1px dashed #cccccc;
-  border-radius: 4px;
+  background-color: var(--color-primary-50);
+  border: 1px dashed var(--color-grey-300);
+  border-radius: var(--radius-control);
   min-height: 38px;
 }
 
 .file-empty-card.is-disabled {
-  background-color: #f5f5f5;
+  background-color: var(--color-grey-50);
   border-style: solid;
-  border-color: #e0e0e0;
+  border-color: var(--color-grey-200);
 }
 
 .empty-text {
-  font-size: 0.78rem;
+  font-size: var(--font-size-b3);
   display: flex;
   align-items: center;
 }

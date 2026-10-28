@@ -144,8 +144,7 @@
 
                   <div
                     v-if="!loading && options.length === 0"
-                    class="dropdown-item has-text-grey"
-                    style="font-size: 0.8rem"
+                    class="dropdown-item has-text-grey text-b3"
                   >
                     No data found
                   </div>
@@ -417,7 +416,7 @@ onBeforeUnmount(() => {
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: #fff;
+  background-color: var(--color-white-100);
 }
 
 .options-scroll-container {
@@ -430,23 +429,23 @@ onBeforeUnmount(() => {
 }
 
 .compact-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #000;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-900);
   margin-bottom: 0.25rem;
 }
 
 .compact-input {
   min-height: 32px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   padding: 0 0.65rem;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .compact-input:focus,
 .compact-input.is-focused {
-  border-color: #0176d3;
-  box-shadow: 0 0 0 1px #0176d3;
+  border-color: var(--color-blue-600);
+  box-shadow: 0 0 0 1px var(--color-blue-600);
   outline: none;
 }
 
@@ -461,23 +460,23 @@ onBeforeUnmount(() => {
   padding-right: 28px;
   cursor: pointer;
   position: relative;
-  background: #fff;
-  border: 1px solid #dbdbdb;
+  background: var(--color-white-100);
+  border: 1px solid var(--color-grey-200);
 }
 
 .multi-trigger.is-disabled {
-  background: #f5f5f5;
-  border-color: #f5f5f5;
-  color: #7a7a7a;
+  background: var(--color-grey-50);
+  border-color: var(--color-grey-50);
+  color: var(--color-grey-500);
   cursor: not-allowed;
 }
 
 .multi-trigger.is-danger {
-  border-color: #f14668;
+  border-color: var(--color-red-500);
 }
 
 .compact-tag {
-  font-size: 0.7rem;
+  font-size: var(--font-size-c1);
   height: 20px;
 }
 
@@ -487,7 +486,7 @@ onBeforeUnmount(() => {
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: #a0aec0;
+  color: var(--color-grey-400);
 }
 
 .compact-dropdown-content {
@@ -496,7 +495,7 @@ onBeforeUnmount(() => {
 }
 
 .compact-dropdown-item {
-  font-size: 0.8rem;
+  font-size: var(--font-size-b3);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -508,8 +507,8 @@ onBeforeUnmount(() => {
   justify-content: flex-start;
   gap: 1rem;
   padding: 0.25rem 1rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--font-size-c1);
+  font-weight: var(--font-weight-semibold);
 }
 
 .action-buttons a:hover {

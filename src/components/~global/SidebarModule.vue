@@ -167,7 +167,7 @@ const onSearchClick = () => {
 .sidebar-module {
   height: 100vh;
   width: 317px;
-  border-right: 1px solid #e5e7eb;
+  border-right: 1px solid var(--color-grey-200);
   transition: width 0.3s ease;
 }
 
@@ -196,23 +196,23 @@ const onSearchClick = () => {
   box-shadow: none;
   height: 36px;
   width: 36px;
-  border-radius: 8px;
+  border-radius: var(--radius-container);
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #6b7280;
+  color: var(--color-grey-500);
 }
 
 .header-actions .action-btn .icon-svg {
-  color: #6b7280;
+  color: var(--color-grey-500);
   transition: color 0.2s ease;
 }
 
 .header-actions .action-btn:hover {
-  background-color: #f3f4f6;
+  background-color: var(--color-grey-100);
 }
 
 .header-actions .action-btn:hover .icon-svg {
-  color: #111827;
+  color: var(--color-primary-800);
 }
 
 .sidebar-content {
@@ -226,25 +226,25 @@ const onSearchClick = () => {
 
 .sidebar-content::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .notification-card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-grey-200);
   border-radius: 20px;
-  color: #6b7280;
+  color: var(--color-grey-500);
   cursor: pointer;
 }
 
 .user-profile-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  border: 1px solid var(--color-grey-200);
+  border-radius: var(--radius-large);
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .user-profile-card:hover {
-  background-color: #f9fafb;
+  background-color: var(--color-grey-50);
 }
 
 .avatar-wrapper {
@@ -266,8 +266,8 @@ const onSearchClick = () => {
   right: 0;
   width: 10px;
   height: 10px;
-  background-color: #10b981;
-  border: 2px solid #ffffff;
+  background-color: var(--color-green-500);
+  border: 2px solid var(--color-white-100);
   border-radius: 50%;
 }
 
@@ -276,7 +276,7 @@ const onSearchClick = () => {
 }
 
 .user-role {
-  font-size: 0.65rem;
+  font-size: var(--font-size-c3);
 }
 
 .user-popover-container {
@@ -288,8 +288,8 @@ const onSearchClick = () => {
 }
 
 .user-popover {
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-grey-200);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   padding: 8px;
 }
