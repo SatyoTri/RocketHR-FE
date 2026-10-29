@@ -108,6 +108,9 @@ export const useAuthStore = defineStore('auth', {
       const notificationStore = useNotificationStore();
 
       notificationStore.disconnectSSE();
+      this.isSessionInitialized = false;
+      this.refreshToken = '';
+      this.expiredAt = new Date();
 
       userStore.permissions = [];
       userStore.user = null;
@@ -177,6 +180,7 @@ export const useAuthStore = defineStore('auth', {
 
     async initializeSession() {
       if (!this.authenticationTokenFromCookie()) {
+        this.isSessionInitialized = false;
         return;
       }
 
@@ -186,21 +190,15 @@ export const useAuthStore = defineStore('auth', {
 
       const userStore = useUserStore();
       const notificationStore = useNotificationStore();
-
-      console.log('Initializing session...');
-
       try {
         if (!userStore.permissionsLoaded) {
           await userStore.loadMyPermission();
         }
 
-        // await notificationStore.loadUnreadCount();
-        // void notificationStore.connectSSE();
-
         this.isSessionInitialized = true;
       } catch (error) {
-        console.error('Failed to initialize session:', error);
-        throw error; // Lempar error agar bisa ditangkap oleh router guard
+        this.isSessionInitialized = false;
+        throw error;
       }
     },
 
