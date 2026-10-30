@@ -34,10 +34,10 @@
                 <span
                   class="user-name is-block has-text-weight-bold is-size-7-mobile is-size-6-desktop"
                 >
-                  Peloy Bengkel
+                  {{ employeeName }}
                 </span>
                 <span class="user-role is-block has-text-grey is-size-7">
-                  Data Analyst
+                  {{ jobTitle }}
                 </span>
               </div>
 
@@ -94,13 +94,23 @@
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/authentication/auth-store';
 import { useRouter } from 'vue-router';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import GlobalSearch from './GlobalSearch.vue';
+import { useUserStore } from '@/stores/user/user-store.js';
 
 const authStore = useAuthStore();
+const userStore = useUserStore();
 const router = useRouter();
 
 const dropdownActive = ref(false);
+
+const employeeName = computed(() => {
+  return userStore.user?.employee?.name || userStore.user?.username || '-';
+});
+
+const jobTitle = computed(() => {
+  return userStore.user?.jobTitle?.name || '-';
+});
 
 const toggleDropdown = () => {
   dropdownActive.value = !dropdownActive.value;

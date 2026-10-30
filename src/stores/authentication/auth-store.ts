@@ -104,18 +104,24 @@ export const useAuthStore = defineStore('auth', {
 
     async signOut() {
       const userStore = useUserStore();
-
       const notificationStore = useNotificationStore();
 
       notificationStore.disconnectSSE();
+
+      // Reset session
       this.isSessionInitialized = false;
       this.refreshToken = '';
       this.expiredAt = new Date();
 
+      // Reset user state
       userStore.permissions = [];
+      userStore.permissionsLoaded = false;
       userStore.user = null;
 
+      // Reset authentication cookies
       this.removeToken();
+      this.getCookies().remove(this.getRefreshTokenName());
+
       await router.push({ name: 'sign-in' });
     },
 
@@ -189,8 +195,15 @@ export const useAuthStore = defineStore('auth', {
       }
 
       const userStore = useUserStore();
-      const notificationStore = useNotificationStore();
+      const notificationStoree = useNotificationStore();
+
       try {
+        // Load profile
+        await userStore.loadMyProfile();
+
+        await notificationStoree.loadNotifications();
+
+        // Always ensure permissions are loaded
         if (!userStore.permissionsLoaded) {
           await userStore.loadMyPermission();
         }

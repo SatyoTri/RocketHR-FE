@@ -6,7 +6,7 @@
     <div class="greeting-header mb-2">
       <p class="is-size-7 has-text-grey font-medium mb-1">{{ currentDate }}</p>
       <h1 class="title is-3 has-text-weight-extrabold mb-2 text-slate">
-        Good Morning, {{ userName }}!
+        {{ greeting }}, {{ employeeName }}!
       </h1>
       <p class="subtitle is-6 has-text-grey">
         Here's your overview of workforce information and HC activities.
@@ -72,6 +72,9 @@
 </template>
 
 <script setup lang="ts">
+import { useUserStore } from '@/stores/user/user-store';
+import { computed } from 'vue';
+
 withDefaults(
   defineProps<{
     userName?: string;
@@ -86,6 +89,30 @@ withDefaults(
     trendText: '-1.2% vs Previous Month',
   }
 );
+
+const userStore = useUserStore();
+
+const employeeName = computed(() => {
+  return userStore.user?.employee?.name || userStore.user?.username || '-';
+});
+
+const greeting = computed(() => {
+  const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 11) {
+    return 'Good Morning';
+  }
+
+  if (hour >= 11 && hour < 15) {
+    return 'Good Afternoon';
+  }
+
+  if (hour >= 15 && hour < 18) {
+    return 'Good Evening';
+  }
+
+  return 'Good Night';
+});
 
 defineEmits<{
   (e: 'view-detail'): void;

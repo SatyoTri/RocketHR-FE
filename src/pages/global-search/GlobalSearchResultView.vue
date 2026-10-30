@@ -108,7 +108,7 @@
             {{ section.title }}
           </p>
           <button
-            v-if="entityListRoutes[section.type]"
+            v-if="entityConfigs[section.type]?.routeName"
             class="button is-text has-text-white show-more-btn"
             @click="handleShowMore(section.type)"
           >
@@ -119,38 +119,15 @@
           </button>
         </header>
 
-        <!-- Card Body Content (Tables) -->
+        <!-- Card Body Content (Dynamic Table Rendering) -->
         <div class="card-content p-0">
-          <div v-if="section.type === 'EMPLOYEE'">
-            <EmployeeTable
-              :filter-ids="section.data.map((item) => item.id).join(',')"
-            />
-          </div>
+          <component
+            :is="entityConfigs[section.type]?.component"
+            v-if="entityConfigs[section.type]?.component"
+            :filter-ids="getFilterIds(section.data)"
+          />
 
-          <div v-else-if="section.type === 'EMPLOYMENT'">
-            <EmploymentTable
-              :filter-ids="section.data.map((item) => item.id).join(',')"
-            />
-          </div>
-
-          <div v-else-if="section.type === 'EMPLOYEE_PAYROLL'">
-            <EmployeePayrollTable
-              :filter-ids="section.data.map((item) => item.id).join(',')"
-            />
-          </div>
-
-          <div v-else-if="section.type === 'ASSIGNMENT'">
-            <AssignmentTable
-              :filter-ids="section.data.map((item) => item.id).join(',')"
-            />
-          </div>
-
-          <div v-else-if="section.type === 'EMPLOYEE_DISCIPLINE'">
-            <EmployeeDisciplineTable
-              :filter-ids="section.data.map((item) => item.id).join(',')"
-            />
-          </div>
-
+          <!-- Fallback Table jika komponen spesifik belum terdaftar -->
           <div v-else class="table-container">
             <table class="table is-fullwidth is-hoverable mb-0">
               <thead>
@@ -164,7 +141,9 @@
                   v-for="(item, index) in section.data"
                   :key="`${item.id}-${index}`"
                 >
-                  <td>{{ item.name || item.employeeNo || item.letterNo || '-' }}</td>
+                  <td>
+                    {{ item.name || item.employeeNo || item.letterNo || '-' }}
+                  </td>
                   <td>{{ item.id }}</td>
                 </tr>
               </tbody>
@@ -177,18 +156,25 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue';
+import {
+  ref,
+  computed,
+  onMounted,
+  watch,
+  defineAsyncComponent,
+  type Component,
+} from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
-import EmployeeTable from '@/components/employee/EmployeeTable.vue';
-import EmploymentTable from '@/components/employment/EmploymentTable.vue';
-import EmployeePayrollTable from '@/components/employment/employee-payroll/EmployeePayrollTable.vue';
-import AssignmentTable from '@/components/employment/assignment/AssignmentTable.vue';
-import EmployeeDisciplineTable from '@/components/company/discipline/EmployeeDisciplineTable.vue';
 import { GlobalSearchResponseDto, GlobalSearchSection } from '@/types/global';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
 import BackButton from '@/components/~global/BackButton.vue';
+
+interface EntityConfig {
+  routeName: string;
+  component: Component;
+}
 
 const route = useRoute();
 const router = useRouter();
@@ -199,34 +185,185 @@ const searchResults = ref<GlobalSearchSection[]>([]);
 const isLoading = ref(false);
 const selectedCategory = ref<string>('ALL');
 
-const entityListRoutes: Record<string, string> = {
-  EMPLOYEE: 'employee-list',
-  EMPLOYMENT: 'employment',
-  EMPLOYEE_PAYROLL: 'employee-payroll',
-  ASSIGNMENT: 'assignment',
-  EMPLOYEE_DISCIPLINE: 'employee-discipline',
-  BANK: 'bank',
-  BRANCH_CLASS: 'branch-class',
-  COMPANY: 'company',
-  COST_CENTER: 'cost-center',
-  ELEMENT_VALUE_CODE: 'element-value-code',
-  GRADE: 'grade',
-  GROUP_LOCATION: 'group-location',
-  JOB_FAMILY: 'job-family',
-  JOB_TITLE: 'job-title',
-  JOB_TITLE_GROUP: 'job-title-group',
-  MPP: 'mpp',
-  MPP_DETAIL: 'mpp-details',
-  MPP_TRANSACTION: 'mpp-transaction',
-  ORGANIZATION: 'organization',
-  ORGANIZATION_GROUP: 'organization-group',
-  POSITION: 'position',
-  POSITION_GROUP: 'position-group',
-  PAYROLL_ELEMENT: 'payroll-element',
-  PAYROLL_PERIOD: 'payroll-period',
-  REGIONAL: 'regional',
-  TAX_LOCATION: 'tax-location',
-  WORK_LOCATION: 'work-location',
+// Structuring Entity Configurations (Route Name & Async Component for Lazy Loading)
+const entityConfigs: Record<string, EntityConfig> = {
+  EMPLOYEE: {
+    routeName: 'employee-list',
+    component: defineAsyncComponent(
+      () => import('@/components/employee/EmployeeTable.vue')
+    ),
+  },
+  EMPLOYMENT: {
+    routeName: 'employment',
+    component: defineAsyncComponent(
+      () => import('@/components/employment/EmploymentTable.vue')
+    ),
+  },
+  EMPLOYEE_PAYROLL: {
+    routeName: 'employee-payroll',
+    component: defineAsyncComponent(
+      () =>
+        import(
+          '@/components/employment/employee-payroll/EmployeePayrollTable.vue'
+        )
+    ),
+  },
+  ASSIGNMENT: {
+    routeName: 'assignment',
+    component: defineAsyncComponent(
+      () => import('@/components/employment/assignment/AssignmentTable.vue')
+    ),
+  },
+  EMPLOYEE_DISCIPLINE: {
+    routeName: 'employee-discipline',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/company/discipline/EmployeeDisciplineTable.vue')
+    ),
+  },
+  BANK: {
+    routeName: 'bank',
+    component: defineAsyncComponent(
+      () => import('@/components/payroll/bank/BankTable.vue')
+    ),
+  },
+  BRANCH_CLASS: {
+    routeName: 'branch-class',
+    component: defineAsyncComponent(
+      () => import('@/components/position/branch-class/BranchClassTable.vue')
+    ),
+  },
+  COMPANY: {
+    routeName: 'company',
+    component: defineAsyncComponent(
+      () => import('@/components/position/company/CompanyTable.vue')
+    ),
+  },
+  COST_CENTER: {
+    routeName: 'cost-center',
+    component: defineAsyncComponent(
+      () => import('@/components/position/cost-center/CostCenterTable.vue')
+    ),
+  },
+  ELEMENT_VALUE_CODE: {
+    routeName: 'element-value-code',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/payroll/element-value-code/ElementValueTable.vue')
+    ),
+  },
+  GRADE: {
+    routeName: 'grade',
+    component: defineAsyncComponent(
+      () => import('@/components/payroll/grade/GradeTable.vue')
+    ),
+  },
+  GROUP_LOCATION: {
+    routeName: 'group-location',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/position/group-location/GroupLocationTable.vue')
+    ),
+  },
+  JOB_FAMILY: {
+    routeName: 'job-family',
+    component: defineAsyncComponent(
+      () => import('@/components/position/job-family/JobFamilyTable.vue')
+    ),
+  },
+  JOB_TITLE: {
+    routeName: 'job-title',
+    component: defineAsyncComponent(
+      () => import('@/components/position/job-title/JobTitleTable.vue')
+    ),
+  },
+  JOB_TITLE_GROUP: {
+    routeName: 'job-title-group',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/position/job-title-group/JobTitleGroupTable.vue')
+    ),
+  },
+  MPP: {
+    routeName: 'mpp',
+    component: defineAsyncComponent(
+      () => import('@/components/position/mpp/MppTable.vue')
+    ),
+  },
+  MPP_DETAIL: {
+    routeName: 'mpp-details',
+    component: defineAsyncComponent(
+      () => import('@/components/position/mpp/mpp-detail/MppDetailTable.vue')
+    ),
+  },
+  MPP_TRANSACTION: {
+    routeName: 'mpp-transaction',
+    component: defineAsyncComponent(
+      () =>
+        import(
+          '@/components/position/mpp/mpp-transaction/MppTransactionTable.vue'
+        )
+    ),
+  },
+  ORGANIZATION: {
+    routeName: 'organization',
+    component: defineAsyncComponent(
+      () => import('@/components/position/organization/OrganizationTable.vue')
+    ),
+  },
+  ORGANIZATION_GROUP: {
+    routeName: 'organization-group',
+    component: defineAsyncComponent(
+      () =>
+        import(
+          '@/components/position/organization-group/OrganizationGroupTable.vue'
+        )
+    ),
+  },
+  POSITION: {
+    routeName: 'position',
+    component: defineAsyncComponent(
+      () => import('@/components/position/PositionTable.vue')
+    ),
+  },
+  POSITION_GROUP: {
+    routeName: 'position-group',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/position/position-group/PositionGroupTable.vue')
+    ),
+  },
+  PAYROLL_ELEMENT: {
+    routeName: 'payroll-element',
+    component: defineAsyncComponent(
+      () =>
+        import('@/components/payroll/payroll-element/PayrollElementTable.vue')
+    ),
+  },
+  PAYROLL_PERIOD: {
+    routeName: 'payroll-period',
+    component: defineAsyncComponent(
+      () => import('@/components/payroll/payroll-period/PayrollPeriodTable.vue')
+    ),
+  },
+  REGIONAL: {
+    routeName: 'regional',
+    component: defineAsyncComponent(
+      () => import('@/components/position/regional/RegionalTable.vue')
+    ),
+  },
+  TAX_LOCATION: {
+    routeName: 'tax-location',
+    component: defineAsyncComponent(
+      () => import('@/components/position/tax-location/TaxLocationTable.vue')
+    ),
+  },
+  WORK_LOCATION: {
+    routeName: 'work-location',
+    component: defineAsyncComponent(
+      () => import('@/components/position/work-location/WorkLocationTable.vue')
+    ),
+  },
 };
 
 const totalAllResults = computed(() => {
@@ -241,6 +378,10 @@ const filteredSections = computed(() => {
     (item) => item.type === selectedCategory.value
   );
 });
+
+const getFilterIds = (data: Array<{ id: string | number }>) => {
+  return data.map((item) => item.id).join(',');
+};
 
 const performGlobalSearch = async (keyword: string) => {
   if (!keyword) return;
@@ -276,7 +417,7 @@ const clearSearch = () => {
 };
 
 const handleShowMore = (type: string) => {
-  const routeName = entityListRoutes[type];
+  const routeName = entityConfigs[type]?.routeName;
   if (routeName) {
     router.push({ name: routeName });
   }
@@ -309,7 +450,7 @@ watch(
   min-width: 280px;
 }
 
-/* Jarak 20px dari Header ke Tabs */
+/* Jarak 35px dari Header ke Tabs */
 .search-header {
   margin-bottom: 35px !important;
 }

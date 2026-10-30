@@ -440,7 +440,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 }
 
 .table thead th {
-  color: var(--color-grey-600);
+  color: var(--color-text-sub-heading);
   border-bottom: 1px solid var(--color-grey-200);
   padding: 8px 10px;
   background-color: var(--color-white-100);

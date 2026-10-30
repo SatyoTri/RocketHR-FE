@@ -1,4 +1,5 @@
 import { Employee } from '@/components/employee/Employee';
+import { JobTitleDto } from '@/components/position/job-title/JobTitle';
 
 export interface UserDto {
   id: string;
@@ -16,6 +17,7 @@ export interface UserDto {
   joinDate?: string;
   employee?: Employee;
   username?: string;
+  jobTitle?: JobTitleDto;
 }
 
 export interface PermissionDto {

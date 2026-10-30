@@ -122,7 +122,7 @@ const canAccess = computed(() => hasPermission(props.permission));
   &.is-primary {
     background-color: var(--color-primary-500);
     border-color: var(--color-interactive-primary);
-    color: var(--color-white-500);
+    color: var(--color-white-200);
 
     &:hover,
     &.is-hovered {

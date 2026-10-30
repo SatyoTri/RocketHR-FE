@@ -401,7 +401,8 @@ defineExpose({ validate });
 .compact-label {
   font-size: var(--font-size-c1);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
+  /* Disamakan dengan komponen pertama */
+  color: var(--color-text-heading);
   margin-bottom: 0.25rem;
 }
 
@@ -424,10 +425,17 @@ defineExpose({ validate });
 .single-trigger.is-disabled {
   background-color: var(--color-grey-50);
   border-color: var(--color-grey-200);
-  color: var(--color-grey-500);
+  /* Disamakan dengan komponen pertama */
+  color: var(--color-text-disabled);
   cursor: not-allowed;
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Ditambahkan agar sama dengan .compact-input:focus komponen pertama */
+.single-trigger.is-focused {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 1px var(--color-border-focus);
 }
 
 .trigger-text {
@@ -449,11 +457,13 @@ defineExpose({ validate });
 }
 
 .clear-icon:hover {
+  /* Opsional: bisa diganti ke var(--color-text-danger) jika ada */
   color: var(--color-red-500) !important;
 }
 
 .single-trigger.is-danger {
-  border-color: var(--color-red-500);
+  /* Disamakan dengan komponen pertama */
+  border-color: var(--color-border-danger);
 }
 
 .compact-dropdown-item {
@@ -463,6 +473,7 @@ defineExpose({ validate });
   font-size: var(--font-size-b3);
   padding: 0.375rem 1rem;
 }
+
 .compact-dropdown-content,
 .dropdown-content {
   background-color: var(--color-white-100) !important;
@@ -477,19 +488,19 @@ defineExpose({ validate });
   align-items: center;
   font-size: var(--font-size-b3);
   padding: 0.375rem 1rem;
-  color: var(--color-grey-700) !important; /* Warna teks gelap */
+  color: var(--color-grey-700) !important;
   background-color: var(--color-white-100);
 }
 
 /* Efek saat item di-hover */
 .compact-dropdown-item:hover {
-  background-color: var(--color-grey-50) !important; /* Latar belakang abu-abu terang saat hover */
+  background-color: var(--color-grey-50) !important;
   color: var(--color-grey-700) !important;
 }
 
 /* Item yang sedang terpilih */
 .compact-dropdown-item.has-background-light {
-  background-color: var(--color-blue-50) !important; /* Warna highlight lembut untuk item aktif */
+  background-color: var(--color-blue-50) !important;
   color: var(--color-blue-600) !important;
 }
 

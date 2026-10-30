@@ -67,11 +67,24 @@
       <div
         v-if="localIsOpen"
         class="notification-card mb-3 p-2 is-flex is-align-items-center"
+        @click="onNotificationClick"
       >
         <span class="icon mr-2">
           <Bell width="18" height="18" />
         </span>
         <span class="is-size-7">Notification</span>
+
+        <!-- Opsional: Tambahkan badge merah jika ada unread di sidebar -->
+        <span
+          v-if="notificationStore.unreadCount > 0"
+          class="sidebar-notification-badge ml-auto"
+        >
+          {{
+            notificationStore.unreadCount > 99
+              ? '99+'
+              : notificationStore.unreadCount
+          }}
+        </span>
       </div>
 
       <div
@@ -109,10 +122,10 @@
           <p
             class="has-text-weight-bold has-text-grey-dark is-size-7 mb-0 line-height-tight"
           >
-            Ujang Maman
+            {{ employeeName }}
           </p>
           <p class="user-role has-text-grey line-height-tight">
-            Staff Keuangan
+            {{ jobTitle }}
           </p>
         </div>
 
@@ -125,10 +138,12 @@
 </template>
 
 <script setup lang="ts">
-import { Component, ref, watch } from 'vue';
+import { Component, computed, ref, watch } from 'vue';
 import type { ModuleMenuItem } from '@/config/modules';
 import SidebarTree from './SidebarTree.vue';
 import { SidebarCollapse, Search, Bell, NavArrowDown } from '@iconoir/vue';
+import { useUserStore } from '@/stores/user/user-store.js';
+import { useNotificationStore } from '@/stores/notification/notification-store'; // Import store notifikasi
 
 interface Props {
   moduleTitle?: string;
@@ -141,7 +156,19 @@ const props = withDefaults(defineProps<Props>(), {
   isOpen: true,
 });
 
-const emit = defineEmits(['toggle', 'open-search']);
+const userStore = useUserStore();
+const notificationStore = useNotificationStore(); // Inisiasi store
+
+const employeeName = computed(() => {
+  return userStore.user?.employee?.name || userStore.user?.username || '-';
+});
+
+const jobTitle = computed(() => {
+  return userStore.user?.jobTitle?.name || '-';
+});
+
+// Tambahkan 'open-notification' pada emits
+const emit = defineEmits(['toggle', 'open-search', 'open-notification']);
 
 const localIsOpen = ref(props.isOpen);
 const showUserMenu = ref(false);
@@ -161,9 +188,25 @@ const toggleSidebar = () => {
 const onSearchClick = () => {
   emit('open-search');
 };
+
+// Fungsi trigger notifikasi
+const onNotificationClick = () => {
+  emit('open-notification');
+};
 </script>
 
 <style scoped>
+.sidebar-notification-badge {
+  background-color: var(--color-red-500);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .sidebar-module {
   height: 100vh;
   width: 317px;

@@ -570,6 +570,7 @@ defineExpose({ validate });
 .compact-label {
   font-size: var(--font-size-c1);
   font-weight: var(--font-weight-semibold);
+  /* Sudah sesuai dengan komponen pertama */
   color: var(--color-text-heading);
   margin-bottom: 0.25rem;
 }
@@ -604,8 +605,10 @@ defineExpose({ validate });
 }
 
 .compact-input:disabled {
-  background-color: var(--color-bg-disabled);
+  /* Disamakan dengan komponen pertama */
+  background-color: var(--color-grey-50);
   border-color: var(--color-grey-200);
+  color: var(--color-text-disabled);
   cursor: not-allowed;
   opacity: 1;
 }
@@ -620,7 +623,8 @@ defineExpose({ validate });
 }
 
 .calendar-icon.is-disabled {
-  color: var(--color-grey-400);
+  /* Disamakan dengan komponen pertama */
+  color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 

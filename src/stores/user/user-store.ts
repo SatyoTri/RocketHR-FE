@@ -42,7 +42,7 @@ export const useUserStore = defineStore('user', {
     loadMyProfile() {
       const { getPrefixApiUrl } = useAppStore();
       api
-        .get<DefaultResponse<UserDto>>(getPrefixApiUrl('profile'))
+        .get<DefaultResponse<UserDto>>(getPrefixApiUrl('me'))
         .then((response) => {
           const { data } = response;
           this.user = data;
@@ -61,7 +61,7 @@ export const useUserStore = defineStore('user', {
         this.loadingPermission = true;
 
         const response = await api.get<DefaultResponse<PermissionDto[]>>(
-          getPrefixApiUrl('permissions/me')
+          getPrefixApiUrl('me/permissions')
         );
 
         const { data } = response;

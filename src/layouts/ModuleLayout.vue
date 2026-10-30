@@ -14,6 +14,12 @@
         :is-open="isSidebarOpen"
         @toggle="toggleSidebar"
         @open-search="openSearchModal"
+        @open-notification="isNotificationOpen = true"
+      />
+
+      <NotificationBell
+        :is-open="isNotificationOpen"
+        @close="isNotificationOpen = false"
       />
 
       <div class="content-wrapper" :class="viewTypeClass">
@@ -73,6 +79,7 @@ import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
 import ReportBuilderSidebar from '@/components/report/report-builder/ReportBuilderSidebar.vue';
 import NavbarModule from '@/components/~global/NavbarModule.vue';
+import NotificationBell from '@/components/~global/NotificationBell.vue';
 
 const userStore = useUserStore();
 const route = useRoute();
@@ -86,6 +93,8 @@ const moduleConfig = computed(() => {
 const isReportBuilder = computed(() => {
   return route.meta.reportBuilder === true;
 });
+
+const isNotificationOpen = ref(false);
 
 const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
   return items
