@@ -18,6 +18,18 @@
           />
         </div>
 
+        <div class="level-item mr-2">
+          <Button
+            color="secondary"
+            size="small"
+            icon-left="fas fa-file-import"
+            @click="goImport"
+            permission="position.mpp.view"
+          >
+            Import MPP
+          </Button>
+        </div>
+
         <div class="level-item">
           <Button
             color="secondary"
@@ -45,6 +57,7 @@ import MppTable from '@/components/position/mpp/MppTable.vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'mpp-create' });
+const goImport = () => router.push({ name: 'mpp-import' });
 
 const searchKeyword = ref('');
 

@@ -157,6 +157,12 @@ export const positionModule: ModuleConfig = {
       permission: 'position.mpp.view',
     },
     {
+      label: 'MPP Import',
+      icon: Page,
+      to: '/position/mpp-import',
+      permission: 'position.mpp.view',
+    },
+    {
       label: 'MPP Detail',
       icon: List,
       to: '/position/mpp-details',

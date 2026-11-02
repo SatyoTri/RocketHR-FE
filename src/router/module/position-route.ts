@@ -695,6 +695,16 @@ const positionRoutes: RouteRecordRaw[] = [
         },
       },
       {
+        name: 'mpp-import',
+        path: 'mpp-import',
+        component: () => import('@/pages/position/mpp/MppImportPage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.mpp.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+        },
+      },
+      {
         name: 'mpp-create',
         path: 'mpp/create',
         component: () => import('@/pages/position/mpp/MppFormPage.vue'),
