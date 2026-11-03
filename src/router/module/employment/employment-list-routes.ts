@@ -17,9 +17,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
     path: 'employment-list/create',
     component: () => import('@/pages/employment/EmploymentFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employment.create'),
+      ...adminPermissionMeta('employment.employment.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Create Employment',
     },
   },
   {
@@ -37,8 +38,9 @@ export const employementListRoutes: RouteRecordRaw[] = [
         path: '',
         component: () => import('@/pages/employment/EmploymentFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('employment.employment.view'),
+          ...adminPermissionMeta('employment.employment.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Employment Detail',
         },
       },
       {
@@ -46,8 +48,9 @@ export const employementListRoutes: RouteRecordRaw[] = [
         path: 'edit',
         component: () => import('@/pages/employment/EmploymentFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('employment.employment.edit'),
+          ...adminPermissionMeta('employment.employment.edit', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Edit Employment',
         },
       },
       {

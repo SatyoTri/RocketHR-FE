@@ -9,7 +9,6 @@
         :loading="loading"
         :has-actions="true"
         @request="onRequest"
-        @row-click="handleDetail"
       >
         <template #actions="{ row }">
           <div class="buttons are-small">
@@ -96,6 +95,10 @@ const columns: TableColumn<EmployeePayroll>[] = [
     key: 'name',
     label: 'No',
     sortable: true,
+    redirect: {
+      routeName: 'employee-payroll-detail',
+      params: 'id',
+    },
   },
   {
     key: 'employmentId',
@@ -207,15 +210,6 @@ const onRequest = async (tableProps: TableRequestDto) => {
   } finally {
     loading.value = false;
   }
-};
-
-const handleDetail = (row: EmployeePayroll) => {
-  router.push({
-    name: 'employee-payroll-detail',
-    params: {
-      id: row.id,
-    },
-  });
 };
 
 const refreshTable = () => {

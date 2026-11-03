@@ -20,16 +20,16 @@ export const employmentModule: ModuleConfig = {
 
   sidebar: [
     {
-      label: 'Assignment',
-      icon: TaskList,
-      to: '/employment/assignment',
-      permission: 'employment.assignment.view',
-    },
-    {
       label: 'Employment',
       icon: UserBadgeCheck,
       to: '/employment/employment-list',
       permission: 'employment.employment.view',
+    },
+    {
+      label: 'Assignment',
+      icon: TaskList,
+      to: '/employment/assignment',
+      permission: 'employment.assignment.view',
     },
     {
       label: 'Severance',

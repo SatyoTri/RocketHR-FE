@@ -4,7 +4,9 @@
       <div class="level-left">
         <div>
           <h1 class="title is-4 mb-1">MPP Import</h1>
-          <p class="has-text-grey">Upload an MPP spreadsheet and monitor each row.</p>
+          <p class="has-text-grey">
+            Upload an MPP spreadsheet and monitor each row.
+          </p>
         </div>
       </div>
 
@@ -276,7 +278,8 @@ let isPolling = false;
 let rowsRequestSequence = 0;
 
 const activeImport = computed(
-  () => imports.value.find((item) => item.importId === activeImportId.value) ?? null
+  () =>
+    imports.value.find((item) => item.importId === activeImportId.value) ?? null
 );
 const progressPercentage = computed(() => {
   const total = activeImport.value?.totalRows ?? 0;
@@ -316,7 +319,26 @@ const columns: TableColumn<ImportRow>[] = [
   {
     key: 'type',
     label: 'Type',
-    field: (row) => rawValue(row, 'Type (HO/BO)') || rawValue(row, 'Type') || '-',
+    field: (row) =>
+      rawValue(row, 'Type (HO/BO)') || rawValue(row, 'Type') || '-',
+    sortable: false,
+  },
+  {
+    key: 'startDate',
+    label: 'Start Date',
+    field: (row) => formatDate(rawValue(row, 'Start Date')),
+    sortable: false,
+  },
+  {
+    key: 'endDate',
+    label: 'End Date',
+    field: (row) => formatDate(rawValue(row, 'End Date')),
+    sortable: false,
+  },
+  {
+    key: 'importType',
+    label: 'Import Type',
+    field: () => activeImport.value?.importType ?? '-',
     sortable: false,
   },
   { key: 'status', label: 'Status', width: '140px', sortable: false },
@@ -343,17 +365,20 @@ function rawValue(row: ImportRow, label: string): string {
 
 function statusLabel(status: string, failedRows = 0): string {
   if (status === 'COMPLETED' && failedRows > 0) return 'Completed with errors';
-  return status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (letter) =>
-    letter.toUpperCase()
-  );
+  return status
+    .replace(/_/g, ' ')
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 function statusClass(status: string, failedRows = 0): string {
   if (status === 'FAILED' || (status === 'COMPLETED' && failedRows > 0)) {
     return 'is-danger is-light';
   }
-  if (status === 'SUCCESS' || status === 'COMPLETED') return 'is-success is-light';
-  if (status === 'PROCESSING' || status === 'PENDING') return 'is-info is-light';
+  if (status === 'SUCCESS' || status === 'COMPLETED')
+    return 'is-success is-light';
+  if (status === 'PROCESSING' || status === 'PENDING')
+    return 'is-info is-light';
   return 'is-light';
 }
 
@@ -368,9 +393,12 @@ function formatDate(value: string | null): string {
 async function loadHistory(selectLatest = false): Promise<void> {
   loadingHistory.value = true;
   try {
-    const response = await api.get<ImportEnvelope<ImportHistory[]>>(IMPORT_API, {
-      params: { module: MPP_IMPORT_MODULE },
-    });
+    const response = await api.get<ImportEnvelope<ImportHistory[]>>(
+      IMPORT_API,
+      {
+        params: { module: MPP_IMPORT_MODULE },
+      }
+    );
     imports.value = response.data;
     if (
       selectLatest ||
@@ -404,7 +432,10 @@ async function onRequest(request: TableRequestDto): Promise<void> {
       `${IMPORT_API}/${requestId}/rows`,
       request
     );
-    if (activeImportId.value === requestId && requestSequence === rowsRequestSequence) {
+    if (
+      activeImportId.value === requestId &&
+      requestSequence === rowsRequestSequence
+    ) {
       rows.value = response.data;
     }
   } catch (error) {
@@ -462,7 +493,10 @@ async function downloadTemplate(): Promise<void> {
     link.click();
     URL.revokeObjectURL(url);
   } catch (error) {
-    notify({ type: 'error', message: 'Failed to download MPP import template.' });
+    notify({
+      type: 'error',
+      message: 'Failed to download MPP import template.',
+    });
     console.error('Failed to download MPP import template', error);
   } finally {
     downloadingTemplate.value = false;
@@ -476,7 +510,10 @@ async function retryRow(row: ImportRow): Promise<void> {
     await api.post<ImportEnvelope<ImportRow>>(
       `${IMPORT_API}/${activeImportId.value}/rows/${row.id}/retry`
     );
-    notify({ type: 'success', message: `Row ${row.rowNumber} has been queued for retry.` });
+    notify({
+      type: 'success',
+      message: `Row ${row.rowNumber} has been queued for retry.`,
+    });
     await loadHistory();
     await refreshCurrentImport();
     startPolling();
@@ -506,7 +543,9 @@ async function refreshProgress(): Promise<void> {
     const progress = await api.get<ImportProgress>(
       `${IMPORT_API}/${importId}/progress`
     );
-    const currentImport = imports.value.find((item) => item.importId === importId);
+    const currentImport = imports.value.find(
+      (item) => item.importId === importId
+    );
     if (currentImport) {
       Object.assign(currentImport, {
         status: progress.status,
@@ -521,7 +560,10 @@ async function refreshProgress(): Promise<void> {
       await loadHistory();
     }
   } catch (error) {
-    notify({ type: 'error', message: 'Failed to refresh MPP import progress.' });
+    notify({
+      type: 'error',
+      message: 'Failed to refresh MPP import progress.',
+    });
     console.error('Failed to refresh MPP import progress', error);
     stopPolling();
   } finally {

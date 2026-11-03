@@ -11,7 +11,7 @@
         />
 
         <SingleSelect
-          label="Employment"
+          label="Employee No"
           v-model="form.employmentId"
           url="/api/hcadmin/employments"
           label-key="name"
@@ -22,6 +22,7 @@
           :disabled="!isCreateMode"
           :initial-label="form.employment?.name"
           :rules="[required]"
+          redirect-route-name="employment-detail"
         />
 
         <CompactField
@@ -98,6 +99,7 @@
           :disabled="!isEditMode"
           :initial-label="form.attendanceGroup?.name"
           :rules="[required]"
+          redirect-route-name="attendance-group-detail"
         />
 
         <SingleSelect

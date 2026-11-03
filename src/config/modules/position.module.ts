@@ -149,31 +149,39 @@ export const positionModule: ModuleConfig = {
         },
       ],
     },
-
     {
       label: 'MPP',
       icon: SettingsProfiles,
-      to: '/position/mpp',
+      to: '/position/',
       permission: 'position.mpp.view',
+      children: [
+        {
+          label: 'MPP Master',
+          icon: SettingsProfiles,
+          to: '/position/mpp',
+          permission: 'position.mpp.view',
+        },
+        {
+          label: 'MPP Detail',
+          icon: List,
+          to: '/position/mpp-details',
+          permission: 'position.mpp-detail.view',
+        },
+        {
+          label: 'MPP Transaction',
+          icon: ArrowRightCircle,
+          to: '/position/mpp-transactions',
+          permission: 'position.mpp-transaction.view',
+        },
+        {
+          label: 'MPP Master Import',
+          icon: Page,
+          to: '/position/mpp-import',
+          permission: 'position.mpp.view',
+        },
+      ],
     },
-    {
-      label: 'MPP Import',
-      icon: Page,
-      to: '/position/mpp-import',
-      permission: 'position.mpp.view',
-    },
-    {
-      label: 'MPP Detail',
-      icon: List,
-      to: '/position/mpp-details',
-      permission: 'position.mpp-detail.view',
-    },
-    {
-      label: 'MPP Transaction',
-      icon: ArrowRightCircle,
-      to: '/position/mpp-transactions',
-      permission: 'position.mpp-transaction.view',
-    },
+
     {
       label: 'FKP Header',
       icon: Page,
