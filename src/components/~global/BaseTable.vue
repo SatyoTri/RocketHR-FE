@@ -78,7 +78,12 @@
         </thead>
 
         <tbody>
-          <tr v-if="loading">
+          <tr v-if="isError">
+            <td :colspan="totalColumns" class="p-0">
+              <ErrorState @retry="requestServerInteraction" :showRetry="true" />
+            </td>
+          </tr>
+          <tr v-else-if="loading">
             <td
               :colspan="totalColumns"
               class="has-text-centered py-6 has-text-grey text-b1"
@@ -88,11 +93,11 @@
           </tr>
 
           <tr v-else-if="data.content.length === 0">
-            <td
-              :colspan="totalColumns"
-              class="has-text-centered py-6 has-text-grey text-b1"
-            >
-              No data found.
+            <td :colspan="totalColumns" class="p-0">
+              <EmptyState
+                title="No Data Available"
+                description="No data is available to display at the moment."
+              />
             </td>
           </tr>
 
@@ -259,6 +264,8 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { useRouter } from 'vue-router';
+import EmptyState from './error/EmptyState.vue';
+import ErrorState from './error/ErrorState.vue';
 
 const props = defineProps({
   columns: { type: Array as PropType<TableColumn<T>[]>, required: true },
@@ -268,6 +275,7 @@ const props = defineProps({
   hasActions: { type: Boolean, default: false },
   selectable: { type: Boolean, default: true },
   selected: { type: Array as PropType<T[]>, default: () => [] },
+  isError: { type: Boolean, default: false },
 });
 
 const emit = defineEmits<{

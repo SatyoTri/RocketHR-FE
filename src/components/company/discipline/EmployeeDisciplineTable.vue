@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,7 +53,7 @@ import type {
 } from '@/types/pagination/pagination';
 import type { EmployeeDiscipline } from './discipline';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -62,6 +62,10 @@ import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
+const route = useRoute();
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-discipline'
+);
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -141,10 +145,12 @@ const columns: TableColumn<EmployeeDiscipline>[] = [
 
 const handleEdit = (row: EmployeeDiscipline) => {
   router.push({
-    name: 'employee-discipline-edit',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-employee-discipline-edit'
+      : 'employee-discipline-edit',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, employeeDisciplineId: row.id }
+      : { id: row.id },
   });
 };
 
@@ -228,10 +234,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: EmployeeDiscipline) => {
   router.push({
-    name: 'employee-discipline-detail',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-employee-discipline-detail'
+      : 'employee-discipline-detail',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, employeeDisciplineId: row.id }
+      : { id: row.id },
   });
 };
 

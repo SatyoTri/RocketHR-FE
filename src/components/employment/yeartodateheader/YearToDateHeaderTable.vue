@@ -10,6 +10,7 @@
         :has-actions="true"
         @request="onRequest"
         @row-click="handleDetail"
+        :is-error="isError"
       >
         <template #actions="{ row }">
           <div class="buttons are-small">
@@ -44,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,14 +54,19 @@ import type {
 } from '@/types/pagination/pagination';
 import type { YearToDateHeader } from './year-to-date-header';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
+const isError = ref(false);
 const router = useRouter();
+const route = useRoute();
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-year-to-date-header'
+);
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -126,10 +132,12 @@ const columns: TableColumn<YearToDateHeader>[] = [
 
 const handleEdit = (row: YearToDateHeader) => {
   router.push({
-    name: 'year-to-date-header-edit',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-year-to-date-header-edit'
+      : 'year-to-date-header-edit',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, yearToDateHeaderId: row.id }
+      : { id: row.id },
   });
 };
 
@@ -198,6 +206,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
     yearToDateHeaderData.value = response.data;
   } catch (error) {
+    isError.value = true;
     console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
@@ -206,10 +215,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: YearToDateHeader) => {
   router.push({
-    name: 'year-to-date-header-detail',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-year-to-date-header-detail'
+      : 'year-to-date-header-detail',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, yearToDateHeaderId: row.id }
+      : { id: row.id },
   });
 };
 

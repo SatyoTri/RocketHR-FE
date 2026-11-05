@@ -18,7 +18,7 @@
         placeholder="Type to search employment..."
         column-class="is-12"
         :searchable="true"
-        :disabled="!isEditMode"
+        :disabled="!isEditMode || isEmploymentLocked"
         :initial-label="form.employment?.name"
         redirect-route-name="employment-detail"
         :rules="[required]"
@@ -202,6 +202,7 @@ defineProps<{
   form: EmployeeElement;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isEmploymentLocked?: boolean;
 }>();
 
 defineEmits(['submit']);

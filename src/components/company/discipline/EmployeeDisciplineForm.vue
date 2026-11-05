@@ -12,7 +12,7 @@
       <Dropdown
         label="Discipline Category"
         v-model="form.disciplineCategory"
-        :disabled="!isEditMode"
+        :disabled="!isEditMode || isEmploymentLocked"
         column-class="is-6"
         :options="disciplineCategoryOptions"
       />
@@ -226,6 +226,7 @@ defineProps<{
   form: EmployeeDiscipline;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isEmploymentLocked?: boolean;
 }>();
 
 defineEmits(['submit']);

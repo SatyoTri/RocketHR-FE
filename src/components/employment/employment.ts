@@ -24,6 +24,7 @@ export interface Employment {
   lengthOfService?: string;
 
   employee?: Employee;
+  employeeIdEstar?: string;
 
   companyOsId?: string | null;
   employeeStatus?: EmployeeStatus;

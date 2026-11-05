@@ -50,10 +50,16 @@ import SeveranceTable from '@/components/employment/severance/SeveranceTable.vue
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'severance-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(() => route.name === 'employment-severance');
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-severance-create'
+      : 'severance-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<typeof SeveranceTable> | null>(null);
 

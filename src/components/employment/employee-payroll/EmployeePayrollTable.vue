@@ -9,6 +9,7 @@
         :loading="loading"
         :has-actions="true"
         @request="onRequest"
+        @row-click="handleDetail"
       >
         <template #actions="{ row }">
           <div class="buttons are-small">
@@ -43,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,7 +53,7 @@ import type {
 } from '@/types/pagination/pagination';
 import type { EmployeePayroll } from './employee-payroll';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -60,6 +61,10 @@ import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
+const route = useRoute();
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-employee-payroll'
+);
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -95,10 +100,6 @@ const columns: TableColumn<EmployeePayroll>[] = [
     key: 'name',
     label: 'No',
     sortable: true,
-    redirect: {
-      routeName: 'employee-payroll-detail',
-      params: 'id',
-    },
   },
   {
     key: 'employmentId',
@@ -134,10 +135,23 @@ const columns: TableColumn<EmployeePayroll>[] = [
 
 const handleEdit = (row: EmployeePayroll) => {
   router.push({
-    name: 'employee-payroll-edit',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-employee-payroll-edit'
+      : 'employee-payroll-edit',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, employeePayrollId: row.id }
+      : { id: row.id },
+  });
+};
+
+const handleDetail = (row: EmployeePayroll) => {
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-employee-payroll-detail'
+      : 'employee-payroll-detail',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, employeePayrollId: row.id }
+      : { id: row.id },
   });
 };
 

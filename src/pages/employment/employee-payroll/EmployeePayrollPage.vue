@@ -50,7 +50,16 @@ import EmployeePayrollTable from '@/components/employment/employee-payroll/Emplo
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'employee-payroll-create' });
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-employee-payroll'
+);
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-employee-payroll-create'
+      : 'employee-payroll-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);

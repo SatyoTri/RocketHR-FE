@@ -19,7 +19,7 @@
           placeholder="Type to search employment..."
           column-class="is-12"
           :searchable="true"
-          :disabled="!isCreateMode"
+          :disabled="!isCreateMode || isLocked"
           :initial-label="form.employment?.name"
           :rules="[required]"
           redirect-route-name="employment-detail"
@@ -457,13 +457,13 @@ import {
   BatchProgram,
   MutationType,
 } from './assignment';
-import { watch } from 'vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const pros = defineProps<{
   form: Assignment;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isLocked?: boolean;
 }>();
 
 defineEmits(['submit']);

@@ -156,35 +156,6 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     }
   };
 
-  const handleDelete = async (row: EducationDto) => {
-    const isConfirmed = await confirm({
-      title: 'Delete Education Record',
-      message: `Are you sure you want to delete education record for ${row.fullName}?`,
-      confirmText: 'Yes, Delete',
-      cancelText: 'Cancel',
-      type: 'is-danger',
-    });
-
-    if (!isConfirmed) return;
-
-    try {
-      await api.delete(`/api/hcadmin/educations/${row.id}`);
-
-      notify({
-        type: 'success',
-        message: 'Data edukasi berhasil dihapus.',
-      });
-
-      refreshTable();
-    } catch (error: any) {
-      notify({
-        type: 'error',
-        message: error.message || 'Gagal menghapus data edukasi.',
-      });
-      console.error(error);
-    }
-  };
-
   const onRequest = async (tableProps: TableRequestDto) => {
     loading.value = true;
 
@@ -268,7 +239,6 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
     searchKeyword,
     filters,
     handleEdit,
-    handleDelete,
     handleBulkDelete,
     selectedRows,
     onRequest,

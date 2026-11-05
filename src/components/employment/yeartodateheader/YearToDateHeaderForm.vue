@@ -14,7 +14,7 @@
         placeholder="Type to search company..."
         column-class="is-6"
         :searchable="true"
-        :disabled="!isEditMode"
+        :disabled="!isEditMode || isEmploymentLocked"
         :initial-label="form.company?.name"
       />
 
@@ -719,6 +719,7 @@ defineProps<{
   form: YearToDateHeader;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isEmploymentLocked?: boolean;
 }>();
 
 defineEmits(['submit']);

@@ -12,6 +12,8 @@ import EducationTable from '@/components/employee/education/EducationTable.vue';
 const router = useRouter();
 const route = useRoute();
 
+const tablecomponentRef = ref<InstanceType<typeof EducationTable> | null>(null);
+
 const goCreate = () => {
   router.push({
     name: 'education-employee-create',
@@ -23,12 +25,21 @@ const goCreate = () => {
 
 const searchKeyword = ref('');
 
+const triggerBulkDelete = () => {
+  tablecomponentRef.value?.handleBulkDelete();
+};
+
 defineExpose({
   actions: {
     create: {
       visible: true,
       permission: 'employee.education.create',
       execute: goCreate,
+    },
+    delete: {
+      visible: true,
+      permission: 'employee.education.delete',
+      execute: triggerBulkDelete,
     },
   },
 });

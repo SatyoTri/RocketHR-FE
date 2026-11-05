@@ -50,10 +50,16 @@ import EmployeeDisciplineTable from '@/components/company/discipline/EmployeeDis
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'employee-discipline-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(() => route.name === 'employment-discipline');
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-employee-discipline-create'
+      : 'employee-discipline-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<
   typeof EmployeeDisciplineTable

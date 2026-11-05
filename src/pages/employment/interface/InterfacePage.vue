@@ -50,10 +50,16 @@ import InterfaceTable from '@/components/employment/interface/InterfaceTable.vue
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'interface-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(() => route.name === 'employment-interface');
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-interface-create'
+      : 'interface-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<typeof InterfaceTable> | null>(null);
 

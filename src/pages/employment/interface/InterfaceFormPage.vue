@@ -60,6 +60,7 @@
         :form="form"
         :is-edit-mode="isEditMode"
         :is-create-mode="isCreateMode"
+        :is-employment-locked="isEmploymentLocked"
         @submit="handleSave"
       />
     </div>
@@ -79,6 +80,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 import type { InterfaceDTO } from '@/components/employment/interface/interface';
+import type { Employment } from '@/components/employment/employment';
 import InterfaceForm from '@/components/employment/interface/InterfaceForm.vue';
 
 const route = useRoute();
@@ -90,10 +92,34 @@ const { confirm } = useConfirmDialog();
 const loading = ref(false);
 const saving = ref(false);
 
-const isCreateMode = computed(() => route.name === 'interface-create');
+const isEmploymentDetailMode = computed(() =>
+  String(route.name).startsWith('employment-interface')
+);
+const isEmploymentLocked = computed(() => isEmploymentDetailMode.value);
+
+const isCreateMode = computed(
+  () =>
+    route.name === 'interface-create' ||
+    route.name === 'employment-interface-create'
+);
 
 const isEditMode = computed(
-  () => isCreateMode.value || route.name === 'interface-edit'
+  () =>
+    isCreateMode.value ||
+    route.name === 'interface-edit' ||
+    route.name === 'employment-interface-edit'
+);
+
+const recordId = computed(() =>
+  isEmploymentDetailMode.value
+    ? (route.params.interfaceId as string | undefined)
+    : (route.params.id as string | undefined)
+);
+
+const employmentId = computed(() =>
+  isEmploymentDetailMode.value
+    ? (route.params.id as string | undefined)
+    : undefined
 );
 
 const pageTitle = computed(() => {
@@ -104,6 +130,7 @@ const pageTitle = computed(() => {
 const createEmptyForm = (): InterfaceDTO => ({
   id: '',
   employmentId:
+    employmentId.value ||
     (route.query.employmentId as string) ||
     (history.state?.defaultEmploymentId as string) ||
     undefined,
@@ -140,6 +167,25 @@ const createEmptyForm = (): InterfaceDTO => ({
 
 const form = reactive<InterfaceDTO>(createEmptyForm());
 
+const fetchEmployment = async () => {
+  if (!employmentId.value) return;
+
+  form.employmentId = employmentId.value;
+
+  try {
+    const response = await api.get<DefaultResponse<Employment>>(
+      `/api/hcadmin/employments/${employmentId.value}`
+    );
+    form.employment = response.data;
+  } catch (error) {
+    notify({
+      type: 'error',
+      message: 'Failed to load employment data.',
+    });
+    console.error(error);
+  }
+};
+
 const fetchDetail = async (id: string) => {
   loading.value = true;
 
@@ -160,8 +206,6 @@ const fetchDetail = async (id: string) => {
 };
 
 const toggleEditMode = async () => {
-  const id = route.params.id as string;
-
   if (isEditMode.value) {
     const ok = await confirm({
       title: 'Discard Changes?',
@@ -174,12 +218,22 @@ const toggleEditMode = async () => {
 
     if (!ok) return;
 
-    fetchDetail(id);
-    router.back();
+    if (isEmploymentDetailMode.value && employmentId.value) {
+      router.push({
+        name: 'employment-interface',
+        params: { id: employmentId.value },
+      });
+    } else {
+      router.back();
+    }
   } else {
     router.push({
-      name: 'interface-edit',
-      params: { id },
+      name: isEmploymentDetailMode.value
+        ? 'employment-interface-edit'
+        : 'interface-edit',
+      params: isEmploymentDetailMode.value
+        ? { id: employmentId.value, interfaceId: recordId.value }
+        : { id: recordId.value },
     });
   }
 };
@@ -217,9 +271,17 @@ const handleSave = async () => {
         message: 'Attendance result created successfully.',
       });
 
-      router.back();
+      if (isEmploymentDetailMode.value && employmentId.value) {
+        router.push({
+          name: 'employment-interface',
+          params: { id: employmentId.value },
+        });
+      } else {
+        router.back();
+      }
     } else {
-      const idParam = route.params.id as string;
+      const idParam = recordId.value;
+      if (!idParam) throw new Error('Interface ID is required.');
 
       await api.put(`/api/hcadmin/interfaces/${idParam}`, payload);
 
@@ -228,7 +290,14 @@ const handleSave = async () => {
         message: 'Changes saved successfully.',
       });
 
-      router.back();
+      if (isEmploymentDetailMode.value && employmentId.value) {
+        router.push({
+          name: 'employment-interface',
+          params: { id: employmentId.value },
+        });
+      } else {
+        router.back();
+      }
     }
   } catch (e) {
     notify({
@@ -254,14 +323,19 @@ const handleClone = () => {
   });
 
   router.push({
-    name: 'interface-create',
+    name: isEmploymentDetailMode.value
+      ? 'employment-interface-create'
+      : 'interface-create',
+    ...(isEmploymentDetailMode.value
+      ? { params: { id: employmentId.value } }
+      : {}),
     state: {
       clonedData: JSON.stringify(clonedData),
     },
   });
 };
 
-onMounted(() => {
+onMounted(async () => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
 
@@ -272,13 +346,12 @@ onMounted(() => {
       form.id = '';
     }
 
+    await fetchEmployment();
     return;
   }
 
-  const id = route.params.id as string;
-
-  if (id) {
-    fetchDetail(id);
+  if (recordId.value) {
+    fetchDetail(recordId.value);
   }
 });
 </script>

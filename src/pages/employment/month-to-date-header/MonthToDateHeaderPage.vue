@@ -50,10 +50,18 @@ import MonthToDateHeaderTable from '@/components/employment/month-to-date-header
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'month-to-date-header-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-month-to-date-header'
+);
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-month-to-date-header-create'
+      : 'month-to-date-header-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<
   typeof MonthToDateHeaderTable

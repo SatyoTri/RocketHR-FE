@@ -24,9 +24,9 @@
             v-if="isEditMode"
             color="info"
             size="small"
-            :loading="saving"
             type="submit"
             form="assignment-form"
+            :loading="saving"
             :permission="
               isCreateMode
                 ? 'employment.assignment.create'
@@ -40,6 +40,7 @@
             v-if="!isEditMode"
             color="success"
             size="small"
+            :loading="saving"
             @click="handleClone"
             permission="employment.assignment.clone"
           >
@@ -55,14 +56,15 @@
       </button>
     </div>
 
-    <div v-else>
-      <AssignmentForm
-        :form="form"
-        :is-edit-mode="isEditMode"
-        :is-create-mode="isCreateMode"
-        @submit="handleSave"
-      />
-    </div>
+    <AssignmentForm
+      v-else
+      id="assignment-form"
+      @submit="handleSave"
+      :form="form"
+      :isEditMode="isEditMode"
+      :isCreateMode="isCreateMode"
+      :isLocked="isLocked"
+    />
   </div>
 </template>
 
@@ -80,6 +82,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { DefaultResponse } from '@/types/response';
 
 import type { Assignment } from '@/components/employment/assignment/assignment';
+import type { Employment } from '@/components/employment/employment';
 import AssignmentForm from '@/components/employment/assignment/AssignmentForm.vue';
 
 const route = useRoute();
@@ -90,11 +93,37 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const saving = ref(false);
+const isLocked = ref(false);
 
-const isCreateMode = computed(() => route.name === 'assignment-create');
+const isCreateMode = computed(
+  () =>
+    route.name === 'assignment-create' ||
+    route.name === 'employment-assignment-create'
+);
 
 const isEditMode = computed(
-  () => isCreateMode.value || route.name === 'assignment-edit'
+  () =>
+    isCreateMode.value ||
+    route.name === 'assignment-edit' ||
+    route.name === 'employment-assignment-edit'
+);
+
+const isEmploymentDetailMode = computed(
+  () =>
+    route.name === 'employment-assignment-create' ||
+    route.name === 'employment-assignment-edit'
+);
+
+const assignmentId = computed(() =>
+  isEmploymentDetailMode.value
+    ? (route.params.assignmentId as string | undefined)
+    : (route.params.id as string | undefined)
+);
+
+const employmentId = computed(() =>
+  isEmploymentDetailMode.value
+    ? (route.params.id as string | undefined)
+    : undefined
 );
 
 const pageTitle = computed(() => {
@@ -156,9 +185,25 @@ const fetchDetail = async (id: string) => {
   }
 };
 
-const toggleEditMode = async () => {
-  const id = route.params.id as string;
+const fetchEmploymentName = async (employmentId: string) => {
+  form.employmentId = employmentId;
 
+  try {
+    const response = await api.get<DefaultResponse<Employment>>(
+      `/api/hcadmin/employments/${employmentId}`
+    );
+
+    form.employment = response.data;
+  } catch (error) {
+    console.error('Failed to fetch employment name', error);
+    notify({
+      type: 'error',
+      message: 'Failed to load employment data.',
+    });
+  }
+};
+
+const toggleEditMode = async () => {
   if (isEditMode.value) {
     const ok = await confirm({
       title: 'Discard Changes?',
@@ -171,12 +216,18 @@ const toggleEditMode = async () => {
 
     if (!ok) return;
 
-    fetchDetail(id);
-    router.back();
+    if (isEmploymentDetailMode.value && employmentId.value) {
+      router.push({
+        name: 'employment-assignment',
+        params: { id: employmentId.value },
+      });
+    } else {
+      router.back();
+    }
   } else {
     router.push({
       name: 'assignment-edit',
-      params: { id },
+      params: { id: assignmentId.value },
     });
   }
 };
@@ -194,25 +245,23 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const {
-      id,
-      company,
-      position,
-      grade,
-      location,
-      homeBase,
-      companyOffice,
-      attendanceGroup,
-      employment,
-      employmentDirectTo,
-      employmentIndirectTo,
-      payrollPeriod,
-      createdDate,
-      createdBy,
-      modifiedDate,
-      modifiedBy,
-      ...payload
-    } = form as any;
+    const payload = { ...form };
+    delete payload.id;
+    delete payload.company;
+    delete payload.position;
+    delete payload.grade;
+    delete payload.location;
+    delete payload.homeBase;
+    delete payload.companyOffice;
+    delete payload.attendanceGroup;
+    delete payload.employment;
+    delete payload.employmentDirectTo;
+    delete payload.employmentIndirectTo;
+    delete payload.payrollPeriod;
+    delete payload.createdDate;
+    delete payload.createdBy;
+    delete payload.modifiedDate;
+    delete payload.modifiedBy;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/assignments', payload);
@@ -222,11 +271,21 @@ const handleSave = async () => {
         message: 'Assignment created successfully.',
       });
 
-      router.push({
-        name: 'assignment',
-      });
+      if (isEmploymentDetailMode.value && employmentId.value) {
+        router.push({
+          name: 'employment-assignment',
+          params: { id: employmentId.value },
+        });
+      } else {
+        router.push({
+          name: 'assignment',
+        });
+      }
     } else {
-      const idParam = route.params.id as string;
+      const idParam = assignmentId.value;
+      if (!idParam) {
+        throw new Error('Assignment ID is required to update.');
+      }
 
       await api.put(`/api/hcadmin/assignments/${idParam}`, payload);
 
@@ -235,14 +294,20 @@ const handleSave = async () => {
         message: 'Changes saved successfully.',
       });
 
-      router.back();
+      if (isEmploymentDetailMode.value && employmentId.value) {
+        router.push({
+          name: 'employment-assignment',
+          params: { id: employmentId.value },
+        });
+      } else {
+        router.back();
+      }
     }
   } catch (e) {
     notify({
       type: 'error',
       message: 'Failed to save data.',
     });
-
     console.error(e);
   } finally {
     saving.value = false;
@@ -268,24 +333,25 @@ const handleClone = () => {
   });
 };
 
-onMounted(() => {
+onMounted(async () => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
 
-    const cloned = history.state?.clonedData;
+    // Mengecek apakah terdapat id di params untuk mode create dari profil employment
+    if (route.params.id) {
+      isLocked.value = true;
+      await fetchEmploymentName(route.params.id as string);
+    }
 
+    const cloned = history.state?.clonedData;
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));
       form.id = '';
     }
-
     return;
   }
-
-  const id = route.params.id as string;
-
-  if (id) {
-    fetchDetail(id);
+  if (assignmentId.value) {
+    await fetchDetail(assignmentId.value);
   }
 });
 </script>

@@ -149,6 +149,7 @@ const createEmptyForm = (): Employment => ({
   payThruDate: undefined,
 
   pageReport: undefined,
+  employeeIdEstar: undefined,
 });
 
 const form = reactive<Employment>(createEmptyForm());

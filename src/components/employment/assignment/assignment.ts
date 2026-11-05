@@ -62,6 +62,7 @@ export interface Assignment {
   companyOffice?: WorkLocation;
 
   employment?: Employment;
+  employmentName?: string;
   employmentDirectTo?: Employment;
   employmentIndirectTo?: Employment;
 

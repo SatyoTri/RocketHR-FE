@@ -2,6 +2,7 @@ import { CenterLayout } from './layout';
 import { adminPublicMeta } from './app-type';
 import { RouteRecordRaw } from 'vue-router';
 import AuthLayout from '@/layouts/AuthLayout.vue';
+import SearchLayout from '@/layouts/SearchLayout.vue';
 
 const publicRoutes: RouteRecordRaw[] = [
   {
@@ -18,6 +19,7 @@ const publicRoutes: RouteRecordRaw[] = [
   },
   {
     path: '',
+    component: SearchLayout,
     children: [
       {
         name: 'forbidden',

@@ -13,10 +13,7 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
-              size="small"
-              icon-left="fas fa-pen"
+              color="secondary"
               data-testid="btn-edit"
               permission="employment.assignment.edit"
               @click.stop="handleEdit(row)"
@@ -25,10 +22,7 @@
             </Button>
 
             <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
+              color="secondary"
               data-testid="btn-delete"
               permission="employment.assignment.delete"
               @click.stop="handleDelete(row)"
@@ -149,12 +143,21 @@ const columns: TableColumn<Assignment>[] = [
 ];
 
 const handleEdit = (row: Assignment) => {
-  router.push({
-    name: 'assignment-edit',
-    params: {
-      id: row.id,
-    },
-  });
+  if (isEmploymentDetail.value) {
+    router.push({
+      name: 'employment-assignment-edit',
+      params: {
+        assignmentId: row.id,
+      },
+    });
+  } else {
+    router.push({
+      name: 'assignment-edit',
+      params: {
+        id: row.id,
+      },
+    });
+  }
 };
 
 const { confirm } = useConfirmDialog();

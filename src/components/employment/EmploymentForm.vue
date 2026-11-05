@@ -2,6 +2,14 @@
   <AppForm id="employment-form" @submit="$emit('submit')">
     <CollabsibleSection title="Employment Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Employment No"
+          v-model="form.name"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
+
         <SingleSelect
           label="Full Name"
           v-model="form.employeeId"
@@ -18,20 +26,10 @@
         />
 
         <CompactField
-          label="Employment No"
-          v-model="form.name"
+          label="Employee ID E-Star"
+          v-model="form.employeeIdEstar"
           :disabled="!isEditMode"
           column-class="is-6"
-          :rules="[required]"
-        />
-
-        <Dropdown
-          label="Employee Status"
-          v-model="form.employeeStatus"
-          :disabled="!isEditMode"
-          column-class="is-6"
-          :options="employeeStatusOptions"
-          :initial-label="form.employeeStatus"
           :rules="[required]"
         />
 
@@ -51,7 +49,7 @@
         />
 
         <SingleSelect
-          label="Company OS"
+          label="Company Name OS"
           v-model="form.companyOsId"
           url="/api/hcadmin/companyos"
           label-key="name"
@@ -65,12 +63,13 @@
         />
 
         <Dropdown
-          label="Development Program"
-          v-model="form.developmentProgram"
+          label="Employee Status"
+          v-model="form.employeeStatus"
           :disabled="!isEditMode"
           column-class="is-6"
-          :initial-label="form.developmentProgram"
-          :options="developmentProgramOptions"
+          :options="employeeStatusOptions"
+          :initial-label="form.employeeStatus"
+          :rules="[required]"
         />
 
         <DatePicker
@@ -88,11 +87,13 @@
           column-class="is-6"
         />
 
-        <DatePicker
-          label="Termination Date"
-          v-model="form.terminationDate"
+        <Dropdown
+          label="Development Program"
+          v-model="form.developmentProgram"
           :disabled="!isEditMode"
           column-class="is-6"
+          :initial-label="form.developmentProgram"
+          :options="developmentProgramOptions"
         />
 
         <CompactField
@@ -102,10 +103,25 @@
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
+        <CompactTextArea
+          label="Remark"
+          v-model="form.remark"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <CheckBox
+          label="Eligible For Hire"
+          type="checkbox"
+          v-model="form.eligibleForHire"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
       </div>
     </CollabsibleSection>
 
-    <CollabsibleSection title="Contract Information" :default-open="true">
+    <CollabsibleSection title="Additional Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <DatePicker
           label="Start Date Contract"
@@ -125,29 +141,7 @@
           label="End Date Probation"
           v-model="form.endDateProbationDate"
           :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
-        <DatePicker
-          label="Pay Thru Date"
-          v-model="form.payThruDate"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
-        <CheckBox
-          label="Eligible For Hire"
-          type="checkbox"
-          v-model="form.eligibleForHire"
-          :disabled="!isEditMode"
-          column-class="is-6"
-        />
-
-        <CompactField
-          label="Letter No"
-          v-model="form.letterNo"
-          :disabled="!isEditMode"
-          column-class="is-6"
+          column-class="is-12"
         />
       </div>
     </CollabsibleSection>
@@ -181,6 +175,20 @@
           :initial-label="form.severanceType"
         />
 
+        <DatePicker
+          label="Termination Date"
+          v-model="form.terminationDate"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
+        <DatePicker
+          label="Pay Thru Date"
+          v-model="form.payThruDate"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+
         <CompactTextArea
           label="Termination Notes"
           v-model="form.terminationNotes"
@@ -190,13 +198,13 @@
       </div>
     </CollabsibleSection>
 
-    <CollabsibleSection title="Additional Information" :default-open="true">
+    <CollabsibleSection title="Aggreement Letter" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
-        <CompactTextArea
-          label="Remark"
-          v-model="form.remark"
+        <CompactField
+          label="Letter No"
+          v-model="form.letterNo"
           :disabled="!isEditMode"
-          column-class="is-12"
+          column-class="is-6"
         />
       </div>
     </CollabsibleSection>

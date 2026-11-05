@@ -1,24 +1,22 @@
 <template>
   <div class="forbidden-page">
-    <div class="forbidden-card">
-      <div class="forbidden-icon">
-        <i class="fas fa-ban"></i>
-      </div>
-      <h1 class="forbidden-code">403</h1>
-      <h2 class="forbidden-title">Akses Ditolak</h2>
+    <div class="forbidden-content">
+      <!-- Pastikan untuk mengganti path src di bawah dengan lokasi file gambar ilustrasi Anda -->
+      <img
+        src="@/assets/forbidden.svg"
+        alt="Access Denied Illustration"
+        class="forbidden-image"
+      />
+
+      <h1 class="forbidden-title">Access Denied</h1>
       <p class="forbidden-desc">
-        You do not have permission to access this page. Please contact
-        administrator jika Anda merasa ini adalah kesalahan.
+        You don't have permission to access this page. Please contact<br />
+        your administrator if you believe you should have access.
       </p>
+
       <div class="forbidden-actions">
-        <button class="btn-home" @click="goHome">
-          <i class="fas fa-home"></i>
-          Kembali ke Beranda
-        </button>
-        <button class="btn-back" @click="goBack">
-          <i class="fas fa-arrow-left"></i>
-          Back
-        </button>
+        <button class="btn-primary" @click="goHome">Back to Home</button>
+        <button class="btn-secondary" @click="goBack">Go Back</button>
       </div>
     </div>
   </div>
@@ -39,46 +37,40 @@ const goBack = () => router.back();
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-color: #ffffff; /* Background putih bersih menyesuaikan gambar */
   padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
 }
 
-.forbidden-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
-  padding: 56px 48px;
+.forbidden-content {
   text-align: center;
-  max-width: 480px;
+  max-width: 500px;
   width: 100%;
 }
 
-.forbidden-icon {
-  font-size: 64px;
-  color: #e74c3c;
-  margin-bottom: 16px;
-}
-
-.forbidden-code {
-  font-size: 80px;
-  font-weight: 800;
-  color: #2c3e50;
-  line-height: 1;
-  margin: 0 0 8px;
+.forbidden-image {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-bottom: 24px;
+  /* Jika gambar bawaan belum memiliki border-radius untuk background abu-abunya, Anda bisa menambahkannya di sini */
+  /* border-radius: 16px; */
 }
 
 .forbidden-title {
-  font-size: 24px;
-  font-weight: 600;
-  color: #2c3e50;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
   margin: 0 0 12px;
 }
 
 .forbidden-desc {
-  color: #7f8c8d;
-  font-size: 15px;
+  color: #666666;
+  font-size: 14px;
   line-height: 1.6;
-  margin-bottom: 32px;
+  margin: 0 auto 32px;
+  max-width: 400px;
 }
 
 .forbidden-actions {
@@ -88,10 +80,11 @@ const goBack = () => router.back();
   flex-wrap: wrap;
 }
 
-.btn-home,
-.btn-back {
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 10px 24px;
   border-radius: 8px;
@@ -102,23 +95,22 @@ const goBack = () => router.back();
   transition: all 0.2s ease;
 }
 
-.btn-home {
-  background: #3498db;
-  color: #fff;
+/* Menggunakan tema monokrom menyesuaikan ilustrasi */
+.btn-primary {
+  background: #1a1a1a;
+  color: #ffffff;
 }
 
-.btn-home:hover {
-  background: #2980b9;
-  transform: translateY(-1px);
+.btn-primary:hover {
+  background: #333333;
 }
 
-.btn-back {
-  background: #ecf0f1;
-  color: #2c3e50;
+.btn-secondary {
+  background: #f0f0f0;
+  color: #1a1a1a;
 }
 
-.btn-back:hover {
-  background: #dde1e4;
-  transform: translateY(-1px);
+.btn-secondary:hover {
+  background: #e4e4e4;
 }
 </style>

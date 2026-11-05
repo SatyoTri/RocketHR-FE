@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,7 +53,7 @@ import type {
 } from '@/types/pagination/pagination';
 import type { InterfaceDTO } from './interface';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -61,6 +61,8 @@ import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
+const route = useRoute();
+const isEmploymentDetail = computed(() => route.name === 'employment-interface');
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -120,10 +122,12 @@ const columns: TableColumn<InterfaceDTO>[] = [
 
 const handleEdit = (row: InterfaceDTO) => {
   router.push({
-    name: 'interface-edit',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-interface-edit'
+      : 'interface-edit',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, interfaceId: row.id }
+      : { id: row.id },
   });
 };
 
@@ -198,10 +202,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: InterfaceDTO) => {
   router.push({
-    name: 'interface-detail',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-interface-detail'
+      : 'interface-detail',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, interfaceId: row.id }
+      : { id: row.id },
   });
 };
 

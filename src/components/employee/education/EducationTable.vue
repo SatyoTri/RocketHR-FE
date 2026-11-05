@@ -60,7 +60,6 @@ const {
   searchKeyword,
   filters,
   handleEdit,
-  handleDelete,
   handleBulkDelete,
   selectedRows,
   onRequest,

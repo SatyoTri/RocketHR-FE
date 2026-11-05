@@ -50,10 +50,18 @@ import YearToDateHeaderTable from '@/components/employment/yeartodateheader/Year
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'year-to-date-header-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-year-to-date-header'
+);
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-year-to-date-header-create'
+      : 'year-to-date-header-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<
   typeof YearToDateHeaderTable

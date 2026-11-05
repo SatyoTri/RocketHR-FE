@@ -5,6 +5,7 @@
         :form="form"
         :is-edit-mode="isEditMode"
         :is-create-mode="isCreateMode"
+        :is-employment-locked="isEmploymentLocked"
       />
 
       <CurrentAssignmentSection :form="form" :is-edit-mode="isEditMode" />
@@ -58,6 +59,7 @@ defineProps<{
   form: MonthToDateHeader;
   isEditMode: boolean;
   isCreateMode: boolean;
+  isEmploymentLocked?: boolean;
 }>();
 
 defineEmits(['submit']);

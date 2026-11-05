@@ -10,7 +10,7 @@ const privateRoute: RouteRecordRaw[] = [
       {
         name: 'home',
         path: '/',
-        component: () => import('@/pages/menu/MenuPage.vue'),
+        component: () => import('@/pages/Menu/MenuPage.vue'),
         meta: { ...adminPrivateMeta },
       },
       // {

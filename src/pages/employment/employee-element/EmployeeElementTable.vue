@@ -50,10 +50,18 @@ import EmployeeElementTable from '@/components/employment/employee-element/Emplo
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'employee-element-create' });
-
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-employee-element'
+);
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-employee-element-create'
+      : 'employee-element-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const tableComponentRef = ref<InstanceType<typeof EmployeeElementTable> | null>(
   null

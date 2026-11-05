@@ -44,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,7 +53,7 @@ import type {
 } from '@/types/pagination/pagination';
 import type { Severance } from './severance';
 import { paginationRequest } from '@/types/pagination/apiHelper';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -62,6 +62,8 @@ import Button from '@/components/~global/Button.vue';
 import { useNumber } from '@/composables/number';
 
 const router = useRouter();
+const route = useRoute();
+const isEmploymentDetail = computed(() => route.name === 'employment-severance');
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -169,10 +171,12 @@ const columns: TableColumn<Severance>[] = [
 
 const handleEdit = (row: Severance) => {
   router.push({
-    name: 'severance-edit',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-severance-edit'
+      : 'severance-edit',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, severanceId: row.id }
+      : { id: row.id },
   });
 };
 
@@ -245,10 +249,12 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
 const handleDetail = (row: Severance) => {
   router.push({
-    name: 'severance-detail',
-    params: {
-      id: row.id,
-    },
+    name: isEmploymentDetail.value
+      ? 'employment-severance-detail'
+      : 'severance-detail',
+    params: isEmploymentDetail.value
+      ? { id: route.params.id as string, severanceId: row.id }
+      : { id: row.id },
   });
 };
 
