@@ -146,6 +146,8 @@ const onRequest = async (tableProps: TableRequestDto) => {
       searchParams.append(field, value.join(','));
     } else if (typeof value === 'string' && value.trim()) {
       searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean' && value === true) {
+      searchParams.append(field, 'true');
     }
   });
 

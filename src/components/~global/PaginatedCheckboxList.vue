@@ -10,42 +10,71 @@
       />
     </div>
 
-    <div class="options-list" @scroll="handleScroll">
+    <div
+      class="options-list"
+      :aria-busy="loading"
+      @scroll.passive="handleScroll"
+    >
       <label
         v-for="(option, index) in visibleOptions"
         :key="`${String(option[valueKey])}-${index}`"
         class="option-item"
       >
-        <span class="option-label">{{
-          typeof props.labelKey === 'function'
-            ? props.labelKey(option)
-            : option[props.labelKey]
-        }}</span>
         <input
           type="checkbox"
           class="custom-checkbox"
           :checked="isSelected(option)"
           @change="toggleOption(option)"
         />
+        <span class="option-label">{{ getOptionLabel(option) }}</span>
       </label>
 
-      <div v-if="loading" class="options-status">
-        <i class="fas fa-circle-notch fa-spin"></i>
-        Loading...
+      <div
+        v-if="loading"
+        class="options-status"
+        role="status"
+        aria-live="polite"
+      >
+        <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>
+        <span>{{
+          apiOptions.length ? 'Loading more options...' : 'Loading options...'
+        }}</span>
       </div>
-      <div v-else-if="errorMessage" class="options-status has-text-danger">
+      <div
+        v-else-if="errorMessage"
+        class="options-status has-text-danger"
+        role="alert"
+      >
         {{ errorMessage }}
         <button type="button" class="retry-button" @click="retry">Retry</button>
       </div>
       <div v-else-if="visibleOptions.length === 0" class="options-status">
         No data found
       </div>
+      <div
+        v-else-if="props.url && hasMore"
+        class="options-status load-more-hint"
+      >
+        <i class="fas fa-arrow-down" aria-hidden="true"></i>
+        <span>
+          Scroll to load more ({{ apiOptions.length }} of
+          {{ totalOptions ?? 'more' }} options loaded)
+        </span>
+      </div>
+      <div
+        v-else-if="props.url && apiOptions.length > 0"
+        class="options-status"
+        role="status"
+      >
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span>All options loaded</span>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import type {
   PageDto,
   PaginationDto,
@@ -66,17 +95,21 @@ const props = withDefaults(
     active?: boolean;
     searchPlaceholder?: string;
     rowsPerPage?: number;
+    searchParamKey?: string;
+    additionalParams?: Record<string, string>;
   }>(),
   {
     active: true,
     options: () => [],
     searchPlaceholder: 'Search...',
     rowsPerPage: 10,
+    searchParamKey: 'search',
   }
 );
 
 const emit = defineEmits<{
   'update:modelValue': [values: string[]];
+  'loaded-values': [values: string[]];
 }>();
 
 const apiOptions = ref<Option[]>([]);
@@ -85,21 +118,36 @@ const loading = ref(false);
 const errorMessage = ref('');
 const hasMore = ref(true);
 const currentPage = ref(0);
+const totalOptions = ref<number | null>(null);
 const requestVersion = ref(0);
+
+const getOptionLabel = (option: Option) =>
+  typeof props.labelKey === 'function'
+    ? props.labelKey(option)
+    : String(option[props.labelKey] ?? '');
+
 const visibleOptions = computed(() => {
   if (props.url) return apiOptions.value;
 
   const keyword = searchQuery.value.trim().toLowerCase();
   return props.options.filter((option) =>
-    String(
-      typeof props.labelKey === 'function'
-        ? props.labelKey(option)
-        : option[props.labelKey]
-    )
-      .toLowerCase()
-      .includes(keyword)
+    getOptionLabel(option).toLowerCase().includes(keyword)
   );
 });
+const loadedOptions = computed(() =>
+  props.url ? apiOptions.value : props.options
+);
+
+watch(
+  loadedOptions,
+  (options) => {
+    const values = options
+      .map((option) => String(option[props.valueKey] ?? ''))
+      .filter(Boolean);
+    emit('loaded-values', [...new Set(values)]);
+  },
+  { immediate: true }
+);
 
 const createPagination = (page: number): PaginationDto => {
   // Ambil nama kolom string yang valid untuk backend
@@ -115,7 +163,7 @@ const createPagination = (page: number): PaginationDto => {
   };
 };
 
-const fetchPage = async (page: number, append: boolean) => {
+const fetchPage = async (page: number, append = false) => {
   if (
     loading.value ||
     !props.url ||
@@ -131,7 +179,10 @@ const fetchPage = async (page: number, append: boolean) => {
 
   const params = new URLSearchParams();
   const keyword = searchQuery.value.trim();
-  if (keyword) params.append('search', keyword);
+  if (keyword) params.append(props.searchParamKey, keyword);
+  Object.entries(props.additionalParams ?? {}).forEach(([key, value]) => {
+    params.append(key, value);
+  });
 
   const request: TableRequestDto = {
     pagination: createPagination(page),
@@ -146,7 +197,8 @@ const fetchPage = async (page: number, append: boolean) => {
     const content = pageData.content ?? [];
     apiOptions.value = append ? [...apiOptions.value, ...content] : content;
     currentPage.value = page;
-    hasMore.value = !pageData.last && content.length >= props.rowsPerPage;
+    totalOptions.value = pageData.totalElements;
+    hasMore.value = content.length > 0 && !pageData.last;
   } catch (error) {
     if (version !== requestVersion.value) return;
     console.error(`Failed to fetch filter options from ${props.url}`, error);
@@ -157,6 +209,25 @@ const fetchPage = async (page: number, append: boolean) => {
 };
 
 let searchTimer: ReturnType<typeof setTimeout> | undefined;
+
+watch(
+  () => props.additionalParams,
+  () => {
+    if (!props.url) return;
+
+    clearTimeout(searchTimer);
+    requestVersion.value += 1;
+    loading.value = false;
+    currentPage.value = 0;
+    hasMore.value = true;
+    apiOptions.value = [];
+    totalOptions.value = null;
+    errorMessage.value = '';
+
+    if (props.active) void fetchPage(1, false);
+  },
+  { deep: true }
+);
 
 watch(
   () => props.active,
@@ -182,6 +253,7 @@ watch(searchQuery, () => {
   currentPage.value = 0;
   hasMore.value = true;
   apiOptions.value = [];
+  totalOptions.value = null;
   errorMessage.value = '';
 
   if (!props.active) return;
@@ -215,11 +287,13 @@ const handleScroll = (event: Event) => {
 };
 
 const retry = () => {
-  void fetchPage(
-    currentPage.value === 0 ? 1 : currentPage.value + 1,
-    currentPage.value > 0
-  );
+  void fetchPage(currentPage.value + 1, currentPage.value > 0);
 };
+
+onBeforeUnmount(() => {
+  clearTimeout(searchTimer);
+  requestVersion.value += 1;
+});
 </script>
 
 <style scoped>
@@ -246,30 +320,73 @@ const retry = () => {
 .options-list {
   max-height: 220px;
   overflow-y: auto;
+  padding-left: 20px; /* Tambahkan ruang untuk garis hierarki di sebelah kiri */
+  padding-top: 4px;
 }
 
 .option-item {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start; /* Ubah dari space-between ke flex-start */
   align-items: center;
-  gap: 8px;
+  gap: 12px; /* Jarak antara checkbox dan teks */
   padding: 8px 4px;
   color: var(--color-grey-500);
   font-size: var(--font-size-b2);
   cursor: pointer;
+  position: relative; /* Penting untuk pseudo-element garis */
+}
+
+/* Garis L (melengkung) menuju ke checkbox */
+.option-item::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: -10px; /* Menyambung dengan elemen di atasnya */
+  bottom: 50%;
+  width: 14px;
+  border-left: 1px solid var(--color-grey-300, #cbd5e1);
+  border-bottom: 1px solid var(--color-grey-300, #cbd5e1);
+  border-bottom-left-radius: 8px; /* Lengkungan garis seperti di gambar */
+}
+
+/* Potong garis menonjol ke atas pada item pertama */
+.option-item:first-of-type::before {
+  top: 0;
+}
+
+/* Garis lurus ke bawah untuk menyambung ke item berikutnya */
+.option-item::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  bottom: -10px;
+  border-left: 1px solid var(--color-grey-300, #cbd5e1);
+}
+
+/* Hilangkan garis yang menerus ke bawah untuk item terakhir */
+.option-item:last-of-type::after {
+  display: none;
 }
 
 .option-label {
   overflow-wrap: anywhere;
 }
 
+/* ... Class status lainnya tetap sama ... */
 .options-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   padding: 10px 4px;
   color: var(--color-grey-400);
   font-size: var(--font-size-c1);
   text-align: center;
 }
-
+.load-more-hint {
+  color: var(--color-grey-500);
+}
 .retry-button {
   margin-left: 6px;
   border: 0;
@@ -279,33 +396,40 @@ const retry = () => {
   cursor: pointer;
 }
 
+/* Modifikasi pada Checkbox sesuai gambar */
 .custom-checkbox {
   appearance: none;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--color-grey-400);
-  border-radius: var(--radius-control);
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-grey-300, #cbd5e1);
+  border-radius: 6px; /* Lebih membulat (rounded) sesuai desain gambar */
   outline: none;
   cursor: pointer;
   position: relative;
   background-color: white;
+  transition: all 0.2s ease-in-out;
+  margin: 0;
 }
 
 .custom-checkbox:checked {
-  background-color: var(--color-green-500);
-  border-color: var(--color-green-500);
+  background-color: var(
+    --color-green-500,
+    #22c55e
+  ); /* Menggunakan warna hijau cerah */
+  border-color: var(--color-green-500, #22c55e);
 }
 
+/* Checkmark putih di tengah */
 .custom-checkbox:checked::after {
   content: '';
   position: absolute;
-  top: 1px;
-  left: 5px;
+  top: 2px;
+  left: 6.5px;
   width: 5px;
   height: 10px;
   border: solid white;
-  border-width: 0 2px 2px 0;
+  border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
 </style>

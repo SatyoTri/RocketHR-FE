@@ -1,73 +1,156 @@
 <!-- src/components/~global/FilterPopoverLayout.vue -->
 <template>
-  <div v-if="open" class="custom-popover-wrapper">
-    <div class="modal-background transparent-bg" @click="$emit('close')" />
+  <Teleport to="body">
+    <!-- Backdrop Overlay -->
+    <Transition name="fade">
+      <div v-if="open" class="filter-backdrop" @click="emit('close')" />
+    </Transition>
 
-    <div class="filter-card">
-      <div class="filter-header">
-        <div class="search-box">
-          <i class="fas fa-search search-icon"></i>
-          <input
-            v-model="filterSearch"
-            type="text"
-            class="search-input"
-            :placeholder="searchPlaceholder"
-          />
-        </div>
-      </div>
-
-      <div class="filter-body">
-        <div
-          class="filter-group"
-          v-for="group in visibleFilterGroups"
-          :key="group.key"
-        >
-          <button
-            class="group-header"
-            type="button"
-            :aria-expanded="expandedGroup === group.key"
-            @click="toggleGroup(group.key)"
-          >
-            <span>{{ group.label }}</span>
-            <i
-              class="fas"
-              :class="
-                expandedGroup === group.key
-                  ? 'fa-chevron-up'
-                  : 'fa-chevron-down'
-              "
-            />
+    <!-- Drawer Sisi Kanan -->
+    <Transition name="slide-right">
+      <div v-if="open" class="filter-drawer">
+        <!-- Header -->
+        <div class="filter-header">
+          <div class="header-content">
+            <h3 class="filter-title">Filter</h3>
+            <p class="filter-subtitle">
+              Select one or more options to filter the results.
+            </p>
+          </div>
+          <button class="close-btn" type="button" @click="emit('close')">
+            <i class="fas fa-times"></i>
           </button>
+        </div>
 
-          <div class="group-content" v-show="expandedGroup === group.key">
-            <!-- DYNAMIC SLOT: Tempat menyisipkan input/komponen filter dari parent -->
-            <slot
-              :name="`group-${group.key}`"
-              :active="expandedGroup === group.key"
-            />
+        <!-- Body Scrollable -->
+        <div class="filter-body">
+          <!-- SECTION ACTIVE -->
+          <div v-if="activeItemsList.length > 0" class="active-section">
+            <div
+              class="active-header"
+              @click="isActiveExpanded = !isActiveExpanded"
+            >
+              <span class="active-title-group">
+                <span class="active-title">Active</span>
+                <span class="divider-line"></span>
+              </span>
+              <div class="active-right-controls">
+                <span class="count-badge active-badge">{{
+                  activeItemsList.length
+                }}</span>
+                <button class="chevron-btn" type="button">
+                  <i
+                    class="fas"
+                    :class="
+                      isActiveExpanded ? 'fa-chevron-up' : 'fa-chevron-down'
+                    "
+                  />
+                </button>
+              </div>
+            </div>
+
+            <!-- List item terpilih -->
+            <div v-show="isActiveExpanded" class="active-content-list">
+              <div
+                v-for="item in activeItemsList"
+                :key="`${item.groupKey}-${item.value}`"
+                class="active-item-row"
+              >
+                <label class="active-item-label">
+                  <input
+                    type="checkbox"
+                    class="custom-checkbox"
+                    checked
+                    @change="
+                      emit('remove-active-item', item.groupKey, item.value)
+                    "
+                  />
+                  <span class="active-item-text">{{ item.label }}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIST GROUP FILTER -->
+          <div v-for="group in groups" :key="group.key" class="filter-group">
+            <div class="group-header-row">
+              <div class="group-label">
+                <!-- 1. Checkbox INI berfungsi khusus untuk Select All / Clear All -->
+                <input
+                  type="checkbox"
+                  class="custom-checkbox"
+                  :checked="isGroupChecked(group.key)"
+                  :indeterminate.prop="isGroupIndeterminate(group.key)"
+                  @change="handleGroupCheckboxChange(group.key, $event)"
+                  :aria-label="`Select or clear loaded options for ${group.label}`"
+                  title="Select / clear loaded options"
+                />
+
+                <!-- 2. Area teks dikhususkan untuk expand/collapse Accordion -->
+                <div class="label-text-wrapper" @click="toggleGroup(group.key)">
+                  <span class="label-text">{{ group.label }}</span>
+                  <span v-if="getBadgeCount(group.key)" class="count-badge">
+                    {{ getBadgeCount(group.key) }}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                class="chevron-btn"
+                type="button"
+                :aria-expanded="expandedGroup === group.key"
+                @click="toggleGroup(group.key)"
+              >
+                <i
+                  class="fas"
+                  :class="
+                    expandedGroup === group.key
+                      ? 'fa-chevron-up'
+                      : 'fa-chevron-down'
+                  "
+                />
+              </button>
+            </div>
+
+            <!-- Content Group Slot -->
+            <div v-show="expandedGroup === group.key" class="group-content">
+              <slot
+                :name="`group-${group.key}`"
+                :active="expandedGroup === group.key"
+              />
+            </div>
+          </div>
+
+          <div v-if="groups.length === 0" class="empty-state">
+            Tidak ada filter yang ditemukan.
           </div>
         </div>
 
-        <div v-if="visibleFilterGroups.length === 0" class="empty-state">
-          Tidak ada filter yang ditemukan.
+        <!-- Footer Sticky -->
+        <div class="filter-footer">
+          <button class="btn-primary" type="button" @click="emit('apply')">
+            Apply Filter
+          </button>
+          <button class="btn-outline" type="button" @click="emit('clear')">
+            Clear Filter
+          </button>
         </div>
       </div>
-
-      <div class="filter-footer">
-        <button class="btn-dark" @click="$emit('apply')">Apply Filter</button>
-        <button class="btn-dark mt-2" @click="$emit('clear')">
-          Clear Filter
-        </button>
-      </div>
-    </div>
-  </div>
+    </Transition>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, watch } from 'vue';
 
 export interface FilterGroup {
   key: string;
+  label: string;
+}
+
+export interface ActiveDisplayItem {
+  groupKey: string;
+  value: string | number;
   label: string;
 }
 
@@ -75,12 +158,15 @@ const props = withDefaults(
   defineProps<{
     open: boolean;
     groups: FilterGroup[];
-    searchPlaceholder?: string;
     defaultExpanded?: string;
+    activeItemsList?: ActiveDisplayItem[];
+    isGroupChecked?: (key: string) => boolean;
+    isGroupIndeterminate?: (key: string) => boolean;
+    getBadgeCount?: (key: string) => number;
   }>(),
   {
-    searchPlaceholder: 'Search columns...',
     defaultExpanded: '',
+    activeItemsList: () => [],
   }
 );
 
@@ -88,175 +174,293 @@ const emit = defineEmits<{
   close: [];
   apply: [];
   clear: [];
+  'toggle-group-select': [groupKey: string, isChecked: boolean];
+  'remove-active-item': [groupKey: string, value: string | number];
 }>();
 
-const filterSearch = ref('');
 const expandedGroup = ref<string | null>(props.defaultExpanded || null);
+const isActiveExpanded = ref(true);
 
 const toggleGroup = (key: string) => {
   expandedGroup.value = expandedGroup.value === key ? null : key;
 };
 
-// Filter grup berdasarkan pencarian kolom
-const visibleFilterGroups = computed(() => {
-  const keyword = filterSearch.value.trim().toLowerCase();
-  if (!keyword) return props.groups;
-  return props.groups.filter((group) =>
-    group.label.toLowerCase().includes(keyword)
-  );
-});
+const handleGroupCheckboxChange = (groupKey: string, event: Event) => {
+  const checkbox = event.currentTarget as HTMLInputElement;
+  emit('toggle-group-select', groupKey, checkbox.checked);
+};
 
-// Reset pencarian saat popover dibuka kembali
+const isGroupChecked = (key: string) => props.isGroupChecked?.(key) ?? false;
+const isGroupIndeterminate = (key: string) =>
+  props.isGroupIndeterminate?.(key) ?? false;
+const getBadgeCount = (key: string) => props.getBadgeCount?.(key) ?? 0;
+
 watch(
   () => props.open,
   (isOpen) => {
-    if (isOpen) {
-      filterSearch.value = '';
-      // Opsional: Reset expanded group ke default
-      if (props.defaultExpanded) expandedGroup.value = props.defaultExpanded;
+    if (isOpen && props.defaultExpanded) {
+      expandedGroup.value = props.defaultExpanded;
     }
   }
 );
 </script>
 
 <style scoped>
-/* PINDAHKAN SEMUA CSS ANDA KE SINI */
-.custom-popover-wrapper {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 50;
-}
-.transparent-bg {
+/* Area CSS sama seperti sebelumnya, dengan sedikit penyesuaian untuk label-text-wrapper */
+.filter-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: transparent !important;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 998;
 }
-.filter-card {
-  width: 300px;
-  background: white;
-  border-radius: var(--radius-container);
-  border: 1px solid var(--color-grey-200);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+.filter-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 450px;
+  max-width: 90vw;
+  background-color: #ffffff;
+  z-index: 999;
   display: flex;
   flex-direction: column;
-  position: relative;
-  z-index: 1;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+  border-radius: 16px 0 0 16px;
 }
 .filter-header {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--color-grey-200);
-}
-.search-box {
-  position: relative;
+  padding: 20px 20px 16px 20px;
   display: flex;
-  align-items: center;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #f0f0f0;
 }
-.search-icon {
-  position: absolute;
-  left: 12px;
-  color: var(--color-grey-400);
-  font-size: var(--font-size-b2);
+.filter-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
 }
-.search-input {
-  width: 100%;
-  padding: 8px 12px 8px 32px;
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-control);
-  outline: none;
-  font-size: var(--font-size-b2);
-  color: var(--color-grey-600);
+.filter-subtitle {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  margin-top: 4px;
+  margin-bottom: 0;
 }
-.search-input:focus {
-  border-color: var(--color-grey-400);
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.125rem;
+  color: #6b7280;
+  cursor: pointer;
 }
 .filter-body {
-  max-height: 400px;
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+.active-section {
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.active-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  cursor: pointer;
+}
+.active-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+.active-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #111827;
+}
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: #e5e7eb;
+}
+.active-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.active-badge {
+  background-color: #e6f4ea;
+  color: #10b981;
+}
+.active-content-list {
+  padding: 4px 4px 8px 12px;
+  max-height: 200px;
   overflow-y: auto;
 }
-.filter-group {
-  border-bottom: 1px solid var(--color-grey-100);
-}
-.group-header {
-  width: 100%;
-  padding: 12px 16px;
+.active-item-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  padding: 6px 0;
+}
+.active-item-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   cursor: pointer;
-  border: 0;
-  background: transparent;
-  color: var(--color-grey-500);
-  font-size: var(--font-size-b2);
-  font-weight: var(--font-weight-medium);
-  text-align: left;
+  font-size: 0.875rem;
+  color: #374151;
 }
-.group-header:hover {
-  background-color: var(--color-grey-50);
+.filter-group {
+  border-bottom: 1px solid #f3f4f6;
 }
-.group-content {
-  position: relative;
-  padding: 4px 16px 12px 24px;
+.group-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
 }
-.filter-footer {
-  padding: 16px;
-  border-top: 1px solid var(--color-grey-200);
-}
-.btn-dark {
-  width: 100%;
-  background-color: var(--color-grey-700);
-  color: white;
-  border: none;
-  border-radius: var(--radius-control);
-  padding: 8px 16px;
-  font-size: var(--font-size-b2);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-.btn-dark:hover {
-  background-color: var(--color-grey-700);
-}
-.mt-2 {
-  margin-top: 8px;
-}
-.empty-state {
-  padding: 16px;
-  text-align: center;
-  color: var(--color-grey-400);
-  font-size: var(--font-size-b2);
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1f2937;
+  flex: 1;
 }
 
-/* CSS Tree Item & Checkbox (Jika diperlukan oleh komponen child) */
-:deep(.tree-item) {
-  position: relative;
+/* Membungkus area teks agar bisa diklik sebagai accordion tanpa menyentuh checkbox */
+.label-text-wrapper {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 8px 0 8px 24px;
-  font-size: var(--font-size-b2);
-  color: var(--color-grey-500);
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  flex: 1;
 }
-:deep(.tree-item::before) {
+.label-text-wrapper:hover .label-text {
+  color: #10b981;
+}
+
+.count-badge {
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.chevron-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+}
+.group-content {
+  padding: 0 4px 12px 12px;
+}
+
+.custom-checkbox,
+:deep(input[type='checkbox']) {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  background-color: #fff;
+  transition: all 0.15s ease-in-out;
+}
+.custom-checkbox:checked,
+:deep(input[type='checkbox']:checked) {
+  background-color: #10b981;
+  border-color: #10b981;
+}
+.custom-checkbox:checked::after,
+:deep(input[type='checkbox']:checked::after) {
   content: '';
   position: absolute;
-  left: 4px;
-  top: -12px;
-  bottom: 50%;
-  width: 12px;
-  border-left: 1px solid var(--color-grey-300);
-  border-bottom: 1px solid var(--color-grey-300);
-  border-bottom-left-radius: 6px;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-:deep(.tree-item:not(:last-child)::after) {
+.custom-checkbox:indeterminate,
+:deep(input[type='checkbox']:indeterminate) {
+  background-color: #10b981;
+  border-color: #10b981;
+}
+.custom-checkbox:indeterminate::after,
+:deep(input[type='checkbox']:indeterminate::after) {
   content: '';
   position: absolute;
-  left: 4px;
-  top: 50%;
-  bottom: -12px;
-  border-left: 1px solid var(--color-grey-300);
+  left: 3px;
+  top: 7px;
+  width: 10px;
+  height: 2px;
+  background-color: white;
+}
+
+.filter-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #ffffff;
+}
+.btn-primary {
+  width: 100%;
+  background-color: #4b5563;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-outline {
+  width: 100%;
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: transform 0.3s ease-in-out;
+}
+.slide-right-enter-from,
+.slide-right-leave-to {
+  transform: translateX(100%);
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
 }
 </style>

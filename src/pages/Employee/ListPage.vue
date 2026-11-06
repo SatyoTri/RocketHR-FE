@@ -86,7 +86,6 @@ const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 const lastRefreshedAt = ref<number | null>(null);
 const currentTime = ref(Date.now());
-const selectedCount = ref(0);
 
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
@@ -94,8 +93,9 @@ const employeeFilters = ref<EmployeeFilterValues>({
   name: [],
   employeeNo: [],
   email: [],
-  mobilePhone: '',
+  mobilePhone: [],
   gender: [],
+  employeeStatus: false,
 });
 
 const tableComponentRef = ref<InstanceType<typeof EmployeeTable> | null>(null);
@@ -116,7 +116,8 @@ const filterSummary = computed(() => {
     ...(filters.employeeNo.length ? ['Employee No'] : []),
     ...(filters.email.length ? ['Email'] : []),
     ...(filters.gender.length ? ['Gender'] : []),
-    ...(filters.mobilePhone.trim() ? ['No. Handphone'] : []),
+    ...(filters.mobilePhone.length ? ['No. Handphone'] : []),
+    ...(filters.employeeStatus ? ['Active Status'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 
@@ -135,8 +136,9 @@ const clearFilters = () => {
     name: [],
     employeeNo: [],
     email: [],
-    mobilePhone: '',
+    mobilePhone: [],
     gender: [],
+    employeeStatus: false,
   };
 };
 
