@@ -22,8 +22,21 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode"
+            color="danger"
+            light
+            size="small"
+            icon-left="fas fa-trash"
+            data-testid="btn-delete"
+            permission="employment.employment.view"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -291,6 +304,35 @@ const handleClone = () => {
   });
 };
 
+const handleDelete = async (row: Employment) => {
+  const isConfirmed = await confirm({
+    title: 'Delete Employment',
+    message: `Are you sure you want to delete this Employment record?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/employments/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Employment deleted successfully.',
+    });
+
+    router.back();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Employment',
+    });
+    console.error(error);
+  }
+};
+
 onMounted(() => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
@@ -343,6 +385,11 @@ defineExpose({
       permission: 'employment.employment.clone',
       detailOnly: true,
       execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'employment.employment.delete',
+      execute: handleDelete,
     },
   },
 });

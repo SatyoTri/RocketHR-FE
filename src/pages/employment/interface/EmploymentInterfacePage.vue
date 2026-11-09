@@ -1,5 +1,33 @@
 <template>
   <section>
+    <div class="level mb-5">
+      <div class="level-left"></div>
+
+      <div class="level-right">
+        <div class="level-item mr-3" style="width: 220px"></div>
+
+        <div class="level-item mr-3">
+          <SearchInput
+            v-model="searchKeyword"
+            @search="triggerTableSearch"
+            placeholder="Search Interface..."
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            icon-left="fas fa-plus"
+            @click="goCreate"
+            permission="employment.interface.create"
+          >
+            Add Interface
+          </Button>
+        </div>
+      </div>
+    </div>
+
     <InterfaceTable
       ref="tableComponentRef"
       :search-keyword="searchKeyword"
@@ -11,27 +39,29 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import Button from '@/components/~global/Button.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
+
 import InterfaceTable from '@/components/employment/interface/InterfaceTable.vue';
 
-const route = useRoute();
 const router = useRouter();
+const route = useRoute();
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
-const tableComponentRef = ref<InstanceType<typeof InterfaceTable> | null>(null);
-
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-interface'
+);
 const goCreate = () =>
   router.push({
-    name: 'employment-interface-create',
-    params: { id: employmentId.value },
+    name: isEmploymentDetail.value
+      ? 'employment-interface-create'
+      : 'interface-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
   });
 
-defineExpose({
-  actions: {
-    create: {
-      visible: true,
-      permission: 'employment.interface.create',
-      execute: goCreate,
-    },
-  },
-});
+const tableComponentRef = ref<InstanceType<typeof InterfaceTable> | null>(null);
+
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
 </script>

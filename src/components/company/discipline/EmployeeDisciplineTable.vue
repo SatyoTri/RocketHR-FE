@@ -97,11 +97,23 @@ const employeeDisciplineData = ref<PageDto<EmployeeDiscipline>>({
   last: false,
 });
 
-const columns: TableColumn<EmployeeDiscipline>[] = [
+const columns = computed<TableColumn<EmployeeDiscipline>[]>(() => [
   {
     key: 'name',
     label: 'Name',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-employee-discipline-detail'
+        : 'employee-discipline-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              employeeDisciplineId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'employmentId',
@@ -141,7 +153,7 @@ const columns: TableColumn<EmployeeDiscipline>[] = [
     sortable: true,
     field: (row) => row.discipline?.sequence,
   },
-];
+]);
 
 const handleEdit = (row: EmployeeDiscipline) => {
   router.push({

@@ -19,9 +19,10 @@ export const employeeElementRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-element/EmployeeElementFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-element.create'),
+      ...adminPermissionMeta('employment.employee-element.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Create',
     },
   },
   {
@@ -30,9 +31,10 @@ export const employeeElementRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-element/EmployeeElementFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-element.edit'),
+      ...adminPermissionMeta('employment.employee-element.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Edit',
     },
   },
   {
@@ -41,9 +43,10 @@ export const employeeElementRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-element/EmployeeElementFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-element.view'),
+      ...adminPermissionMeta('employment.employee-element.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Detail',
     },
   },
 ];

@@ -18,9 +18,10 @@ export const interfaceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/interface/InterfaceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.interface.create'),
+      ...adminPermissionMeta('employment.interface.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Interface Create',
     },
   },
   {
@@ -29,9 +30,10 @@ export const interfaceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/interface/InterfaceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.interface.edit'),
+      ...adminPermissionMeta('employment.interface.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Interface Edit',
     },
   },
   {
@@ -40,9 +42,10 @@ export const interfaceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/interface/InterfaceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.interface.view'),
+      ...adminPermissionMeta('employment.interface.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Interface Detail',
     },
   },
 ];

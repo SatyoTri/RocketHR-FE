@@ -19,9 +19,10 @@ export const employeePayrollRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-payroll/EmployeePayrollFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-payroll.create'),
+      ...adminPermissionMeta('employment.employee-payroll.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Create',
     },
   },
   {
@@ -30,9 +31,10 @@ export const employeePayrollRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-payroll/EmployeePayrollFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-payroll.edit'),
+      ...adminPermissionMeta('employment.employee-payroll.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Edit',
     },
   },
   {
@@ -41,9 +43,10 @@ export const employeePayrollRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/employee-payroll/EmployeePayrollFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.employee-payroll.view'),
+      ...adminPermissionMeta('employment.employee-payroll.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Detail',
     },
   },
 ];

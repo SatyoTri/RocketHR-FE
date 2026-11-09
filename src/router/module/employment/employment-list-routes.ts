@@ -31,16 +31,41 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.assignment.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Assignment Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employment Assignment', routeName: 'employment-assignment' },
+      ],
+    },
+  },
+  {
+    name: 'employment-assignment-detail',
+    path: ':id/assignment/:assignmentId',
+    component: () =>
+      import('@/pages/employment/assignment/AssignmentFormPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employment.assignment.view', 'detail'),
+      moduleKey: 'employment',
+      breadcrumb: 'Assignment Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employment Assignment', routeName: 'employment-assignment' },
+      ],
     },
   },
   {
     name: 'employment-assignment-edit',
-    path: ':id/assignment/:assignmentId',
+    path: ':id/assignment/:assignmentId/edit',
     component: () =>
       import('@/pages/employment/assignment/AssignmentFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employment.assignment.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Assignment Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employment Assignment', routeName: 'employment-assignment' },
+      ],
     },
   },
   {
@@ -53,6 +78,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-payroll.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employee Payroll', routeName: 'employment-employee-payroll' },
+      ],
     },
   },
   {
@@ -65,6 +95,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-payroll.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employee Payroll', routeName: 'employment-employee-payroll' },
+      ],
     },
   },
   {
@@ -77,6 +112,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-payroll.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Payroll Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Employee Payroll', routeName: 'employment-employee-payroll' },
+      ],
     },
   },
   {
@@ -89,6 +129,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.year-to-date-header.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Year-to-Date Header',
+          routeName: 'employment-year-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -101,6 +149,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.year-to-date-header.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Year-to-Date Header',
+          routeName: 'employment-year-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -113,6 +169,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.year-to-date-header.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Year-to-Date Header',
+          routeName: 'employment-year-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -125,6 +189,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.month-to-date-header.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Month-to-Date Header',
+          routeName: 'employment-month-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -137,6 +209,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.month-to-date-header.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Month-to-Date Header',
+          routeName: 'employment-month-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -149,6 +229,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.month-to-date-header.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Month-to-Date Header',
+          routeName: 'employment-month-to-date-header',
+        },
+      ],
     },
   },
   {
@@ -161,6 +249,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-element.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Employee Element',
+          routeName: 'employment-employee-element',
+        },
+      ],
     },
   },
   {
@@ -173,6 +269,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-element.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Employee Element',
+          routeName: 'employment-employee-element',
+        },
+      ],
     },
   },
   {
@@ -185,6 +289,14 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.employee-element.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Element Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        {
+          label: 'Employee Element',
+          routeName: 'employment-employee-element',
+        },
+      ],
     },
   },
   {
@@ -195,6 +307,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.interface.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Interface Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Interface', routeName: 'employment-interface' },
+      ],
     },
   },
   {
@@ -205,6 +322,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.interface.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Interface Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Interface', routeName: 'employment-interface' },
+      ],
     },
   },
   {
@@ -215,6 +337,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.interface.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Interface Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Interface', routeName: 'employment-interface' },
+      ],
     },
   },
   {
@@ -225,6 +352,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.severance.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Severance Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Severance', routeName: 'employment-severance' },
+      ],
     },
   },
   {
@@ -235,6 +367,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.severance.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Severance Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Severance', routeName: 'employment-severance' },
+      ],
     },
   },
   {
@@ -245,6 +382,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employment.severance.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Severance Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Severance', routeName: 'employment-severance' },
+      ],
     },
   },
   {
@@ -257,6 +399,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('company.employee-discipline.create', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Discipline Create',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Discipline', routeName: 'employment-discipline' },
+      ],
     },
   },
   {
@@ -269,6 +416,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('company.employee-discipline.edit', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Discipline Edit',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Discipline', routeName: 'employment-discipline' },
+      ],
     },
   },
   {
@@ -281,6 +433,11 @@ export const employementListRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('company.employee-discipline.view', 'detail'),
       moduleKey: 'employment',
+      breadcrumb: 'Employee Discipline Detail',
+      breadcrumbParents: [
+        { label: 'Employment Detail', routeName: 'employment-detail' },
+        { label: 'Discipline', routeName: 'employment-discipline' },
+      ],
     },
   },
   {
@@ -321,6 +478,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employment.assignment.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Employment Assignment',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -333,6 +494,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employment.employee-payroll.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Employee Payroll',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -348,6 +513,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
             'detail'
           ),
           moduleKey: 'employment',
+          breadcrumb: 'Year-to-Date Header',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -363,6 +532,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
             'detail'
           ),
           moduleKey: 'employment',
+          breadcrumb: 'Month-to-Date Header',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -375,6 +548,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employment.employee-element.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Employee Element',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -385,6 +562,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employment.interface.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Interface',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -395,6 +576,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('employment.severance.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Severance',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
       {
@@ -407,6 +592,10 @@ export const employementListRoutes: RouteRecordRaw[] = [
         meta: {
           ...adminPermissionMeta('company.employee-discipline.view', 'detail'),
           moduleKey: 'employment',
+          breadcrumb: 'Discipline',
+          breadcrumbParents: [
+            { label: 'Employment Detail', routeName: 'employment-detail' },
+          ],
         },
       },
     ],

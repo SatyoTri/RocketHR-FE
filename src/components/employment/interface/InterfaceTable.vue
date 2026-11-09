@@ -92,11 +92,23 @@ const interfaceData = ref<PageDto<InterfaceDTO>>({
   last: false,
 });
 
-const columns: TableColumn<InterfaceDTO>[] = [
+const columns = computed<TableColumn<InterfaceDTO>[]>(() => [
   {
     key: 'name',
     label: 'name',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-interface-detail'
+        : 'interface-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              interfaceId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'payrollPeriodId',
@@ -118,7 +130,7 @@ const columns: TableColumn<InterfaceDTO>[] = [
       params: 'packageHeaderId',
     },
   },
-];
+]);
 
 const handleEdit = (row: InterfaceDTO) => {
   router.push({

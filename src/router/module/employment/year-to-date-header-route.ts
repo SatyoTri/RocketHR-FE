@@ -21,9 +21,10 @@ export const yearToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/year-to-date-header/YearToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.year-to-date-header.create'),
+      ...adminPermissionMeta('employment.year-to-date-header.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Create',
     },
   },
   {
@@ -34,9 +35,10 @@ export const yearToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/year-to-date-header/YearToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.year-to-date-header.edit'),
+      ...adminPermissionMeta('employment.year-to-date-header.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Edit',
     },
   },
   {
@@ -47,9 +49,10 @@ export const yearToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/year-to-date-header/YearToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.year-to-date-header.view'),
+      ...adminPermissionMeta('employment.year-to-date-header.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Year-to-Date Header Detail',
     },
   },
 ];

@@ -22,7 +22,6 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Education Create',
     },
   },
-
   {
     name: 'employee-education-detail',
     path: 'education/:id',

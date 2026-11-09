@@ -97,11 +97,23 @@ const yearToDateHeaderData = ref<PageDto<YearToDateHeader>>({
   last: false,
 });
 
-const columns: TableColumn<YearToDateHeader>[] = [
+const columns = computed<TableColumn<YearToDateHeader>[]>(() => [
   {
     key: 'name',
     label: 'Result YTD Header ID',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-year-to-date-header-detail'
+        : 'year-to-date-header-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              yearToDateHeaderId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'employmentId',
@@ -128,7 +140,7 @@ const columns: TableColumn<YearToDateHeader>[] = [
     label: 'Company Name',
     sortable: true,
   },
-];
+]);
 
 const handleEdit = (row: YearToDateHeader) => {
   router.push({

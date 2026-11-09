@@ -1,5 +1,33 @@
 <template>
   <section>
+    <div class="level mb-5">
+      <div class="level-left"></div>
+
+      <div class="level-right">
+        <div class="level-item mr-3" style="width: 220px"></div>
+
+        <div class="level-item mr-3">
+          <SearchInput
+            v-model="searchKeyword"
+            @search="triggerTableSearch"
+            placeholder="Search Severance..."
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            icon-left="fas fa-plus"
+            @click="goCreate"
+            permission="employment.severance.create"
+          >
+            Add Severance
+          </Button>
+        </div>
+      </div>
+    </div>
+
     <SeveranceTable
       ref="tableComponentRef"
       :search-keyword="searchKeyword"
@@ -11,27 +39,29 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import Button from '@/components/~global/Button.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
+
 import SeveranceTable from '@/components/employment/severance/SeveranceTable.vue';
 
-const route = useRoute();
 const router = useRouter();
+const route = useRoute();
 const searchKeyword = ref('');
 const employmentId = computed(() => route.params.id as string | undefined);
-const tableComponentRef = ref<InstanceType<typeof SeveranceTable> | null>(null);
-
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-severance'
+);
 const goCreate = () =>
   router.push({
-    name: 'employment-severance-create',
-    params: { id: employmentId.value },
+    name: isEmploymentDetail.value
+      ? 'employment-severance-create'
+      : 'severance-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
   });
 
-defineExpose({
-  actions: {
-    create: {
-      visible: true,
-      permission: 'employment.severance.create',
-      execute: goCreate,
-    },
-  },
-});
+const tableComponentRef = ref<InstanceType<typeof SeveranceTable> | null>(null);
+
+const triggerTableSearch = () => {
+  tableComponentRef.value?.refreshTable();
+};
 </script>

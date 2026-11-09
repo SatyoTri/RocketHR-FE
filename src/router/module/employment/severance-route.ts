@@ -18,9 +18,10 @@ export const severanceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/severance/SeveranceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.severance.create'),
+      ...adminPermissionMeta('employment.severance.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Severance Create',
     },
   },
   {
@@ -29,9 +30,10 @@ export const severanceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/severance/SeveranceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.severance.edit'),
+      ...adminPermissionMeta('employment.severance.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Severance Edit',
     },
   },
   {
@@ -40,9 +42,10 @@ export const severanceRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/severance/SeveranceFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.severance.view'),
+      ...adminPermissionMeta('employment.severance.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Severance Detail',
     },
   },
 ];

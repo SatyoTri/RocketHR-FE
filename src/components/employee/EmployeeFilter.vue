@@ -114,7 +114,7 @@ export interface EmployeeFilterValues {
   email: string[];
   mobilePhone: string[];
   gender: string[];
-  employeeStatus: boolean; // <-- Tambahan untuk Toggle
+  employeeStatus: boolean;
 }
 
 const props = defineProps<{
@@ -224,7 +224,7 @@ watch(
         email: [...props.filters.email],
         gender: [...props.filters.gender],
         mobilePhone: [...props.filters.mobilePhone],
-        employeeStatus: props.filters.employeeStatus ?? false, // <-- Sinkronisasi awal Toggle
+        employeeStatus: props.filters.employeeStatus ?? false,
       });
     }
   }

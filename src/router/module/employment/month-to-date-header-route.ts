@@ -23,9 +23,10 @@ export const monthToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/month-to-date-header/MonthToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.month-to-date-header.create'),
+      ...adminPermissionMeta('employment.month-to-date-header.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Create',
     },
   },
   {
@@ -36,9 +37,10 @@ export const monthToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/month-to-date-header/MonthToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.month-to-date-header.edit'),
+      ...adminPermissionMeta('employment.month-to-date-header.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Edit',
     },
   },
   {
@@ -49,9 +51,10 @@ export const monthToDateHeaderRoutes: RouteRecordRaw[] = [
         '@/pages/employment/month-to-date-header/MonthToDateHeaderFormPage.vue'
       ),
     meta: {
-      ...adminPermissionMeta('employment.month-to-date-header.view'),
+      ...adminPermissionMeta('employment.month-to-date-header.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Month-to-Date Header Detail',
     },
   },
 ];

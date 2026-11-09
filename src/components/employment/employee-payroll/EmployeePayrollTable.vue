@@ -95,11 +95,23 @@ const employeePayrollData = ref<PageDto<EmployeePayroll>>({
   last: false,
 });
 
-const columns: TableColumn<EmployeePayroll>[] = [
+const columns = computed<TableColumn<EmployeePayroll>[]>(() => [
   {
     key: 'name',
     label: 'No',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-employee-payroll-detail'
+        : 'employee-payroll-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              employeePayrollId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'employmentId',
@@ -131,7 +143,7 @@ const columns: TableColumn<EmployeePayroll>[] = [
     label: 'Bank Account',
     sortable: true,
   },
-];
+]);
 
 const handleEdit = (row: EmployeePayroll) => {
   router.push({

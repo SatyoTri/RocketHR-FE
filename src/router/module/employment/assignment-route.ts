@@ -18,9 +18,10 @@ export const assignmentRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/assignment/AssignmentFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.assignment.create'),
+      ...adminPermissionMeta('employment.assignment.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Assignment Create',
     },
   },
   {
@@ -29,9 +30,10 @@ export const assignmentRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/assignment/AssignmentFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.assignment.edit'),
+      ...adminPermissionMeta('employment.assignment.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Assignment Edit',
     },
   },
   {
@@ -40,9 +42,10 @@ export const assignmentRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/assignment/AssignmentFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.assignment.view'),
+      ...adminPermissionMeta('employment.assignment.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
+      breadcrumb: 'Assignment Detail',
     },
   },
 ];

@@ -95,14 +95,22 @@ const employeeElementData = ref<PageDto<EmployeeElement>>({
   last: false,
 });
 
-const columns: TableColumn<EmployeeElement>[] = [
+const columns = computed<TableColumn<EmployeeElement>[]>(() => [
   {
     key: 'name',
     label: 'No',
     sortable: true,
     redirect: {
-      routeName: 'employee-element-detail',
-      params: 'id',
+      routeName: isEmploymentDetail.value
+        ? 'employment-employee-element-detail'
+        : 'employee-element-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              employeeElementId: String(row.id),
+            }
+          : { id: String(row.id) },
     },
   },
   {
@@ -135,7 +143,7 @@ const columns: TableColumn<EmployeeElement>[] = [
     label: 'Value Result',
     sortable: true,
   },
-];
+]);
 
 const handleEdit = (row: EmployeeElement) => {
   router.push({

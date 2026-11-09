@@ -95,11 +95,23 @@ const severanceData = ref<PageDto<Severance>>({
 
 const { formatCurrency } = useNumber();
 
-const columns: TableColumn<Severance>[] = [
+const columns = computed<TableColumn<Severance>[]>(() => [
   {
     key: 'name',
     label: 'Severance Code',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-severance-detail'
+        : 'severance-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              severanceId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'employmentId',
@@ -167,7 +179,7 @@ const columns: TableColumn<Severance>[] = [
     label: 'Pic 3',
     sortable: true,
   },
-];
+]);
 
 const handleEdit = (row: Severance) => {
   router.push({

@@ -19,9 +19,10 @@ export const employeeDisciplineRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/company/discipline/EmployeeDisciplineFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('company.employee-discipline.create'),
+      ...adminPermissionMeta('company.employee-discipline.create', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'company',
+      breadcrumb: 'Employee Discipline Create',
     },
   },
   {
@@ -30,9 +31,10 @@ export const employeeDisciplineRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/company/discipline/EmployeeDisciplineFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('company.employee-discipline.edit'),
+      ...adminPermissionMeta('company.employee-discipline.edit', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'company',
+      breadcrumb: 'Employee Discipline Edit',
     },
   },
   {
@@ -41,9 +43,10 @@ export const employeeDisciplineRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/company/discipline/EmployeeDisciplineFormPage.vue'),
     meta: {
-      ...adminPermissionMeta('company.employee-discipline.view'),
+      ...adminPermissionMeta('company.employee-discipline.view', 'detail'),
       ...adminPrivateMeta,
       moduleKey: 'company',
+      breadcrumb: 'Employee Discipline Detail',
     },
   },
 ];

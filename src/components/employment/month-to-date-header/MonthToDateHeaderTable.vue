@@ -98,11 +98,23 @@ const monthToDateHeaderData = ref<PageDto<MonthToDateHeader>>({
   last: false,
 });
 
-const columns: TableColumn<MonthToDateHeader>[] = [
+const columns = computed<TableColumn<MonthToDateHeader>[]>(() => [
   {
     key: 'name',
     label: 'MTD Header ID',
     sortable: true,
+    redirect: {
+      routeName: isEmploymentDetail.value
+        ? 'employment-month-to-date-header-detail'
+        : 'month-to-date-header-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(route.params.id),
+              monthToDateHeaderId: String(row.id),
+            }
+          : { id: String(row.id) },
+    },
   },
   {
     key: 'employmentId',
@@ -213,7 +225,7 @@ const columns: TableColumn<MonthToDateHeader>[] = [
     sortable: true,
     field: (row) => formatAmount(row.takeHomePay || 0),
   },
-];
+]);
 
 const handleEdit = (row: MonthToDateHeader) => {
   router.push({

@@ -51,18 +51,26 @@
           <Button
             color="secondary"
             size="small"
-            icon-left="fas fa-plus"
             permission="employment.employment.create"
             @click="goCreate"
           >
-            Add Employment
+            Add
           </Button>
         </div>
+        <Button
+          color="secondary"
+          size="small"
+          @click="handleBulkDelete"
+          permission="employment.employment.delete"
+        >
+          Delete
+        </Button>
       </div>
     </div>
 
     <EmploymentTable
       ref="tableComponentRef"
+      v-model:selected="selectedRows"
       :search-keyword="searchKeyword"
       :filters="employmentFilters"
       @refreshed="handleTableRefreshed"
@@ -79,6 +87,10 @@ import EmploymentFilter from '@/components/employment/EmploymentFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import { Filter, Refresh } from '@iconoir/vue';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { useNotify } from '@/composables/notify';
+import { Employment } from '@/components/employment/employment';
+import { api } from '@/boot/axios';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employment-create' });
@@ -157,6 +169,62 @@ const clearFilters = () => {
 const handleTableRefreshed = (timestamp: number) => {
   lastRefreshedAt.value = timestamp;
   currentTime.value = Date.now();
+};
+
+const { confirm } = useConfirmDialog();
+const { notify } = useNotify();
+const loading = ref(false);
+
+const selectedRows = ref<Employment[]>([]);
+
+// Bagian Script Parent (handleBulkDelete)
+const handleBulkDelete = async () => {
+  if (selectedRows.value.length === 0) {
+    notify({
+      type: 'warning',
+      message: 'Please select at least one employment record to delete.',
+    });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Bulk Delete Employment Records',
+    message: `Are you sure you want to delete ${selectedRows.value.length} selected employment records?`,
+    confirmText: 'Yes, Delete All',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    loading.value = true;
+    const idsToDelete = selectedRows.value.map((row) => row.id);
+
+    // FIX: Ubah dari educations menjadi employments
+    await api.delete('/api/hcadmin/employments/bulk-deletes', {
+      data: { ids: idsToDelete },
+    });
+
+    notify({
+      type: 'success',
+      message: `${selectedRows.value.length} employment records deleted successfully.`,
+    });
+
+    selectedRows.value = [];
+    tableComponentRef.value?.refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message:
+        error.response?.data?.message ||
+        error.message ||
+        'Failed to delete employment records.',
+    });
+    console.error(error);
+  } finally {
+    loading.value = false;
+  }
 };
 
 onMounted(() => {

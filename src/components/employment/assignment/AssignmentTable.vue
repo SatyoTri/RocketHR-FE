@@ -20,15 +20,6 @@
             >
               Edit
             </Button>
-
-            <Button
-              color="secondary"
-              data-testid="btn-delete"
-              permission="employment.assignment.delete"
-              @click.stop="handleDelete(row)"
-            >
-              Delete
-            </Button>
           </div>
         </template>
       </BaseTable>
@@ -96,14 +87,22 @@ const assignmentData = ref<PageDto<Assignment>>({
   last: false,
 });
 
-const columns: TableColumn<Assignment>[] = [
+const columns = computed<TableColumn<Assignment>[]>(() => [
   {
     key: 'name',
     label: 'Assignment No',
     sortable: true,
     redirect: {
-      routeName: 'assignment-detail',
-      params: 'id',
+      routeName: isEmploymentDetail.value
+        ? 'employment-assignment-detail'
+        : 'assignment-detail',
+      params: (row) =>
+        isEmploymentDetail.value
+          ? {
+              id: String(props.employmentId),
+              assignmentId: String(row.id),
+            }
+          : { id: String(row.id) },
     },
   },
   {
@@ -118,9 +117,7 @@ const columns: TableColumn<Assignment>[] = [
     field: (row) => row.employment?.name,
     redirect: {
       routeName: 'employment-detail',
-      params: (row) => ({
-        id: row.employmentId,
-      }),
+      params: (row) => ({ id: String(row.employmentId) }),
     },
   },
   {
@@ -140,13 +137,14 @@ const columns: TableColumn<Assignment>[] = [
     label: 'Letter No',
     sortable: true,
   },
-];
+]);
 
 const handleEdit = (row: Assignment) => {
   if (isEmploymentDetail.value) {
     router.push({
       name: 'employment-assignment-edit',
       params: {
+        id: props.employmentId,
         assignmentId: row.id,
       },
     });

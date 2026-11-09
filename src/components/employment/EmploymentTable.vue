@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="employmentData"
         :loading="loading"
@@ -14,27 +15,12 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
-              data-testid="btn-edit"
               permission="employment.employment.edit"
               @click.stop="handleEdit(row)"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              permission="employment.employment.delete"
-              @click.stop="handleDelete(row)"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -44,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, watch, computed } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -72,11 +58,18 @@ const props = defineProps<{
   searchKeyword?: string;
   filterIds?: string;
   filters?: EmploymentFilterValues;
+  selected?: Employment[];
 }>();
 
 const emit = defineEmits<{
   refreshed: [timestamp: number];
+  'update:selected': [value: Employment[]];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected || [],
+  set: (val) => emit('update:selected', val),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -167,38 +160,6 @@ const handleEdit = (row: Employment) => {
       id: row.id,
     },
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: Employment) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Employment',
-    message: `Are you sure you want to delete Employment "${row.name}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) return;
-
-  try {
-    await api.delete(`/api/hcadmin/employments/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Employment deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete Employment',
-    });
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {

@@ -21,8 +21,16 @@
           </Button>
 
           <Button
+            color="secondary"
+            data-testid="btn-delete"
+            size="small"
+            permission="employment.assignment.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
             size="small"
             type="submit"
             form="assignment-form"
@@ -38,7 +46,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             :loading="saving"
             @click="handleClone"
@@ -111,6 +119,7 @@ const isEditMode = computed(
 const isEmploymentDetailMode = computed(
   () =>
     route.name === 'employment-assignment-create' ||
+    route.name === 'employment-assignment-detail' ||
     route.name === 'employment-assignment-edit'
 );
 
@@ -166,7 +175,7 @@ const createEmptyForm = (): Assignment => ({
 
 const form = reactive<Assignment>(createEmptyForm());
 
-const fetchDetail = async (id: string) => {
+const fetchDetail = async (id: string): Promise<boolean> => {
   loading.value = true;
 
   try {
@@ -175,11 +184,13 @@ const fetchDetail = async (id: string) => {
     );
 
     Object.assign(form, response.data);
+    return true;
   } catch (e) {
     notify({
       type: 'error',
       message: 'Failed to load data Assignment.',
     });
+    return false;
   } finally {
     loading.value = false;
   }
@@ -216,18 +227,39 @@ const toggleEditMode = async () => {
 
     if (!ok) return;
 
+    const id = assignmentId.value;
+    if (!id) {
+      notify({
+        type: 'error',
+        message: 'Assignment ID is required to discard changes.',
+      });
+      return;
+    }
+
+    if (!(await fetchDetail(id))) return;
+
     if (isEmploymentDetailMode.value && employmentId.value) {
       router.push({
-        name: 'employment-assignment',
-        params: { id: employmentId.value },
+        name: 'employment-assignment-detail',
+        params: { id: employmentId.value, assignmentId: id },
       });
     } else {
-      router.back();
+      router.push({
+        name: 'assignment-detail',
+        params: { id },
+      });
     }
   } else {
     router.push({
-      name: 'assignment-edit',
-      params: { id: assignmentId.value },
+      name: isEmploymentDetailMode.value
+        ? 'employment-assignment-edit'
+        : 'assignment-edit',
+      params: isEmploymentDetailMode.value
+        ? {
+            id: employmentId.value,
+            assignmentId: assignmentId.value,
+          }
+        : { id: assignmentId.value },
     });
   }
 };
@@ -296,11 +328,14 @@ const handleSave = async () => {
 
       if (isEmploymentDetailMode.value && employmentId.value) {
         router.push({
-          name: 'employment-assignment',
-          params: { id: employmentId.value },
+          name: 'employment-assignment-detail',
+          params: { id: employmentId.value, assignmentId: idParam },
         });
       } else {
-        router.back();
+        router.push({
+          name: 'assignment-detail',
+          params: { id: idParam },
+        });
       }
     }
   } catch (e) {
@@ -326,7 +361,12 @@ const handleClone = () => {
   });
 
   router.push({
-    name: 'assignment-create',
+    name: isEmploymentDetailMode.value
+      ? 'employment-assignment-create'
+      : 'assignment-create',
+    ...(isEmploymentDetailMode.value && employmentId.value
+      ? { params: { id: employmentId.value } }
+      : {}),
     state: {
       clonedData: JSON.stringify(clonedData),
     },
