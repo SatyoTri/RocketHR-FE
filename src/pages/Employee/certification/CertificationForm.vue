@@ -21,6 +21,15 @@
           </Button>
 
           <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.certification.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="secondary"
             size="small"
@@ -84,6 +93,7 @@ const {
   toggleEditMode,
   handleSave,
   handleClone,
+  handleDelete,
 } = useCertificationFormPage({
   createRouteName: 'certification-create',
   editRouteName: 'certification-edit',

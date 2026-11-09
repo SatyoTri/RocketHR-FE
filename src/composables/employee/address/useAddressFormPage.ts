@@ -179,6 +179,34 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     });
   };
 
+  const handleDelete = async (row: Address) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Address Record',
+      message: `Are you sure you want to delete this address record?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/addresses/${route.params.id}`);
+
+      notify({
+        type: 'success',
+        message: 'Data address berhasil dihapus.',
+      });
+      router.back();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Gagal menghapus data address.',
+      });
+      console.error(error);
+    }
+  };
+
   onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
@@ -203,6 +231,7 @@ export const useAddressFormPage = (options: AddressFormPageOptions) => {
     isEditMode,
     isLocked,
     form,
+    handleDelete,
     toggleEditMode,
     handleSave,
     handleClone,

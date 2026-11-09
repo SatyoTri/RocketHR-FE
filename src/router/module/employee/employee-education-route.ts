@@ -22,17 +22,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Education Create',
     },
   },
-  {
-    name: 'education-employee-create',
-    path: 'education/:id/create',
-    component: () =>
-      import('@/pages/employee/education/EmployeeEducationFormPage.vue'),
-    meta: {
-      ...adminPermissionMeta('employee.education.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Education Create',
-    },
-  },
+
   {
     name: 'employee-education-detail',
     path: 'education/:id',

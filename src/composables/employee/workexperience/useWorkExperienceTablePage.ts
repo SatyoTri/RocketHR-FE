@@ -154,33 +154,6 @@ export const useWorkExperienceTablePage = (
     }
   };
 
-  const handleDelete = async (row: WorkExperienceDto) => {
-    const isConfirmed = await confirm({
-      title: 'Delete Work Experience',
-      message: `Are you sure you want to delete work experience at ${row.companyName}?`,
-      confirmText: 'Yes, Delete',
-      cancelText: 'Cancel',
-      type: 'is-danger',
-    });
-
-    if (!isConfirmed) return;
-
-    try {
-      await api.delete(`/api/hcadmin/workexperiences/${row.id}`);
-      notify({
-        type: 'success',
-        message: 'Work experience data deleted successfully.',
-      });
-      refreshTable();
-    } catch (error: any) {
-      notify({
-        type: 'error',
-        message: error.message || 'Failed to delete work experience data.',
-      });
-      console.error(error);
-    }
-  };
-
   const onRequest = async (tableProps: TableRequestDto) => {
     loading.value = true;
 
@@ -275,7 +248,6 @@ export const useWorkExperienceTablePage = (
     filters,
     selectedRows,
     handleEdit,
-    handleDelete,
     handleBulkDelete,
     onRequest,
     handleDetail,

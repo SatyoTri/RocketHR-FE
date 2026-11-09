@@ -20,6 +20,15 @@
           </Button>
 
           <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.education.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="secondary"
             size="small"
@@ -74,6 +83,7 @@ const {
   isEditMode,
   isLocked,
   form,
+  handleDelete,
   toggleEditMode,
   handleSave,
   handleClone,

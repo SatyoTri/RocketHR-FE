@@ -21,6 +21,15 @@
           </Button>
 
           <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.work-experience.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="secondary"
             size="small"
@@ -83,6 +92,7 @@ const {
   toggleEditMode,
   handleSave,
   handleClone,
+  handleDelete,
 } = useWorkExperienceFormPage({
   createRouteName: 'work-experience-create',
   editRouteName: 'work-experience-edit',

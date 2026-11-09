@@ -214,7 +214,7 @@ export const useEducationFormPage = (options: EducationFormPageOptions) => {
   const handleDelete = async (row: EducationDto) => {
     const isConfirmed = await confirm({
       title: 'Delete Education Record',
-      message: `Are you sure you want to delete education record for ${row.fullName}?`,
+      message: `Are you sure you want to delete this education record?`,
       confirmText: 'Yes, Delete',
       cancelText: 'Cancel',
       type: 'is-danger',

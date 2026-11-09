@@ -110,6 +110,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [values: string[]];
   'loaded-values': [values: string[]];
+  'search-change': [value: string];
 }>();
 
 const apiOptions = ref<Option[]>([]);
@@ -244,7 +245,9 @@ watch(
   { immediate: true }
 );
 
-watch(searchQuery, () => {
+watch(searchQuery, (value) => {
+  emit('search-change', value);
+
   if (!props.url) return;
 
   clearTimeout(searchTimer);

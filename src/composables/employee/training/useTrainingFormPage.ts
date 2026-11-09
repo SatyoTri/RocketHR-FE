@@ -171,6 +171,32 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
       state: { clonedData: JSON.stringify({ ...form }) },
     });
   };
+  const handleDelete = async (row: TrainingDto) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Training',
+      message: `Are you sure you want to delete this training record?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/trainings/${route.params.id}`);
+      notify({
+        type: 'success',
+        message: 'Training data deleted successfully.',
+      });
+      router.back();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Failed to delete training data.',
+      });
+      console.error(error);
+    }
+  };
 
   onMounted(async () => {
     if (isCreateMode.value) {
@@ -197,6 +223,7 @@ export const useTrainingFormPage = (options: TrainingFormPageOptions) => {
     isEditMode,
     isLocked,
     form,
+    handleDelete,
     toggleEditMode,
     handleSave,
     handleClone,

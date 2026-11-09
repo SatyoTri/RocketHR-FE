@@ -289,6 +289,34 @@ const handleClone = async () => {
   });
 };
 
+const handleDelete = async (row: Employee) => {
+  const isConfirmed = await confirm({
+    title: 'Delete Employeee Record',
+    message: `Are you sure you want to delete this employee record?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/employees/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Data employee berhasil dihapus.',
+    });
+    router.back();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Gagal menghapus data employee.',
+    });
+    console.error(error);
+  }
+};
+
 const generateCv = async () => {
   const employeeId = form.employeeId || form.id;
 
@@ -340,6 +368,11 @@ defineExpose({
       permission: 'employee.employee-list.edit',
       execute: toggleEditMode,
     },
+    delete: {
+      visible: true,
+      permission: 'employee.employee-list.delete',
+      execute: handleDelete,
+    },
     save: {
       visible: true,
       execute: triggerSubmit,
@@ -349,6 +382,7 @@ defineExpose({
       permission: 'employee.employee-list.view',
       execute: handleClone,
     },
+
     customActions: [
       {
         id: 'generate-cv',

@@ -1,40 +1,154 @@
 <template>
   <section>
+    <div class="level mb-4">
+      <div class="level-left"></div>
+
+      <div class="level-right">
+        <div class="level-item">
+          <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
+        </div>
+
+        <div class="level-item filter-button-wrapper">
+          <Button
+            size="small"
+            :icon-left-component="Filter"
+            @click="isFilterOpen = true"
+          >
+            Filter
+          </Button>
+          <TrainingFilter
+            :open="isFilterOpen"
+            :filters="trainingFilters"
+            @close="isFilterOpen = false"
+            @apply="applyFilters"
+            @clear="clearFilters"
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            size="small"
+            :icon-left-component="Refresh"
+            @click="triggerTableSearch"
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            permission="employee.training.create"
+            @click="goCreate"
+          >
+            Add Training
+          </Button>
+        </div>
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            @click="triggerBulkDelete"
+            permission="employee.training.delete"
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
+    </div>
+
     <TrainingTable
-      ref="tablecomponentRef"
+      ref="tableComponentRef"
       :search-keyword="searchKeyword"
-      :employee-id="employeeId"
+      :filters="trainingFilters"
+      @refreshed="handleTableRefreshed"
     />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import type { TrainingFilterValues } from '@/components/employee/training/TrainingFilter.vue';
 import TrainingTable from '@/components/employee/training/TrainingTable.vue';
+import TrainingFilter from '@/components/employee/training/TrainingFilter.vue';
+import Button from '@/components/~global/Button.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
+import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
+import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
-const route = useRoute();
-
-const employeeId = route.params.id as string;
-const goCreate = () => {
-  router.push({
-    name: 'employee-training-create',
-    params: {
-      id: employeeId,
-    },
-  });
-};
+const goCreate = () => router.push({ name: 'employee-training-create' });
 
 const searchKeyword = ref('');
+const appliedSearchKeyword = ref('');
+const isFilterOpen = ref(false);
+const lastRefreshedAt = ref<number | null>(null);
+const currentTime = ref(Date.now());
 
-defineExpose({
-  actions: {
-    create: {
-      visible: true,
-      permission: 'employee.training.create',
-      execute: goCreate,
-    },
-  },
+let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
+
+const emptyTrainingFilters = (): TrainingFilterValues => ({
+  trainingCode: [],
+  trainingCourse: '',
+  trainingInstitution: '',
+  employeeName: [],
+});
+
+const trainingFilters = ref<TrainingFilterValues>(emptyTrainingFilters());
+
+const tableComponentRef = ref<InstanceType<typeof TrainingTable> | null>(null);
+
+const triggerTableSearch = () => {
+  appliedSearchKeyword.value = searchKeyword.value.trim();
+  tableComponentRef.value?.refreshTable();
+};
+
+const filterSummary = computed(() => {
+  const filters = trainingFilters.value;
+  const activeFilters = [
+    ...(filters.trainingCode?.length ? ['Training Code'] : []),
+    ...(filters.trainingCourse?.trim() ? ['Course'] : []),
+    ...(filters.trainingInstitution?.trim() ? ['Institution'] : []),
+    ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(appliedSearchKeyword.value ? ['Search'] : []),
+  ];
+
+  return activeFilters.length
+    ? `Filtered by ${activeFilters.join(', ')}`
+    : 'Filtered by All Trainings';
+});
+
+const triggerBulkDelete = () => {
+  tableComponentRef.value?.handleBulkDelete();
+};
+
+const applyFilters = (filters: TrainingFilterValues) => {
+  trainingFilters.value = filters;
+  isFilterOpen.value = false;
+};
+
+const clearFilters = () => {
+  trainingFilters.value = emptyTrainingFilters();
+};
+
+const handleTableRefreshed = (timestamp: number) => {
+  lastRefreshedAt.value = timestamp;
+  currentTime.value = Date.now();
+};
+
+onMounted(() => {
+  relativeTimeTimer = setInterval(() => {
+    currentTime.value = Date.now();
+  }, 1000);
+});
+
+onBeforeUnmount(() => {
+  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
 });
 </script>
+
+<style scoped>
+.filter-button-wrapper {
+  position: relative;
+}
+</style>

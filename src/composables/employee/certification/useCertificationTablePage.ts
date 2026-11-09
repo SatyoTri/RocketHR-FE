@@ -171,33 +171,6 @@ export const useCertificationTablePage = (
     }
   };
 
-  const handleDelete = async (row: CertificationDto) => {
-    const isConfirmed = await confirm({
-      title: 'Delete Certification',
-      message: `Are you sure you want to delete certification ${row.name}?`,
-      confirmText: 'Yes, Delete',
-      cancelText: 'Cancel',
-      type: 'is-danger',
-    });
-
-    if (!isConfirmed) return;
-
-    try {
-      await api.delete(`/api/hcadmin/certifications/${row.id}`);
-      notify({
-        type: 'success',
-        message: 'Certification data deleted successfully.',
-      });
-      refreshTable();
-    } catch (error: any) {
-      notify({
-        type: 'error',
-        message: error.message || 'Failed to delete certification data.',
-      });
-      console.error(error);
-    }
-  };
-
   const onRequest = async (tableProps: TableRequestDto) => {
     loading.value = true;
 
@@ -287,7 +260,6 @@ export const useCertificationTablePage = (
     selectedRows,
     handleEdit,
     handleBulkDelete,
-    handleDelete,
     onRequest,
     handleDetail,
     refreshTable,

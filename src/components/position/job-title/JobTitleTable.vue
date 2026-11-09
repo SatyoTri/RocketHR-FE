@@ -102,7 +102,37 @@ const roleData = ref<PageDto<JobTitleDto>>({
 });
 
 const columns: TableColumn<JobTitleDto>[] = [
-  { key: 'name', label: 'Full Name', sortable: true },
+  {
+    key: 'name',
+    label: 'Full Name',
+    sortable: true,
+    redirect: {
+      routeName: 'job-title-detail',
+      params: (row: JobTitleDto) => ({ id: row.id }),
+    },
+  },
+  {
+    key: 'jobFamilyName',
+    label: 'Job Family Name',
+    sortable: false,
+    redirect: {
+      routeName: 'job-family-detail',
+      params: (row: JobTitleDto) => ({ id: row.jobFamilyId }),
+    },
+  },
+  {
+    key: 'startDate',
+    label: 'Start Date',
+    sortable: true,
+    field: (row) => useDateFormat(row.startDate, 'DD/MM/YYYY'),
+  },
+
+  {
+    key: 'endDate',
+    label: 'End Date',
+    sortable: true,
+    field: (row) => useDateFormat(row.endDate, 'DD/MM/YYYY'),
+  },
   {
     key: 'jobFamilyName',
     label: 'Job Family Name',

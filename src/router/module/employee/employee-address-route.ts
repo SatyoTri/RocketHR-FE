@@ -41,15 +41,4 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Address Edit',
     },
   },
-  {
-    name: 'employee-address-create',
-    path: 'address/:id/create',
-    component: () =>
-      import('@/pages/employee/address/EmployeeAdressFormPage.vue'),
-    meta: {
-      ...adminPermissionMeta('employee.address.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Address Create',
-    },
-  },
 ];

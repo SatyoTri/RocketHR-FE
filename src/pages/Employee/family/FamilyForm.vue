@@ -21,6 +21,15 @@
           </Button>
 
           <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.education.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="secondary"
             size="small"
@@ -78,6 +87,7 @@ const {
   toggleEditMode,
   handleSave,
   handleClone,
+  handleDelete,
 } = useFamilyFormPage({
   createRouteName: 'family-create',
   editRouteName: 'family-edit',

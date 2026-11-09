@@ -7,6 +7,7 @@ export interface Address {
   extId: string | null;
   uuid: string | null;
 
+  addresCode?: string;
   address: string | null;
   type: string | null;
   stayStatus: string | null;

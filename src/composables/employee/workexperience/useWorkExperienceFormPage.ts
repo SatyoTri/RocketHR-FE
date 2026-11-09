@@ -186,6 +186,33 @@ export const useWorkExperienceFormPage = (
     });
   };
 
+  const handleDelete = async (row: WorkExperienceDto) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Work Experience',
+      message: `Are you sure you want to delete this work experience record?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/workexperiences/${route.params.id}`);
+      notify({
+        type: 'success',
+        message: 'Work experience data deleted successfully.',
+      });
+      router.back();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Failed to delete work experience data.',
+      });
+      console.error(error);
+    }
+  };
+
   onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
@@ -211,6 +238,7 @@ export const useWorkExperienceFormPage = (
     isEditMode,
     isLocked,
     form,
+    handleDelete,
     toggleEditMode,
     handleSave,
     handleClone,

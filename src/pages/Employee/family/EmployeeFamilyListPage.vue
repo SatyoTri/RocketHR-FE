@@ -1,35 +1,154 @@
 <template>
   <section>
-    <FamilyTable ref="tablecomponentRef" :search-keyword="searchKeyword" />
+    <div class="level mb-4">
+      <div class="level-left"></div>
+
+      <div class="level-right">
+        <div class="level-item">
+          <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
+        </div>
+
+        <div class="level-item filter-button-wrapper">
+          <Button
+            size="small"
+            :icon-left-component="Filter"
+            @click="isFilterOpen = true"
+          >
+            Filter
+          </Button>
+          <FamilyFilter
+            :open="isFilterOpen"
+            :filters="familyFilters"
+            @close="isFilterOpen = false"
+            @apply="applyFilters"
+            @clear="clearFilters"
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            size="small"
+            :icon-left-component="Refresh"
+            @click="triggerTableSearch"
+          />
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            permission="employee.family.create"
+            @click="goCreate"
+          >
+            Add Family
+          </Button>
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            @click="triggerBulkDelete"
+            permission="employee.family.delete"
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <FamilyTable
+      ref="tableComponentRef"
+      :search-keyword="searchKeyword"
+      :filters="familyFilters"
+      @refreshed="handleTableRefreshed"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import type { FamilyFilterValues } from '@/components/employee/family/FamilyFilter.vue';
 import FamilyTable from '@/components/employee/family/FamilyTable.vue';
+import FamilyFilter from '@/components/employee/family/FamilyFilter.vue';
+import Button from '@/components/~global/Button.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
+import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
-const route = useRoute();
-
-const goCreate = () => {
-  router.push({
-    name: 'employee-family-create',
-    params: {
-      id: route.params.id as string,
-    },
-  });
-};
+const goCreate = () => router.push({ name: 'employee-family-create' });
 
 const searchKeyword = ref('');
+const appliedSearchKeyword = ref('');
+const isFilterOpen = ref(false);
+const lastRefreshedAt = ref<number | null>(null);
+const currentTime = ref(Date.now());
 
-defineExpose({
-  actions: {
-    create: {
-      visible: true,
-      permission: 'employee.family.create',
-      execute: goCreate,
-    },
-  },
+let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
+
+const emptyFamilyFilters = (): FamilyFilterValues => ({
+  name: '',
+  employeeName: [],
+  relationship: '',
+  username: '',
+});
+
+const familyFilters = ref<FamilyFilterValues>(emptyFamilyFilters());
+
+const tableComponentRef = ref<InstanceType<typeof FamilyTable> | null>(null);
+
+const triggerTableSearch = () => {
+  appliedSearchKeyword.value = searchKeyword.value.trim();
+  tableComponentRef.value?.refreshTable();
+};
+
+const filterSummary = computed(() => {
+  const filters = familyFilters.value;
+  const activeFilters = [
+    ...(filters.name?.trim() ? ['Family Name'] : []),
+    ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.relationship?.trim() ? ['Relationship'] : []),
+    ...(filters.username?.trim() ? ['Employee No'] : []),
+    ...(appliedSearchKeyword.value ? ['Search'] : []),
+  ];
+
+  return activeFilters.length
+    ? `Filtered by ${activeFilters.join(', ')}`
+    : 'Filtered by All Family Records';
+});
+
+const triggerBulkDelete = () => {
+  tableComponentRef.value?.handleBulkDelete();
+};
+
+const applyFilters = (filters: FamilyFilterValues) => {
+  familyFilters.value = filters;
+  isFilterOpen.value = false;
+};
+
+const clearFilters = () => {
+  familyFilters.value = emptyFamilyFilters();
+};
+
+const handleTableRefreshed = (timestamp: number) => {
+  lastRefreshedAt.value = timestamp;
+  currentTime.value = Date.now();
+};
+
+onMounted(() => {
+  relativeTimeTimer = setInterval(() => {
+    currentTime.value = Date.now();
+  }, 1000);
+});
+
+onBeforeUnmount(() => {
+  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
 });
 </script>
+
+<style scoped>
+.filter-button-wrapper {
+  position: relative;
+}
+</style>

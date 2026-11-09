@@ -209,6 +209,33 @@ export const useCertificationFormPage = (
     });
   };
 
+  const handleDelete = async (row: CertificationDto) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Certification',
+      message: `Are you sure you want to delete this certification record?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/certifications/${route.params.id}`);
+      notify({
+        type: 'success',
+        message: 'Certification data deleted successfully.',
+      });
+      router.back();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Failed to delete certification data.',
+      });
+      console.error(error);
+    }
+  };
+
   const setCertificationFile = (file: File | null) => {
     certificationFile.value = file;
   };
@@ -241,5 +268,6 @@ export const useCertificationFormPage = (
     toggleEditMode,
     handleSave,
     handleClone,
+    handleDelete,
   };
 };

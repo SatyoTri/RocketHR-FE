@@ -19,6 +19,14 @@
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
+          <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.address.delete"
+          >
+            Delete
+          </Button>
 
           <Button
             v-if="isEditMode"
@@ -77,6 +85,7 @@ const {
   isCreateMode,
   isEditMode,
   form,
+  handleDelete,
   toggleEditMode,
   handleSave,
   handleClone,

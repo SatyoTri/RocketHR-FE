@@ -8,12 +8,21 @@
     :get-badge-count="getBadgeCount"
     :is-group-checked="isGroupChecked"
     :is-group-indeterminate="isGroupIndeterminate"
+    :is-group-select-disabled="isGroupSelectDisabled"
     @close="emit('close')"
     @apply="applyFilters"
     @clear="clearFilters"
     @remove-active-item="removeActiveItem"
     @toggle-group-select="handleToggleGroupSelect"
   >
+    <template #top-control>
+      <div class="ml-2 flex items-center justify-between w-full">
+        <ToggleButton
+          v-model="draftFilters.employeeStatus"
+          label="Active Data Only"
+        />
+      </div>
+    </template>
     <template #group-name="{ active }">
       <PaginatedCheckboxList
         v-model="draftFilters.name"
@@ -24,6 +33,7 @@
         :additional-params="employeeStatusParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.name = $event"
+        @search-change="searchByGroup.name = $event"
       />
     </template>
 
@@ -38,6 +48,7 @@
         :additional-params="employeeStatusParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.employmentName = $event"
+        @search-change="searchByGroup.employmentName = $event"
       />
     </template>
 
@@ -52,6 +63,7 @@
         :additional-params="employeeStatusParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.email = $event"
+        @search-change="searchByGroup.email = $event"
       />
     </template>
 
@@ -65,6 +77,7 @@
         :additional-params="employeeStatusParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.gender = $event"
+        @search-change="searchByGroup.gender = $event"
       />
     </template>
 
@@ -79,17 +92,8 @@
         :additional-params="employeeStatusParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.mobilePhone = $event"
+        @search-change="searchByGroup.mobilePhone = $event"
       />
-    </template>
-
-    <!-- GRUP BARU UNTUK TOGGLE STATUS -->
-    <template #group-status="{ active }">
-      <div v-show="active" class="p-4">
-        <ToggleButton
-          label="Data active only"
-          v-model="draftFilters.employeeStatus"
-        />
-      </div>
     </template>
   </FilterPopoverLayout>
 </template>
@@ -97,7 +101,8 @@
 <script setup lang="ts">
 import { reactive, watch, computed } from 'vue';
 import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vue';
-// Pastikan path import untuk komponen toggle Anda sudah sesuai:
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
 import FilterPopoverLayout, {
   type ActiveDisplayItem,
 } from '@/components/~global/FilterPopoverLayout.vue';
@@ -129,7 +134,6 @@ const filterGroups = [
   { key: 'gender', label: 'Gender' },
   { key: 'email', label: 'Email' },
   { key: 'mobilePhone', label: 'No. Handphone' },
-  { key: 'status', label: 'Status' }, // <-- Tambahan Grup Status
 ];
 
 const genderOptions = [
@@ -143,7 +147,7 @@ const emptyFilters = (): EmployeeFilterValues => ({
   email: [],
   mobilePhone: [],
   gender: [],
-  employeeStatus: false, // <-- State default
+  employeeStatus: false,
 });
 
 const draftFilters = reactive<EmployeeFilterValues>(emptyFilters());
@@ -159,8 +163,23 @@ const loadedValuesByGroup = reactive({
   mobilePhone: [] as string[],
   gender: [] as string[],
 });
+const searchByGroup = reactive({
+  name: '',
+  employmentName: '',
+  email: '',
+  mobilePhone: '',
+  gender: '',
+});
+const { notify } = useNotify();
 
 type MultiSelectGroup = keyof typeof loadedValuesByGroup;
+
+interface EmployeeFilterOption {
+  name?: string | null;
+  employmentName?: string | null;
+  email?: string | null;
+  mobilePhone?: string | null;
+}
 
 const filterKeyByGroup: Record<
   MultiSelectGroup,
@@ -211,11 +230,10 @@ watch(
   }
 );
 
-// Menghitung angka badge per kelompok
 const getBadgeCount = (groupKey: string): number => {
   const group = getMultiSelectGroup(groupKey);
   if (group) return group.selectedValues.length;
-  if (groupKey === 'status') return draftFilters.employeeStatus ? 1 : 0; // <-- Badge untuk status
+  if (groupKey === 'status') return draftFilters.employeeStatus ? 1 : 0;
   return 0;
 };
 
@@ -228,7 +246,7 @@ const isGroupChecked = (groupKey: string): boolean => {
     );
   }
 
-  if (groupKey === 'status') return draftFilters.employeeStatus; // <-- Logika checked grup status
+  if (groupKey === 'status') return draftFilters.employeeStatus;
 
   return getBadgeCount(groupKey) > 0;
 };
@@ -243,7 +261,13 @@ const isGroupIndeterminate = (groupKey: string): boolean => {
   return selectedCount > 0 && selectedCount < group.loadedValues.length;
 };
 
-// Mengkomputasi daftar item aktif untuk ditampilkan di section Active atas
+const isGroupSelectDisabled = (groupKey: string): boolean => {
+  if (!isMultiSelectGroup(groupKey)) return false;
+
+  const group = getMultiSelectGroup(groupKey);
+  return !searchByGroup[groupKey].trim() && !group?.selectedValues.length;
+};
+
 const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
   const list: ActiveDisplayItem[] = [];
 
@@ -263,7 +287,6 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
     list.push({ groupKey: 'mobilePhone', value: val, label: val })
   );
 
-  // Jika toggle aktif, tambahkan ke list filter aktif agar muncul sebagai chip yang bisa di-remove
   if (draftFilters.employeeStatus) {
     list.push({ groupKey: 'status', value: 'active', label: 'Active Only' });
   }
@@ -271,10 +294,9 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
   return list;
 });
 
-// Menghapus item terpilih dari Section Active
 const removeActiveItem = (groupKey: string, value: string | number) => {
   if (groupKey === 'status') {
-    draftFilters.employeeStatus = false; // <-- Logika menghapus active item Toggle
+    draftFilters.employeeStatus = false;
     return;
   }
 
@@ -286,20 +308,65 @@ const removeActiveItem = (groupKey: string, value: string | number) => {
   }
 };
 
-const handleToggleGroupSelect = (groupKey: string, isChecked: boolean) => {
+const handleToggleGroupSelect = async (
+  groupKey: string,
+  isChecked: boolean
+) => {
   if (groupKey === 'status') {
-    draftFilters.employeeStatus = isChecked; // <-- Handle toggle all jika diklik di header grup (opsional)
+    draftFilters.employeeStatus = isChecked;
     return;
   }
 
+  if (!isMultiSelectGroup(groupKey)) return;
+
   const group = getMultiSelectGroup(groupKey);
   if (group) {
-    const selectedValues = new Set(group.selectedValues);
-    group.loadedValues.forEach((value) => {
-      if (isChecked) selectedValues.add(value);
-      else selectedValues.delete(value);
+    if (!isChecked) {
+      group.setSelectedValues([]);
+      return;
+    }
+
+    if (!searchByGroup[groupKey].trim()) return;
+
+    if (groupKey === 'gender') {
+      group.setSelectedValues(loadedValuesByGroup.gender);
+      return;
+    }
+
+    const searchParamKey =
+      groupKey === 'email'
+        ? 'mail'
+        : groupKey === 'mobilePhone'
+        ? 'phone'
+        : 'search';
+    const params = new URLSearchParams();
+    const search = searchByGroup[groupKey].trim();
+    if (search) params.set(searchParamKey, search);
+    Object.entries(employeeStatusParams.value).forEach(([key, value]) => {
+      params.set(key, value);
     });
-    group.setSelectedValues([...selectedValues]);
+
+    try {
+      const response = await api.get<{ data: EmployeeFilterOption[] }>(
+        '/api/hcadmin/employees/select-all',
+        { params }
+      );
+      const valueKey =
+        groupKey === 'employmentName' ? 'employmentName' : groupKey;
+      const values = response.data.flatMap((employee) =>
+        String(employee[valueKey] ?? '')
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean)
+      );
+      group.setSelectedValues([...new Set(values)]);
+    } catch (error) {
+      console.error('Failed to select all employee filter options', error);
+      notify({
+        type: 'error',
+        message: 'Failed to select all options. Please try again.',
+      });
+    }
   }
 };
 
@@ -311,7 +378,7 @@ const applyFilters = () => {
     email: [...draftFilters.email],
     gender: [...draftFilters.gender],
     mobilePhone: [...draftFilters.mobilePhone],
-    employeeStatus: draftFilters.employeeStatus, // <-- Sertakan status toggle di Apply
+    employeeStatus: draftFilters.employeeStatus,
   });
 };
 

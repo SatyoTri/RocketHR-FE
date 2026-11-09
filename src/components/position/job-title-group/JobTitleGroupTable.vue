@@ -99,7 +99,15 @@ const roleData = ref<PageDto<JobTitleGroup>>({
 });
 
 const columns: TableColumn<JobTitleGroup>[] = [
-  { key: 'name', label: 'Full Name', sortable: true },
+  {
+    key: 'name',
+    label: 'Full Name',
+    sortable: true,
+    redirect: {
+      routeName: 'job-title-group-detail',
+      params: (row: JobTitleGroup) => ({ id: row.id }),
+    },
+  },
 ];
 
 const handleEdit = (row: JobTitleGroup) => {

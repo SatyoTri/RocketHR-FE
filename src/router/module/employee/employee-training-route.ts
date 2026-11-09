@@ -41,15 +41,4 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Training Edit',
     },
   },
-  {
-    name: 'employee-training-create',
-    path: 'training/:id/create',
-    component: () =>
-      import('@/pages/employee/training/EmployeeTrainingFormPage.vue'),
-    meta: {
-      ...adminPermissionMeta('employee.training.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Training Create',
-    },
-  },
 ];

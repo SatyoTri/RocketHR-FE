@@ -150,33 +150,6 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     }
   };
 
-  const handleDelete = async (row: TrainingDto) => {
-    const isConfirmed = await confirm({
-      title: 'Delete Training',
-      message: `Are you sure you want to delete "${row.trainingCourse}"?`,
-      confirmText: 'Yes, Delete',
-      cancelText: 'Cancel',
-      type: 'is-danger',
-    });
-
-    if (!isConfirmed) return;
-
-    try {
-      await api.delete(`/api/hcadmin/trainings/${row.id}`);
-      notify({
-        type: 'success',
-        message: 'Training data deleted successfully.',
-      });
-      refreshTable();
-    } catch (error: any) {
-      notify({
-        type: 'error',
-        message: error.message || 'Failed to delete training data.',
-      });
-      console.error(error);
-    }
-  };
-
   const onRequest = async (tableProps: TableRequestDto) => {
     loading.value = true;
 
@@ -261,7 +234,6 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     selectedRows,
     handleEdit,
     handleBulkDelete,
-    handleDelete,
     onRequest,
     handleDetail,
     refreshTable,

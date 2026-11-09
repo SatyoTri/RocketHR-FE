@@ -45,17 +45,4 @@ export const employeeWorkExperienceRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Work Experience Edit',
     },
   },
-  {
-    name: 'employee-work-experience-create',
-    path: 'experience/:id/create',
-    component: () =>
-      import(
-        '@/pages/employee/work-experience/EmployeeWorkExperienceFormPage.vue'
-      ),
-    meta: {
-      ...adminPermissionMeta('employee.work-experience.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Work Experience Create',
-    },
-  },
 ];

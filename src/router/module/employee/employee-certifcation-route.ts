@@ -45,15 +45,4 @@ export const employeeCertificationRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Certification Edit',
     },
   },
-  {
-    name: 'employee-certification-create',
-    path: 'certification/:id/create',
-    component: () =>
-      import('@/pages/employee/certification/EmployeeCertificationForm.vue'),
-    meta: {
-      ...adminPermissionMeta('employee.certification.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Certification Create',
-    },
-  },
 ];

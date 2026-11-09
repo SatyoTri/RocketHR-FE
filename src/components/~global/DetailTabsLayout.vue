@@ -31,7 +31,14 @@
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
-
+          <Button
+            v-if="canShow(actions.delete)"
+            color="secondary"
+            size="small"
+            @click="actions.delete?.execute()"
+          >
+            Delete
+          </Button>
           <Button
             v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
             color="secondary"
@@ -60,16 +67,6 @@
             @click="action.execute()"
           >
             {{ action.label }}
-          </Button>
-
-          <Button
-            v-if="canShow(actions.delete)"
-            color="danger"
-            size="small"
-            icon-left="fas fa-trash"
-            @click="actions.delete?.execute()"
-          >
-            Delete
           </Button>
         </div>
       </div>

@@ -231,6 +231,30 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     });
   };
 
+  const handleDelete = async (row: FamilyDto) => {
+    const isConfirmed = await confirm({
+      title: 'Delete Family Record',
+      message: `Are you sure you want to delete this family record?`,
+      confirmText: 'Yes, Delete',
+      cancelText: 'Cancel',
+      type: 'is-danger',
+    });
+
+    if (!isConfirmed) return;
+
+    try {
+      await api.delete(`/api/hcadmin/families/${route.params.id}`);
+      notify({ type: 'success', message: 'Family data deleted successfully.' });
+      router.back();
+    } catch (error: any) {
+      notify({
+        type: 'error',
+        message: error.message || 'Failed to delete family data.',
+      });
+      console.error(error);
+    }
+  };
+
   onMounted(async () => {
     if (isCreateMode.value) {
       Object.assign(form, createEmptyForm());
@@ -258,6 +282,7 @@ export const useFamilyFormPage = (options: FamilyFormPageOptions) => {
     isEditMode,
     isLocked,
     form,
+    handleDelete,
     toggleEditMode,
     handleSave,
     handleClone,

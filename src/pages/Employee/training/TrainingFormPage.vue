@@ -21,6 +21,15 @@
           </Button>
 
           <Button
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="employee.training.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="secondary"
             size="small"
@@ -82,6 +91,7 @@ const {
   toggleEditMode,
   handleSave,
   handleClone,
+  handleDelete,
 } = useTrainingFormPage({
   createRouteName: 'training-create',
   editRouteName: 'training-edit',

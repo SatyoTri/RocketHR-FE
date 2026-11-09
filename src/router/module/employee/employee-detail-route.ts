@@ -136,6 +136,21 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    name: 'education-employee-create',
+    path: 'education/:id/create',
+    component: () =>
+      import('@/pages/employee/education/EmployeeEducationFormPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.education.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Education Create',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Education', routeName: 'education-employee' },
+      ],
+    },
+  },
+  {
     name: 'employee-profile-education-edit',
     path: ':id/education/:educationId/edit',
     component: () =>
@@ -181,6 +196,21 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    name: 'employee-address-create',
+    path: 'address/:id/create',
+    component: () =>
+      import('@/pages/employee/address/EmployeeAdressFormPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.address.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Address Create',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Address', routeName: 'employee-address' },
+      ],
+    },
+  },
+  {
     name: 'employee-profile-family-detail',
     path: ':id/family/:familyId',
     component: () => import('@/pages/employee/family/EmployeFamilyForm.vue'),
@@ -202,6 +232,20 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
       moduleKey: 'employee',
       ...adminPermissionMeta('employee.family.edit', 'detail'),
       breadcrumb: 'Family Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Family', routeName: 'employee-family' },
+      ],
+    },
+  },
+  {
+    name: 'employee-family-create',
+    path: 'family/:id/create',
+    component: () => import('@/pages/employee/family/EmployeFamilyForm.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.family.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Family Create',
       breadcrumbParents: [
         { label: 'Personal Detail', routeName: 'employee-detail' },
         { label: 'Family', routeName: 'employee-family' },
@@ -232,6 +276,21 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
       moduleKey: 'employee',
       ...adminPermissionMeta('employee.training.edit', 'detail'),
       breadcrumb: 'Training Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Training', routeName: 'employee-training' },
+      ],
+    },
+  },
+  {
+    name: 'employee-training-create',
+    path: 'training/:id/create',
+    component: () =>
+      import('@/pages/employee/training/EmployeeTrainingFormPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.training.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Training Create',
       breadcrumbParents: [
         { label: 'Personal Detail', routeName: 'employee-detail' },
         { label: 'Training', routeName: 'employee-training' },
@@ -273,6 +332,23 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    name: 'employee-work-experience-create',
+    path: 'experience/:id/create',
+    component: () =>
+      import(
+        '@/pages/employee/work-experience/EmployeeWorkExperienceFormPage.vue'
+      ),
+    meta: {
+      ...adminPermissionMeta('employee.work-experience.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Work Experience Create',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Work Experience', routeName: 'employee-work-experience' },
+      ],
+    },
+  },
+  {
     name: 'employee-profile-certification-detail',
     path: ':id/certification/:certificationId',
     component: () =>
@@ -296,6 +372,21 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
       moduleKey: 'employee',
       ...adminPermissionMeta('employee.certification.edit', 'detail'),
       breadcrumb: 'Certification Detail',
+      breadcrumbParents: [
+        { label: 'Personal Detail', routeName: 'employee-detail' },
+        { label: 'Certification', routeName: 'employee-certification' },
+      ],
+    },
+  },
+  {
+    name: 'employee-certification-create',
+    path: 'certification/:id/create',
+    component: () =>
+      import('@/pages/employee/certification/EmployeeCertificationForm.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.certification.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Certification Create',
       breadcrumbParents: [
         { label: 'Personal Detail', routeName: 'employee-detail' },
         { label: 'Certification', routeName: 'employee-certification' },

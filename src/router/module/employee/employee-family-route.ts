@@ -41,14 +41,4 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
       breadcrumb: 'Family Edit',
     },
   },
-  {
-    name: 'employee-family-create',
-    path: 'family/:id/create',
-    component: () => import('@/pages/employee/family/EmployeFamilyForm.vue'),
-    meta: {
-      ...adminPermissionMeta('employee.family.create', 'detail'),
-      moduleKey: 'employee',
-      breadcrumb: 'Family Create',
-    },
-  },
 ];

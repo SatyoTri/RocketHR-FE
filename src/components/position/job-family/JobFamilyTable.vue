@@ -94,6 +94,10 @@ const columns: TableColumn<JobFamily>[] = [
     key: 'name',
     label: 'Name',
     sortable: true,
+    redirect: {
+      routeName: 'job-family-detail',
+      params: (row: JobFamily) => ({ id: row.id }),
+    },
   },
   {
     key: 'description',

@@ -22,6 +22,10 @@
           </button>
         </div>
 
+        <div v-if="$slots['top-control']" class="filter-top-control">
+          <slot name="top-control" />
+        </div>
+
         <!-- Body Scrollable -->
         <div class="filter-body">
           <!-- SECTION ACTIVE -->
@@ -75,15 +79,16 @@
           <div v-for="group in groups" :key="group.key" class="filter-group">
             <div class="group-header-row">
               <div class="group-label">
-                <!-- 1. Checkbox INI berfungsi khusus untuk Select All / Clear All -->
+                <!-- Checkbox ini digunakan untuk Select All / Clear All -->
                 <input
                   type="checkbox"
                   class="custom-checkbox"
                   :checked="isGroupChecked(group.key)"
                   :indeterminate.prop="isGroupIndeterminate(group.key)"
+                  :disabled="isGroupSelectDisabled(group.key)"
                   @change="handleGroupCheckboxChange(group.key, $event)"
-                  :aria-label="`Select or clear loaded options for ${group.label}`"
-                  title="Select / clear loaded options"
+                  :aria-label="`Select or clear all options for ${group.label}`"
+                  title="Select / clear all options"
                 />
 
                 <!-- 2. Area teks dikhususkan untuk expand/collapse Accordion -->
@@ -162,6 +167,7 @@ const props = withDefaults(
     activeItemsList?: ActiveDisplayItem[];
     isGroupChecked?: (key: string) => boolean;
     isGroupIndeterminate?: (key: string) => boolean;
+    isGroupSelectDisabled?: (key: string) => boolean;
     getBadgeCount?: (key: string) => number;
   }>(),
   {
@@ -193,6 +199,8 @@ const handleGroupCheckboxChange = (groupKey: string, event: Event) => {
 const isGroupChecked = (key: string) => props.isGroupChecked?.(key) ?? false;
 const isGroupIndeterminate = (key: string) =>
   props.isGroupIndeterminate?.(key) ?? false;
+const isGroupSelectDisabled = (key: string) =>
+  props.isGroupSelectDisabled?.(key) ?? false;
 const getBadgeCount = (key: string) => props.getBadgeCount?.(key) ?? 0;
 
 watch(
@@ -408,6 +416,10 @@ watch(
   width: 10px;
   height: 2px;
   background-color: white;
+}
+.custom-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .filter-footer {
