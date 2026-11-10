@@ -100,10 +100,10 @@ const currentTime = ref(Date.now());
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyFamilyFilters = (): FamilyFilterValues => ({
-  name: '',
+  name: [],
   employeeName: [],
-  relationship: '',
-  username: '',
+  relationship: [],
+  username: [],
 });
 
 const familyFilters = ref<FamilyFilterValues>(emptyFamilyFilters());
@@ -118,10 +118,10 @@ const triggerTableSearch = () => {
 const filterSummary = computed(() => {
   const filters = familyFilters.value;
   const activeFilters = [
-    ...(filters.name?.trim() ? ['Family Name'] : []),
+    ...(filters.name?.length ? ['Family Name'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.relationship?.trim() ? ['Relationship'] : []),
-    ...(filters.username?.trim() ? ['Employee No'] : []),
+    ...(filters.relationship?.length ? ['Relationship'] : []),
+    ...(filters.username?.length ? ['Employee No'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

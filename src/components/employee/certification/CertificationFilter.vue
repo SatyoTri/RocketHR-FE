@@ -1,75 +1,32 @@
 <template>
-  <FilterPopoverLayout
+  <SelectableRecordFilter
     :open="open"
+    :filters="filters"
     :groups="filterGroups"
-    default-expanded="name"
+    select-all-url="/api/hcadmin/certifications/select-all"
+    :employee-id="employeeId"
     @close="emit('close')"
     @apply="applyFilters"
-    @clear="clearFilters"
-  >
-    <!-- 1. Certification Name (Input Field) -->
-    <template #group-name>
-      <CompactField
-        v-model="draftFilters.name"
-        label="Certification Name"
-        type="text"
-        placeholder="Enter certification name..."
-        column-class="is-12"
-      />
-    </template>
-
-    <!-- 2. Type (Input Field) -->
-    <template #group-type>
-      <CompactField
-        v-model="draftFilters.type"
-        label="Type"
-        type="text"
-        placeholder="Enter certification type..."
-        column-class="is-12"
-      />
-    </template>
-
-    <!-- 3. Principle (Input Field) -->
-    <template #group-principle>
-      <CompactField
-        v-model="draftFilters.principle"
-        label="Principle"
-        type="text"
-        placeholder="Enter principle..."
-        column-class="is-12"
-      />
-    </template>
-
-    <!-- 4. Employee Name (API /api/hcadmin/employees) -->
-    <template #group-employeeName="{ active }">
-      <PaginatedCheckboxList
-        v-model="draftFilters.employeeName"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="name"
-        search-placeholder="Search employee names..."
-        :active="active"
-      />
-    </template>
-  </FilterPopoverLayout>
+    @clear="emit('clear')"
+  />
 </template>
 
 <script setup lang="ts">
-import { reactive, watch } from 'vue';
-import CompactField from '@/components/~global/CompactField.vue';
-import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vue';
-import FilterPopoverLayout from '@/components/~global/FilterPopoverLayout.vue';
+import SelectableRecordFilter, {
+  type SelectableRecordFilterGroup,
+} from '@/components/~global/SelectableRecordFilter.vue';
 
-export interface CertificationFilterValues {
-  name: string;
-  type: string;
-  principle: string;
+export interface CertificationFilterValues extends Record<string, string[]> {
+  name: string[];
+  type: string[];
+  principle: string[];
   employeeName: string[];
 }
 
-const props = defineProps<{
+defineProps<{
   open: boolean;
   filters: CertificationFilterValues;
+  employeeId?: string;
 }>();
 
 const emit = defineEmits<{
@@ -78,46 +35,23 @@ const emit = defineEmits<{
   clear: [];
 }>();
 
-const filterGroups = [
+const applyFilters = (filters: Record<string, string[]>) => {
+  emit('apply', {
+    name: filters.name ?? [],
+    type: filters.type ?? [],
+    principle: filters.principle ?? [],
+    employeeName: filters.employeeName ?? [],
+  });
+};
+
+const filterGroups: SelectableRecordFilterGroup[] = [
   { key: 'name', label: 'Certification Name' },
   { key: 'type', label: 'Type' },
   { key: 'principle', label: 'Principle' },
   { key: 'employeeName', label: 'Employee Name' },
-];
-
-const emptyFilters = (): CertificationFilterValues => ({
-  name: '',
-  type: '',
-  principle: '',
-  employeeName: [],
-});
-
-const draftFilters = reactive<CertificationFilterValues>(emptyFilters());
-
-watch(
-  () => props.open,
-  (isOpen) => {
-    if (isOpen) {
-      Object.assign(draftFilters, {
-        ...props.filters,
-        name: props.filters.name || '',
-        type: props.filters.type || '',
-        principle: props.filters.principle || '',
-        employeeName: [...(props.filters.employeeName || [])],
-      });
-    }
-  }
-);
-
-const applyFilters = () => {
-  emit('apply', {
-    ...draftFilters,
-    employeeName: [...draftFilters.employeeName],
-  });
-};
-
-const clearFilters = () => {
-  Object.assign(draftFilters, emptyFilters());
-  emit('clear');
-};
+].map((group) => ({
+  ...group,
+  url: '/api/hcadmin/certifications',
+  searchPlaceholder: `Search ${group.label.toLowerCase()}...`,
+}));
 </script>

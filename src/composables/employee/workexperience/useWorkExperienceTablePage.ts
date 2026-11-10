@@ -41,11 +41,11 @@ export const useWorkExperienceTablePage = (
 
   const filters = ref<WorkExperienceFilterValues>({
     workExperienceCode: [],
-    companyName: '',
-    jobTittle: '',
+    companyName: [],
+    jobTittle: [],
     employeeName: [],
-    startYear: '',
-    endYear: '',
+    startYear: [],
+    endYear: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -164,13 +164,6 @@ export const useWorkExperienceTablePage = (
       searchParams.append('search', searchKeyword.value);
     }
 
-    // 2. Specific Field Filters
-    if (filters.value.workExperienceCode.length) {
-      filters.value.workExperienceCode.forEach((code) =>
-        searchParams.append('workExperienceCode', code)
-      );
-    }
-
     Object.entries(filters.value).forEach(([field, value]) => {
       if (Array.isArray(value) && value.length > 0) {
         // Multiple values dikirim sebagai string dipisahkan koma
@@ -181,8 +174,6 @@ export const useWorkExperienceTablePage = (
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
 

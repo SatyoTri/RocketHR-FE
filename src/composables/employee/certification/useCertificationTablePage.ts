@@ -41,9 +41,9 @@ export const useCertificationTablePage = (
   const searchKeyword = ref(options.searchKeyword ?? '');
 
   const filters = ref<CertificationFilterValues>({
-    name: '',
-    type: '',
-    principle: '',
+    name: [],
+    type: [],
+    principle: [],
     employeeName: [],
   });
 
@@ -192,8 +192,6 @@ export const useCertificationTablePage = (
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
 

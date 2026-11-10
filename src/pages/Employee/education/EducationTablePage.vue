@@ -85,7 +85,6 @@ import EducationFilter from '@/components/employee/education/EducationFilter.vue
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
-import { EducationDto } from '@/components/employee/education/education';
 import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
@@ -102,8 +101,8 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
   fullName: [],
-  faculty: '',
-  major: '',
+  faculty: [],
+  major: [],
 });
 
 const educationFilters = ref<EducationFilterValues>(emptyEducationFilters());
@@ -120,8 +119,8 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.educationCode?.length ? ['Education No'] : []),
     ...(filters.fullName?.length ? ['Full Name'] : []),
-    ...(filters.faculty?.trim() ? ['Faculty'] : []),
-    ...(filters.major?.trim() ? ['Major'] : []),
+    ...(filters.faculty?.length ? ['Faculty'] : []),
+    ...(filters.major?.length ? ['Major'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

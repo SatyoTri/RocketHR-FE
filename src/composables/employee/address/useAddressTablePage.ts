@@ -40,10 +40,10 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   const filters = ref<AddressFilterValues>({
     addressCode: [],
     employeeName: [],
-    address: '',
-    type: '',
-    phone: '',
-    zipCode: '',
+    address: [],
+    type: [],
+    phone: [],
+    zipCode: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -204,8 +204,6 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
 

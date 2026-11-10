@@ -15,7 +15,7 @@
           v-model="form.employeeId"
           url="/api/hcadmin/employees"
           label-key="name"
-          value-key="employeeId"
+          value-key="id"
           placeholder="Type to search employee..."
           column-class="is-6"
           :searchable="true"
@@ -59,7 +59,6 @@
           :searchable="true"
           :disabled="!isEditMode"
           :initial-label="form.companyOs?.name"
-          :rules="[required]"
         />
 
         <Dropdown

@@ -100,11 +100,11 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyWorkExperienceFilters = (): WorkExperienceFilterValues => ({
   workExperienceCode: [],
-  companyName: '',
-  jobTittle: '',
+  companyName: [],
+  jobTittle: [],
   employeeName: [],
-  startYear: '',
-  endYear: '',
+  startYear: [],
+  endYear: [],
 });
 
 const workExperienceFilters = ref<WorkExperienceFilterValues>(
@@ -124,11 +124,11 @@ const filterSummary = computed(() => {
   const filters = workExperienceFilters.value;
   const activeFilters = [
     ...(filters.workExperienceCode?.length ? ['Work Experience No'] : []),
-    ...(filters.companyName?.trim() ? ['Company Name'] : []),
-    ...(filters.jobTittle?.trim() ? ['Job Title'] : []),
+    ...(filters.companyName?.length ? ['Company Name'] : []),
+    ...(filters.jobTittle?.length ? ['Job Title'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.startYear?.trim() ? ['Start Year'] : []),
-    ...(filters.endYear?.trim() ? ['End Year'] : []),
+    ...(filters.startYear?.length ? ['Start Year'] : []),
+    ...(filters.endYear?.length ? ['End Year'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

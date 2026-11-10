@@ -1,75 +1,32 @@
 <template>
-  <FilterPopoverLayout
+  <SelectableRecordFilter
     :open="open"
+    :filters="filters"
     :groups="filterGroups"
-    default-expanded="name"
+    select-all-url="/api/hcadmin/families/select-all"
+    :employee-id="employeeId"
     @close="emit('close')"
     @apply="applyFilters"
-    @clear="clearFilters"
-  >
-    <!-- 1. Family Name (API /api/hcadmin/families atau Input) -->
-    <template #group-name>
-      <CompactField
-        v-model="draftFilters.name"
-        label="Family Name"
-        type="text"
-        placeholder="Enter family member name..."
-        column-class="is-12"
-      />
-    </template>
-
-    <!-- 2. Employee Name (API /api/hcadmin/employees) -->
-    <template #group-employeeName="{ active }">
-      <PaginatedCheckboxList
-        v-model="draftFilters.employeeName"
-        url="/api/hcadmin/employees"
-        label-key="name"
-        value-key="name"
-        search-placeholder="Search employee names..."
-        :active="active"
-      />
-    </template>
-
-    <!-- 3. Relationship (Input Field) -->
-    <template #group-relationship>
-      <CompactField
-        v-model="draftFilters.relationship"
-        label="Relationship"
-        type="text"
-        placeholder="Enter relationship (e.g. Spouse, Child)..."
-        column-class="is-12"
-      />
-    </template>
-
-    <!-- 4. Employee No (Input Field) -->
-    <template #group-username>
-      <CompactField
-        v-model="draftFilters.username"
-        label="Employee No"
-        type="text"
-        placeholder="Enter employee number..."
-        column-class="is-12"
-      />
-    </template>
-  </FilterPopoverLayout>
+    @clear="emit('clear')"
+  />
 </template>
 
 <script setup lang="ts">
-import { reactive, watch } from 'vue';
-import CompactField from '@/components/~global/CompactField.vue';
-import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vue';
-import FilterPopoverLayout from '@/components/~global/FilterPopoverLayout.vue';
+import SelectableRecordFilter, {
+  type SelectableRecordFilterGroup,
+} from '@/components/~global/SelectableRecordFilter.vue';
 
-export interface FamilyFilterValues {
-  name: string;
+export interface FamilyFilterValues extends Record<string, string[]> {
+  name: string[];
   employeeName: string[];
-  relationship: string;
-  username: string;
+  relationship: string[];
+  username: string[];
 }
 
-const props = defineProps<{
+defineProps<{
   open: boolean;
   filters: FamilyFilterValues;
+  employeeId?: string;
 }>();
 
 const emit = defineEmits<{
@@ -78,46 +35,23 @@ const emit = defineEmits<{
   clear: [];
 }>();
 
-const filterGroups = [
+const applyFilters = (filters: Record<string, string[]>) => {
+  emit('apply', {
+    name: filters.name ?? [],
+    employeeName: filters.employeeName ?? [],
+    relationship: filters.relationship ?? [],
+    username: filters.username ?? [],
+  });
+};
+
+const filterGroups: SelectableRecordFilterGroup[] = [
   { key: 'name', label: 'Family Name' },
   { key: 'employeeName', label: 'Employee Name' },
   { key: 'relationship', label: 'Relationship' },
   { key: 'username', label: 'Employee No' },
-];
-
-const emptyFilters = (): FamilyFilterValues => ({
-  name: '',
-  employeeName: [],
-  relationship: '',
-  username: '',
-});
-
-const draftFilters = reactive<FamilyFilterValues>(emptyFilters());
-
-watch(
-  () => props.open,
-  (isOpen) => {
-    if (isOpen) {
-      Object.assign(draftFilters, {
-        ...props.filters,
-        name: props.filters.name || '',
-        employeeName: [...(props.filters.employeeName || [])],
-        relationship: props.filters.relationship || '',
-        username: props.filters.username || '',
-      });
-    }
-  }
-);
-
-const applyFilters = () => {
-  emit('apply', {
-    ...draftFilters,
-    employeeName: [...draftFilters.employeeName],
-  });
-};
-
-const clearFilters = () => {
-  Object.assign(draftFilters, emptyFilters());
-  emit('clear');
-};
+].map((group) => ({
+  ...group,
+  url: '/api/hcadmin/families',
+  searchPlaceholder: `Search ${group.label.toLowerCase()}...`,
+}));
 </script>

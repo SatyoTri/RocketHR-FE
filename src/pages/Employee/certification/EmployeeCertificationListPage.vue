@@ -1,7 +1,14 @@
 <template>
   <section>
     <div class="level mb-4">
-      <div class="level-left"></div>
+      <div class="level-left">
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            {{ filterSummary }} &bull;
+            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+          </span>
+        </div>
+      </div>
 
       <div class="level-right">
         <div class="level-item">
@@ -19,6 +26,7 @@
           <CertificationFilter
             :open="isFilterOpen"
             :filters="certificationFilters"
+            :employee-id="String(route.params.id)"
             @close="isFilterOpen = false"
             @apply="applyFilters"
             @clear="clearFilters"
@@ -67,7 +75,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { CertificationFilterValues } from '@/components/employee/certification/CertificationFilter.vue';
 import CertificationTable from '@/components/employee/certification/CertificationTable.vue';
 import CertificationFilter from '@/components/employee/certification/CertificationFilter.vue';
@@ -77,6 +85,7 @@ import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
 import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'employee-certification-create' });
 
 const searchKeyword = ref('');
@@ -88,9 +97,9 @@ const currentTime = ref(Date.now());
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyCertificationFilters = (): CertificationFilterValues => ({
-  name: '',
-  type: '',
-  principle: '',
+  name: [],
+  type: [],
+  principle: [],
   employeeName: [],
 });
 
@@ -110,9 +119,9 @@ const triggerTableSearch = () => {
 const filterSummary = computed(() => {
   const filters = certificationFilters.value;
   const activeFilters = [
-    ...(filters.name?.trim() ? ['Certification Name'] : []),
-    ...(filters.type?.trim() ? ['Type'] : []),
-    ...(filters.principle?.trim() ? ['Principle'] : []),
+    ...(filters.name?.length ? ['Certification Name'] : []),
+    ...(filters.type?.length ? ['Type'] : []),
+    ...(filters.principle?.length ? ['Principle'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];

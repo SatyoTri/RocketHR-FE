@@ -1,7 +1,14 @@
 <template>
   <section>
     <div class="level mb-4">
-      <div class="level-left"></div>
+      <div class="level-left">
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            {{ filterSummary }} &bull;
+            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+          </span>
+        </div>
+      </div>
 
       <div class="level-right">
         <div class="level-item">
@@ -19,6 +26,7 @@
           <FamilyFilter
             :open="isFilterOpen"
             :filters="familyFilters"
+            :employee-id="String(route.params.id)"
             @close="isFilterOpen = false"
             @apply="applyFilters"
             @clear="clearFilters"
@@ -68,15 +76,17 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { FamilyFilterValues } from '@/components/employee/family/FamilyFilter.vue';
 import FamilyTable from '@/components/employee/family/FamilyTable.vue';
 import FamilyFilter from '@/components/employee/family/FamilyFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
+import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
 import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'employee-family-create' });
 
 const searchKeyword = ref('');
@@ -88,10 +98,10 @@ const currentTime = ref(Date.now());
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyFamilyFilters = (): FamilyFilterValues => ({
-  name: '',
+  name: [],
   employeeName: [],
-  relationship: '',
-  username: '',
+  relationship: [],
+  username: [],
 });
 
 const familyFilters = ref<FamilyFilterValues>(emptyFamilyFilters());
@@ -106,10 +116,10 @@ const triggerTableSearch = () => {
 const filterSummary = computed(() => {
   const filters = familyFilters.value;
   const activeFilters = [
-    ...(filters.name?.trim() ? ['Family Name'] : []),
+    ...(filters.name?.length ? ['Family Name'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.relationship?.trim() ? ['Relationship'] : []),
-    ...(filters.username?.trim() ? ['Employee No'] : []),
+    ...(filters.relationship?.length ? ['Relationship'] : []),
+    ...(filters.username?.length ? ['Employee No'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

@@ -19,6 +19,7 @@
           <EducationFilter
             :open="isFilterOpen"
             :filters="educationFilters"
+            :employee-id="String(route.params.id)"
             @close="isFilterOpen = false"
             @apply="applyFilters"
             @clear="clearFilters"
@@ -56,7 +57,11 @@
       </div>
     </div>
 
-    <EducationTable ref="tablecomponentRef" :search-keyword="searchKeyword" />
+    <EducationTable
+      ref="tablecomponentRef"
+      :search-keyword="searchKeyword"
+      :filters="educationFilters"
+    />
   </section>
 </template>
 
@@ -77,8 +82,8 @@ const isFilterOpen = ref(false);
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
   fullName: [],
-  faculty: '',
-  major: '',
+  faculty: [],
+  major: [],
 });
 
 const educationFilters = ref<EducationFilterValues>(emptyEducationFilters());

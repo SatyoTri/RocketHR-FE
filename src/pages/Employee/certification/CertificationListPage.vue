@@ -99,9 +99,9 @@ const currentTime = ref(Date.now());
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyCertificationFilters = (): CertificationFilterValues => ({
-  name: '',
-  type: '',
-  principle: '',
+  name: [],
+  type: [],
+  principle: [],
   employeeName: [],
 });
 
@@ -121,9 +121,9 @@ const triggerTableSearch = () => {
 const filterSummary = computed(() => {
   const filters = certificationFilters.value;
   const activeFilters = [
-    ...(filters.name?.trim() ? ['Certification Name'] : []),
-    ...(filters.type?.trim() ? ['Type'] : []),
-    ...(filters.principle?.trim() ? ['Principle'] : []),
+    ...(filters.name?.length ? ['Certification Name'] : []),
+    ...(filters.type?.length ? ['Type'] : []),
+    ...(filters.principle?.length ? ['Principle'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];

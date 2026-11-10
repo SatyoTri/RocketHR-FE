@@ -39,8 +39,8 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
 
   const filters = ref<TrainingFilterValues>({
     trainingCode: [],
-    trainingCourse: '',
-    trainingInstitution: '',
+    trainingCourse: [],
+    trainingInstitution: [],
     employeeName: [],
   });
 
@@ -170,8 +170,6 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
     const tablePropsRequest: TableRequestDto = {

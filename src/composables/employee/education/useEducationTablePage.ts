@@ -1,4 +1,5 @@
 import { onMounted, ref, watch } from 'vue';
+import axios from 'axios';
 import type {
   TableColumn,
   PageDto,
@@ -41,8 +42,8 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const filters = ref<EducationFilterValues>({
     educationCode: [],
     fullName: [],
-    faculty: '',
-    major: '',
+    faculty: [],
+    major: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -142,13 +143,17 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
 
       selectedRows.value = [];
       refreshTable();
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const message = axios.isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message || error.message
+        : error instanceof Error
+        ? error.message
+        : undefined;
+
       notify({
         type: 'error',
         message:
-          error.response?.data?.message ||
-          error.message ||
-          'Failed to delete education records.',
+          message || 'Failed to delete education records.',
       });
       console.error(error);
     } finally {
@@ -174,8 +179,6 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
 

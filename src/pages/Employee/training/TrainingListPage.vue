@@ -100,8 +100,8 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyTrainingFilters = (): TrainingFilterValues => ({
   trainingCode: [],
-  trainingCourse: '',
-  trainingInstitution: '',
+  trainingCourse: [],
+  trainingInstitution: [],
   employeeName: [],
 });
 
@@ -118,8 +118,8 @@ const filterSummary = computed(() => {
   const filters = trainingFilters.value;
   const activeFilters = [
     ...(filters.trainingCode?.length ? ['Training Code'] : []),
-    ...(filters.trainingCourse?.trim() ? ['Course'] : []),
-    ...(filters.trainingInstitution?.trim() ? ['Institution'] : []),
+    ...(filters.trainingCourse?.length ? ['Course'] : []),
+    ...(filters.trainingInstitution?.length ? ['Institution'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];

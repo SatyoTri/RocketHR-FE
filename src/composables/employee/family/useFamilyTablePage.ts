@@ -38,10 +38,10 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
   const searchKeyword = ref(options.searchKeyword ?? '');
 
   const filters = ref<FamilyFilterValues>({
-    name: '',
+    name: [],
     employeeName: [],
-    relationship: '',
-    username: '',
+    relationship: [],
+    username: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -185,8 +185,6 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
         if (values.length > 0) {
           searchParams.append(field, values.join(','));
         }
-      } else if (typeof value === 'string' && value.trim()) {
-        searchParams.append(field, value.trim());
       }
     });
 

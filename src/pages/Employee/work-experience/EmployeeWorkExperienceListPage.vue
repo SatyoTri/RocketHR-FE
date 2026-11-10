@@ -1,7 +1,14 @@
 <template>
   <section>
     <div class="level mb-4">
-      <div class="level-left"></div>
+      <div class="level-left">
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            {{ filterSummary }} &bull;
+            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+          </span>
+        </div>
+      </div>
 
       <div class="level-right">
         <div class="level-item">
@@ -19,6 +26,7 @@
           <WorkExperienceFilter
             :open="isFilterOpen"
             :filters="workExperienceFilters"
+            :employee-id="String(route.params.id)"
             @close="isFilterOpen = false"
             @apply="applyFilters"
             @clear="clearFilters"
@@ -67,7 +75,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import type { WorkExperienceFilterValues } from '@/components/employee/workexperience/WorkExperienceFilter.vue';
 import WorkExperienceTable from '@/components/employee/workexperience/WorkExperienceTable.vue';
 import WorkExperienceFilter from '@/components/employee/workexperience/WorkExperienceFilter.vue';
@@ -77,6 +85,7 @@ import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
 import { Filter, Refresh } from '@iconoir/vue';
 
 const router = useRouter();
+const route = useRoute();
 const goCreate = () => router.push({ name: 'employee-work-experience-create' });
 
 const searchKeyword = ref('');
@@ -89,11 +98,11 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyWorkExperienceFilters = (): WorkExperienceFilterValues => ({
   workExperienceCode: [],
-  companyName: '',
-  jobTittle: '',
+  companyName: [],
+  jobTittle: [],
   employeeName: [],
-  startYear: '',
-  endYear: '',
+  startYear: [],
+  endYear: [],
 });
 
 const workExperienceFilters = ref<WorkExperienceFilterValues>(
@@ -113,11 +122,11 @@ const filterSummary = computed(() => {
   const filters = workExperienceFilters.value;
   const activeFilters = [
     ...(filters.workExperienceCode?.length ? ['Work Experience No'] : []),
-    ...(filters.companyName?.trim() ? ['Company Name'] : []),
-    ...(filters.jobTittle?.trim() ? ['Job Title'] : []),
+    ...(filters.companyName?.length ? ['Company Name'] : []),
+    ...(filters.jobTittle?.length ? ['Job Title'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.startYear?.trim() ? ['Start Year'] : []),
-    ...(filters.endYear?.trim() ? ['End Year'] : []),
+    ...(filters.startYear?.length ? ['Start Year'] : []),
+    ...(filters.endYear?.length ? ['End Year'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

@@ -41,7 +41,7 @@ export const employeeModule: ModuleConfig = {
     {
       label: 'Education',
       icon: GraduationCap,
-      to: '/employee/education/',
+      to: '/employee/education',
       permission: 'employee.education.view',
     },
     {
