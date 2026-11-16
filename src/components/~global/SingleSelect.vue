@@ -168,6 +168,7 @@ const props = defineProps<{
   modelValue: string | number | null | undefined;
   url?: string | null;
   labelKey: string;
+  labelFormatter?: (item: any) => string;
   valueKey: string;
   placeholder?: string;
   searchable?: boolean;
@@ -291,15 +292,19 @@ const options = computed(() => {
   return props.options ?? apiOptionsData.value;
 });
 
+// 2. Update computed mappedOptions
 const mappedOptions = computed(() => {
   return options.value.reduce((acc: any[], item: any) => {
-    const rawLabel = getNestedValue(item, props.labelKey);
+    // Jika ada labelFormatter, gunakan itu. Jika tidak, fallback ke labelKey
+    const rawLabel = props.labelFormatter
+      ? props.labelFormatter(item)
+      : getNestedValue(item, props.labelKey);
 
     if (
       rawLabel === null ||
       rawLabel === undefined ||
       rawLabel === 'null' ||
-      rawLabel === ''
+      String(rawLabel).trim() === ''
     ) {
       return acc;
     }

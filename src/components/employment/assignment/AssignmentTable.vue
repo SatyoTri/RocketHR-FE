@@ -10,6 +10,22 @@
         :has-actions="true"
         @request="onRequest"
       >
+        <template #cell-primaryFlag="{ row }">
+          <div>
+            <CheckCircle
+              v-if="row.primaryFlag"
+              :width="20"
+              :height="20"
+              class="has-text-success"
+            />
+            <XmarkCircle
+              v-else
+              :width="20"
+              :height="20"
+              class="has-text-danger"
+            />
+          </div>
+        </template>
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
@@ -45,6 +61,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
+import { CheckCircle, XmarkCircle } from '@iconoir/vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -106,11 +123,6 @@ const columns = computed<TableColumn<Assignment>[]>(() => [
     },
   },
   {
-    key: 'actionType',
-    label: 'Action Type',
-    sortable: true,
-  },
-  {
     key: 'employmentId',
     label: 'Employment No',
     sortable: true,
@@ -119,6 +131,11 @@ const columns = computed<TableColumn<Assignment>[]>(() => [
       routeName: 'employment-detail',
       params: (row) => ({ id: String(row.employmentId) }),
     },
+  },
+  {
+    key: 'actionType',
+    label: 'Action Type',
+    sortable: false,
   },
   {
     key: 'startDate',
@@ -133,9 +150,9 @@ const columns = computed<TableColumn<Assignment>[]>(() => [
     field: (row) => useDateFormat(row.endDate, 'DD MMM YYYY'),
   },
   {
-    key: 'letterNumber',
-    label: 'Letter No',
-    sortable: true,
+    key: 'primaryFlag',
+    label: 'Is Primary',
+    sortable: false,
   },
 ]);
 

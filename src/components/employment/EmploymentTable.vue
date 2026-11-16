@@ -134,15 +134,6 @@ const columns: TableColumn<Employment>[] = [
     sortable: true,
   },
   {
-    key: 'startDateContract',
-    label: 'Contract Start Date',
-    sortable: true,
-    field: (row) =>
-      row.startDateContract
-        ? useDateFormat(row.startDateContract, 'DD MMM YYYY')
-        : '-',
-  },
-  {
     key: 'endDateContract',
     label: 'Contract End Date',
     sortable: true,

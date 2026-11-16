@@ -14,6 +14,8 @@ import {
   StatsUpSquare,
   ArTag,
   AlignTopBox,
+  UserPlus,
+  SettingsProfiles,
 } from '@iconoir/vue';
 
 export const payrollModule: ModuleConfig = {
@@ -97,6 +99,48 @@ export const payrollModule: ModuleConfig = {
           permission: 'payroll.payment-package.view',
         },
       ],
+    },
+    {
+      label: 'Severance',
+      icon: UserPlus,
+      to: '/employment/severances',
+      permission: 'employment.severance.view',
+    },
+    {
+      label: 'Employee Payroll',
+      icon: Cash,
+      to: '/employment/employee-payrolls',
+      permission: 'employment.employee-payroll.view',
+    },
+    {
+      label: 'Employee Element',
+      icon: SettingsProfiles,
+      to: '/employment/employee-element',
+      permission: 'employment.employee-element.view',
+    },
+    {
+      label: 'Month To Date Header',
+      icon: Calendar,
+      to: '/employment/month-to-date-header',
+      permission: 'employment.month-to-date-header.view',
+    },
+    {
+      label: 'Month To Date Detail',
+      icon: Calendar,
+      to: '/employment/month-to-date-detail',
+      permission: 'employment.month-to-date-detail.view',
+    },
+    {
+      label: 'Year To Date Header',
+      icon: Calendar,
+      to: '/employment/year-to-date-header',
+      permission: 'employment.year-to-date-header.view',
+    },
+    {
+      label: 'Year To Date Detail',
+      icon: Calendar,
+      to: '/employment/year-to-date-detail',
+      permission: 'employment.year-to-date-detail.view',
     },
   ],
 };

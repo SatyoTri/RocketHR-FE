@@ -30,7 +30,6 @@
           v-model="form.employeeIdEstar"
           :disabled="!isEditMode"
           column-class="is-6"
-          :rules="[required]"
         />
 
         <SingleSelect

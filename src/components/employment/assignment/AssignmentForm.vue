@@ -15,12 +15,24 @@
           v-model="form.employmentId"
           url="/api/hcadmin/employments"
           label-key="name"
+          :label-formatter="
+            (item) =>
+              item.employee?.name
+                ? `${item.name} - ${item.employee.name}`
+                : item.name
+          "
           value-key="id"
           placeholder="Type to search employment..."
           column-class="is-12"
           :searchable="true"
           :disabled="!isCreateMode || isLocked"
-          :initial-label="form.employment?.name"
+          :initial-label="
+            form.employment
+              ? form.employment.employee?.name
+                ? `${form.employment.name} - ${form.employment.employee.name}`
+                : form.employment.name
+              : undefined
+          "
           :rules="[required]"
           redirect-route-name="employment-detail"
         />
@@ -367,17 +379,9 @@
         />
 
         <CheckBox
-          label="Primary Flag"
-          type="checkbox"
-          v-model="form.primaryFlag"
-          :disabled="!isEditMode"
-          column-class="is-3"
-        />
-
-        <CheckBox
           label="Is Primary"
           type="checkbox"
-          v-model="form.isPrimary"
+          v-model="form.primaryFlag"
           :disabled="!isEditMode"
           column-class="is-3"
         />

@@ -41,7 +41,7 @@
       <PaginatedCheckboxList
         v-model="draftFilters.employeeNo"
         url="/api/hcadmin/employments"
-        label-key="name"
+        :label-key="formatEmploymentLabel"
         value-key="name"
         sort-by="name"
         search-placeholder="Search employment numbers..."
@@ -156,6 +156,23 @@ const employeeStatusParams = computed<Record<string, string>>(() => {
   if (draftFilters.employeeStatus) params.employeeStatus = 'true';
   return params;
 });
+
+const employmentLabelMap = reactive<Record<string, string>>({});
+
+const formatEmploymentLabel = (opt: any): string => {
+  const empNo = String(opt.name ?? '');
+  const fullLabel = opt.employee?.name
+    ? `${empNo} - ${opt.employee.name}`
+    : empNo;
+
+  // Simpan ke dalam map agar bisa dibaca oleh activeDisplayItems
+  if (empNo) {
+    employmentLabelMap[empNo] = fullLabel;
+  }
+
+  return fullLabel;
+};
+
 const loadedValuesByGroup = reactive({
   name: [] as string[],
   employmentName: [] as string[],
@@ -275,7 +292,11 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
     list.push({ groupKey: 'name', value: val, label: val })
   );
   draftFilters.employeeNo.forEach((val) =>
-    list.push({ groupKey: 'employmentName', value: val, label: val })
+    list.push({
+      groupKey: 'employmentName',
+      value: val,
+      label: employmentLabelMap[val] || val,
+    })
   );
   draftFilters.email.forEach((val) =>
     list.push({ groupKey: 'email', value: val, label: val })
