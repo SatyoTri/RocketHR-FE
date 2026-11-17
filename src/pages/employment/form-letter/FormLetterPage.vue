@@ -7,40 +7,27 @@
         ref="resultTableRef"
         :search-params="searchParams"
         api-endpoint="/api/hcadmin/letters/search"
-        @select="handleSelectLetter"
+        @preview="handlePreviewLetter"
         @loading-change="handleLoadingChange"
       />
-    </div>
-
-    <!-- Data yang dipilih untuk proses selanjutnya -->
-    <div v-if="selectedLetter" class="mt-4">
-      <div class="notification is-info is-light">
-        <p class="has-text-weight-semibold">Selected Employee</p>
-        <p>
-          {{ selectedLetter.employeeNo }} -
-          {{ selectedLetter.employeeName }}
-        </p>
-      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 import FormSuratFilter, {
   type FormSuratFilterState,
 } from '@/components/employment/letterform/FormSuratFilter.vue';
 
-import LetterResultTable, {
-  type LetterResultDTO,
-} from '@/components/employment/letterform/LetterResultTable.vue';
+import LetterResultTable from '@/components/employment/letterform/LetterResultTable.vue';
+import type { LetterOtherInfoPayload } from '@/components/employment/letterform/LetterOtherInfoModal.vue';
 
+const router = useRouter();
 const loading = ref(false);
-
 const searchParams = ref<FormSuratFilterState | null>(null);
-
-const selectedLetter = ref<LetterResultDTO | null>(null);
 
 const resultTableRef = ref<{
   refreshTable: () => void;
@@ -51,8 +38,6 @@ const resultTableRef = ref<{
  * pada FormSuratFilter.
  */
 const onSearchData = (filterPayload: FormSuratFilterState) => {
-  selectedLetter.value = null;
-
   searchParams.value = {
     ...filterPayload,
   };
@@ -66,11 +51,43 @@ const handleLoadingChange = (value: boolean) => {
 };
 
 /**
- * Menangkap data employee yang dipilih dari tabel.
+ * Menangkap hasil submit form Other Information & Payroll dari modal
+ * lalu membuka halaman preview surat di tab baru (sesuai target="_blank" di Visualforce).
  */
-const handleSelectLetter = (row: LetterResultDTO) => {
-  selectedLetter.value = row;
+const handlePreviewLetter = (payload: LetterOtherInfoPayload) => {
+  if (!searchParams.value) return;
 
-  console.log('Selected letter:', row);
+  const query: Record<string, string> = {
+    recordId: payload.row.id,
+    type: searchParams.value.type,
+    subType: searchParams.value.subType,
+    filterBy: searchParams.value.filterBy,
+    letterCity: payload.letterCity,
+    letterDate: payload.letterDate,
+  };
+
+  if (searchParams.value.showOnAddress !== undefined) {
+    query.showOnAddress = String(searchParams.value.showOnAddress);
+  }
+
+  if (payload.letterSurat) query.letterSurat = payload.letterSurat;
+  if (payload.letterNoFs) query.letterNoFs = payload.letterNoFs;
+  if (payload.letterTgl) query.letterTgl = payload.letterTgl;
+
+  if (payload.gapok) query.gapok = payload.gapok;
+  if (payload.tSpesial) query.tSpesial = payload.tSpesial;
+  if (payload.tKhusus) query.tKhusus = payload.tKhusus;
+  if (payload.bantuanPenugasan) {
+    query.bantuanPenugasan = payload.bantuanPenugasan;
+  }
+  if (payload.bantuanTempat) query.bantuanTempat = payload.bantuanTempat;
+
+  // Sesuaikan route name / path dengan halaman preview surat Anda
+  const routeData = router.resolve({
+    name: 'letter-form-preview',
+    query,
+  });
+
+  window.open(routeData.href, '_blank');
 };
 </script>

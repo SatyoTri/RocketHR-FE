@@ -1,5 +1,5 @@
 import { RouteRecordRaw } from 'vue-router';
-import { adminPermissionMeta } from '@/router/app-type';
+import { adminPermissionMeta, adminPrivateMeta } from '@/router/app-type';
 import SearchLayout from '@/layouts/SearchLayout.vue';
 
 export const globalSearchRoutes: RouteRecordRaw[] = [
@@ -17,6 +17,16 @@ export const globalSearchRoutes: RouteRecordRaw[] = [
           import('@/pages/global-search/GlobalSearchResultView.vue'),
         meta: {
           ...adminPermissionMeta,
+        },
+      },
+      {
+        name: 'letter-form-preview',
+        path: 'letter-form/preview',
+        component: () =>
+          import('@/pages/employment/form-letter/LetterPreviewPage.vue'),
+        meta: {
+          ...adminPermissionMeta('employment.assignment.view'),
+          ...adminPrivateMeta,
         },
       },
     ],

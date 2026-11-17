@@ -11,15 +11,15 @@
         :selectable="false"
         @request="onRequest"
       >
-        <template #cell-selection="{ row }">
-          <label class="radio">
-            <input
-              type="radio"
-              name="selectedLetter"
-              :checked="selectedRow?.id === row.id"
-              @change="handleSelect(row)"
-            />
-          </label>
+        <!-- Action Create pengganti radio button -->
+        <template #cell-action="{ row }">
+          <button
+            type="button"
+            class="button is-small is-primary is-outlined"
+            @click="openCreateModal(row)"
+          >
+            Create
+          </button>
         </template>
 
         <!-- Format tanggal -->
@@ -32,6 +32,17 @@
         </template>
       </BaseTable>
     </div>
+
+    <!-- Modal Pop-Up Other Information -->
+    <LetterOtherInfoModal
+      v-model="isModalOpen"
+      :row="selectedRow"
+      :show-surat-kuasa="isSuratKuasaRequired"
+      :show-payroll="isPayrollRequired"
+      :show-payroll-detail="isPayrollDetailRequired"
+      :show-bantuan-penugasan="isBantuanPenugasanRequired"
+      @preview="handlePreviewSubmit"
+    />
   </section>
 </template>
 
@@ -45,27 +56,25 @@ import type {
 } from '@/types/pagination/pagination';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import BaseTable from '@/components/~global/BaseTable.vue';
+import { useNotify } from '@/composables/notify';
+import LetterOtherInfoModal, {
+  type LetterOtherInfoPayload,
+} from './LetterOtherInfoModal.vue';
 
 interface LetterSearchParams {
   type: string;
   subType: string;
   filterBy: string;
   employeeId?: string;
-  startDate?: string;
-  endDate?: string;
+  startDate?: string | number | null;
+  endDate?: string | number | null;
   showOnAddress?: boolean;
 }
 
-/**
- * DTO hasil normalisasi dari backend.
- *
- * Backend perlu mengembalikan struktur yang sama untuk
- * hasil HREMPDISCIPLINE, TMTRANREQUEST, dan HREMPASSIGNMENT.
- */
 export interface LetterResultDTO {
   id: string;
-  employeeNo: string;
-  employeeName: string;
+  employeeNo?: string | null;
+  employeeName?: string | null;
 
   warningLevel?: string;
   description?: string;
@@ -92,7 +101,8 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'select', row: LetterResultDTO): void;
+  (e: 'preview', payload: LetterOtherInfoPayload): void;
+  (e: 'loading-change', value: boolean): void;
 }>();
 
 interface BaseTableExpose {
@@ -101,8 +111,10 @@ interface BaseTableExpose {
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
+const { notify } = useNotify();
 
 const selectedRow = ref<LetterResultDTO | null>(null);
+const isModalOpen = ref(false);
 
 const pagination = ref<PaginationDto>({
   sortBy: 'employeeNo',
@@ -120,10 +132,6 @@ const letterData = ref<PageDto<LetterResultDTO>>({
   last: false,
 });
 
-/**
- * Menentukan jenis struktur tabel berdasarkan
- * Type dan Sub Type dari filter Salesforce.
- */
 const resultType = computed<ResultType>(() => {
   const { type, subType } = props.searchParams ?? {
     type: '',
@@ -134,7 +142,11 @@ const resultType = computed<ResultType>(() => {
     return 'DISCIPLINE';
   }
 
-  if (type === 'Surat Keputusan') {
+  if (
+    type === 'Surat Keputusan' ||
+    type === 'Surat Addendum' ||
+    (type === 'Surat Keterangan' && subType === 'Reference Letter')
+  ) {
     return 'TRANSACTION';
   }
 
@@ -149,14 +161,34 @@ const resultType = computed<ResultType>(() => {
 });
 
 /**
- * Kolom tabel mengikuti struktur Visualforce Salesforce.
+ * Sesuaikan kondisi boolean berikut dengan logika Apex FormSuratController Anda
+ * (displayComp, displayPayroll, displayPayroll2, displayPayroll3)
  */
+const isSuratKuasaRequired = computed(() => {
+  return props.searchParams?.type === 'Surat Perjanjian Kerja';
+});
+
+const isPayrollRequired = computed(() => {
+  const { type } = props.searchParams ?? { type: '' };
+  return type === 'Surat Keputusan' || type === 'Surat Addendum';
+});
+
+const isPayrollDetailRequired = computed(() => {
+  const { type } = props.searchParams ?? { type: '' };
+  return type === 'Surat Keputusan';
+});
+
+const isBantuanPenugasanRequired = computed(() => {
+  const { subType } = props.searchParams ?? { subType: '' };
+  return subType === 'Mutasi' || subType === 'Penugasan';
+});
+
 const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
-  const selectionColumn: TableColumn<LetterResultDTO> = {
-    key: 'selection',
-    label: '',
+  const actionColumn: TableColumn<LetterResultDTO> = {
+    key: 'action',
+    label: 'Action',
     sortable: false,
-    width: '55px',
+    width: '95px',
     field: () => '',
   };
 
@@ -182,7 +214,7 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
   switch (resultType.value) {
     case 'DISCIPLINE':
       return [
-        selectionColumn,
+        actionColumn,
         ...employeeColumns,
         {
           key: 'warningLevel',
@@ -200,7 +232,7 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
 
     case 'TRANSACTION':
       return [
-        selectionColumn,
+        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -222,7 +254,7 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
 
     case 'ASSIGNMENT_WITH_END_DATE':
       return [
-        selectionColumn,
+        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -250,7 +282,7 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
     case 'ASSIGNMENT':
     default:
       return [
-        selectionColumn,
+        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -272,9 +304,14 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
   }
 });
 
-const handleSelect = (row: LetterResultDTO) => {
+const openCreateModal = (row: LetterResultDTO) => {
   selectedRow.value = row;
-  emit('select', row);
+  isModalOpen.value = true;
+};
+
+const handlePreviewSubmit = (payload: LetterOtherInfoPayload) => {
+  isModalOpen.value = false;
+  emit('preview', payload);
 };
 
 const formatDate = (value?: string | null) => {
@@ -293,38 +330,69 @@ const formatDate = (value?: string | null) => {
   }).format(date);
 };
 
+const toIsoDate = (value: string | number) => {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    throw new Error('Invalid date filter.');
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
 const onRequest = async (tableProps: TableRequestDto) => {
   if (!props.searchParams) return;
 
   loading.value = true;
-
-  const searchParams = new URLSearchParams();
-
-  Object.entries(props.searchParams).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
-      searchParams.append(key, String(value));
-    }
-  });
-
-  const tablePropsRequest: TableRequestDto = {
-    ...tableProps,
-    params: searchParams,
-  };
+  emit('loading-change', true);
 
   try {
+    const searchParams = new URLSearchParams();
+
+    Object.entries(props.searchParams).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        const paramValue =
+          (key === 'startDate' || key === 'endDate') &&
+          (typeof value === 'string' || typeof value === 'number')
+            ? toIsoDate(value)
+            : String(value);
+        searchParams.append(key, paramValue);
+      }
+    });
+
+    const tablePropsRequest: TableRequestDto = {
+      ...tableProps,
+      params: searchParams,
+    };
+
     const response = await paginationRequest<LetterResultDTO>(
       props.apiEndpoint,
       tablePropsRequest
     );
 
     letterData.value = response.data;
-
-    // Reset pilihan ketika hasil pencarian berubah.
-    selectedRow.value = null;
   } catch (error) {
     console.error('Failed to fetch letter data', error);
+    letterData.value = {
+      content: [],
+      pageNumber: pagination.value.page - 1,
+      pageSize: pagination.value.rowsPerPage,
+      totalElements: 0,
+      totalPages: 0,
+      last: true,
+    };
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error ? error.message : 'Failed to fetch letter data.',
+    });
   } finally {
     loading.value = false;
+    emit('loading-change', false);
   }
 };
 
@@ -339,6 +407,7 @@ watch(
   () => {
     if (!props.searchParams) return;
 
+    selectedRow.value = null;
     refreshTable();
   },
   { deep: true }

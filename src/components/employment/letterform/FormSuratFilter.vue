@@ -84,8 +84,8 @@
         <button
           type="submit"
           class="button custom-submit-btn is-small px-4"
-          :class="{ 'is-loading': isLoading }"
-          :disabled="!isFormValid || isLoading"
+          :class="{ 'is-loading': props.isLoading }"
+          :disabled="!isFormValid || props.isLoading"
         >
           Show Data
         </button>
@@ -116,8 +116,8 @@ export interface FormSuratFilterState {
   subType: string;
   filterBy: string;
   employeeId: string;
-  startDate: string;
-  endDate: string;
+  startDate: string | number | null;
+  endDate: string | number | null;
   showOnAddress: boolean;
 }
 
@@ -257,11 +257,24 @@ const isFormValid = computed(() => {
     return false;
   }
 
-  if (!filters.filterBy) {
+  if (filters.filterBy !== 'Date' && filters.filterBy !== 'NIP') {
     return false;
   }
 
-  if (isDateFilter.value && !filters.startDate) {
+  if (isDateFilter.value) {
+    if (!filters.startDate) {
+      return false;
+    }
+
+    if (
+      filters.endDate &&
+      Number(filters.endDate) < Number(filters.startDate)
+    ) {
+      return false;
+    }
+  }
+
+  if (isNipFilter.value && !filters.employeeId) {
     return false;
   }
 

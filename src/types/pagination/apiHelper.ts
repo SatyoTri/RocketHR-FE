@@ -36,7 +36,10 @@ export const paginationRequest = async <T>(
   });
 
   if (!response.ok) {
-    throw new Error('API Error');
+    const errorResponse = (await response.json()) as Partial<ApiResponse<T>>;
+    throw new Error(
+      errorResponse.message || `Request failed with status ${response.status}`
+    );
   }
 
   return await response.json();

@@ -42,7 +42,7 @@ export const employmentModule: ModuleConfig = {
       label: 'Form Surat',
       icon: ListSelect,
       to: '/employment/letter-form',
-      permission: 'employment.interface.view',
+      permission: 'employment.assignment.view',
     },
   ],
 };

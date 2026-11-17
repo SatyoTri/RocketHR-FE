@@ -94,6 +94,10 @@ const columns: TableColumn<HASettingDTO>[] = [
     key: 'name',
     label: 'Name',
     sortable: true,
+    redirect: {
+      routeName: 'setting-detail',
+      params: 'id',
+    },
   },
   {
     key: 'recordType',
