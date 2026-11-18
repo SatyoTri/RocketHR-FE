@@ -35,16 +35,18 @@
               </dd>
               <dt>Jabatan</dt>
               <dd>
-                <strong>{{ field('jabatan') }}</strong>
+                <strong
+                  ><em>{{ field('jabatan') }}</em></strong
+                >
               </dd>
             </dl>
             <p>
               Berdasarkan Surat Kuasa dari {{ field('suratKuasaName') }}, dengan
               jabatannya selaku <em>{{ field('suratKuasaPosition') }}</em
               >, dengan nomor {{ field('letterNoKuasa') }} tanggal
-              {{ field('letterTglKuasa') }} oleh karena itu sah bertindak untuk
-              dan atas nama PT Mandiri Tunas Finance, untuk selanjutnya disebut
-              <strong>“PIHAK PERTAMA”</strong>.
+              {{ formatDate(field('letterTglKuasa')) }} oleh karena itu sah
+              bertindak untuk dan atas nama PT Mandiri Tunas Finance, untuk
+              selanjutnya disebut <strong>“PIHAK PERTAMA”</strong>.
             </p>
           </div>
         </div>
@@ -96,7 +98,7 @@
           <em
             ><strong>{{ field('jobTitles') }}</strong></em
           >
-          dengan <em>Job Grade</em>
+          dengan <em>Job Grade </em>
           <strong>{{ field('jobGrade') }}</strong> pada unit kerja
           <em
             ><strong>{{ field('unitKerja') }}</strong></em
@@ -237,7 +239,8 @@
           sebagai berikut:
         </NumberedClause>
 
-        <AlphaClause label="a.">
+        <div class="bpjs-item">
+          <span class="clause-marker">a.</span>
           <table class="bpjs-table">
             <thead>
               <tr>
@@ -278,10 +281,11 @@
               </tr>
             </tbody>
           </table>
-        </AlphaClause>
+        </div>
 
-        <AlphaClause label="b.">
-          <table class="bpjs-table health-table">
+        <div class="bpjs-item">
+          <span class="clause-marker">b.</span>
+          <table class="bpjs-table">
             <thead>
               <tr>
                 <th>BPJS KESEHATAN</th>
@@ -309,7 +313,7 @@
               </tr>
             </tbody>
           </table>
-        </AlphaClause>
+        </div>
 
         <h3>Pasal 3<br />TUGAS DAN KEWAJIBAN</h3>
         <NumberedClause number="1.">
@@ -349,16 +353,29 @@
         <NumberedClause number="2.">Jam kerja:</NumberedClause>
         <div class="schedule">
           <strong>Kantor Pusat dan Kantor Wilayah:</strong>
-          <p>
-            Senin s/d. Jumat&nbsp; : &nbsp;Pukul 08.30 – 17.30 waktu setempat
-          </p>
-          <p>(Istirahat : Pukul 12.00 – 13.00 waktu setempat)</p>
+          <dl class="schedule-list">
+            <dt>Senin s/d. Jum’at</dt>
+            <dd>Pukul 08.30 – Pukul 17.30 waktu setempat</dd>
+
+            <dt></dt>
+            <dd class="no-colon">
+              (Istirahat Pukul 12.00 – 13.00 waktu setempat)
+            </dd>
+          </dl>
+
           <strong>Kantor Cabang:</strong>
-          <p>
-            Senin s/d. Jumat&nbsp; : &nbsp;Pukul 08.30 – 16.30 waktu setempat
-          </p>
-          <p>Sabtu&nbsp; : &nbsp;Pukul 08.30 – 14.30 waktu setempat</p>
-          <p>(Istirahat : Pukul 12.00 – 13.00 waktu setempat)</p>
+          <dl class="schedule-list">
+            <dt>Senin s/d. Jum’at</dt>
+            <dd>Pukul 08.30 – Pukul 16.30 waktu setempat</dd>
+
+            <dt>Sabtu</dt>
+            <dd>Pukul 08.30 – Pukul 14.30 waktu setempat</dd>
+
+            <dt></dt>
+            <dd class="no-colon">
+              (Istirahat Pukul 12.00 – 13.00 waktu setempat)
+            </dd>
+          </dl>
         </div>
       </main>
 
@@ -538,7 +555,8 @@
 <script setup lang="ts">
 import { computed, defineComponent, h } from 'vue';
 
-import mtfLogo from '@/assets/mtf-logo 1.png';
+import mtfLogo from '@/assets/Rahasia.png';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 interface SalaryItem {
   element: string;
@@ -635,6 +653,12 @@ const LetterPageFooter = defineComponent({
       ]);
   },
 });
+
+function formatDate(value: string): string {
+  if (!value || value === '-') return '-';
+
+  return useDateFormat(value, 'DD MMM YYYY');
+}
 </script>
 
 <style scoped>
@@ -763,7 +787,7 @@ const LetterPageFooter = defineComponent({
 }
 
 .indented {
-  margin-left: 12mm !important;
+  margin-left: 9mm !important;
 }
 
 .letter-body :deep(.numbered-clause),
@@ -802,10 +826,43 @@ const LetterPageFooter = defineComponent({
   margin-top: 3mm;
 }
 
-.salary-table,
+.schedule-list {
+  display: grid;
+  grid-template-columns: 32mm 1fr;
+  margin: 1mm 0;
+}
+
+.schedule-list dt,
+.schedule-list dd {
+  margin: 0.5mm 0;
+}
+
+.schedule-list dd::before {
+  content: ': ';
+}
+
+.schedule-list dd.no-colon::before {
+  content: ' ';
+  white-space: pre;
+}
+
+.bpjs-item {
+  display: grid;
+  grid-template-columns: 8mm 1fr;
+  gap: 1mm;
+  margin: 2mm 0 3mm 8mm;
+  align-items: start;
+}
+
 .bpjs-table {
-  width: 85%;
-  margin: 3mm auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.salary-table {
+  width: 50%;
+  margin: 3mm auto !important;
   border-collapse: collapse;
   font-size: 9pt;
 }
@@ -829,9 +886,7 @@ const LetterPageFooter = defineComponent({
 }
 
 .bpjs-table {
-  width: 100%;
-  margin-top: 1mm;
-  margin-bottom: 2mm;
+  width: 94%;
 }
 
 .bpjs-table th:first-child,
@@ -839,18 +894,22 @@ const LetterPageFooter = defineComponent({
   width: 58%;
 }
 
-.bpjs-table td:not(:first-child) {
+.bpjs-table th:nth-child(2),
+.bpjs-table td:nth-child(2),
+.bpjs-table th:nth-child(3),
+.bpjs-table td:nth-child(3) {
+  width: 21%;
   text-align: center;
 }
 
 .health-table {
-  width: 96%;
-  margin-bottom: 3mm;
+  width: 90%;
+  margin-bottom: 4mm;
 }
 
 .signature-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 0.5fr;
   gap: 20mm;
   margin: 10mm 5mm 0;
 }
@@ -880,10 +939,13 @@ const LetterPageFooter = defineComponent({
 
 :deep(.page-number) {
   display: flex;
-  min-width: 65mm;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5mm;
+  min-width: 55mm;
   padding: 1mm 2mm;
   border: 1px solid #111;
+  line-height: 1.2;
 }
 
 :deep(.printed-by) {
@@ -898,9 +960,34 @@ const LetterPageFooter = defineComponent({
 }
 
 @media print {
+  :global(html),
+  :global(body) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .pkwtt-document {
+    background: #fff !important;
+  }
+
   .letter-page {
-    margin: 0;
-    box-shadow: none;
+    position: relative;
+    width: 210mm;
+    height: 290mm;
+    min-height: 290mm;
+    margin: 0 !important;
+    padding: 12mm 15mm 15mm;
+    overflow: hidden;
+    background: #fff !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .letter-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
 }
 </style>

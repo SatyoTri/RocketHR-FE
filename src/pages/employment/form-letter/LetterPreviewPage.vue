@@ -4,9 +4,6 @@
       class="is-flex is-align-items-center is-justify-content-space-between mb-5"
     >
       <div class="buttons">
-        <button type="button" class="button" @click="router.back()">
-          Kembali
-        </button>
         <button
           type="button"
           class="button is-primary"
@@ -39,6 +36,52 @@
       />
       <ProgramPendidikanPreview
         v-else-if="preview.subType === 'Perjanjian Program Pendidikan'"
+        :fields="preview.fields"
+      />
+      <Sp1LetterPreview
+        v-else-if="
+          subType === 'SP I' ||
+          preview.subType === 'SP1' ||
+          preview.type === 'SP1'
+        "
+        :fields="preview.fields"
+      />
+      <Sp2LetterPreview
+        v-else-if="
+          subType === 'SP II' ||
+          preview.subType === 'SP2' ||
+          preview.type === 'SP2'
+        "
+        :fields="preview.fields"
+      />
+      <Sp3LetterPreview
+        v-else-if="
+          subType === 'SP III' ||
+          subType === 'SP Iii' ||
+          preview.subType === 'SP3' ||
+          preview.type === 'SP3'
+        "
+        :fields="preview.fields"
+      />
+      <SttLetterPreview
+        v-else-if="
+          subType === 'Surat Teguran Tertulis' ||
+          subType === 'STT' ||
+          preview.subType === 'STT' ||
+          preview.type === 'STT'
+        "
+        :fields="preview.fields"
+      />
+      <!-- Di dalam <template> -->
+      <DemosiLetterPreview
+        v-else-if="
+          subType === 'Demosi' ||
+          subType === 'Demotion' ||
+          subType === 'Demosi Karyawan' ||
+          preview.subType === 'DEMOSI' ||
+          preview.type === 'DEMOSI' ||
+          preview.type === 'DEMOTION'
+        "
         :fields="preview.fields"
       />
       <template v-else>
@@ -100,6 +143,11 @@ import PkwtContractPreview from '@/components/employment/letterform/PkwtContract
 import PkwttContractPreview from '@/components/employment/letterform/preview/PkwttContractPreview.vue';
 import PkwttMtContractPreview from '@/components/employment/letterform/preview/PkwttMtContractPreview.vue';
 import ProgramPendidikanPreview from '@/components/employment/letterform/preview/ProgramPendidikanPreview.vue';
+import Sp1LetterPreview from '@/components/employment/letterform/preview/Sp1LetterPreview.vue';
+import Sp2LetterPreview from '@/components/employment/letterform/preview/Sp2LetterPreview.vue';
+import Sp3LetterPreview from '@/components/employment/letterform/preview/Sp3LetterPreview.vue';
+import SttLetterPreview from '@/components/employment/letterform/preview/SttLetterPreview.vue';
+import DemosiLetterPreview from '@/components/employment/letterform/preview/DemosiLetterPreview.vue';
 
 interface FormLetterPreview {
   recordId: string;
@@ -144,6 +192,7 @@ const supplementalLabels: Record<string, string> = {
   letterSurat: 'Nama Surat Kuasa',
   letterNoFs: 'Nomor Surat Kuasa',
   letterTgl: 'Tanggal Surat Kuasa',
+  letterPic: 'PIC Surat',
   gapok: 'Gaji Pokok',
   tSpesial: 'Tunjangan Spesialis',
   tKhusus: 'Tunjangan Khusus',
@@ -250,6 +299,20 @@ async function loadPreview(): Promise<void> {
     strategyType = 'PKWTT_MT';
   } else if (subType === 'Perjanjian Program Pendidikan') {
     strategyType = 'PROGRAM_PENDIDIKAN';
+  } else if (subType === 'SP I') {
+    strategyType = 'SP1';
+  } else if (subType === 'Surat Teguran Tertulis' || subType === 'STT') {
+    strategyType = 'STT';
+  } else if (subType === 'SP II') {
+    strategyType = 'SP2';
+  } else if (subType === 'SP III' || subType === 'SP Iii') {
+    strategyType = 'SP3';
+  } else if (
+    subType === 'Demosi' ||
+    subType === 'Demotion' ||
+    subType === 'Demosi Karyawan'
+  ) {
+    strategyType = 'DEMOSI';
   } else if (subType.startsWith('PKWTT')) {
     strategyType = 'PKWTT';
   } else if (subType.startsWith('PKWT')) {
@@ -268,14 +331,28 @@ async function loadPreview(): Promise<void> {
       subType,
       assignmentId: recordId,
     };
+
+    if (strategyType === 'SP1' || strategyType === 'SP2') {
+      params.disciplineId = recordId;
+    }
+
     const letterCity = queryValue(route.query.letterCity);
     const letterDate = queryValue(route.query.letterDate);
     const letterNoFs = queryValue(route.query.letterNoFs);
     const letterTgl = queryValue(route.query.letterTgl);
+    const letterPic = queryValue(route.query.letterPic);
+    const article = queryValue(route.query.article);
+    const section = queryValue(route.query.section);
+    const part = queryValue(route.query.part);
+
     if (letterCity) params.letterCity = letterCity;
     if (letterDate) params.letterDate = letterDate;
     if (letterNoFs) params.letterNoKuasa = letterNoFs;
     if (letterTgl) params.letterTglKuasa = letterTgl;
+    if (letterPic) params.letterPic = letterPic;
+    if (article) params.article = article;
+    if (section) params.section = section;
+    if (part) params.part = part;
 
     const response = await api.get<DataResponse<FormLetterPreview>>(
       '/api/hcadmin/letters/preview',

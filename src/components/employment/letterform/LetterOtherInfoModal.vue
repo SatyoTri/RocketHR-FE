@@ -7,12 +7,13 @@
         <p class="modal-card-title is-size-5 has-text-weight-semibold">
           Create Letter — {{ row?.employeeNo }} ({{ row?.employeeName }})
         </p>
-        <button
-          type="button"
-          class="delete"
+        <Button
+          color="text"
+          size="small"
+          icon-left="fas fa-times"
           aria-label="close"
           @click="closeModal"
-        ></button>
+        />
       </header>
 
       <section class="modal-card-body">
@@ -20,81 +21,51 @@
         <div v-if="showPayroll" class="box mb-4">
           <h4 class="title is-6 mb-3">Payroll Information</h4>
 
-          <template v-if="showPayrollDetail">
-            <div class="field">
-              <label class="label is-small">
-                Gaji Pokok <span class="has-text-danger">*</span>
-              </label>
-              <div class="control">
-                <input
-                  v-model="form.gapok"
-                  type="text"
-                  class="input"
-                  placeholder="Contoh: 10000000"
-                  @input="formatNumberField('gapok')"
-                />
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="label is-small">
-                T. Specialist <span class="has-text-danger">*</span>
-              </label>
-              <div class="control">
-                <input
-                  v-model="form.tSpesial"
-                  type="text"
-                  class="input"
-                  placeholder="Contoh: 1500000"
-                  @input="formatNumberField('tSpesial')"
-                />
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="label is-small">
-                T. Khusus <span class="has-text-danger">*</span>
-              </label>
-              <div class="control">
-                <input
-                  v-model="form.tKhusus"
-                  type="text"
-                  class="input"
-                  placeholder="Contoh: 1000000"
-                  @input="formatNumberField('tKhusus')"
-                />
-              </div>
-            </div>
-          </template>
-
-          <div v-if="showBantuanPenugasan" class="field">
-            <label class="label is-small">
-              B. Penugasan <span class="has-text-danger">*</span>
-            </label>
-            <div class="control">
-              <input
-                v-model="form.bantuanPenugasan"
-                type="text"
-                class="input"
-                placeholder="Contoh: 500000"
-                @input="formatNumberField('bantuanPenugasan')"
-              />
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="label is-small">
-              B. Tempat Tinggal <span class="has-text-danger">*</span>
-            </label>
-            <div class="control">
-              <input
-                v-model="form.bantuanTempat"
-                type="text"
-                class="input"
-                placeholder="Contoh: 750000"
-                @input="formatNumberField('bantuanTempat')"
-              />
-            </div>
+          <div class="columns is-multiline">
+            <CompactField
+              v-if="showPayrollDetail"
+              label="Gaji Pokok"
+              v-model="form.gapok"
+              numeric-only
+              :decimal-places="0"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+            <CompactField
+              v-if="showPayrollDetail"
+              label="T. Specialist"
+              v-model="form.tSpesial"
+              numeric-only
+              :decimal-places="0"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+            <CompactField
+              v-if="showPayrollDetail"
+              label="T. Khusus"
+              v-model="form.tKhusus"
+              numeric-only
+              :decimal-places="0"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+            <CompactField
+              v-if="showBantuanPenugasan"
+              label="B. Penugasan"
+              v-model="form.bantuanPenugasan"
+              numeric-only
+              :decimal-places="0"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+            <CompactField
+              label="B. Tempat Tinggal"
+              v-model="form.bantuanTempat"
+              numeric-only
+              :decimal-places="0"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
           </div>
         </div>
 
@@ -103,77 +74,41 @@
           <h4 class="title is-6 mb-3">Other Information</h4>
 
           <div class="columns is-multiline">
-            <div class="column is-6">
-              <div class="field">
-                <label class="label is-small">
-                  Letter City <span class="has-text-danger">*</span>
-                </label>
-                <div class="control">
-                  <input
-                    v-model.trim="form.letterCity"
-                    type="text"
-                    class="input"
-                    placeholder="Masukkan kota surat (mis. Jakarta)"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="column is-6">
-              <div class="field">
-                <label class="label is-small">
-                  Letter Date <span class="has-text-danger">*</span>
-                </label>
-                <div class="control">
-                  <input v-model="form.letterDate" type="date" class="input" />
-                </div>
-              </div>
-            </div>
+            <CompactField
+              label="Letter City"
+              v-model.trim="form.letterCity"
+              column-class="is-6"
+              :rules="[requiredRule]"
+            />
+            <CompactField
+              label="Letter Date"
+              v-model="form.letterDate"
+              type="date"
+              column-class="is-6"
+              :rules="[requiredRule]"
+            />
 
             <!-- Conditional Surat Kuasa Fields (displayComp di Visualforce) -->
             <template v-if="showSuratKuasa">
-              <div class="column is-12">
-                <div class="field">
-                  <label class="label is-small">
-                    Surat Kuasa Name <span class="has-text-danger">*</span>
-                  </label>
-                  <div class="control">
-                    <input
-                      v-model.trim="form.letterSurat"
-                      type="text"
-                      class="input"
-                      placeholder="Nama penerima/pemberi surat kuasa"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label is-small">
-                    Surat Kuasa No. <span class="has-text-danger">*</span>
-                  </label>
-                  <div class="control">
-                    <input
-                      v-model.trim="form.letterNoFs"
-                      type="text"
-                      class="input"
-                      placeholder="Nomor Surat Kuasa"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label is-small">
-                    Surat Kuasa Date <span class="has-text-danger">*</span>
-                  </label>
-                  <div class="control">
-                    <input v-model="form.letterTgl" type="date" class="input" />
-                  </div>
-                </div>
-              </div>
+              <CompactField
+                label="Surat Kuasa Name"
+                v-model.trim="form.letterSurat"
+                column-class="is-12"
+                :rules="[requiredRule]"
+              />
+              <CompactField
+                label="Surat Kuasa No."
+                v-model.trim="form.letterNoFs"
+                column-class="is-6"
+                :rules="[requiredRule]"
+              />
+              <CompactField
+                label="Surat Kuasa Date"
+                v-model="form.letterTgl"
+                type="date"
+                column-class="is-6"
+                :rules="[requiredRule]"
+              />
             </template>
           </div>
         </div>
@@ -184,10 +119,10 @@
       </section>
 
       <footer class="modal-card-foot is-justify-content-flex-end">
-        <button type="button" class="button" @click="closeModal">Cancel</button>
-        <button type="button" class="button is-primary" @click="handlePreview">
+        <Button color="secondary" @click="closeModal">Cancel</Button>
+        <Button @click="handlePreview">
           Preview
-        </button>
+        </Button>
       </footer>
     </div>
   </div>
@@ -195,6 +130,8 @@
 
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue';
+import Button from '@/components/~global/Button.vue';
+import CompactField from '@/components/~global/CompactField.vue';
 import type { LetterResultDTO } from './LetterResultTable.vue'; // Sesuaikan path import
 
 export interface LetterOtherInfoPayload {
@@ -234,6 +171,8 @@ const emit = defineEmits<{
 }>();
 
 const validationError = ref('');
+const requiredRule = (value: unknown) =>
+  value ? true : 'Field ini wajib diisi.';
 
 const createInitialForm = () => ({
   letterCity: '',
@@ -259,13 +198,6 @@ watch(
     }
   }
 );
-
-const formatNumberField = (
-  field: 'gapok' | 'tSpesial' | 'tKhusus' | 'bantuanPenugasan' | 'bantuanTempat'
-) => {
-  const digits = form[field].replace(/\D/g, '');
-  form[field] = digits ? Number(digits).toLocaleString('id-ID') : '';
-};
 
 const closeModal = () => {
   emit('update:modelValue', false);

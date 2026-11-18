@@ -23,24 +23,30 @@
             <p>
               <strong>PT. MANDIRI TUNAS FINANCE</strong>, suatu Perseroan
               Terbatas yang didirikan berdasarkan hukum Negara Republik
-              Indonesia, berkedudukan di Jakarta, Graha Mandiri Lantai 3A,
-              Jalan Imam Bonjol No. 61, Kelurahan Menteng, Kecamatan Menteng,
+              Indonesia, berkedudukan di Jakarta, Graha Mandiri Lantai 3A, Jalan
+              Imam Bonjol No. 61, Kelurahan Menteng, Kecamatan Menteng,
               Kotamadya Jakarta Pusat, dalam hal ini diwakili oleh:
             </p>
             <dl class="party-details">
               <dt>Nama</dt>
-              <dd>{{ field('picName') }}</dd>
+              <strong
+                ><dd>{{ field('picName') }}</dd></strong
+              >
               <dt>Jabatan</dt>
-              <dd><em>{{ field('jabatan') }}</em></dd>
+              <dd>
+                <strong
+                  ><em>{{ field('jabatan') }}</em></strong
+                >
+              </dd>
             </dl>
             <p>
               Berdasarkan Surat Kuasa Subtitusi dari
               {{ field('suratKuasaName') }} dalam jabatannya selaku
-              <em>{{ field('suratKuasaPosition') }}</em>, dengan nomor
-              {{ field('letterNoKuasa') }} tanggal
-              {{ field('letterTglKuasa') }} oleh karena itu sah bertindak
-              untuk dan atas nama PT Mandiri Tunas Finance, untuk selanjutnya
-              disebut <strong>“PIHAK PERTAMA”</strong>.
+              <em>{{ field('suratKuasaPosition') }}</em
+              >, dengan nomor {{ field('letterNoKuasa') }} tanggal
+              {{ formatDate(field('letterTglKuasa')) }} oleh karena itu sah
+              bertindak untuk dan atas nama PT Mandiri Tunas Finance, untuk
+              selanjutnya disebut <strong>“PIHAK PERTAMA”</strong>.
             </p>
           </div>
         </div>
@@ -49,15 +55,29 @@
           <strong>II.</strong>
           <dl class="identity-details">
             <dt>Nama Lengkap</dt>
-            <dd>{{ field('namaKaryawan') }}</dd>
+            <dd>
+              <strong>{{ field('namaKaryawan') }}</strong>
+            </dd>
+
             <dt>Tempat dan Tanggal Lahir</dt>
-            <dd>{{ field('ttl') }}</dd>
+            <dd>
+              <strong>{{ field('ttl') }}</strong>
+            </dd>
+
             <dt>Jenis Kelamin</dt>
-            <dd>{{ field('gender') }}</dd>
+            <dd>
+              <strong>{{ field('gender') }}</strong>
+            </dd>
+
             <dt>No. Induk Kependudukan</dt>
-            <dd>{{ field('ktp') }}</dd>
+            <dd>
+              <strong>{{ field('ktp') }}</strong>
+            </dd>
+
             <dt>Alamat</dt>
-            <dd>{{ field('address') }}</dd>
+            <dd>
+              <strong>{{ field('address') }}</strong>
+            </dd>
           </dl>
         </div>
 
@@ -81,8 +101,8 @@
           <strong>PIHAK KEDUA</strong> dan <strong>PIHAK KEDUA</strong> setuju
           untuk dipekerjakan oleh <strong>PIHAK PERTAMA</strong> berdasarkan
           <strong>PERJANJIAN</strong> ini untuk jangka waktu selama
-          {{ field('period') }} ({{ field('terbilang') }}) bulan terhitung
-          mulai tanggal {{ field('startDateStr') }} sampai dengan
+          {{ field('period') }} ({{ field('terbilang') }}) bulan terhitung mulai
+          tanggal {{ field('startDateStr') }} sampai dengan
           {{ field('endDateStr') }}.
         </NumberedClause>
       </main>
@@ -97,11 +117,12 @@
 
       <main class="letter-body">
         <NumberedClause number="2.">
-          Jika salah satu pihak hendak mengakhiri <strong>PERJANJIAN</strong>
-          ini sebelum berakhirnya jangka waktu <strong>PERJANJIAN</strong>,
-          maka pihak yang menghendaki berakhirnya <strong>PERJANJIAN</strong>
-          wajib memberitahukan kepada pihak lainnya sekurang-kurangnya 30
-          (tiga puluh) hari kalender sebelum tanggal berakhirnya
+          Jika salah satu pihak hendak mengakhiri
+          <strong>PERJANJIAN</strong> ini sebelum berakhirnya jangka waktu
+          <strong>PERJANJIAN</strong>, maka pihak yang menghendaki berakhirnya
+          <strong>PERJANJIAN</strong>
+          wajib memberitahukan kepada pihak lainnya sekurang-kurangnya 30 (tiga
+          puluh) hari kalender sebelum tanggal berakhirnya
           <strong>PERJANJIAN</strong> yang dikehendakinya.
         </NumberedClause>
         <NumberedClause number="3.">
@@ -114,10 +135,16 @@
         <h3>Pasal 2<br />POSISI DAN JABATAN</h3>
         <p>
           <strong>PIHAK KEDUA</strong> setuju untuk bekerja sebagai
-          <em><strong>{{ field('jobTitles') }}</strong></em> dengan
-          <em>Job Grade</em> <strong>{{ field('jobGrade') }}</strong> pada
-          unit kerja <em><strong>{{ field('unitKerja') }}</strong></em> dan
-          berkedudukan di <strong>{{ field('workLocationEmp') }}</strong>.
+          <em
+            ><strong>{{ field('jobTitles') }}</strong></em
+          >
+          dengan <em>Job Grade</em>
+          <strong>{{ field('jobGrade') }}</strong> pada unit kerja
+          <em
+            ><strong>{{ field('unitKerja') }}</strong></em
+          >
+          dan berkedudukan di <strong>{{ field('workLocationEmp') }}</strong
+          >.
         </p>
 
         <h3>Pasal 3<br />WAKTU KERJA DAN ISTIRAHAT</h3>
@@ -130,33 +157,50 @@
         <NumberedClause number="2.">Jam kerja:</NumberedClause>
         <div class="schedule">
           <strong>Kantor Pusat dan Kantor Wilayah:</strong>
-          <p>Senin s/d. Jum’at&nbsp; : &nbsp;Pukul 08.30 – Pukul 17.30 waktu setempat</p>
-          <p>(Istirahat Pukul 12.00 – 13.00 waktu setempat)</p>
+          <dl class="schedule-list">
+            <dt>Senin s/d. Jum’at</dt>
+            <dd>Pukul 08.30 – Pukul 17.30 waktu setempat</dd>
+
+            <dt></dt>
+            <dd class="no-colon">
+              (Istirahat Pukul 12.00 – 13.00 waktu setempat)
+            </dd>
+          </dl>
+
           <strong>Kantor Cabang:</strong>
-          <p>Senin s/d. Jum’at&nbsp; : &nbsp;Pukul 08.30 – Pukul 16.30 waktu setempat</p>
-          <p>Sabtu&nbsp; : &nbsp;Pukul 08.30 – Pukul 14.30 waktu setempat</p>
-          <p>(Istirahat Pukul 12.00 – 13.00 waktu setempat)</p>
+          <dl class="schedule-list">
+            <dt>Senin s/d. Jum’at</dt>
+            <dd>Pukul 08.30 – Pukul 16.30 waktu setempat</dd>
+
+            <dt>Sabtu</dt>
+            <dd>Pukul 08.30 – Pukul 14.30 waktu setempat</dd>
+
+            <dt></dt>
+            <dd class="no-colon">
+              (Istirahat Pukul 12.00 – 13.00 waktu setempat)
+            </dd>
+          </dl>
         </div>
         <NumberedClause number="3.">
           <strong>PIHAK PERTAMA</strong> berhak menugaskan
           <strong>PIHAK KEDUA</strong> untuk bekerja lembur di luar jam kerja
           atau hari kerja apabila diperlukan sesuai dengan kebutuhan
-          <strong>PIHAK PERTAMA</strong> dengan mengacu pada ketentuan
-          Peraturan Perusahaan.
+          <strong>PIHAK PERTAMA</strong> dengan mengacu pada ketentuan Peraturan
+          Perusahaan.
         </NumberedClause>
 
         <h3>Pasal 4<br />EVALUASI KERJA</h3>
         <NumberedClause number="1.">
-          <strong>PIHAK PERTAMA</strong> berhak melakukan evaluasi kerja
-          secara berkala atas kinerja <strong>PIHAK KEDUA</strong> setelah
+          <strong>PIHAK PERTAMA</strong> berhak melakukan evaluasi kerja secara
+          berkala atas kinerja <strong>PIHAK KEDUA</strong> setelah
           <strong>PIHAK KEDUA</strong> bekerja selama 3 (tiga) bulan, 6 (enam)
           bulan dan atau 12 (dua belas) bulan sejak tanggal Perjanjian ini.
         </NumberedClause>
         <NumberedClause number="2.">
-          Evaluasi kerja yang dilakukan <strong>PIHAK PERTAMA</strong>
-          terhadap <strong>PIHAK KEDUA</strong> berdasarkan standar kinerja
-          yang dituangkan melalui <em>Key Performance Indicators</em> atau
-          ukuran keberhasilan yang ditetapkan oleh <strong>PIHAK PERTAMA</strong>.
+          Evaluasi kerja yang dilakukan <strong>PIHAK PERTAMA</strong> terhadap
+          <strong>PIHAK KEDUA</strong> berdasarkan standar kinerja yang
+          dituangkan melalui <em>Key Performance Indicators</em> atau ukuran
+          keberhasilan yang ditetapkan oleh <strong>PIHAK PERTAMA</strong>.
         </NumberedClause>
         <NumberedClause number="3.">
           <strong>PIHAK PERTAMA</strong> berhak mengakhiri
@@ -179,8 +223,8 @@
         <NumberedClause number="1.">
           <strong>PIHAK PERTAMA</strong> yang diwakilkan oleh Atasan langsung
           <strong>PIHAK KEDUA</strong> akan memberikan uraian tugas, kewajiban
-          dan tanggung jawab <strong>PIHAK KEDUA</strong> sesuai ketentuan
-          dalam Pasal 2 <strong>PERJANJIAN</strong>.
+          dan tanggung jawab <strong>PIHAK KEDUA</strong> sesuai ketentuan dalam
+          Pasal 2 <strong>PERJANJIAN</strong>.
         </NumberedClause>
         <NumberedClause number="2.">
           <strong>PIHAK KEDUA</strong> wajib mematuhi Peraturan Perusahaan,
@@ -228,10 +272,10 @@
           </tbody>
         </table>
         <NumberedClause number="2.">
-          <strong>PIHAK PERTAMA</strong> berhak memberitahukan tunjangan
-          lainnya kepada <strong>PIHAK KEDUA</strong> sesuai dengan kebijakan
-          yang ditetapkan dan berlaku di <strong>PIHAK PERTAMA</strong> dan
-          diatur secara tersendiri.
+          <strong>PIHAK PERTAMA</strong> berhak memberitahukan tunjangan lainnya
+          kepada <strong>PIHAK KEDUA</strong> sesuai dengan kebijakan yang
+          ditetapkan dan berlaku di <strong>PIHAK PERTAMA</strong> dan diatur
+          secara tersendiri.
         </NumberedClause>
         <NumberedClause number="3.">
           Pembayaran upah oleh <strong>PIHAK PERTAMA</strong> dilakukan dengan
@@ -239,18 +283,17 @@
           Mandiri.
         </NumberedClause>
         <NumberedClause number="4.">
-          <strong>PIHAK KEDUA</strong> wajib membuka rekening pada Bank
-          Mandiri.
+          <strong>PIHAK KEDUA</strong> wajib membuka rekening pada Bank Mandiri.
         </NumberedClause>
         <NumberedClause number="5.">
-          Apabila <strong>PIHAK KEDUA</strong> tidak membuka rekening pada
-          Bank Mandiri, maka <strong>PIHAK PERTAMA</strong> berhak untuk
-          menunda pembayaran upah <strong>PIHAK KEDUA</strong>.
+          Apabila <strong>PIHAK KEDUA</strong> tidak membuka rekening pada Bank
+          Mandiri, maka <strong>PIHAK PERTAMA</strong> berhak untuk menunda
+          pembayaran upah <strong>PIHAK KEDUA</strong>.
         </NumberedClause>
         <NumberedClause number="6.">
-          <strong>PIHAK PERTAMA</strong> memberikan tunjangan kesehatan
-          kepada <strong>PIHAK KEDUA</strong> sesuai dengan kebijakan yang
-          ditetapkan dan berlaku pada <strong>PIHAK PERTAMA</strong>.
+          <strong>PIHAK PERTAMA</strong> memberikan tunjangan kesehatan kepada
+          <strong>PIHAK KEDUA</strong> sesuai dengan kebijakan yang ditetapkan
+          dan berlaku pada <strong>PIHAK PERTAMA</strong>.
         </NumberedClause>
         <NumberedClause number="7.">
           Pajak Penghasilan <strong>PIHAK KEDUA</strong> ditanggung oleh
@@ -269,9 +312,9 @@
         </AlphaClause>
         <AlphaClause label="b.">
           Apabila <strong>PIHAK KEDUA</strong> mulai bekerja pada periode
-          tanggal 1 (satu) sampai dengan tanggal 15 (lima belas) bulan
-          berjalan, maka upah akan dibayarkan <strong>PIHAK PERTAMA</strong>
-          kepada <strong>PIHAK KEDUA</strong> pada bulan yang sama.
+          tanggal 1 (satu) sampai dengan tanggal 15 (lima belas) bulan berjalan,
+          maka upah akan dibayarkan <strong>PIHAK PERTAMA</strong> kepada
+          <strong>PIHAK KEDUA</strong> pada bulan yang sama.
         </AlphaClause>
       </main>
 
@@ -286,14 +329,14 @@
       <main class="letter-body">
         <AlphaClause label="c.">
           Apabila <strong>PIHAK KEDUA</strong> mulai bekerja pada periode
-          setelah tanggal 1 (satu) bulan berjalan sampai dengan tanggal 15
-          (lima belas) bulan berjalan, maka upah akan dibayarkan
+          setelah tanggal 1 (satu) bulan berjalan sampai dengan tanggal 15 (lima
+          belas) bulan berjalan, maka upah akan dibayarkan
           <strong>PIHAK PERTAMA</strong> kepada <strong>PIHAK KEDUA</strong>
           secara proporsional pada bulan yang sama.
         </AlphaClause>
         <AlphaClause label="d.">
-          Apabila <strong>PIHAK KEDUA</strong> mulai bekerja setelah tanggal
-          15 (lima belas) bulan berjalan, maka upah akan dibayarkan
+          Apabila <strong>PIHAK KEDUA</strong> mulai bekerja setelah tanggal 15
+          (lima belas) bulan berjalan, maka upah akan dibayarkan
           <strong>PIHAK PERTAMA</strong> kepada <strong>PIHAK KEDUA</strong>
           pada bulan berikutnya.
         </AlphaClause>
@@ -304,64 +347,78 @@
           sebagai berikut:
         </NumberedClause>
 
-        <table class="bpjs-table">
-          <thead>
-            <tr>
-              <th>BPJS KETENAGAKERJAAN</th>
-              <th>Iuran<br />PIHAK PERTAMA</th>
-              <th>Iuran<br />PIHAK KEDUA</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. Jaminan Kecelakaan Kerja</td>
-              <td>{{ percentage('jkk') }}</td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td>2. Jaminan Kematian</td>
-              <td>{{ percentage('jkm') }}</td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <td>3. Jaminan Hari Tua</td>
-              <td>{{ percentage('jhtCom') }}</td>
-              <td>{{ percentage('jhtEmp') }}</td>
-            </tr>
-            <tr>
-              <td>4. Jaminan Pensiun</td>
-              <td>{{ percentage('jpCom') }}</td>
-              <td>{{ percentage('jpEmp') }}</td>
-            </tr>
-            <tr>
-              <td><strong>Jumlah</strong></td>
-              <td><strong>{{ percentage('totalBpjsCom') }}</strong></td>
-              <td><strong>{{ percentage('totalBpjsEmp') }}</strong></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="bpjs-item">
+          <span class="clause-marker">a.</span>
+          <table class="bpjs-table">
+            <thead>
+              <tr>
+                <th>BPJS KETENAGAKERJAAN</th>
+                <th>Iuran<br />PIHAK PERTAMA</th>
+                <th>Iuran<br />PIHAK KEDUA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Jaminan Kecelakaan Kerja</td>
+                <td>{{ percentage('jkk') }}</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>2. Jaminan Kematian</td>
+                <td>{{ percentage('jkm') }}</td>
+                <td>-</td>
+              </tr>
+              <tr>
+                <td>3. Jaminan Hari Tua</td>
+                <td>{{ percentage('jhtCom') }}</td>
+                <td>{{ percentage('jhtEmp') }}</td>
+              </tr>
+              <tr>
+                <td>4. Jaminan Pensiun</td>
+                <td>{{ percentage('jpCom') }}</td>
+                <td>{{ percentage('jpEmp') }}</td>
+              </tr>
+              <tr>
+                <td><strong>Jumlah</strong></td>
+                <td>
+                  <strong>{{ percentage('totalBpjsCom') }}</strong>
+                </td>
+                <td>
+                  <strong>{{ percentage('totalBpjsEmp') }}</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <table class="bpjs-table health-table">
-          <thead>
-            <tr>
-              <th>BPJS KESEHATAN</th>
-              <th>Iuran<br />PIHAK PERTAMA</th>
-              <th>Iuran<br />PIHAK KEDUA</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Jaminan Kesehatan (Cover Pasangan + Maks. 3 orang anak)</td>
-              <td>{{ percentage('jkCom') }}</td>
-              <td>{{ percentage('jkEmp') }}</td>
-            </tr>
-            <tr>
-              <td><strong>Jumlah</strong></td>
-              <td><strong>{{ percentage('jkCom') }}</strong></td>
-              <td><strong>{{ percentage('jkEmp') }}</strong></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="bpjs-item">
+          <span class="clause-marker">b.</span>
+          <table class="bpjs-table">
+            <thead>
+              <tr>
+                <th>BPJS KESEHATAN</th>
+                <th>Iuran<br />PIHAK PERTAMA</th>
+                <th>Iuran<br />PIHAK KEDUA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jaminan Kesehatan (Cover Pasangan + Maks. 3 orang anak)</td>
+                <td>{{ percentage('jkCom') }}</td>
+                <td>{{ percentage('jkEmp') }}</td>
+              </tr>
+              <tr>
+                <td><strong>Jumlah</strong></td>
+                <td>
+                  <strong>{{ percentage('jkCom') }}</strong>
+                </td>
+                <td>
+                  <strong>{{ percentage('jkEmp') }}</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3>Pasal 7<br />BERAKHIRNYA PERJANJIAN</h3>
         <NumberedClause number="1.">
@@ -386,15 +443,17 @@
         <AlphaClause label="e.">
           <strong>PIHAK KEDUA</strong> tidak masuk kerja selama 5 (lima) hari
           kerja berturut-turut tanpa pemberitahuan tertulis dan/atau tanpa
-          alasan yang dapat diterima dan telah dilakukan pemanggilan sebanyak
-          2 (dua) kali oleh <strong>PIHAK PERTAMA</strong>.
+          alasan yang dapat diterima dan telah dilakukan pemanggilan sebanyak 2
+          (dua) kali oleh <strong>PIHAK PERTAMA</strong>.
         </AlphaClause>
         <NumberedClause number="2.">
           Pemutusan hubungan kerja oleh <strong>PIHAK PERTAMA</strong> karena
-          <strong>PIHAK KEDUA</strong> melanggar ketentuan Peraturan
-          Perusahaan dan ketentuan ketenagakerjaan yang berlaku, seperti:
+          <strong>PIHAK KEDUA</strong> melanggar ketentuan Peraturan Perusahaan
+          dan ketentuan ketenagakerjaan yang berlaku, seperti:
         </NumberedClause>
-        <AlphaClause label="a.">Melakukan pencurian atau penggelapan.</AlphaClause>
+        <AlphaClause label="a."
+          >Melakukan pencurian atau penggelapan.</AlphaClause
+        >
         <AlphaClause label="b.">
           Menganiaya, menghina secara kasar, atau mengancam Karyawan lain atau
           keluarganya.
@@ -410,7 +469,9 @@
           Merusak barang milik Perusahaan dengan sengaja atau karena
           kecerobohan.
         </AlphaClause>
-        <AlphaClause label="f.">Membongkar / membocorkan rahasia Perusahaan.</AlphaClause>
+        <AlphaClause label="f."
+          >Membongkar / membocorkan rahasia Perusahaan.</AlphaClause
+        >
         <AlphaClause label="g.">
           Melakukan tindakan pelecehan seksual dan atau asusila.
         </AlphaClause>
@@ -451,9 +512,15 @@
           Sering tidak masuk kerja dengan alasan yang tak dapat
           dipertanggungjawabkan.
         </AlphaClause>
-        <AlphaClause label="b.">Tidak mencapai target yang telah ditetapkan.</AlphaClause>
-        <AlphaClause label="c.">Berkelahi di dalam lingkungan Perusahaan.</AlphaClause>
-        <AlphaClause label="d.">Berjudi di dalam lingkungan Perusahaan.</AlphaClause>
+        <AlphaClause label="b."
+          >Tidak mencapai target yang telah ditetapkan.</AlphaClause
+        >
+        <AlphaClause label="c."
+          >Berkelahi di dalam lingkungan Perusahaan.</AlphaClause
+        >
+        <AlphaClause label="d."
+          >Berjudi di dalam lingkungan Perusahaan.</AlphaClause
+        >
         <AlphaClause label="e.">
           Melakukan pelanggaran tata tertib / disiplin kerja yang telah
           ditetapkan.
@@ -474,9 +541,9 @@
           Segala hal yang berkaitan dengan pengaturan hubungan kerja antara
           <strong>PIHAK PERTAMA</strong> dan <strong>PIHAK KEDUA</strong> yang
           belum tercantum di dalam <strong>PERJANJIAN</strong> ini maka diatur
-          lebih lanjut pada Peraturan Perusahaan, Peraturan Internal
-          Perusahaan, Surat Keputusan Direksi, dan/atau Peraturan
-          Perundang-undangan yang berlaku di Negara Republik Indonesia.
+          lebih lanjut pada Peraturan Perusahaan, Peraturan Internal Perusahaan,
+          Surat Keputusan Direksi, dan/atau Peraturan Perundang-undangan yang
+          berlaku di Negara Republik Indonesia.
         </NumberedClause>
         <NumberedClause number="2.">
           Apabila terjadi perselisihan, maka <strong>PARA PIHAK</strong>
@@ -492,14 +559,16 @@
         </NumberedClause>
         <p>
           Demikian <strong>PERJANJIAN</strong> ini dibuat rangkap 2 (dua),
-          masing-masing bermaterai cukup dan mempunyai kekuatan hukum yang
-          sama di antara <strong>PARA PIHAK</strong>.
+          masing-masing bermaterai cukup dan mempunyai kekuatan hukum yang sama
+          di antara <strong>PARA PIHAK</strong>.
         </p>
 
         <div class="signature-grid">
           <div>
             <strong>PIHAK PERTAMA,</strong>
-            <strong class="signature-name">{{ field('ttdPihakPertamaName') }}</strong>
+            <strong class="signature-name">{{
+              field('ttdPihakPertamaName')
+            }}</strong>
             <em>{{ field('ttdPihakPertamaPosition') }}</em>
           </div>
           <div>
@@ -517,7 +586,8 @@
 <script setup lang="ts">
 import { computed, defineComponent, h } from 'vue';
 
-import mtfLogo from '@/assets/mtf-logo 1.png';
+import mtfLogo from '@/assets/Rahasia.png';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 interface SalaryItem {
   element: string;
@@ -532,12 +602,10 @@ const salaryItems = computed<SalaryItem[]>(() => {
   const rows = props.fields.salaryList;
   if (!Array.isArray(rows)) return [];
 
-  return rows
-    .filter(isRecord)
-    .map((row) => ({
-      element: row.element == null ? '-' : String(row.element),
-      values: formatMoney(row.values),
-    }));
+  return rows.filter(isRecord).map((row) => ({
+    element: row.element == null ? '-' : String(row.element),
+    values: formatMoney(row.values),
+  }));
 });
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -553,7 +621,9 @@ function formatMoney(value: unknown): string {
   if (value == null || value === '') return '-';
   const amount = Number(value);
   return Number.isFinite(amount)
-    ? new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(amount)
+    ? new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(
+        amount
+      )
     : String(value);
 }
 
@@ -597,13 +667,18 @@ const LetterPageFooter = defineComponent({
     return () =>
       h('footer', { class: 'letter-footer' }, [
         h('div', { class: 'page-number' }, [
-          h('span', `PKWT No. : ${componentProps.letterNumber}`),
+          h('span', `PKWT No. : ${componentProps.letterNumber} `),
           h('span', `Hal. ${componentProps.page} dari 5`),
         ]),
         h('span', { class: 'printed-by' }, 'Printed by HC EAZY'),
       ]);
   },
 });
+function formatDate(value: string): string {
+  if (!value || value === '-') return '-';
+
+  return useDateFormat(value, 'DD MMM YYYY');
+}
 </script>
 
 <style scoped>
@@ -649,11 +724,11 @@ const LetterPageFooter = defineComponent({
 }
 
 .letter-body {
-  padding-top: 16mm;
+  padding-top: 12mm;
 }
 
 .letter-body.page-one {
-  padding-top: 32mm;
+  padding-top: 22mm; /* Dikurangi dari 32mm agar tidak mendorong konten melewati batas bawah halaman 1 */
 }
 
 .letter-body p {
@@ -732,7 +807,7 @@ const LetterPageFooter = defineComponent({
 }
 
 .indented {
-  margin-left: 12mm !important;
+  margin-left: 9mm !important;
 }
 
 .letter-body :deep(.numbered-clause),
@@ -771,10 +846,43 @@ const LetterPageFooter = defineComponent({
   margin-top: 3mm;
 }
 
-.salary-table,
+.schedule-list {
+  display: grid;
+  grid-template-columns: 32mm 1fr;
+  margin: 1mm 0;
+}
+
+.schedule-list dt,
+.schedule-list dd {
+  margin: 0.5mm 0;
+}
+
+.schedule-list dd::before {
+  content: ': ';
+}
+
+.schedule-list dd.no-colon::before {
+  content: ' ';
+  white-space: pre;
+}
+
+.bpjs-item {
+  display: grid;
+  grid-template-columns: 8mm 1fr;
+  gap: 1mm;
+  margin: 2mm 0 3mm 8mm;
+  align-items: start;
+}
+
 .bpjs-table {
-  width: 85%;
-  margin: 3mm auto;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.salary-table {
+  width: 50%;
+  margin: 3mm auto !important;
   border-collapse: collapse;
   font-size: 9pt;
 }
@@ -799,8 +907,6 @@ const LetterPageFooter = defineComponent({
 
 .bpjs-table {
   width: 94%;
-  margin-top: 2mm;
-  margin-bottom: 3mm;
 }
 
 .bpjs-table th:first-child,
@@ -808,7 +914,11 @@ const LetterPageFooter = defineComponent({
   width: 58%;
 }
 
-.bpjs-table td:not(:first-child) {
+.bpjs-table th:nth-child(2),
+.bpjs-table td:nth-child(2),
+.bpjs-table th:nth-child(3),
+.bpjs-table td:nth-child(3) {
+  width: 21%;
   text-align: center;
 }
 
@@ -819,7 +929,7 @@ const LetterPageFooter = defineComponent({
 
 .signature-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 0.5fr;
   gap: 20mm;
   margin: 10mm 5mm 0;
 }
@@ -849,12 +959,14 @@ const LetterPageFooter = defineComponent({
 
 :deep(.page-number) {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5mm;
   min-width: 55mm;
-  justify-content: space-between;
   padding: 1mm 2mm;
   border: 1px solid #111;
+  line-height: 1.2;
 }
-
 :deep(.printed-by) {
   font-size: 8pt;
 }
@@ -867,9 +979,33 @@ const LetterPageFooter = defineComponent({
 }
 
 @media print {
+  :global(html),
+  :global(body) {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .pkwt-document {
+    background: #fff !important;
+  }
+
   .letter-page {
-    margin: 0;
-    box-shadow: none;
+    position: relative;
+    width: 210mm;
+    min-height: 290.5mm;
+    margin: 0 !important;
+    padding: 12mm 15mm 18mm;
+    overflow: visible;
+    background: #fff !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .letter-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
   }
 }
 </style>
