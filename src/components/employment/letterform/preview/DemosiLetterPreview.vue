@@ -162,6 +162,7 @@
               </tr>
             </tbody>
           </table>
+
           <div class="footer-meta-row">
             <strong>RAHASIA</strong>
             <span>Printed by HC EAZY</span>
@@ -490,6 +491,11 @@ function display(val: unknown, fallback = '-'): string {
   margin-top: 1mm;
   font-size: 8pt;
 }
+.footer-meta-row strong {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
 
 @media screen and (max-width: 800px) {
   .letter-page {
@@ -499,6 +505,11 @@ function display(val: unknown, fallback = '-'): string {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
   :global(html),
   :global(body) {
     margin: 0 !important;
@@ -522,6 +533,11 @@ function display(val: unknown, fallback = '-'): string {
     box-shadow: none !important;
     page-break-after: always;
     break-after: page;
+  }
+
+  /* Hilangkan jarak atas judul saat print */
+  .letter-body {
+    padding-top: 0 !important;
   }
 
   .letter-page:last-child {

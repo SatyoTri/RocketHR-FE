@@ -84,6 +84,43 @@
         "
         :fields="preview.fields"
       />
+      <PromosiLetterPreview
+        v-else-if="
+          subType === 'Promosi' ||
+          subType === 'Promotion' ||
+          subType === 'Promosi Karyawan' ||
+          preview.subType === 'PROMOSI' ||
+          preview.type === 'PROMOSI' ||
+          preview.type === 'PROMOTION'
+        "
+        :fields="preview.fields"
+      />
+      <!-- Di dalam <template> -->
+      <MutasiTanpaPerubahanSalaryLetterPreview
+        v-else-if="
+          subType === 'Mutasi Tanpa Perubahan Salary' ||
+          subType === 'Mutasi' ||
+          subType === 'Mutation' ||
+          subType === 'Mutasi Karyawan' ||
+          preview.subType === 'MUTASI_TANPA_PERUBAHAN_SALARY' ||
+          preview.type === 'MUTASI_TANPA_PERUBAHAN_SALARY'
+        "
+        :fields="preview.fields"
+      />
+
+      <!-- Di dalam <template> -->
+      <RangkapPegawaiLetterPreview
+        v-else-if="
+          subType === 'Rangkap Pegawai' ||
+          subType === 'Rangkap Jabatan' ||
+          subType === 'Rangkap' ||
+          subType === 'Additional Position' ||
+          preview.subType === 'RANGKAP_PEGAWAI' ||
+          preview.type === 'RANGKAP_PEGAWAI'
+        "
+        :fields="preview.fields"
+      />
+
       <template v-else>
         <article class="box">
           <h2 class="title is-6">Informasi Surat</h2>
@@ -148,6 +185,9 @@ import Sp2LetterPreview from '@/components/employment/letterform/preview/Sp2Lett
 import Sp3LetterPreview from '@/components/employment/letterform/preview/Sp3LetterPreview.vue';
 import SttLetterPreview from '@/components/employment/letterform/preview/SttLetterPreview.vue';
 import DemosiLetterPreview from '@/components/employment/letterform/preview/DemosiLetterPreview.vue';
+import PromosiLetterPreview from '@/components/employment/letterform/preview/PromosiLetterPreview.vue';
+import MutasiTanpaPerubahanSalaryLetterPreview from '@/components/employment/letterform/preview/MutasiTanpaPerubahanSalaryLetterPreview.vue';
+import RangkapPegawaiLetterPreview from '@/components/employment/letterform/preview/RangkapPegawaiLetterPreview.vue';
 
 interface FormLetterPreview {
   recordId: string;
@@ -301,6 +341,12 @@ async function loadPreview(): Promise<void> {
     strategyType = 'PROGRAM_PENDIDIKAN';
   } else if (subType === 'SP I') {
     strategyType = 'SP1';
+  } else if (
+    subType === 'Promosi' ||
+    subType === 'Promotion' ||
+    subType === 'Promosi Karyawan'
+  ) {
+    strategyType = 'PROMOSI';
   } else if (subType === 'Surat Teguran Tertulis' || subType === 'STT') {
     strategyType = 'STT';
   } else if (subType === 'SP II') {
@@ -317,6 +363,20 @@ async function loadPreview(): Promise<void> {
     strategyType = 'PKWTT';
   } else if (subType.startsWith('PKWT')) {
     strategyType = 'PKWT';
+  } else if (
+    subType === 'Mutasi Tanpa Perubahan Salary' ||
+    subType === 'Mutasi' ||
+    subType === 'Mutation' ||
+    subType === 'Mutasi Karyawan'
+  ) {
+    strategyType = 'MUTASI_TANPA_PERUBAHAN_SALARY';
+  } else if (
+    subType === 'Rangkap Pegawai' ||
+    subType === 'Rangkap Jabatan' ||
+    subType === 'Rangkap' ||
+    subType === 'Additional Position'
+  ) {
+    strategyType = 'RANGKAP_PEGAWAI';
   }
   if (!strategyType) {
     errorMessage.value = `Preview strategy untuk ${subType} belum tersedia.`;
