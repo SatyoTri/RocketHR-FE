@@ -39,10 +39,16 @@ export const employmentModule: ModuleConfig = {
       permission: 'employment.interface.view',
     },
     {
+      label: 'Assignment Request',
+      icon: ListSelect,
+      to: '/employment/assignment-request',
+      permission: 'employment.assignment-request.view',
+    },
+    {
       label: 'Form Surat',
       icon: ListSelect,
       to: '/employment/letter-form',
-      permission: 'employment.assignment.view',
+      permission: 'employment.assignment-request.view',
     },
   ],
 };

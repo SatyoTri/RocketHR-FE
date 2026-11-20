@@ -197,7 +197,6 @@
           v-model="form.mutationType"
           :disabled="!isEditMode"
           column-class="is-6"
-          :rules="[required]"
           :options="mutationTypeOptions"
           :initial-label="form.mutationType"
         />

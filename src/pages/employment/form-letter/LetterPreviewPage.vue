@@ -121,6 +121,73 @@
         :fields="preview.fields"
       />
 
+      <!-- Di dalam <template> -->
+      <PromosiGradeLetterPreview
+        v-else-if="
+          subType === 'Promosi Grade' ||
+          subType === 'Promosi Golongan' ||
+          subType === 'Adjust Employee Grade' ||
+          preview.subType === 'PROMOSI_GRADE' ||
+          preview.type === 'PROMOSI_GRADE'
+        "
+        :fields="preview.fields"
+      /><!-- Di dalam <template> -->
+      <PromosiGradeLetterPreview
+        v-else-if="
+          subType === 'Promosi Grade' ||
+          subType === 'Promosi Golongan' ||
+          subType === 'Adjust Employee Grade' ||
+          preview.subType === 'PROMOSI_GRADE' ||
+          preview.type === 'PROMOSI_GRADE'
+        "
+        :fields="preview.fields"
+      />
+
+      <!-- Di dalam <template> -->
+      <PengangkatanKaryawanLetterPreview
+        v-else-if="
+          subType === 'Pengangkatan Karyawan' ||
+          subType === 'Pengangkatan' ||
+          subType === 'Permanent Employee' ||
+          preview.subType === 'PENGANGKATAN_KARYAWAN' ||
+          preview.type === 'PENGANGKATAN_KARYAWAN'
+        "
+        :fields="preview.fields"
+      />
+
+      <!-- Di dalam <template> -->
+      <SuratResignLetterPreview
+        v-else-if="
+          subType === 'Surat Resign PHK' ||
+          subType === 'Surat Resign Normal' ||
+          subType === 'Surat Keterangan Kerja' ||
+          preview.subType === 'SURAT_RESIGN_PHK' ||
+          preview.subType === 'SURAT_RESIGN_NORMAL' ||
+          preview.type === 'SURAT_RESIGN_PHK' ||
+          preview.type === 'SURAT_RESIGN_NORMAL'
+        "
+        :fields="preview.fields"
+      />
+
+      <!-- Di dalam <template> -->
+      <AddendumPkwtLetterPreview
+        v-else-if="
+          subType === 'Addendum PKWT Dengan Perubahan Salary' ||
+          subType === 'Addendum PKWT Tanpa Perubahan Salary' ||
+          subType === 'Rotasi Dengan Perubahan Salary' ||
+          subType === 'Rotasi Tanpa Perubahan Salary' ||
+          preview.subType === 'ADDENDUM_PKWT_DENGAN_PERUBAHAN_SALARY' ||
+          preview.subType === 'ADDENDUM_PKWT_TANPA_PERUBAHAN_SALARY' ||
+          preview.subType === 'ROTASI_DENGAN_PERUBAHAN_SALARY' ||
+          preview.subType === 'ROTASI_TANPA_PERUBAHAN_SALARY' ||
+          preview.type === 'ADDENDUM_PKWT_DENGAN_PERUBAHAN_SALARY' ||
+          preview.type === 'ADDENDUM_PKWT_TANPA_PERUBAHAN_SALARY' ||
+          preview.type === 'ROTASI_DENGAN_PERUBAHAN_SALARY' ||
+          preview.type === 'ROTASI_TANPA_PERUBAHAN_SALARY'
+        "
+        :fields="preview.fields"
+      />
+
       <template v-else>
         <article class="box">
           <h2 class="title is-6">Informasi Surat</h2>
@@ -188,6 +255,10 @@ import DemosiLetterPreview from '@/components/employment/letterform/preview/Demo
 import PromosiLetterPreview from '@/components/employment/letterform/preview/PromosiLetterPreview.vue';
 import MutasiTanpaPerubahanSalaryLetterPreview from '@/components/employment/letterform/preview/MutasiTanpaPerubahanSalaryLetterPreview.vue';
 import RangkapPegawaiLetterPreview from '@/components/employment/letterform/preview/RangkapPegawaiLetterPreview.vue';
+import PromosiGradeLetterPreview from '@/components/employment/letterform/preview/PromosiGradeLetterPreview.vue';
+import PengangkatanKaryawanLetterPreview from '@/components/employment/letterform/preview/PengangkatanKaryawanLetterPreview.vue';
+import SuratResignLetterPreview from '@/components/employment/letterform/preview/SuratResignLetterPreview.vue';
+import AddendumPkwtLetterPreview from '@/components/employment/letterform/preview/AddendumPkwtLetterPreview.vue';
 
 interface FormLetterPreview {
   recordId: string;
@@ -377,6 +448,33 @@ async function loadPreview(): Promise<void> {
     subType === 'Additional Position'
   ) {
     strategyType = 'RANGKAP_PEGAWAI';
+  } else if (
+    subType === 'Promosi Grade' ||
+    subType === 'Promosi Golongan' ||
+    subType === 'Adjust Employee Grade'
+  ) {
+    strategyType = 'PROMOSI_GRADE';
+  } else if (
+    subType === 'Pengangkatan Karyawan' ||
+    subType === 'Pengangkatan' ||
+    subType === 'Permanent Employee'
+  ) {
+    strategyType = 'PENGANGKATAN_KARYAWAN';
+  } else if (subType === 'Surat Resign PHK') {
+    strategyType = 'SURAT_RESIGN_PHK';
+  } else if (
+    subType === 'Surat Resign Normal' ||
+    subType === 'Surat Keterangan Kerja'
+  ) {
+    strategyType = 'SURAT_RESIGN_NORMAL';
+  } else if (subType === 'Addendum PKWT Dengan Perubahan Salary') {
+    strategyType = 'ADDENDUM_PKWT_DENGAN_PERUBAHAN_SALARY';
+  } else if (subType === 'Addendum PKWT Tanpa Perubahan Salary') {
+    strategyType = 'ADDENDUM_PKWT_TANPA_PERUBAHAN_SALARY';
+  } else if (subType === 'Rotasi Dengan Perubahan Salary') {
+    strategyType = 'ROTASI_DENGAN_PERUBAHAN_SALARY';
+  } else if (subType === 'Rotasi Tanpa Perubahan Salary') {
+    strategyType = 'ROTASI_TANPA_PERUBAHAN_SALARY';
   }
   if (!strategyType) {
     errorMessage.value = `Preview strategy untuk ${subType} belum tersedia.`;

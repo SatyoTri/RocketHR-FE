@@ -12,6 +12,7 @@ import { monthToDateDetailRoutes } from './month-to-date-detail';
 import { yearToDateHeaderRoutes } from './year-to-date-header-route';
 import { yearToDateDetailRoutes } from './year-to-date-detail';
 import { formLetterRoutes } from './form-letter-route';
+import { assignmentRequestRoutes } from './assignment-request-route';
 
 const employmentRoutes: RouteRecordRaw[] = [
   {
@@ -34,6 +35,7 @@ const employmentRoutes: RouteRecordRaw[] = [
       ...yearToDateHeaderRoutes,
       ...yearToDateDetailRoutes,
       ...formLetterRoutes,
+      ...assignmentRequestRoutes,
     ],
   },
 ];

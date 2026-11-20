@@ -205,11 +205,11 @@ const fetchEmploymentName = async (employmentId: string) => {
     );
 
     form.employment = response.data;
-  } catch (error) {
+  } catch (error: any) {
     console.error('Failed to fetch employment name', error);
     notify({
       type: 'error',
-      message: 'Failed to load employment data.',
+      message: error.message || 'Failed to load employment data.',
     });
   }
 };
@@ -338,10 +338,10 @@ const handleSave = async () => {
         });
       }
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message: e.message || 'Failed to save data.',
     });
     console.error(e);
   } finally {
