@@ -97,12 +97,14 @@ type ResultType =
 
 const props = defineProps<{
   searchParams: LetterSearchParams | null;
+  searchKeyword?: string;
   apiEndpoint: string;
 }>();
 
 const emit = defineEmits<{
   (e: 'preview', payload: LetterOtherInfoPayload): void;
   (e: 'loading-change', value: boolean): void;
+  (e: 'refreshed', timestamp: number): void;
 }>();
 
 interface BaseTableExpose {
@@ -364,6 +366,11 @@ const onRequest = async (tableProps: TableRequestDto) => {
       }
     });
 
+    const trimmedKeyword = props.searchKeyword?.trim();
+    if (trimmedKeyword) {
+      searchParams.append('search', trimmedKeyword);
+    }
+
     const tablePropsRequest: TableRequestDto = {
       ...tableProps,
       params: searchParams,
@@ -393,6 +400,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
   } finally {
     loading.value = false;
     emit('loading-change', false);
+    emit('refreshed', Date.now());
   }
 };
 
@@ -411,6 +419,16 @@ watch(
     refreshTable();
   },
   { deep: true }
+);
+
+watch(
+  () => props.searchKeyword,
+  () => {
+    if (!props.searchParams) return;
+
+    selectedRow.value = null;
+    refreshTable();
+  }
 );
 
 defineExpose({
