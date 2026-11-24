@@ -27,7 +27,7 @@
             >
               <div class="is-flex is-align-items-center">
                 {{ col.label }}
-                <!-- Iconoir data-transfer-both Sort Icon -->
+
                 <span v-if="col.sortable" class="icon is-small ml-1 sort-icon">
                   <svg
                     width="14"
@@ -37,7 +37,6 @@
                     xmlns="http://www.w3.org/2000/svg"
                     class="iconoir-data-transfer-both"
                   >
-                    <!-- Panah Kanan Menunjuk ke Atas (Up) -->
                     <path
                       d="M7 20V4M7 4L4 7M7 4L10 7"
                       stroke="currentColor"
@@ -50,7 +49,7 @@
                           !pagination.descending,
                       }"
                     />
-                    <!-- Panah Kiri Menunjuk ke Bawah (Down) -->
+
                     <path
                       d="M17 4V20M17 20L20 17M17 20L14 17"
                       stroke="currentColor"
@@ -83,6 +82,7 @@
               <ErrorState @retry="requestServerInteraction" :showRetry="true" />
             </td>
           </tr>
+
           <tr v-else-if="loading">
             <td
               :colspan="totalColumns"
@@ -120,6 +120,7 @@
               </label>
             </td>
 
+            <!-- Dynamic Columns -->
             <td
               v-for="(col, colIndex) in columns"
               :key="colIndex"
@@ -131,26 +132,50 @@
                 :row="row"
                 :value="getCellValue(row, col)"
               >
-                <a
-                  v-if="col.redirect"
-                  class="is-underlined text-b1 has-text-black"
-                  @click.stop="handleRedirect(col, row)"
+                <!-- Truncated Text -->
+                <span
+                  v-if="col.truncate"
+                  class="table-cell-truncate"
+                  :class="{ 'has-tooltip': col.showTooltip }"
+                  :style="{
+                    '--max-lines': col.maxLines || 2,
+                    maxWidth: col.width || '327px',
+                  }"
+                  :title="
+                    col.showTooltip
+                      ? String(getCellValue(row, col) ?? '')
+                      : undefined
+                  "
                 >
-                  {{ getCellValue(row, col) ?? '-' }}
-                </a>
-                <a
-                  v-else-if="col.onClick"
-                  class="has-text-link has-text-weight-medium"
-                  @click.stop="col.onClick(row)"
-                >
-                  {{ getCellValue(row, col) ?? '-' }}
-                </a>
-                <span v-else>
                   {{ getCellValue(row, col) ?? '-' }}
                 </span>
+
+                <!-- Normal Cell -->
+                <template v-else>
+                  <a
+                    v-if="col.redirect"
+                    class="is-underlined text-b1 has-text-black"
+                    @click.stop="handleRedirect(col, row)"
+                  >
+                    {{ getCellValue(row, col) ?? '-' }}
+                  </a>
+
+                  <a
+                    v-else-if="col.onClick"
+                    class="has-text-link has-text-weight-medium"
+                    @click.stop="col.onClick(row)"
+                  >
+                    {{ getCellValue(row, col) ?? '-' }}
+                  </a>
+
+                  <span v-else>
+                    {{ getCellValue(row, col) ?? '-' }}
+                  </span>
+                </template>
               </slot>
             </td>
 
+            <!-- Action Cell -->
             <td v-if="hasActions" class="has-text-centered" @click.stop>
               <div class="buttons is-centered mb-0">
                 <slot name="actions" :row="row">
@@ -225,6 +250,7 @@
             >
               {{ item }}
             </button>
+
             <span
               v-else
               class="button is-small pagination-ellipsis-btn"
@@ -268,14 +294,35 @@ import EmptyState from './error/EmptyState.vue';
 import ErrorState from './error/ErrorState.vue';
 
 const props = defineProps({
-  columns: { type: Array as PropType<TableColumn<T>[]>, required: true },
-  data: { type: Object as PropType<PageDto<T>>, required: true },
+  columns: {
+    type: Array as PropType<TableColumn<T>[]>,
+    required: true,
+  },
+  data: {
+    type: Object as PropType<PageDto<T>>,
+    required: true,
+  },
   loading: Boolean,
-  pagination: { type: Object as PropType<PaginationDto>, required: true },
-  hasActions: { type: Boolean, default: false },
-  selectable: { type: Boolean, default: true },
-  selected: { type: Array as PropType<T[]>, default: () => [] },
-  isError: { type: Boolean, default: false },
+  pagination: {
+    type: Object as PropType<PaginationDto>,
+    required: true,
+  },
+  hasActions: {
+    type: Boolean,
+    default: false,
+  },
+  selectable: {
+    type: Boolean,
+    default: true,
+  },
+  selected: {
+    type: Array as PropType<T[]>,
+    default: () => [],
+  },
+  isError: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits<{
@@ -288,7 +335,6 @@ const emit = defineEmits<{
 
 const selectedRows = ref<T[]>([...props.selected]);
 
-// Sinkronkan state lokal jika prop selected dari luar berubah (misal di-reset ke [])
 watch(
   () => props.selected,
   (newVal) => {
@@ -368,10 +414,12 @@ const triggerRequest = (newPagination: PaginationDto) => {
 };
 
 const requestServerInteraction = () => triggerRequest(props.pagination);
+
 defineExpose({ requestServerInteraction });
 
 const handleSort = (key: keyof T | string, sortable?: boolean) => {
   if (!sortable) return;
+
   triggerRequest({
     ...props.pagination,
     sortBy: String(key),
@@ -389,6 +437,7 @@ const handlePageChange = (page: number) => {
 
 const handleRowsPerPageChange = (event: Event) => {
   const target = event.target as HTMLSelectElement;
+
   triggerRequest({
     ...props.pagination,
     rowsPerPage: Number(target.value),
@@ -398,6 +447,7 @@ const handleRowsPerPageChange = (event: Event) => {
 
 const startItem = computed(() => {
   if (props.data.totalElements === 0) return 0;
+
   return (props.pagination.page - 1) * props.pagination.rowsPerPage + 1;
 });
 
@@ -412,11 +462,14 @@ const router = useRouter();
 
 const handleRedirect = (col: TableColumn<T>, row: T) => {
   if (!col.redirect) return;
+
   const { routeName, params } = col.redirect;
+
   const routeParams =
     typeof params === 'function'
       ? params(row)
       : { id: String(row[params as keyof T]) };
+
   router.push({ name: routeName, params: routeParams });
 };
 
@@ -488,17 +541,20 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   padding-right: 24px !important;
   vertical-align: middle;
 }
+
 .custom-checkbox {
   position: relative;
   display: inline-block;
   width: 20px;
   height: 20px;
 }
+
 .custom-checkbox input {
   opacity: 0;
   width: 0;
   height: 0;
 }
+
 .checkmark {
   position: absolute;
   top: 0;
@@ -510,9 +566,11 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   border-radius: var(--radius-control);
   cursor: pointer;
 }
+
 .custom-checkbox input:checked ~ .checkmark {
   background-color: var(--color-grey-100);
 }
+
 .custom-checkbox input:checked ~ .checkmark:after {
   content: '';
   position: absolute;
@@ -526,7 +584,23 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   transform: rotate(45deg);
 }
 
-/* Iconoir Sort Icons Styling */
+/* Text Truncation */
+.table-cell-truncate {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--max-lines, 2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.table-cell-truncate.has-tooltip {
+  cursor: help;
+}
+
+/* Iconoir Sort Icons */
 .sort-icon {
   display: inline-flex;
   align-items: center;
@@ -569,6 +643,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   padding: 4px 30px 4px 12px;
   font-size: var(--font-size-c1);
 }
+
 .custom-dark-select::after {
   border-color: white !important;
 }

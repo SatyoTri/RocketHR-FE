@@ -4,14 +4,14 @@
       class="is-flex is-align-items-center is-justify-content-space-between mb-5"
     >
       <div class="buttons">
-        <button
-          type="button"
-          class="button is-primary"
+        <Button
+          color="secondary"
+          class="small"
           :disabled="!preview"
           @click="printPreview"
         >
           Cetak
-        </button>
+        </Button>
       </div>
     </header>
 
@@ -259,6 +259,7 @@ import PromosiGradeLetterPreview from '@/components/employment/letterform/previe
 import PengangkatanKaryawanLetterPreview from '@/components/employment/letterform/preview/PengangkatanKaryawanLetterPreview.vue';
 import SuratResignLetterPreview from '@/components/employment/letterform/preview/SuratResignLetterPreview.vue';
 import AddendumPkwtLetterPreview from '@/components/employment/letterform/preview/AddendumPkwtLetterPreview.vue';
+import Button from '@/components/~global/Button.vue';
 
 interface FormLetterPreview {
   recordId: string;

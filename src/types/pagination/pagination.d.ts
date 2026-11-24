@@ -10,6 +10,9 @@ export interface TableColumn<T = any> {
     routeName: string;
     params: keyof T | string | ((row: T) => Record<string, any>);
   };
+  truncate?: boolean;
+  maxLines?: number;
+  showTooltip?: boolean;
 }
 
 export interface PageDto<T> {

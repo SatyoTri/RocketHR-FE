@@ -1,36 +1,36 @@
 <template>
   <section>
     <div class="is-max-widescreen">
-      <BaseTable
-        ref="tableRef"
-        v-model:pagination="pagination"
-        :columns="columns"
-        :data="letterData"
-        :loading="loading"
-        :has-actions="false"
-        :selectable="false"
-        @request="onRequest"
-      >
-        <!-- Action Create pengganti radio button -->
-        <template #cell-action="{ row }">
-          <button
-            type="button"
-            class="button is-small is-primary is-outlined"
-            @click="openCreateModal(row)"
-          >
-            Create
-          </button>
-        </template>
+      <div class="table-scroll-container">
+        <BaseTable
+          ref="tableRef"
+          v-model:pagination="pagination"
+          :columns="columns"
+          :data="letterData"
+          :loading="loading"
+          :has-actions="false"
+          :selectable="false"
+          @request="onRequest"
+        >
+          <template #cell-action="{ row }">
+            <Button
+              color="primary"
+              class="is-small"
+              @click="openCreateModal(row)"
+            >
+              Create
+            </Button>
+          </template>
+          <!-- Format tanggal -->
+          <template #cell-startDate="{ value }">
+            {{ formatDate(value) }}
+          </template>
 
-        <!-- Format tanggal -->
-        <template #cell-startDate="{ value }">
-          {{ formatDate(value) }}
-        </template>
-
-        <template #cell-endDate="{ value }">
-          {{ formatDate(value) }}
-        </template>
-      </BaseTable>
+          <template #cell-endDate="{ value }">
+            {{ formatDate(value) }}
+          </template>
+        </BaseTable>
+      </div>
     </div>
 
     <!-- Modal Pop-Up Other Information -->
@@ -60,6 +60,7 @@ import { useNotify } from '@/composables/notify';
 import LetterOtherInfoModal, {
   type LetterOtherInfoPayload,
 } from './LetterOtherInfoModal.vue';
+import Button from '@/components/~global/Button.vue';
 
 interface LetterSearchParams {
   type: string;
@@ -167,7 +168,8 @@ const resultType = computed<ResultType>(() => {
  * (displayComp, displayPayroll, displayPayroll2, displayPayroll3)
  */
 const isSuratKuasaRequired = computed(() => {
-  return props.searchParams?.type === 'Surat Perjanjian Kerja';
+  const { type } = props.searchParams ?? { type: '' };
+  return type === 'Surat Perjanjian Kerja' || type === 'Surat Addendum';
 });
 
 const isPayrollRequired = computed(() => {
@@ -216,7 +218,6 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
   switch (resultType.value) {
     case 'DISCIPLINE':
       return [
-        actionColumn,
         ...employeeColumns,
         {
           key: 'warningLevel',
@@ -227,14 +228,16 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
           key: 'description',
           label: 'Description',
           sortable: false,
-          width: '500px',
+          truncate: true,
+          maxLines: 2,
+          showTooltip: true,
         },
         dateColumn,
+        actionColumn,
       ];
 
     case 'TRANSACTION':
       return [
-        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -252,11 +255,11 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
           sortable: true,
         },
         dateColumn,
+        actionColumn,
       ];
 
     case 'ASSIGNMENT_WITH_END_DATE':
       return [
-        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -279,12 +282,12 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
           label: 'End Date',
           sortable: true,
         },
+        actionColumn,
       ];
 
     case 'ASSIGNMENT':
     default:
       return [
-        actionColumn,
         ...employeeColumns,
         {
           key: 'position',
@@ -302,6 +305,7 @@ const columns = computed<TableColumn<LetterResultDTO>[]>(() => {
           sortable: true,
         },
         dateColumn,
+        actionColumn,
       ];
   }
 });

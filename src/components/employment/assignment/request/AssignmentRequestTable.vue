@@ -109,10 +109,17 @@ const columns = computed<TableColumn<AssignmentRequest>[]>(() => [
     key: 'employmentId',
     label: 'Employee No',
     sortable: true,
-    field: (row) =>
-      row.employment?.employee?.name
-        ? `${row.employment.name} - ${row.employment.employee.name}`
-        : row.employment?.name,
+    field: (row) => row.employment?.name ?? '-',
+    redirect: {
+      routeName: 'employment-detail',
+      params: (row) => ({ id: String(row.employmentId) }),
+    },
+  },
+  {
+    key: 'employee',
+    label: 'Employee Name',
+    sortable: true,
+    field: (row) => row.employment?.employee?.name ?? '-',
     redirect: {
       routeName: 'employment-detail',
       params: (row) => ({ id: String(row.employmentId) }),
@@ -128,11 +135,7 @@ const columns = computed<TableColumn<AssignmentRequest>[]>(() => [
     label: 'Transaction Type',
     sortable: true,
   },
-  {
-    key: 'type',
-    label: 'Record Type',
-    sortable: true,
-  },
+
   {
     key: 'requestDate',
     label: 'Request Date',
@@ -146,11 +149,6 @@ const columns = computed<TableColumn<AssignmentRequest>[]>(() => [
     sortable: true,
     field: (row) =>
       row.startDate ? useDateFormat(row.startDate, 'DD MMM YYYY') : '-',
-  },
-  {
-    key: 'status',
-    label: 'Status',
-    sortable: true,
   },
 ]);
 

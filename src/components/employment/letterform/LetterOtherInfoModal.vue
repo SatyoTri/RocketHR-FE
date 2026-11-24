@@ -2,26 +2,89 @@
   <div class="modal" :class="{ 'is-active': modelValue }">
     <div class="modal-background" @click="closeModal"></div>
 
-    <div class="modal-card" style="width: 680px; max-width: 95vw">
-      <header class="modal-card-head">
-        <p class="modal-card-title is-size-5 has-text-weight-semibold">
-          Create Letter — {{ row?.employeeNo }} ({{ row?.employeeName }})
-        </p>
-        <Button
-          color="text"
-          size="small"
-          icon-left="fas fa-times"
+    <div class="modal-card custom-dialog-card">
+      <!-- Header -->
+      <header class="modal-card-head custom-dialog-head">
+        <div>
+          <p
+            class="modal-card-title is-size-5 has-text-weight-bold has-text-grey-darker mb-1"
+          >
+            Other Information
+          </p>
+          <p class="is-size-7 has-text-grey">
+            {{
+              row?.employeeNo
+                ? `${row.employeeNo} — ${row.employeeName}`
+                : 'Search for an employee by name'
+            }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="custom-close-btn"
           aria-label="close"
           @click="closeModal"
-        />
+        >
+          <i class="fas fa-times"></i>
+        </button>
       </header>
 
-      <section class="modal-card-body">
-        <!-- Section: Payroll Information (Opsional sesuai tipe surat) -->
-        <div v-if="showPayroll" class="box mb-4">
-          <h4 class="title is-6 mb-3">Payroll Information</h4>
+      <!-- Body -->
+      <section class="modal-card-body custom-dialog-body">
+        <div class="columns is-multiline">
+          <!-- Letter City -->
+          <CompactField
+            label="Letter City"
+            v-model.trim="form.letterCity"
+            column-class="is-12"
+            :rules="[requiredRule]"
+          />
 
-          <div class="columns is-multiline">
+          <!-- Surat Kuasa Name -->
+          <CompactField
+            v-if="showSuratKuasa"
+            label="Surat Kuasa Name"
+            v-model.trim="form.letterSurat"
+            column-class="is-12"
+            :rules="[requiredRule]"
+          />
+
+          <!-- Letter Date -->
+          <DatePicker
+            label="Letter Date"
+            v-model="form.letterDate"
+            column-class="is-12"
+            :rules="[requiredRule]"
+          />
+
+          <!-- Surat Kuasa No. & Date -->
+          <template v-if="showSuratKuasa">
+            <CompactField
+              label="Surat Kuasa No."
+              v-model.trim="form.letterNoFs"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+            <DatePicker
+              label="Surat Kuasa Date"
+              v-model="form.letterTgl"
+              column-class="is-12"
+              :rules="[requiredRule]"
+            />
+          </template>
+
+          <!-- Section: Payroll Information (Opsional sesuai tipe surat) -->
+          <!-- <template v-if="showPayroll">
+            <div class="column is-12 pt-4 pb-1">
+              <hr class="my-2" />
+              <p
+                class="is-size-6 has-text-weight-semibold has-text-grey-darker"
+              >
+                Payroll Information
+              </p>
+            </div>
+
             <CompactField
               v-if="showPayrollDetail"
               label="Gaji Pokok"
@@ -66,51 +129,7 @@
               column-class="is-12"
               :rules="[requiredRule]"
             />
-          </div>
-        </div>
-
-        <!-- Section: Other Information -->
-        <div class="box">
-          <h4 class="title is-6 mb-3">Other Information</h4>
-
-          <div class="columns is-multiline">
-            <CompactField
-              label="Letter City"
-              v-model.trim="form.letterCity"
-              column-class="is-6"
-              :rules="[requiredRule]"
-            />
-            <CompactField
-              label="Letter Date"
-              v-model="form.letterDate"
-              type="date"
-              column-class="is-6"
-              :rules="[requiredRule]"
-            />
-
-            <!-- Conditional Surat Kuasa Fields (displayComp di Visualforce) -->
-            <template v-if="showSuratKuasa">
-              <CompactField
-                label="Surat Kuasa Name"
-                v-model.trim="form.letterSurat"
-                column-class="is-12"
-                :rules="[requiredRule]"
-              />
-              <CompactField
-                label="Surat Kuasa No."
-                v-model.trim="form.letterNoFs"
-                column-class="is-6"
-                :rules="[requiredRule]"
-              />
-              <CompactField
-                label="Surat Kuasa Date"
-                v-model="form.letterTgl"
-                type="date"
-                column-class="is-6"
-                :rules="[requiredRule]"
-              />
-            </template>
-          </div>
+          </template> -->
         </div>
 
         <p v-if="validationError" class="help is-danger mt-2">
@@ -118,11 +137,11 @@
         </p>
       </section>
 
-      <footer class="modal-card-foot is-justify-content-flex-end">
-        <Button color="secondary" @click="closeModal">Cancel</Button>
-        <Button @click="handlePreview">
-          Preview
-        </Button>
+      <!-- Footer -->
+      <footer
+        class="modal-card-foot custom-dialog-foot is-justify-content-flex-end"
+      >
+        <Button class="custom-print-btn" @click="handlePreview"> Print </Button>
       </footer>
     </div>
   </div>
@@ -132,7 +151,8 @@
 import { reactive, ref, watch } from 'vue';
 import Button from '@/components/~global/Button.vue';
 import CompactField from '@/components/~global/CompactField.vue';
-import type { LetterResultDTO } from './LetterResultTable.vue'; // Sesuaikan path import
+import type { LetterResultDTO } from './LetterResultTable.vue';
+import DatePicker from '@/components/~global/DatePicker.vue';
 
 export interface LetterOtherInfoPayload {
   row: LetterResultDTO;
@@ -263,3 +283,86 @@ const handlePreview = () => {
   });
 };
 </script>
+
+<style scoped>
+.custom-dialog-card {
+  width: 560px;
+  max-width: 95vw;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.custom-dialog-head {
+  background-color: #ffffff;
+  border-bottom: 1px solid #eceef2;
+  padding: 1.25rem 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.custom-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.custom-close-btn:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.custom-dialog-body {
+  background-color: #ffffff;
+  padding: 1.5rem 1.5rem 0.75rem;
+}
+
+/* Penyesuaian tampilan label & input di dalam CompactField */
+.custom-dialog-body :deep(.label) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.4rem;
+}
+
+.custom-dialog-body :deep(.input) {
+  border-radius: 8px;
+  border-color: #e5e7eb;
+  box-shadow: none;
+  height: 2.75rem;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.custom-dialog-body :deep(.input:focus) {
+  border-color: #9ca3af;
+}
+
+.custom-dialog-foot {
+  background-color: #ffffff;
+  border-top: none;
+  padding: 0.75rem 1.5rem 1.5rem;
+}
+
+.custom-print-btn {
+  background-color: #555555 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 0.55rem 1.6rem !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.custom-print-btn:hover {
+  background-color: #3f3f3f !important;
+}
+</style>

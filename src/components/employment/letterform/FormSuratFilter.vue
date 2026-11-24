@@ -79,16 +79,16 @@
         </div>
       </div>
 
-      <!-- Footer Action -->
       <div class="is-flex is-justify-content-flex-end mt-3">
-        <button
+        <Button
           type="submit"
-          class="button custom-submit-btn is-small px-4"
+          color="primary"
+          class="is-small"
           :class="{ 'is-loading': props.isLoading }"
           :disabled="!isFormValid || props.isLoading"
         >
           Show Data
-        </button>
+        </Button>
       </div>
     </CollabsibleSection>
   </AppForm>
@@ -105,6 +105,7 @@ import CheckBox from '@/components/~global/CheckBox.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 import useValidation from '@/composables/validation';
+import Button from '@/components/~global/Button.vue';
 
 export interface SelectOption {
   label: string;
@@ -318,26 +319,3 @@ const handleShowData = () => {
   emit('search', { ...filters });
 };
 </script>
-
-<style scoped lang="scss">
-.custom-submit-btn {
-  height: 2.35rem;
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 0.8rem;
-  background-color: #2563eb;
-  border-color: transparent;
-  color: #ffffff;
-
-  &:disabled {
-    background-color: #e5e7eb;
-    color: #9ca3af;
-    opacity: 1;
-    cursor: not-allowed;
-  }
-
-  &:not(:disabled):hover {
-    background-color: #1d4ed8;
-  }
-}
-</style>
