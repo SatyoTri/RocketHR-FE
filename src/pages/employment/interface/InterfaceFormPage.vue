@@ -21,8 +21,21 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode"
+            color="danger"
+            light
+            size="small"
+            icon-left="fas fa-trash"
+            data-testid="btn-delete"
+            permission="employment.interface.view"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="primary"
             size="small"
             :loading="saving"
             type="submit"
@@ -335,6 +348,46 @@ const handleClone = () => {
   });
 };
 
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Attendance Result',
+    message: 'Are you sure you want to delete this Attendance Result record?',
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/interfaces/${recordId.value}`);
+
+    notify({
+      type: 'success',
+      message: 'Attendance Result deleted successfully.',
+    });
+
+    if (isEmploymentDetailMode.value && employmentId.value) {
+      router.push({
+        name: 'employment-interface',
+        params: { id: employmentId.value },
+      });
+    } else {
+      router.back();
+    }
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : 'Failed to delete Attendance Result';
+    notify({
+      type: 'error',
+      message,
+    });
+    console.error(error);
+  }
+};
+
 onMounted(async () => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
@@ -353,5 +406,31 @@ onMounted(async () => {
   if (recordId.value) {
     fetchDetail(recordId.value);
   }
+});
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'employment.interface.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'employment.interface.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'employment.interface.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'employment.interface.delete',
+      execute: handleDelete,
+    },
+  },
 });
 </script>

@@ -153,6 +153,23 @@ const handleEdit = (row: Employment) => {
   });
 };
 
+const dateFilterFields = new Set([
+  'effectiveDateFrom',
+  'effectiveDateTo',
+  'terminationDateFrom',
+  'terminationDateTo',
+  'contractEndDateFrom',
+  'contractEndDateTo',
+]);
+
+const toIsoDateParam = (timestamp: number): string => {
+  const d = new Date(timestamp);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -168,10 +185,16 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   // Handle Dynamic Filter Props
   Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+
     if (Array.isArray(value) && value.length > 0) {
       searchParams.append(field, value.join(','));
     } else if (typeof value === 'string' && value.trim()) {
       searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      searchParams.append(field, String(value));
+    } else if (typeof value === 'number' && dateFilterFields.has(field)) {
+      searchParams.append(field, toIsoDateParam(value));
     }
   });
 

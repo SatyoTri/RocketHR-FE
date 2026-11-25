@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="interfaceData"
         :loading="loading"
@@ -14,10 +15,7 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
-              size="small"
-              icon-left="fas fa-pen"
+              color="secondary"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="employment.interface.edit"
@@ -25,9 +23,8 @@
               Edit
             </Button>
 
-            <Button
+            <!-- <Button
               color="danger"
-              light
               size="small"
               icon-left="fas fa-trash"
               data-testid="btn-delete"
@@ -35,7 +32,7 @@
               permission="employment.interface.delete"
             >
               Delete
-            </Button>
+            </Button> -->
           </div>
         </template>
       </BaseTable>
@@ -62,7 +59,9 @@ import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
 const route = useRoute();
-const isEmploymentDetail = computed(() => route.name === 'employment-interface');
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-interface'
+);
 
 type BaseTableExpose = {
   requestServerInteraction(): void;
@@ -71,7 +70,17 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword: string;
   employmentId?: string;
+  selected?: InterfaceDTO[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: InterfaceDTO[]];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected || [],
+  set: (val) => emit('update:selected', val),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -111,6 +120,16 @@ const columns = computed<TableColumn<InterfaceDTO>[]>(() => [
     },
   },
   {
+    key: 'employeeNo',
+    label: 'Employee No',
+    sortable: true,
+    field: (row) => row.employment?.name,
+    redirect: {
+      routeName: 'employment-detail',
+      params: 'employmentId',
+    },
+  },
+  {
     key: 'payrollPeriodId',
     label: 'Payroll Name',
     sortable: true,
@@ -129,6 +148,21 @@ const columns = computed<TableColumn<InterfaceDTO>[]>(() => [
       routeName: 'package-header-detail',
       params: 'packageHeaderId',
     },
+  },
+  {
+    key: 'totalWorkMonth',
+    label: 'Total Work Month',
+    sortable: true,
+  },
+  {
+    key: 'totalNoWorkAttendBefore',
+    label: 'Total No Work Attend Before',
+    sortable: true,
+  },
+  {
+    key: 'totalOvertimeIndex',
+    label: 'Total Overtime Index',
+    sortable: true,
   },
 ]);
 

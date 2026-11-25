@@ -22,12 +22,13 @@
 
           <Button
             v-if="!isCreateMode"
-            color="secondary"
-            data-testid="btn-delete"
+            color="danger"
+            light
             size="small"
-            :loading="saving"
+            icon-left="fas fa-trash"
+            data-testid="btn-delete"
+            permission="employment.assignment-request.view"
             @click="handleDelete"
-            permission="employment.assignment-request.delete"
           >
             Delete
           </Button>
@@ -503,5 +504,31 @@ onMounted(async () => {
   if (assignmentRequestId.value) {
     await fetchDetail(assignmentRequestId.value);
   }
+});
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'employment.assignment-request.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'employment.assignment-request.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'employment.assignment-request.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'employment.assignment-request.delete',
+      execute: handleDelete,
+    },
+  },
 });
 </script>

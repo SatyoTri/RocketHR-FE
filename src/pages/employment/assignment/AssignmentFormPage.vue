@@ -21,20 +21,25 @@
           </Button>
 
           <Button
-            color="secondary"
-            data-testid="btn-delete"
+            v-if="!isCreateMode"
+            color="danger"
+            light
             size="small"
-            permission="employment.assignment.delete"
+            icon-left="fas fa-trash"
+            data-testid="btn-delete"
+            permission="employment.assignment.view"
+            @click="handleDelete"
           >
             Delete
           </Button>
 
           <Button
             v-if="isEditMode"
+            color="secondary"
             size="small"
+            :loading="saving"
             type="submit"
             form="assignment-form"
-            :loading="saving"
             :permission="
               isCreateMode
                 ? 'employment.assignment.create'
@@ -373,6 +378,49 @@ const handleClone = () => {
   });
 };
 
+const handleDelete = async () => {
+  const idParam = assignmentId.value;
+  if (!idParam) return;
+
+  const isConfirmed = await confirm({
+    title: 'Delete Assignment',
+    message: `Are you sure you want to delete this Assignment record?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/assignments/${idParam}`);
+
+    notify({
+      type: 'success',
+      message: 'Assignment deleted successfully.',
+    });
+
+    if (isEmploymentDetailMode.value && employmentId.value) {
+      router.push({
+        name: 'employment-assignment',
+        params: { id: employmentId.value },
+      });
+    } else {
+      router.push({
+        name: 'assignment',
+      });
+    }
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : 'Failed to delete Assignment';
+    notify({
+      type: 'error',
+      message,
+    });
+    console.error(error);
+  }
+};
+
 onMounted(async () => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
@@ -393,5 +441,31 @@ onMounted(async () => {
   if (assignmentId.value) {
     await fetchDetail(assignmentId.value);
   }
+});
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'employment.assignment.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'employment.assignment.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'employment.assignment.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'employment.assignment.delete',
+      execute: handleDelete,
+    },
+  },
 });
 </script>

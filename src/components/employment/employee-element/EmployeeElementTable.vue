@@ -59,6 +59,7 @@ import { api } from '@/boot/axios';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useNumber } from '@/composables/number';
 
 const router = useRouter();
 const route = useRoute();
@@ -94,6 +95,13 @@ const employeeElementData = ref<PageDto<EmployeeElement>>({
   totalPages: 0,
   last: false,
 });
+
+const { formatCurrencyRp } = useNumber();
+
+const displayCurrency = (val?: number | null) => {
+  if (val === null || val === undefined) return '-';
+  return formatCurrencyRp(val);
+};
 
 const columns = computed<TableColumn<EmployeeElement>[]>(() => [
   {
@@ -134,14 +142,26 @@ const columns = computed<TableColumn<EmployeeElement>[]>(() => [
     },
   },
   {
+    key: 'payrollElementId',
+    label: 'Payroll Element',
+    sortable: true,
+    field: (row) => row.payrollElement?.name,
+    redirect: {
+      routeName: 'payroll-element-detail',
+      params: 'payrollElementId',
+    },
+  },
+  {
     key: 'processValue',
     label: 'Process Value',
     sortable: true,
+    field: (row) => displayCurrency(row.processValue),
   },
   {
     key: 'valueResult',
     label: 'Value Result',
     sortable: true,
+    field: (row) => displayCurrency(row.valueResult),
   },
 ]);
 

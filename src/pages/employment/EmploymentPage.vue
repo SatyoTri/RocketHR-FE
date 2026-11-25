@@ -107,6 +107,13 @@ const emptyEmploymentFilters = (): EmploymentFilterValues => ({
   employmentNo: [],
   employeeName: [],
   employeeStatus: '',
+  isActive: false,
+  effectiveDateFrom: null,
+  effectiveDateTo: null,
+  terminationDateFrom: null,
+  terminationDateTo: null,
+  contractEndDateFrom: null,
+  contractEndDateTo: null,
 });
 
 const employmentFilters = ref<EmploymentFilterValues>(emptyEmploymentFilters());
@@ -126,6 +133,18 @@ const filterSummary = computed(() => {
     ...(filters.employmentNo?.length ? ['Employment No'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
     ...(filters.employeeStatus?.trim() ? ['Employee Status'] : []),
+    ...(filters.isActive !== null && filters.isActive !== undefined
+      ? ['Active Status']
+      : []),
+    ...(filters.effectiveDateFrom || filters.effectiveDateTo
+      ? ['Effective Date']
+      : []),
+    ...(filters.terminationDateFrom || filters.terminationDateTo
+      ? ['Termination Date']
+      : []),
+    ...(filters.contractEndDateFrom || filters.contractEndDateTo
+      ? ['Contract End Date']
+      : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 
@@ -177,7 +196,6 @@ const loading = ref(false);
 
 const selectedRows = ref<Employment[]>([]);
 
-// Bagian Script Parent (handleBulkDelete)
 const handleBulkDelete = async () => {
   if (selectedRows.value.length === 0) {
     notify({
@@ -201,7 +219,6 @@ const handleBulkDelete = async () => {
     loading.value = true;
     const idsToDelete = selectedRows.value.map((row) => row.id);
 
-    // FIX: Ubah dari educations menjadi employments
     await api.delete('/api/hcadmin/employments/bulk-deletes', {
       data: { ids: idsToDelete },
     });

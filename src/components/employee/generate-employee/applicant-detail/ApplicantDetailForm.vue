@@ -69,7 +69,7 @@
           placeholder="Select FKP Header"
           column-class="is-6"
           :searchable="true"
-          :disabled="!isEditMode || isLocked"
+          :disabled="true"
           :required="false"
           :initial-label="form.fkpRequest?.requestNo"
         />
@@ -104,7 +104,7 @@
           placeholder="Select Position"
           column-class="is-6"
           :searchable="true"
-          :disabled="!isEditMode || isLocked"
+          :disabled="true"
           :initial-label="form.fkpRequest?.position?.name"
         />
 

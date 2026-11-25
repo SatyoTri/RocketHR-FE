@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="assignmentRequestData"
         :loading="loading"
@@ -62,11 +63,18 @@ const props = defineProps<{
   employmentId?: string;
   filterIds?: string;
   filters?: AssignmentRequestFilterValues;
+  selected?: AssignmentRequest[];
 }>();
 
 const emit = defineEmits<{
   refreshed: [timestamp: number];
+  'update:selected': [value: AssignmentRequest[]];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected || [],
+  set: (val) => emit('update:selected', val),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);

@@ -240,24 +240,24 @@ const handlePreview = () => {
     return;
   }
 
-  if (props.showPayroll) {
-    if (
-      props.showPayrollDetail &&
-      (!form.gapok || !form.tSpesial || !form.tKhusus)
-    ) {
-      validationError.value =
-        'Gaji Pokok, T. Specialist, dan T. Khusus wajib diisi.';
-      return;
-    }
-    if (props.showBantuanPenugasan && !form.bantuanPenugasan) {
-      validationError.value = 'B. Penugasan wajib diisi.';
-      return;
-    }
-    if (!form.bantuanTempat) {
-      validationError.value = 'B. Tempat Tinggal wajib diisi.';
-      return;
-    }
-  }
+  // if (props.showPayroll) {
+  //   if (
+  //     props.showPayrollDetail &&
+  //     (!form.gapok || !form.tSpesial || !form.tKhusus)
+  //   ) {
+  //     validationError.value =
+  //       'Gaji Pokok, T. Specialist, dan T. Khusus wajib diisi.';
+  //     return;
+  //   }
+  //   if (props.showBantuanPenugasan && !form.bantuanPenugasan) {
+  //     validationError.value = 'B. Penugasan wajib diisi.';
+  //     return;
+  //   }
+  //   if (!form.bantuanTempat) {
+  //     validationError.value = 'B. Tempat Tinggal wajib diisi.';
+  //     return;
+  //   }
+  // }
 
   validationError.value = '';
   emit('preview', {

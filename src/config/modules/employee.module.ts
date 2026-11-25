@@ -10,6 +10,7 @@ import {
   HomeUser,
   StatsReport,
   Dashboard,
+  UserBadgeCheck,
 } from '@iconoir/vue';
 
 export const employeeModule: ModuleConfig = {
@@ -34,7 +35,7 @@ export const employeeModule: ModuleConfig = {
     },
     {
       label: 'Generate Employee',
-      icon: User,
+      icon: UserBadgeCheck,
       to: '/employee/applicants/not-generated',
       permission: 'employee.employee-list.view',
     },

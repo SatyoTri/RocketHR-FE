@@ -9,6 +9,10 @@ import {
   ArrowRight,
   SettingsProfiles,
   ListSelect,
+  ClipboardCheck,
+  Community,
+  JournalPage,
+  GitPullRequest,
 } from '@iconoir/vue';
 
 export const employmentModule: ModuleConfig = {
@@ -22,25 +26,25 @@ export const employmentModule: ModuleConfig = {
   sidebar: [
     {
       label: 'Employment',
-      icon: UserBadgeCheck,
+      icon: Community,
       to: '/employment/employment-list',
       permission: 'employment.employment.view',
     },
     {
       label: 'Assignment',
-      icon: TaskList,
+      icon: ClipboardCheck,
       to: '/employment/assignment',
       permission: 'employment.assignment.view',
     },
     {
       label: 'Interface',
-      icon: ArrowRight,
+      icon: JournalPage,
       to: '/employment/interfaces',
       permission: 'employment.interface.view',
     },
     {
       label: 'Assignment Request',
-      icon: ListSelect,
+      icon: GitPullRequest,
       to: '/employment/assignment-request',
       permission: 'employment.assignment-request.view',
     },

@@ -58,11 +58,20 @@
             Add Assignment
           </Button>
         </div>
+        <Button
+          color="secondary"
+          size="small"
+          @click="handleBulkDelete"
+          permission="employment.assignment.delete"
+        >
+          Delete
+        </Button>
       </div>
     </div>
 
     <AssignmentTable
       ref="tableComponentRef"
+      v-model:selected="selectedRows"
       :search-keyword="searchKeyword"
       :employment-id="employmentId"
       :filters="assignmentFilters"
@@ -80,10 +89,19 @@ import AssignmentFilter from '@/components/employment/assignment/AssignmentFilte
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import { Filter, Refresh } from '@iconoir/vue';
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import type { Assignment } from '@/components/employment/assignment/assignment';
 
 const router = useRouter();
 const route = useRoute();
 const goCreate = () => router.push({ name: 'assignment-create' });
+
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
+const loading = ref(false);
+const selectedRows = ref<Assignment[]>([]);
 
 const searchKeyword = ref('');
 const appliedSearchKeyword = ref('');
@@ -100,6 +118,10 @@ const emptyAssignmentFilters = (): AssignmentFilterValues => ({
   actionType: '',
   employmentNo: [],
   letterNumber: '',
+  startDateFrom: null,
+  startDateTo: null,
+  endDateFrom: null,
+  endDateTo: null,
 });
 
 const assignmentFilters = ref<AssignmentFilterValues>(emptyAssignmentFilters());
@@ -113,6 +135,52 @@ const triggerTableSearch = () => {
   tableComponentRef.value?.refreshTable();
 };
 
+const handleBulkDelete = async () => {
+  if (selectedRows.value.length === 0) {
+    notify({
+      type: 'warning',
+      message: 'Please select at least one assignment record to delete.',
+    });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Bulk Delete Assignment Records',
+    message: `Are you sure you want to delete ${selectedRows.value.length} selected assignment records?`,
+    confirmText: 'Yes, Delete All',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    loading.value = true;
+    const idsToDelete = selectedRows.value.map((row) => row.id);
+
+    await api.delete('/api/hcadmin/assignments/bulk-deletes', {
+      data: { ids: idsToDelete },
+    });
+
+    notify({
+      type: 'success',
+      message: `${selectedRows.value.length} assignment records deleted successfully.`,
+    });
+
+    selectedRows.value = [];
+    tableComponentRef.value?.refreshTable();
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : 'Failed to delete assignment records';
+    notify({
+      type: 'error',
+      message,
+    });
+  } finally {
+    loading.value = false;
+  }
+};
+
 const filterSummary = computed(() => {
   const filters = assignmentFilters.value;
   const activeFilters = [
@@ -120,6 +188,8 @@ const filterSummary = computed(() => {
     ...(filters.actionType?.trim() ? ['Action Type'] : []),
     ...(filters.employmentNo?.length ? ['Employment No'] : []),
     ...(filters.letterNumber?.trim() ? ['Letter No'] : []),
+    ...(filters.startDateFrom || filters.startDateTo ? ['Start Date'] : []),
+    ...(filters.endDateFrom || filters.endDateTo ? ['End Date'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

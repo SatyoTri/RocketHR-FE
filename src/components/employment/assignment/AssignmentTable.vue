@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="assignmentData"
         :loading="loading"
@@ -79,11 +80,18 @@ const props = defineProps<{
   employmentId?: string;
   filterIds?: string;
   filters?: AssignmentFilterValues;
+  selected?: Assignment[];
 }>();
 
 const emit = defineEmits<{
   refreshed: [timestamp: number];
+  'update:selected': [value: Assignment[]];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected || [],
+  set: (val) => emit('update:selected', val),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -209,6 +217,14 @@ const handleDelete = async (row: Assignment) => {
   }
 };
 
+const toIsoDateParam = (timestamp: number): string => {
+  const d = new Date(timestamp);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -243,6 +259,27 @@ const onRequest = async (tableProps: TableRequestDto) => {
     }
     if (props.filters.letterNumber?.trim()) {
       searchParams.append('letterNumber', props.filters.letterNumber.trim());
+    }
+    if (props.filters.startDateFrom) {
+      searchParams.append(
+        'startDateFrom',
+        toIsoDateParam(props.filters.startDateFrom)
+      );
+    }
+    if (props.filters.startDateTo) {
+      searchParams.append(
+        'startDateTo',
+        toIsoDateParam(props.filters.startDateTo)
+      );
+    }
+    if (props.filters.endDateFrom) {
+      searchParams.append(
+        'endDateFrom',
+        toIsoDateParam(props.filters.endDateFrom)
+      );
+    }
+    if (props.filters.endDateTo) {
+      searchParams.append('endDateTo', toIsoDateParam(props.filters.endDateTo));
     }
   }
 
