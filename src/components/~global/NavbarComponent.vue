@@ -24,64 +24,75 @@
         >
           <div class="dropdown-trigger">
             <button
-              class="button is-white user-action-btn"
+              class="button is-white user-action-btn is-flex is-align-items-center"
               aria-haspopup="true"
               aria-controls="dropdown-menu"
               @click.prevent="toggleDropdown"
             >
-              <!-- User Info (Disembunyikan di HP menggunakan is-hidden-mobile) -->
+              <!-- User Info (Disembunyikan di HP) -->
               <div class="user-info mr-3 has-text-right is-hidden-mobile">
                 <span
-                  class="user-name is-block has-text-weight-bold is-size-7-mobile is-size-6-desktop"
+                  class="user-name is-block has-text-weight-bold has-text-grey-dark is-size-7 mb-0"
                 >
                   {{ employeeName }}
                 </span>
-                <span class="user-role is-block has-text-grey is-size-7">
+                <span class="user-role is-block has-text-grey">
                   {{ jobTitle }}
                 </span>
               </div>
 
               <!-- Avatar Wrapper -->
               <div class="avatar-wrapper mr-2">
-                <div class="avatar">A</div>
+                <div class="avatar">{{ userInitials }}</div>
                 <div class="status-dot"></div>
               </div>
 
-              <span class="icon is-small">
-                <i class="fas fa-angle-down" aria-hidden="true"></i>
+              <!-- Arrow Icon -->
+              <span
+                class="icon is-small has-text-grey arrow-icon"
+                :class="{ 'is-rotated': dropdownActive }"
+              >
+                <NavArrowDown width="16" height="16" />
               </span>
             </button>
           </div>
 
-          <!-- Dropdown Content -->
+          <!-- Dropdown Content (Diselaraskan dengan Popover Sidebar) -->
           <div class="dropdown-menu" id="dropdown-menu" role="menu">
-            <div class="dropdown-content">
-              <!-- Profil info untuk versi mobile (opsional) -->
+            <div class="dropdown-content user-popover has-background-white">
+              <!-- Profil info untuk versi mobile -->
               <div
-                class="dropdown-item is-hidden-tablet has-text-centered mb-2"
+                class="mobile-user-header is-hidden-tablet px-3 py-2 mb-1 has-text-left"
               >
-                <strong>Peloy Bengkel</strong><br />
-                <span class="is-size-7 has-text-grey">Data Analyst</span>
+                <p
+                  class="has-text-weight-bold has-text-grey-dark is-size-7 mb-0 line-height-tight"
+                >
+                  {{ employeeName }}
+                </p>
+                <p class="user-role has-text-grey line-height-tight">
+                  {{ jobTitle }}
+                </p>
               </div>
-              <hr class="dropdown-divider is-hidden-tablet" />
+              <hr class="dropdown-divider is-hidden-tablet my-1" />
 
-              <a class="dropdown-item" @click.prevent="goProfile">
-                <span class="icon mr-2">
-                  <i class="fas fa-user-circle"></i>
-                </span>
-                <span>Profile</span>
+              <!-- Menu Detail Profile -->
+              <a
+                class="dropdown-item popover-item is-flex is-align-items-center has-text-grey-dark has-text-weight-medium is-size-7"
+                @click.prevent="goProfile"
+              >
+                <User width="16" height="16" class="mr-2" />
+                <span>Detail Profile</span>
               </a>
 
-              <hr class="dropdown-divider" />
+              <hr class="dropdown-divider my-1" />
 
+              <!-- Menu Logout -->
               <a
-                class="dropdown-item has-text-danger"
+                class="dropdown-item popover-item logout-item is-flex is-align-items-center has-text-danger has-text-weight-medium is-size-7"
                 @click.prevent="handleLogout"
               >
-                <span class="icon mr-2">
-                  <i class="fas fa-sign-out-alt"></i>
-                </span>
-                <span>Log Out</span>
+                <LogOut width="16" height="16" class="mr-2" />
+                <span>Logout</span>
               </a>
             </div>
           </div>
@@ -97,6 +108,7 @@ import { useRouter } from 'vue-router';
 import { computed, ref } from 'vue';
 import GlobalSearch from './GlobalSearch.vue';
 import { useUserStore } from '@/stores/user/user-store.js';
+import { NavArrowDown, User, LogOut } from '@iconoir/vue';
 
 const authStore = useAuthStore();
 const userStore = useUserStore();
@@ -112,11 +124,21 @@ const jobTitle = computed(() => {
   return userStore.user?.jobTitle?.name || '-';
 });
 
+// Mengambil 1-2 huruf inisial dari nama user
+const userInitials = computed(() => {
+  const name = employeeName.value;
+  if (!name || name === '-') return 'U';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+});
+
 const toggleDropdown = () => {
   dropdownActive.value = !dropdownActive.value;
 };
 
 const handleLogout = () => {
+  dropdownActive.value = false;
   authStore.signOut();
 };
 
@@ -129,7 +151,7 @@ const goProfile = () => {
 <style scoped>
 /* Wrapper untuk floating effect */
 .navbar-wrapper {
-  padding: 0.5rem 1rem; /* Padding lebih kecil untuk mobile */
+  padding: 0.5rem 1rem;
   display: flex;
   justify-content: center;
   position: sticky;
@@ -143,7 +165,7 @@ const goProfile = () => {
   align-items: center;
   justify-content: space-between;
   border-radius: 50px;
-  padding: 0.5rem 1rem; /* Padding lebih kecil untuk mobile */
+  padding: 0.5rem 1rem;
   width: 100%;
   max-width: 1400px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -152,7 +174,7 @@ const goProfile = () => {
 }
 
 .navbar-logo {
-  max-height: 2.5rem; /* Menjaga ukuran logo agar tidak terlalu besar di HP */
+  max-height: 2.5rem;
 }
 
 /* Search Container */
@@ -160,7 +182,7 @@ const goProfile = () => {
   flex: 1;
   display: flex;
   justify-content: center;
-  padding: 0 0.5rem; /* Kurangi padding antar elemen di mobile */
+  padding: 0 0.5rem;
 }
 
 /* Styling pencarian Bulma */
@@ -170,7 +192,7 @@ const goProfile = () => {
   background-color: var(--color-grey-50);
   border: 1px solid var(--color-grey-200);
   width: 100%;
-  min-width: 120px; /* Di mobile bisa mengecil */
+  min-width: 120px;
   box-shadow: none;
 }
 
@@ -178,13 +200,27 @@ const goProfile = () => {
 .user-action-btn {
   border: none;
   height: auto;
-  padding: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-large);
   background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.user-action-btn:hover {
+  background-color: var(--color-grey-50);
 }
 
 .user-action-btn:focus,
 .user-action-btn:active {
   box-shadow: none !important;
+}
+
+.arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.arrow-icon.is-rotated {
+  transform: rotate(180deg);
 }
 
 /* Avatar Custom & Status Indicator */
@@ -193,8 +229,8 @@ const goProfile = () => {
 }
 
 .avatar {
-  width: 35px; /* Sedikit lebih kecil di HP */
-  height: 35px;
+  width: 36px;
+  height: 36px;
   background-color: var(--color-grey-700);
   color: var(--color-white-100);
   border-radius: 50%;
@@ -216,8 +252,43 @@ const goProfile = () => {
   border-radius: 50%;
 }
 
+.line-height-tight,
 .user-name {
   line-height: 1.2;
+}
+
+.user-role {
+  font-size: var(--font-size-c3);
+  line-height: 1.2;
+}
+
+/* --- Styling Popover Dropdown (Konsisten dengan Sidebar) --- */
+.dropdown-menu {
+  padding-top: 10px;
+  min-width: 210px;
+}
+
+.user-popover {
+  border-radius: var(--radius-large);
+  border: 1px solid var(--color-grey-200);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 6px;
+}
+
+.popover-item {
+  background-color: transparent !important;
+  padding: 8px 12px !important;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+  width: 100%;
+}
+
+.popover-item:hover {
+  background-color: var(--color-grey-100) !important;
+}
+
+.logout-item:hover {
+  background-color: #fff5f5 !important;
 }
 
 /* --- Media Queries untuk layar Tablet & Desktop --- */
@@ -233,12 +304,12 @@ const goProfile = () => {
   }
   :deep(.custom-global-search input),
   :deep(.custom-global-search .input) {
-    min-width: 300px; /* Kembalikan min-width 300px di layar lebar */
+    min-width: 300px;
   }
   .avatar {
     width: 40px;
     height: 40px;
-    font-size: var(--font-size-h5);
+    font-size: var(--font-size-b1);
   }
   .status-dot {
     width: 12px;

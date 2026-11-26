@@ -117,6 +117,19 @@ export enum AssignmentActionType {
   EXTEND_CONTRACT_OUTSOURCE = 'Extend Contract Outsource',
 }
 
+export enum ActionRequest {
+  PERMANENT_EMPLOYEE = 'Permanent',
+  EXTEND_CONTRACT_EMPLOYEE = 'Extend Contract',
+  TERMINATE_EMPLOYEE = 'Terminate',
+  DEMOTION_EMPLOYEE = 'Demotion Employee',
+  PROMOTION_EMPLOYEE = 'Promotion',
+  MUTATION_EMPLOYEE = 'Mutation',
+  ADDITIONAL_POSITION_EMPLOYEE = 'Additional Position',
+  RELEASE_ADDITIONAL_POSITION_EMPLOYEE = 'Release Position',
+  ADJUST_EMPLOYEE_GRADE = 'Adjust Employee Grade',
+  CHANGE_DIRECT_SUPERVISOR = 'Change Direct Supervisor',
+}
+
 export enum AssignmentEmployeeStatus {
   PERMANENT = 'Permanent',
   CONTRACT_1 = 'Contract 1',

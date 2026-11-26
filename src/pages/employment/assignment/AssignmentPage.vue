@@ -115,7 +115,7 @@ const employmentId = computed(() => route.params.id as string | undefined);
 
 const emptyAssignmentFilters = (): AssignmentFilterValues => ({
   assignmentNo: [],
-  actionType: '',
+  actionType: [],
   employmentNo: [],
   letterNumber: '',
   startDateFrom: null,
@@ -171,7 +171,9 @@ const handleBulkDelete = async () => {
     tableComponentRef.value?.refreshTable();
   } catch (error: unknown) {
     const message =
-      error instanceof Error ? error.message : 'Failed to delete assignment records';
+      error instanceof Error
+        ? error.message
+        : 'Failed to delete assignment records';
     notify({
       type: 'error',
       message,
@@ -185,7 +187,7 @@ const filterSummary = computed(() => {
   const filters = assignmentFilters.value;
   const activeFilters = [
     ...(filters.assignmentNo?.length ? ['Assignment No'] : []),
-    ...(filters.actionType?.trim() ? ['Action Type'] : []),
+    ...(filters.actionType?.length ? ['Action Type'] : []),
     ...(filters.employmentNo?.length ? ['Employment No'] : []),
     ...(filters.letterNumber?.trim() ? ['Letter No'] : []),
     ...(filters.startDateFrom || filters.startDateTo ? ['Start Date'] : []),

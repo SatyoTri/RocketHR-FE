@@ -10,7 +10,7 @@
 
       <div class="level-right">
         <Button
-          color="info"
+          color="secondary"
           size="small"
           :loading="saving"
           type="submit"

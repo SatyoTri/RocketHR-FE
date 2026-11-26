@@ -22,10 +22,8 @@
 
           <Button
             v-if="!isCreateMode"
-            color="danger"
-            light
+            color="secondary"
             size="small"
-            icon-left="fas fa-trash"
             data-testid="btn-delete"
             permission="employment.assignment-request.view"
             @click="handleDelete"
@@ -35,6 +33,7 @@
 
           <Button
             v-if="isEditMode"
+            color="secondary"
             size="small"
             type="submit"
             form="assignment-request-form"

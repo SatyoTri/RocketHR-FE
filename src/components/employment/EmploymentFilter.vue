@@ -56,13 +56,16 @@
       />
     </template>
 
-    <template #group-employeeStatus>
-      <Dropdown
+    <template #group-employeeStatus="{ active }">
+      <PaginatedCheckboxList
         v-model="draftFilters.employeeStatus"
-        label="Employee Status"
-        type="text"
-        column-class="is-12"
         :options="employeeStatusOptions"
+        label-key="label"
+        value-key="value"
+        search-placeholder="Search employee status..."
+        :active="active"
+        @loaded-values="loadedValuesByGroup.employeeStatus = $event"
+        @search-change="searchByGroup.employeeStatus = $event"
       />
     </template>
 
@@ -120,14 +123,13 @@ import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vu
 import FilterPopoverLayout, {
   type ActiveDisplayItem,
 } from '@/components/~global/FilterPopoverLayout.vue';
-import Dropdown from '../~global/Dropdown.vue';
 import ToggleButton from '../~global/ToggleButton.vue';
 import { EmployeeStatus } from './employment';
 
 export interface EmploymentFilterValues {
   employmentNo: string[];
   employeeName: string[];
-  employeeStatus: string;
+  employeeStatus: string[];
   isActive: boolean;
   effectiveDateFrom: number | null;
   effectiveDateTo: number | null;
@@ -160,7 +162,7 @@ const filterGroups = [
 const emptyFilters = (): EmploymentFilterValues => ({
   employmentNo: [],
   employeeName: [],
-  employeeStatus: '',
+  employeeStatus: [],
   isActive: false,
   effectiveDateFrom: null,
   effectiveDateTo: null,
@@ -181,17 +183,19 @@ const activeStatusParams = computed<Record<string, string>>(() => {
 const loadedValuesByGroup = reactive({
   employmentNo: [] as string[],
   employeeName: [] as string[],
+  employeeStatus: [] as string[],
 });
 
 const searchByGroup = reactive({
   employmentNo: '',
   employeeName: '',
+  employeeStatus: '',
 });
 
 type MultiSelectGroup = keyof typeof loadedValuesByGroup;
 
 const isMultiSelectGroup = (key: string): key is MultiSelectGroup =>
-  key === 'employmentNo' || key === 'employeeName';
+  key === 'employmentNo' || key === 'employeeName' || key === 'employeeStatus';
 
 const getMultiSelectGroup = (key: string) => {
   if (!isMultiSelectGroup(key)) return undefined;
@@ -213,7 +217,7 @@ watch(
         ...props.filters,
         employmentNo: [...(props.filters.employmentNo || [])],
         employeeName: [...(props.filters.employeeName || [])],
-        employeeStatus: props.filters.employeeStatus || '',
+        employeeStatus: [...(props.filters.employeeStatus || [])],
         isActive: props.filters.isActive ?? false,
         effectiveDateFrom: props.filters.effectiveDateFrom ?? null,
         effectiveDateTo: props.filters.effectiveDateTo ?? null,
@@ -243,9 +247,6 @@ const getBadgeCount = (groupKey: string): number => {
   const group = getMultiSelectGroup(groupKey);
   if (group) return group.selectedValues.length;
 
-  if (groupKey === 'employeeStatus') {
-    return draftFilters.employeeStatus ? 1 : 0;
-  }
   if (groupKey === 'effectiveDate') {
     return (
       (draftFilters.effectiveDateFrom ? 1 : 0) +
@@ -310,13 +311,9 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
     list.push({ groupKey: 'employeeName', value: val, label: val })
   );
 
-  if (draftFilters.employeeStatus) {
-    list.push({
-      groupKey: 'employeeStatus',
-      value: draftFilters.employeeStatus,
-      label: draftFilters.employeeStatus,
-    });
-  }
+  draftFilters.employeeStatus.forEach((val) =>
+    list.push({ groupKey: 'employeeStatus', value: val, label: val })
+  );
 
   if (draftFilters.effectiveDateFrom) {
     list.push({
@@ -385,11 +382,6 @@ const removeActiveItem = (groupKey: string, value: string | number) => {
     return;
   }
 
-  if (groupKey === 'employeeStatus') {
-    draftFilters.employeeStatus = '';
-    return;
-  }
-
   if (groupKey === 'effectiveDate') {
     if (value === 'from') draftFilters.effectiveDateFrom = null;
     if (value === 'to') draftFilters.effectiveDateTo = null;
@@ -437,6 +429,7 @@ const applyFilters = () => {
     ...draftFilters,
     employmentNo: [...draftFilters.employmentNo],
     employeeName: [...draftFilters.employeeName],
+    employeeStatus: [...draftFilters.employeeStatus],
   });
 };
 

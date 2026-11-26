@@ -74,7 +74,6 @@
         </span>
         <span class="is-size-7">Notification</span>
 
-        <!-- Opsional: Tambahkan badge merah jika ada unread di sidebar -->
         <span
           v-if="notificationStore.unreadCount > 0"
           class="sidebar-notification-badge ml-auto"
@@ -87,6 +86,7 @@
         </span>
       </div>
 
+      <!-- Dropdown / Popover User Menu -->
       <div
         v-if="localIsOpen && showUserMenu"
         class="user-popover-container mb-2"
@@ -95,15 +95,30 @@
           <ul class="menu-list is-size-7">
             <li>
               <a
-                class="is-active-item has-text-grey-dark has-text-weight-medium"
+                class="popover-item is-flex is-align-items-center has-text-grey-dark has-text-weight-medium"
+                @click="onDetailProfile"
               >
-                Detail Profile
+                <User width="16" height="16" class="mr-2" />
+                <span>Detail Profile</span>
+              </a>
+            </li>
+            <li class="my-1">
+              <hr class="dropdown-divider my-1" />
+            </li>
+            <li>
+              <a
+                class="popover-item logout-item is-flex is-align-items-center has-text-danger has-text-weight-medium"
+                @click="handleLogout"
+              >
+                <LogOut width="16" height="16" class="mr-2" />
+                <span>Logout</span>
               </a>
             </li>
           </ul>
         </div>
       </div>
 
+      <!-- User Profile Card Trigger -->
       <div
         class="user-profile-card is-flex is-align-items-center p-2"
         :class="{ 'is-justify-content-center': !localIsOpen }"
@@ -129,7 +144,11 @@
           </p>
         </div>
 
-        <span v-if="localIsOpen" class="icon is-small has-text-grey">
+        <span
+          v-if="localIsOpen"
+          class="icon is-small has-text-grey arrow-icon"
+          :class="{ 'is-rotated': showUserMenu }"
+        >
           <NavArrowDown width="16" height="16" />
         </span>
       </div>
@@ -139,11 +158,20 @@
 
 <script setup lang="ts">
 import { Component, computed, ref, watch } from 'vue';
+import { useRouter } from 'vue-router';
 import type { ModuleMenuItem } from '@/config/modules';
 import SidebarTree from './SidebarTree.vue';
-import { SidebarCollapse, Search, Bell, NavArrowDown } from '@iconoir/vue';
+import {
+  SidebarCollapse,
+  Search,
+  Bell,
+  NavArrowDown,
+  User,
+  LogOut,
+} from '@iconoir/vue';
 import { useUserStore } from '@/stores/user/user-store.js';
-import { useNotificationStore } from '@/stores/notification/notification-store'; // Import store notifikasi
+import { useNotificationStore } from '@/stores/notification/notification-store';
+import { useAuthStore } from '@/stores/authentication/auth-store.js';
 
 interface Props {
   moduleTitle?: string;
@@ -156,8 +184,9 @@ const props = withDefaults(defineProps<Props>(), {
   isOpen: true,
 });
 
+const router = useRouter();
 const userStore = useUserStore();
-const notificationStore = useNotificationStore(); // Inisiasi store
+const notificationStore = useNotificationStore();
 
 const employeeName = computed(() => {
   return userStore.user?.employee?.name || userStore.user?.username || '-';
@@ -167,8 +196,12 @@ const jobTitle = computed(() => {
   return userStore.user?.jobTitle?.name || '-';
 });
 
-// Tambahkan 'open-notification' pada emits
-const emit = defineEmits(['toggle', 'open-search', 'open-notification']);
+const emit = defineEmits([
+  'toggle',
+  'open-search',
+  'open-notification',
+  'logout',
+]);
 
 const localIsOpen = ref(props.isOpen);
 const showUserMenu = ref(false);
@@ -177,11 +210,17 @@ watch(
   () => props.isOpen,
   (newVal) => {
     localIsOpen.value = newVal;
+    if (!newVal) {
+      showUserMenu.value = false;
+    }
   }
 );
 
 const toggleSidebar = () => {
   localIsOpen.value = !localIsOpen.value;
+  if (!localIsOpen.value) {
+    showUserMenu.value = false;
+  }
   emit('toggle', localIsOpen.value);
 };
 
@@ -189,9 +228,18 @@ const onSearchClick = () => {
   emit('open-search');
 };
 
-// Fungsi trigger notifikasi
 const onNotificationClick = () => {
   emit('open-notification');
+};
+
+const onDetailProfile = () => {
+  showUserMenu.value = false;
+  router.push('/profile'); // Sesuaikan dengan route halaman profile Anda
+};
+
+const authStore = useAuthStore();
+const handleLogout = () => {
+  authStore.signOut();
 };
 </script>
 
@@ -207,6 +255,7 @@ const onNotificationClick = () => {
   align-items: center;
   justify-content: center;
 }
+
 .sidebar-module {
   height: 100vh;
   width: 317px;
@@ -232,7 +281,6 @@ const onNotificationClick = () => {
   display: block;
 }
 
-/* Hover styling untuk Search & Toggle Button */
 .header-actions .action-btn {
   background: transparent;
   border: none;
@@ -272,6 +320,11 @@ const onNotificationClick = () => {
   border-radius: var(--radius-control);
 }
 
+/* Tambahkan position: relative agar popover terikat pada footer */
+.sidebar-footer {
+  position: relative;
+}
+
 .notification-card {
   border: 1px solid var(--color-grey-200);
   border-radius: 20px;
@@ -284,10 +337,19 @@ const onNotificationClick = () => {
   border-radius: var(--radius-large);
   cursor: pointer;
   transition: background-color 0.2s;
+  user-select: none;
 }
 
 .user-profile-card:hover {
   background-color: var(--color-grey-50);
+}
+
+.arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.arrow-icon.is-rotated {
+  transform: rotate(180deg);
 }
 
 .avatar-wrapper {
@@ -322,19 +384,34 @@ const onNotificationClick = () => {
   font-size: var(--font-size-c3);
 }
 
+/* Positioning Popover tepat di atas user-profile-card */
 .user-popover-container {
   position: absolute;
-  bottom: calc(100% + 8px);
+  bottom: 72px; /* Sesuaikan tinggi card + padding footer */
   left: 16px;
   right: 16px;
-  z-index: 10;
+  z-index: 20;
 }
 
 .user-popover {
   border-radius: var(--radius-large);
   border: 1px solid var(--color-grey-200);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  padding: 8px;
+  padding: 6px;
+}
+
+.popover-item {
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.popover-item:hover {
+  background-color: var(--color-grey-100);
+}
+
+.logout-item:hover {
+  background-color: #fff5f5;
 }
 
 /* Closed State Overrides */

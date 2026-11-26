@@ -22,10 +22,8 @@
 
           <Button
             v-if="!isCreateMode"
-            color="danger"
-            light
-            size="small"
-            icon-left="fas fa-trash"
+            color="secondary"
+            class="is-small"
             data-testid="btn-delete"
             permission="employment.interface.view"
             @click="handleDelete"
@@ -35,7 +33,7 @@
 
           <Button
             v-if="isEditMode"
-            color="primary"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -51,7 +49,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="employment.interface.clone"

@@ -4,7 +4,9 @@
   >
     <!-- Header Greeting -->
     <div class="greeting-header mb-2">
-      <p class="is-size-7 has-text-grey font-medium mb-1">{{ currentDate }}</p>
+      <p class="is-size-7 has-text-grey font-medium mb-1">
+        {{ formattedDate }}
+      </p>
       <h1 class="title is-3 has-text-weight-extrabold mb-2 text-slate">
         {{ greeting }}, {{ employeeName }}!
       </h1>
@@ -75,7 +77,7 @@
 import { useUserStore } from '@/stores/user/user-store';
 import { computed } from 'vue';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     userName?: string;
     currentDate?: string;
@@ -84,13 +86,23 @@ withDefaults(
   }>(),
   {
     userName: '[User Name]',
-    currentDate: 'Monday, 22 September 2026',
     turnoverRate: 8.4,
     trendText: '-1.2% vs Previous Month',
   }
 );
 
 const userStore = useUserStore();
+
+const formattedDate = computed(() => {
+  if (props.currentDate) return props.currentDate;
+
+  return new Intl.DateTimeFormat('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
+});
 
 const employeeName = computed(() => {
   return userStore.user?.employee?.name || userStore.user?.username || '-';
@@ -120,7 +132,6 @@ defineEmits<{
 </script>
 
 <style scoped>
-/* Utility Heights & Typography */
 .h-100 {
   height: 100%;
 }

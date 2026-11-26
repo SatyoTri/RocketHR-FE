@@ -225,6 +225,13 @@ const toIsoDateParam = (timestamp: number): string => {
   return `${year}-${month}-${day}`;
 };
 
+const dateFilterFields = new Set([
+  'startDateFrom',
+  'startDateTo',
+  'endDateFrom',
+  'endDateTo',
+]);
+
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -242,46 +249,19 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('ids', props.filterIds);
   }
 
-  // Parameter Filter Dinamis
-  if (props.filters) {
-    if (props.filters.assignmentNo?.length) {
-      props.filters.assignmentNo.forEach((no) =>
-        searchParams.append('assignmentNo', no)
-      );
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      searchParams.append(field, String(value));
+    } else if (typeof value === 'number' && dateFilterFields.has(field)) {
+      searchParams.append(field, toIsoDateParam(value));
     }
-    if (props.filters.actionType?.trim()) {
-      searchParams.append('actionType', props.filters.actionType.trim());
-    }
-    if (props.filters.employmentNo?.length) {
-      props.filters.employmentNo.forEach((empNo) =>
-        searchParams.append('employmentNo', empNo)
-      );
-    }
-    if (props.filters.letterNumber?.trim()) {
-      searchParams.append('letterNumber', props.filters.letterNumber.trim());
-    }
-    if (props.filters.startDateFrom) {
-      searchParams.append(
-        'startDateFrom',
-        toIsoDateParam(props.filters.startDateFrom)
-      );
-    }
-    if (props.filters.startDateTo) {
-      searchParams.append(
-        'startDateTo',
-        toIsoDateParam(props.filters.startDateTo)
-      );
-    }
-    if (props.filters.endDateFrom) {
-      searchParams.append(
-        'endDateFrom',
-        toIsoDateParam(props.filters.endDateFrom)
-      );
-    }
-    if (props.filters.endDateTo) {
-      searchParams.append('endDateTo', toIsoDateParam(props.filters.endDateTo));
-    }
-  }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -297,7 +277,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     assignmentData.value = response.data;
     emit('refreshed', Date.now());
   } catch (error) {
-    console.error('Failed to fetch data', error);
+    console.error('Failed to fetch assignment data', error);
   } finally {
     loading.value = false;
   }

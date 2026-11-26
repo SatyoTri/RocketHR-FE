@@ -21,6 +21,7 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode"
             color="secondary"
             size="small"
             @click="handleDelete"

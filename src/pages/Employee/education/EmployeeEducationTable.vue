@@ -1,7 +1,14 @@
 <template>
   <section>
     <div class="level mb-4">
-      <div class="level-left"></div>
+      <div class="level-left">
+        <div class="level-item">
+          <span class="is-size-7 has-text-grey">
+            {{ filterSummary }} &bull;
+            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+          </span>
+        </div>
+      </div>
 
       <div class="level-right">
         <div class="level-item">
@@ -61,12 +68,13 @@
       ref="tablecomponentRef"
       :search-keyword="searchKeyword"
       :filters="educationFilters"
+      @refreshed="handleTableRefreshed"
     />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import EducationTable from '@/components/employee/education/EducationTable.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
@@ -75,9 +83,12 @@ import EducationFilter, {
 } from '@/components/employee/education/EducationFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import { Filter, Refresh } from '@iconoir/vue';
+import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
 
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
+const lastRefreshedAt = ref<number | null>(null);
+const currentTime = ref(Date.now());
 
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
@@ -98,6 +109,21 @@ const triggerTableSearch = () => {
   tablecomponentRef.value?.refreshTable();
 };
 
+const filterSummary = computed(() => {
+  const filters = educationFilters.value;
+  const activeFilters = [
+    ...(filters.educationCode?.length ? ['Education Code'] : []),
+    ...(filters.fullName?.length ? ['Employee Name'] : []),
+    ...(filters.faculty?.length ? ['Faculty'] : []),
+    ...(filters.major?.length ? ['Major'] : []),
+    ...(appliedSearchKeyword.value ? ['Search'] : []),
+  ];
+
+  return activeFilters.length
+    ? `Filtered by ${activeFilters.join(', ')}`
+    : 'Filtered by All Addresses';
+});
+
 const applyFilters = (filters: EducationFilterValues) => {
   educationFilters.value = filters;
   isFilterOpen.value = false;
@@ -105,6 +131,11 @@ const applyFilters = (filters: EducationFilterValues) => {
 
 const clearFilters = () => {
   educationFilters.value = emptyEducationFilters();
+};
+
+const handleTableRefreshed = (timestamp: number) => {
+  lastRefreshedAt.value = timestamp;
+  currentTime.value = Date.now();
 };
 
 const goCreate = () => {

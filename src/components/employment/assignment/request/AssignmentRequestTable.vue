@@ -44,8 +44,8 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
-import { AssignmentRequestFilterValues } from './AssignmentRequestFilter.vue';
-import { AssignmentRequest } from './assignmet-request.js';
+import type { AssignmentRequestFilterValues } from './AssignmentRequestFilter.vue';
+import type { AssignmentRequest } from './assignmet-request.js';
 
 const router = useRouter();
 const route = useRoute();
@@ -143,7 +143,6 @@ const columns = computed<TableColumn<AssignmentRequest>[]>(() => [
     label: 'Transaction Type',
     sortable: true,
   },
-
   {
     key: 'requestDate',
     label: 'Request Date',
@@ -215,6 +214,21 @@ const handleDelete = async (row: AssignmentRequest) => {
   }
 };
 
+const dateFilterFields = new Set([
+  'requestDateFrom',
+  'requestDateTo',
+  'startDateFrom',
+  'startDateTo',
+]);
+
+const toIsoDateParam = (timestamp: number): string => {
+  const date = new Date(timestamp);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -232,33 +246,25 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('ids', props.filterIds);
   }
 
-  // Parameter Filter Dinamis sesuai HAAssignmentRequestFilterRequest
-  if (props.filters) {
-    if (props.filters.requestNo?.length) {
-      props.filters.requestNo.forEach((no) =>
-        searchParams.append('requestNo', no)
-      );
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+    if (
+      isEmploymentDetail.value &&
+      (field === 'employeeNo' || field === 'employeeName')
+    ) {
+      return;
     }
-    if (props.filters.employmentIds?.length) {
-      props.filters.employmentIds.forEach((empId) =>
-        searchParams.append('employmentIds', empId)
-      );
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      searchParams.append(field, String(value));
+    } else if (typeof value === 'number' && dateFilterFields.has(field)) {
+      searchParams.append(field, toIsoDateParam(value));
     }
-    if (props.filters.employeeName?.length) {
-      props.filters.employeeName.forEach((name) =>
-        searchParams.append('employeeName', name)
-      );
-    }
-    if (props.filters.actionRequest?.trim()) {
-      searchParams.append('actionRequest', props.filters.actionRequest.trim());
-    }
-    if (props.filters.status?.trim()) {
-      searchParams.append('status', props.filters.status.trim());
-    }
-    if (props.filters.type?.trim()) {
-      searchParams.append('type', props.filters.type.trim());
-    }
-  }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,

@@ -106,7 +106,7 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 const emptyEmploymentFilters = (): EmploymentFilterValues => ({
   employmentNo: [],
   employeeName: [],
-  employeeStatus: '',
+  employeeStatus: [],
   isActive: false,
   effectiveDateFrom: null,
   effectiveDateTo: null,
@@ -132,7 +132,7 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.employmentNo?.length ? ['Employment No'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.employeeStatus?.trim() ? ['Employee Status'] : []),
+    ...(filters.employeeStatus?.length ? ['Employee Status'] : []),
     ...(filters.isActive !== null && filters.isActive !== undefined
       ? ['Active Status']
       : []),

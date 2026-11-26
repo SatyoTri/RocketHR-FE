@@ -33,6 +33,8 @@
           <AssignmentRequestFilter
             :open="isFilterOpen"
             :filters="assignmentRequestFilters"
+            :employment-id="employmentId"
+            :hide-employee-filters="isEmploymentDetail"
             @close="isFilterOpen = false"
             @apply="applyFilters"
             @clear="clearFilters"
@@ -61,8 +63,8 @@
         <Button
           color="secondary"
           size="small"
-          @click="handleBulkDelete"
           permission="employment.assignment-request.delete"
+          @click="handleBulkDelete"
         >
           Delete
         </Button>
@@ -88,7 +90,7 @@ import SearchInput from '@/components/~global/SearchInput.vue';
 import { Filter, Refresh } from '@iconoir/vue';
 import AssignmentRequestTable from '@/components/employment/assignment/request/AssignmentRequestTable.vue';
 import AssignmentRequestFilter, {
-  AssignmentRequestFilterValues,
+  type AssignmentRequestFilterValues,
 } from '@/components/employment/assignment/request/AssignmentRequestFilter.vue';
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
@@ -97,7 +99,19 @@ import type { AssignmentRequest } from '@/components/employment/assignment/reque
 
 const router = useRouter();
 const route = useRoute();
-const goCreate = () => router.push({ name: 'assignment-request-create' });
+
+const employmentId = computed(() => route.params.id as string | undefined);
+const isEmploymentDetail = computed(
+  () => route.name === 'employment-assignment-request'
+);
+
+const goCreate = () =>
+  router.push({
+    name: isEmploymentDetail.value
+      ? 'employment-assignment-request-create'
+      : 'assignment-request-create',
+    ...(isEmploymentDetail.value ? { params: { id: employmentId.value } } : {}),
+  });
 
 const { notify } = useNotify();
 const { confirm } = useConfirmDialog();
@@ -112,15 +126,16 @@ const currentTime = ref(Date.now());
 
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
-const employmentId = computed(() => route.params.id as string | undefined);
-
 const emptyAssignmentRequestFilters = (): AssignmentRequestFilterValues => ({
   requestNo: [],
-  employmentIds: [],
+  employeeNo: [],
   employeeName: [],
-  actionRequest: '',
-  status: '',
-  type: '',
+  letterNumber: '',
+  actionRequest: [],
+  requestDateFrom: null,
+  requestDateTo: null,
+  startDateFrom: null,
+  startDateTo: null,
 });
 
 const assignmentRequestFilters = ref<AssignmentRequestFilterValues>(
@@ -140,7 +155,8 @@ const handleBulkDelete = async () => {
   if (selectedRows.value.length === 0) {
     notify({
       type: 'warning',
-      message: 'Please select at least one assignment request record to delete.',
+      message:
+        'Please select at least one assignment request record to delete.',
     });
     return;
   }
@@ -188,11 +204,18 @@ const filterSummary = computed(() => {
   const filters = assignmentRequestFilters.value;
   const activeFilters = [
     ...(filters.requestNo?.length ? ['Request No'] : []),
-    ...(filters.employmentIds?.length ? ['Employee No'] : []),
-    ...(filters.employeeName?.length ? ['Employee Name'] : []),
-    ...(filters.actionRequest?.trim() ? ['Transaction Type'] : []),
-    ...(filters.type?.trim() ? ['Record Type'] : []),
-    ...(filters.status?.trim() ? ['Status'] : []),
+    ...(!isEmploymentDetail.value && filters.employeeNo?.length
+      ? ['Employee No']
+      : []),
+    ...(!isEmploymentDetail.value && filters.employeeName?.length
+      ? ['Employee Name']
+      : []),
+    ...(filters.letterNumber?.trim() ? ['Letter No'] : []),
+    ...(filters.actionRequest?.length ? ['Transaction Type'] : []),
+    ...(filters.requestDateFrom || filters.requestDateTo
+      ? ['Request Date']
+      : []),
+    ...(filters.startDateFrom || filters.startDateTo ? ['Start Date'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

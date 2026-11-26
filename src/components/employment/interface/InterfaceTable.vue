@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, computed, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -49,6 +49,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { InterfaceDTO } from './interface';
+import type { InterfaceFilterValues } from './InterfaceFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRoute, useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -70,11 +71,13 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword: string;
   employmentId?: string;
+  filters?: InterfaceFilterValues;
   selected?: InterfaceDTO[];
 }>();
 
 const emit = defineEmits<{
   'update:selected': [value: InterfaceDTO[]];
+  refreshed: [timestamp: number];
 }>();
 
 const selectedRowsModel = computed({
@@ -219,13 +222,28 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   const searchParams = new URLSearchParams();
 
-  if (props.searchKeyword) {
-    searchParams.append('search', props.searchKeyword);
+  if (props.searchKeyword?.trim()) {
+    searchParams.append('search', props.searchKeyword.trim());
   }
 
   if (props.employmentId) {
     searchParams.append('employmentId', props.employmentId);
   }
+
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+    if (field === 'employeeNo' && props.employmentId) return;
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      searchParams.append(field, String(value));
+    } else if (typeof value === 'number' && !Number.isNaN(value)) {
+      searchParams.append(field, String(value));
+    }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -239,8 +257,9 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     interfaceData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
-    console.error('Failed to fetch data', error);
+    console.error('Failed to fetch interface data', error);
   } finally {
     loading.value = false;
   }
@@ -261,6 +280,21 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
+
+watch(
+  () => props.employmentId,
+  () => {
+    refreshTable();
+  }
+);
 
 defineExpose({
   refreshTable,

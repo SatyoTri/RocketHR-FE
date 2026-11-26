@@ -27,14 +27,16 @@
       />
     </template>
 
-    <template #group-actionType>
-      <Dropdown
+    <template #group-actionType="{ active }">
+      <PaginatedCheckboxList
         v-model="draftFilters.actionType"
-        label="Action Type"
-        type="text"
-        placeholder="Enter action type..."
-        column-class="is-12"
         :options="assignmentActionTypeOptions"
+        label-key="label"
+        value-key="value"
+        search-placeholder="Search action types..."
+        :active="active"
+        @loaded-values="loadedValuesByGroup.actionType = $event"
+        @search-change="searchByGroup.actionType = $event"
       />
     </template>
 
@@ -42,7 +44,12 @@
       <PaginatedCheckboxList
         v-model="draftFilters.employmentNo"
         url="/api/hcadmin/employments"
-        label-key="name"
+        :label-key="
+          (item: any) =>
+            item.employee?.name
+              ? `${item.name} - ${item.employee.name}`
+              : item.name
+        "
         value-key="name"
         search-placeholder="Search employment numbers..."
         :active="active"
@@ -95,18 +102,16 @@
 
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue';
-import CompactField from '@/components/~global/CompactField.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vue';
 import FilterPopoverLayout, {
   type ActiveDisplayItem,
 } from '@/components/~global/FilterPopoverLayout.vue';
-import Dropdown from '@/components/~global/Dropdown.vue';
 import { AssignmentActionType } from './assignment';
 
 export interface AssignmentFilterValues {
   assignmentNo: string[];
-  actionType: string;
+  actionType: string[];
   employmentNo: string[];
   letterNumber: string;
   startDateFrom: number | null;
@@ -137,7 +142,7 @@ const filterGroups = [
 
 const emptyFilters = (): AssignmentFilterValues => ({
   assignmentNo: [],
-  actionType: '',
+  actionType: [],
   employmentNo: [],
   letterNumber: '',
   startDateFrom: null,
@@ -150,18 +155,20 @@ const draftFilters = reactive<AssignmentFilterValues>(emptyFilters());
 
 const loadedValuesByGroup = reactive({
   assignmentNo: [] as string[],
+  actionType: [] as string[],
   employmentNo: [] as string[],
 });
 
 const searchByGroup = reactive({
   assignmentNo: '',
+  actionType: '',
   employmentNo: '',
 });
 
 type MultiSelectGroup = keyof typeof loadedValuesByGroup;
 
 const isMultiSelectGroup = (key: string): key is MultiSelectGroup =>
-  key === 'assignmentNo' || key === 'employmentNo';
+  key === 'assignmentNo' || key === 'actionType' || key === 'employmentNo';
 
 const getMultiSelectGroup = (key: string) => {
   if (!isMultiSelectGroup(key)) return undefined;
@@ -189,7 +196,7 @@ watch(
       Object.assign(draftFilters, {
         ...props.filters,
         assignmentNo: [...(props.filters.assignmentNo || [])],
-        actionType: props.filters.actionType || '',
+        actionType: [...(props.filters.actionType || [])],
         employmentNo: [...(props.filters.employmentNo || [])],
         letterNumber: props.filters.letterNumber || '',
         startDateFrom: props.filters.startDateFrom ?? null,
@@ -213,9 +220,6 @@ const getBadgeCount = (groupKey: string): number => {
   const group = getMultiSelectGroup(groupKey);
   if (group) return group.selectedValues.length;
 
-  if (groupKey === 'actionType') {
-    return draftFilters.actionType.trim() ? 1 : 0;
-  }
   if (groupKey === 'letterNumber') {
     return draftFilters.letterNumber.trim() ? 1 : 0;
   }
@@ -267,13 +271,9 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
     list.push({ groupKey: 'assignmentNo', value: val, label: val })
   );
 
-  if (draftFilters.actionType.trim()) {
-    list.push({
-      groupKey: 'actionType',
-      value: draftFilters.actionType.trim(),
-      label: draftFilters.actionType.trim(),
-    });
-  }
+  draftFilters.actionType.forEach((val) =>
+    list.push({ groupKey: 'actionType', value: val, label: val })
+  );
 
   draftFilters.employmentNo.forEach((val) =>
     list.push({ groupKey: 'employmentNo', value: val, label: val })
@@ -323,11 +323,6 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() => {
 });
 
 const removeActiveItem = (groupKey: string, value: string | number) => {
-  if (groupKey === 'actionType') {
-    draftFilters.actionType = '';
-    return;
-  }
-
   if (groupKey === 'letterNumber') {
     draftFilters.letterNumber = '';
     return;
@@ -373,6 +368,7 @@ const applyFilters = () => {
   emit('apply', {
     ...draftFilters,
     assignmentNo: [...draftFilters.assignmentNo],
+    actionType: [...draftFilters.actionType],
     employmentNo: [...draftFilters.employmentNo],
   });
 };

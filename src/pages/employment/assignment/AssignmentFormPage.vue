@@ -22,10 +22,8 @@
 
           <Button
             v-if="!isCreateMode"
-            color="danger"
-            light
-            size="small"
-            icon-left="fas fa-trash"
+            color="secondary"
+            class="is-small"
             data-testid="btn-delete"
             permission="employment.assignment.view"
             @click="handleDelete"
