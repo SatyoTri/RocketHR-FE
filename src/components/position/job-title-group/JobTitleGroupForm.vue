@@ -39,14 +39,6 @@
       ></SystemInfo>
     </div>
   </AppForm>
-  <HistoryTable
-    v-if="!isEditMode && form.id"
-    type="job_title"
-    label="Job Title Group History"
-    :entity-id="form.id"
-    :show-divider="true"
-    class="mt-3"
-  />
 </template>
 
 <script setup lang="ts">

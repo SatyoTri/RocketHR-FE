@@ -23,25 +23,21 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
-              permission="position.job-title-group.edit"
+              permission="position.job-title.edit"
             >
               Edit
             </Button>
 
             <Button
-              color="danger"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-trash"
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
-              permission="position.job-title-group.delete"
+              permission="position.job-title.delete"
             >
               Delete
             </Button>
@@ -53,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -61,6 +57,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { JobTitleDto } from './JobTitle';
+import type { JobTitleFilterValues } from './JobTitleFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -80,7 +77,27 @@ const props = defineProps<{
   searchKeyword: string;
   jobTitleGroupId?: string;
   jobFamilyId?: string;
+  filters?: JobTitleFilterValues;
 }>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
+}>();
+
+const dateFilterFields = new Set([
+  'startDateFrom',
+  'startDateTo',
+  'endDateFrom',
+  'endDateTo',
+]);
+
+const toIsoDateParam = (timestamp: number): string => {
+  const d = new Date(timestamp);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -118,28 +135,6 @@ const columns: TableColumn<JobTitleDto>[] = [
     redirect: {
       routeName: 'job-family-detail',
       params: (row: JobTitleDto) => ({ id: row.jobFamilyId }),
-    },
-  },
-  {
-    key: 'startDate',
-    label: 'Start Date',
-    sortable: true,
-    field: (row) => useDateFormat(row.startDate, 'DD/MM/YYYY'),
-  },
-
-  {
-    key: 'endDate',
-    label: 'End Date',
-    sortable: true,
-    field: (row) => useDateFormat(row.endDate, 'DD/MM/YYYY'),
-  },
-  {
-    key: 'jobFamilyName',
-    label: 'Job Family Name',
-    sortable: false,
-    redirect: {
-      routeName: 'job-family-detail',
-      params: 'jobFamilyId',
     },
   },
   {
@@ -202,7 +197,7 @@ const handleDelete = async (row: JobTitleDto) => {
 
     notify({
       type: 'success',
-      message: 'Job Title Group deleted successfully.',
+      message: 'Job Title deleted successfully.',
     });
 
     refreshTable();
@@ -233,6 +228,23 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('jobFamilyId', props.jobFamilyId);
   }
 
+  // Handle Dynamic Filter Props
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      // isActive=false berarti tampilkan semua data
+      if (field === 'isActive' && !value) return;
+      searchParams.append(field, String(value));
+    } else if (typeof value === 'number' && dateFilterFields.has(field)) {
+      searchParams.append(field, toIsoDateParam(value));
+    }
+  });
+
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
     params: searchParams,
@@ -245,6 +257,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     roleData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -264,6 +277,14 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
 
 defineExpose({
   refreshTable,

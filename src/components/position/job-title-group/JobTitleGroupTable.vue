@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="roleData"
         :loading="loading"
@@ -11,39 +12,16 @@
         @request="onRequest"
         @row-click="handleDetail"
       >
-        <template #cell-gender="{ value }">
-          <span
-            class="tag is-light font-weight-bold"
-            :class="value === 'Male' ? 'is-info' : 'is-primary'"
-          >
-            {{ value }}
-          </span>
-        </template>
-
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
-              @click.stop="handleEdit(row)"
               permission="position.job-title-group.edit"
+              @click.stop="handleEdit(row)"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.job-title-group.delete"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -53,14 +31,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import { JobTitleGroup } from './job-title-group';
+import type { JobTitleGroup } from './job-title-group';
+import type { JobTitleGroupFilterValues } from './JobTitleGroupFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -77,7 +56,19 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: JobTitleGroupFilterValues;
+  selected?: JobTitleGroup[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: JobTitleGroup[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected || [],
+  set: (val) => emit('update:selected', val),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -159,9 +150,21 @@ const onRequest = async (tableProps: TableRequestDto) => {
 
   const searchParams = new URLSearchParams();
 
-  if (props.searchKeyword) {
-    searchParams.append('search', props.searchKeyword);
+  if (props.searchKeyword?.trim()) {
+    searchParams.append('search', props.searchKeyword.trim());
   }
+
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    } else if (typeof value === 'boolean') {
+      searchParams.append(field, String(value));
+    }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -175,6 +178,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     roleData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -195,6 +199,14 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
 
 defineExpose({
   refreshTable,

@@ -14,10 +14,8 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.job-family.edit"
@@ -26,10 +24,8 @@
             </Button>
 
             <Button
-              color="danger"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-trash"
               data-testid="btn-delete"
               @click.stop="handleDelete(row)"
               permission="position.job-family.delete"
@@ -44,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,6 +48,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { JobFamily } from './job-family';
+import type { JobFamilyFilterValues } from './JobFamilyFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -68,6 +65,11 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: JobFamilyFilterValues;
+}>();
+
+const emit = defineEmits<{
+  refreshed: [timestamp: number];
 }>();
 
 const tableRef = ref<BaseTableExpose | null>(null);
@@ -159,6 +161,17 @@ const onRequest = async (tableProps: TableRequestDto) => {
     searchParams.append('search', props.searchKeyword);
   }
 
+  // Handle Dynamic Filter Props
+  Object.entries(props.filters ?? {}).forEach(([field, value]) => {
+    if (value === null || value === undefined) return;
+
+    if (Array.isArray(value) && value.length > 0) {
+      searchParams.append(field, value.join(','));
+    } else if (typeof value === 'string' && value.trim()) {
+      searchParams.append(field, value.trim());
+    }
+  });
+
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
     params: searchParams,
@@ -171,6 +184,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     roleData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -191,6 +205,14 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => props.filters,
+  () => {
+    refreshTable();
+  },
+  { deep: true }
+);
 
 defineExpose({
   refreshTable,

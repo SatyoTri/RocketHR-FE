@@ -21,8 +21,19 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            data-testid="btn-delete"
+            permission="position.job-title.delete"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -38,7 +49,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.job-title.clone"
@@ -66,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import Button from '@/components/~global/Button.vue';
@@ -177,8 +188,9 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Failed to load data Job Title.',
+      message: 'Failed to load Job Title data.',
     });
+    console.error(e);
   } finally {
     loading.value = false;
   }
@@ -199,7 +211,7 @@ const toggleEditMode = async () => {
 
     if (!ok) return;
 
-    fetchDetail(id);
+    await fetchDetail(id);
 
     router.push({
       name: 'job-title-detail',
@@ -252,7 +264,7 @@ const handleSave = async () => {
           params: { id: queryJobFamilyId },
         });
       } else {
-        router.push({ name: 'job-title-group' });
+        router.push({ name: 'job-title' });
       }
     } else {
       const id = route.params.id as string;
@@ -282,10 +294,13 @@ const handleSave = async () => {
         });
       }
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message:
+        e?.response?.data?.message ||
+        e?.message ||
+        'Failed to save Job Title data.',
     });
 
     console.error(e);
@@ -342,8 +357,12 @@ onMounted(async () => {
     }
 
     if (cloned) {
-      Object.assign(form, JSON.parse(cloned));
-      form.id = '';
+      try {
+        Object.assign(form, JSON.parse(cloned));
+        form.id = '';
+      } catch (error) {
+        console.error('Failed to parse cloned Job Title data', error);
+      }
     }
 
     return;
@@ -354,5 +373,87 @@ onMounted(async () => {
   if (id) {
     fetchDetail(id);
   }
+});
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Job Title',
+    message: `Are you sure you want to delete Job Title "${form.name ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/job-titles/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Job Title deleted successfully.',
+    });
+
+    const queryJobTitleGroupId = route.query.jobTitleGroupId as string;
+    const queryJobFamilyId = route.query.jobFamilyId as string;
+
+    if (queryJobTitleGroupId) {
+      router.push({
+        name: 'job-title-group-detail',
+        params: { id: queryJobTitleGroupId },
+      });
+    } else if (queryJobFamilyId) {
+      router.push({
+        name: 'job-family-detail',
+        params: { id: queryJobFamilyId },
+      });
+    } else {
+      router.push({ name: 'job-title' });
+    }
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        'Failed to delete Job Title.',
+    });
+    console.error(error);
+  }
+};
+
+watch(
+  () => route.params.id,
+  (id, previousId) => {
+    if (typeof id === 'string' && id !== previousId && !isCreateMode.value) {
+      fetchDetail(id);
+    }
+  }
+);
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'position.job-title.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'position.job-title.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'position.job-title.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'position.job-title.delete',
+      execute: handleDelete,
+    },
+  },
 });
 </script>

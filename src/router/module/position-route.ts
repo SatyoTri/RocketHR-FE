@@ -29,9 +29,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title-group.create'),
+          ...adminPermissionMeta('position.job-title-group.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Job Title Group',
         },
       },
       {
@@ -40,9 +41,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title-group.edit'),
+          ...adminPermissionMeta('position.job-title-group.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Job Title Group',
         },
       },
       {
@@ -51,9 +53,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title-group/JobTitleGroupFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title-group.view'),
+          ...adminPermissionMeta('position.job-title-group.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Job Title Group Detail',
         },
       },
 
@@ -75,9 +78,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title.create'),
+          ...adminPermissionMeta('position.job-title.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Job Title',
         },
       },
       {
@@ -86,9 +90,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title.view'),
+          ...adminPermissionMeta('position.job-title.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Job Title Detail',
         },
       },
       {
@@ -97,9 +102,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-title/JobTitleFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-title.edit'),
+          ...adminPermissionMeta('position.job-title.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Job Title',
         },
       },
       //JOB FAMILY
@@ -120,9 +126,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-family/JobFamilyFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-family.edit'),
+          ...adminPermissionMeta('position.job-family.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Job Family',
         },
       },
       {
@@ -131,9 +138,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-family/JobFamilyFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-family.create'),
+          ...adminPermissionMeta('position.job-family.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Job Family',
         },
       },
       {
@@ -142,9 +150,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/job-family/JobFamilyFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.job-family.view'),
+          ...adminPermissionMeta('position.job-family.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Job Family Detail',
         },
       },
       //organization-group
@@ -749,9 +758,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'positions/create',
         component: () => import('@/pages/position/PositionFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.position.create'),
+          ...adminPermissionMeta('position.position.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Position',
         },
       },
       {
@@ -759,9 +769,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'positions/:id/edit',
         component: () => import('@/pages/position/PositionFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.position.edit'),
+          ...adminPermissionMeta('position.position.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Position',
         },
       },
       {
@@ -769,9 +780,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'positions/:id',
         component: () => import('@/pages/position/PositionFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.position.view'),
+          ...adminPermissionMeta('position.position.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Position Detail',
         },
       },
       {

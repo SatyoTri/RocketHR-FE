@@ -21,8 +21,19 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            data-testid="btn-delete"
+            permission="position.position.delete"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -38,7 +49,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.position.clone"
@@ -67,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref, onMounted } from 'vue';
+import { computed, reactive, ref, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import Button from '@/components/~global/Button.vue';
@@ -140,8 +151,9 @@ const fetchDetail = async (id: string) => {
   } catch (e) {
     notify({
       type: 'error',
-      message: 'Failed to load data Position.',
+      message: 'Failed to load Position data.',
     });
+    console.error(e);
   } finally {
     loading.value = false;
   }
@@ -162,7 +174,7 @@ const toggleEditMode = async () => {
 
     if (!ok) return;
 
-    fetchDetail(id);
+    await fetchDetail(id);
     router.back();
   } else {
     router.push({
@@ -193,7 +205,7 @@ const handleSave = async () => {
         message: 'Position created successfully.',
       });
 
-      router.back();
+      router.push({ name: 'position' });
     } else {
       const id = route.params.id as string;
 
@@ -206,10 +218,13 @@ const handleSave = async () => {
 
       router.back();
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message:
+        e?.response?.data?.message ||
+        e?.message ||
+        'Failed to save Position data.',
     });
 
     console.error(e);
@@ -238,6 +253,38 @@ const handleClone = () => {
   });
 };
 
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Position',
+    message: `Are you sure you want to delete Position "${form.name ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/positions/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Position deleted successfully.',
+    });
+
+    router.push({ name: 'position' });
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message:
+        error?.response?.data?.message ||
+        error?.message ||
+        'Failed to delete Position.',
+    });
+    console.error(error);
+  }
+};
+
 onMounted(() => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
@@ -245,8 +292,12 @@ onMounted(() => {
     const cloned = history.state?.clonedData;
 
     if (cloned) {
-      Object.assign(form, JSON.parse(cloned));
-      form.id = null;
+      try {
+        Object.assign(form, JSON.parse(cloned));
+        form.id = null;
+      } catch (error) {
+        console.error('Failed to parse cloned Position data', error);
+      }
     }
 
     return;
@@ -257,5 +308,40 @@ onMounted(() => {
   if (id) {
     fetchDetail(id);
   }
+});
+
+watch(
+  () => route.params.id,
+  (id, previousId) => {
+    if (typeof id === 'string' && id !== previousId && !isCreateMode.value) {
+      fetchDetail(id);
+    }
+  }
+);
+
+defineExpose({
+  actions: {
+    edit: {
+      visible: true,
+      permission: 'position.position.edit',
+      execute: toggleEditMode,
+    },
+    save: {
+      visible: true,
+      permission: 'position.position.edit',
+      execute: handleSave,
+    },
+    clone: {
+      visible: true,
+      permission: 'position.position.clone',
+      detailOnly: true,
+      execute: handleClone,
+    },
+    delete: {
+      visible: true,
+      permission: 'position.position.delete',
+      execute: handleDelete,
+    },
+  },
 });
 </script>
