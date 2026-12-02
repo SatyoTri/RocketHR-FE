@@ -21,8 +21,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.tax-location.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -38,7 +48,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.tax-location.clone"
@@ -200,10 +210,10 @@ const handleSave = async () => {
 
       router.back();
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message: e.message || 'Failed to save data.',
     });
 
     console.error(e);
@@ -229,6 +239,37 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Tax Location',
+    message: `Are you sure you want to delete Tax Location "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/tax-locations/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Tax Location deleted successfully.',
+    });
+
+    router.push({ name: 'tax-location' });
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Tax Location. ',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

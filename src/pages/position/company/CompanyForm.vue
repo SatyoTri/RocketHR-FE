@@ -21,8 +21,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.company.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -36,7 +46,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.company.clone"
@@ -273,6 +283,35 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Company',
+    message: `Are you sure you want to delete Company "${form.name ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/companies/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Company deleted successfully.',
+    });
+
+    router.push({ name: 'company' });
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Company.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

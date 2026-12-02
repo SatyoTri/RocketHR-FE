@@ -1,244 +1,289 @@
 <template>
   <AppForm id="company-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <ImageUploader
-        label="Company Logo"
-        :image-url="companyLogoUrl ?? undefined"
-        :disabled="!isEditMode"
-        @update:modelValue="onCompanyLogoChange"
-      />
+    <!-- Company Information -->
+    <CollabsibleSection title="Company Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <ImageUploader
+          label="Company Logo"
+          :image-url="companyLogoUrl ?? undefined"
+          :disabled="!isEditMode"
+          @update:modelValue="onCompanyLogoChange"
+        />
 
-      <ImageUploader
-        label="Culture Logo"
-        :image-url="cultureLogoUrl ?? undefined"
-        :disabled="!isEditMode"
-        @update:modelValue="onCultureLogoChange"
-      />
-      <CompactField
-        label="Company Code"
-        v-model="form.companyCode"
-        :disabled="!isEditMode"
-        required
-        column-class="is-3"
-        :rules="[required]"
-      />
+        <ImageUploader
+          label="Culture Logo"
+          :image-url="cultureLogoUrl ?? undefined"
+          :disabled="!isEditMode"
+          @update:modelValue="onCultureLogoChange"
+        />
 
-      <CompactField
-        label="Company Name"
-        v-model="form.name"
-        :disabled="!isEditMode"
-        required
-        column-class="is-6"
-      />
+        <CompactField
+          label="Company Code"
+          v-model="form.companyCode"
+          :disabled="!isEditMode"
+          required
+          column-class="is-3"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Short Name"
-        v-model="form.shortName"
-        :disabled="!isEditMode"
-        column-class="is-3"
-      />
+        <CompactField
+          label="Company Name"
+          v-model="form.name"
+          :disabled="!isEditMode"
+          required
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Account Name"
-        v-model="form.accountName"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Short Name"
+          v-model="form.shortName"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
 
-      <CompactField
-        label="Authorized Employee"
-        v-model="form.authorizedEmployee"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Account Name"
+          v-model="form.accountName"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Company Type"
-        v-model="form.companyType"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Authorized Employee"
+          v-model="form.authorizedEmployee"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Business Type"
-        v-model="form.businessType"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Company Type"
+          v-model="form.companyType"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Start Date"
-        v-model="form.companyStartDate"
-        type="date"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Business Type"
+          v-model="form.businessType"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="End Date"
-        v-model="form.companyEndDate"
-        type="date"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Start Date"
+          v-model="form.companyStartDate"
+          type="date"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Company Email"
-        v-model="form.companyEmail"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="End Date"
+          v-model="form.companyEndDate"
+          type="date"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactField
-        label="Company Phone"
-        v-model="form.companyPhone"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+    <!-- Contact & Address Information -->
+    <CollabsibleSection
+      title="Contact & Address Information"
+      :default-open="true"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Company Email"
+          v-model="form.companyEmail"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Company Fax"
-        v-model="form.companyFax"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <CompactField
+          label="Company Phone"
+          v-model="form.companyPhone"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <CompactField
-        label="Company Address"
-        v-model="form.companyAddress"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <CompactField
+          label="Company Fax"
+          v-model="form.companyFax"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
 
-      <SingleSelect
-        label="Country"
-        v-model="form.companyCountryId"
-        url="/api/hcadmin/countries"
-        label-key="name"
-        value-key="id"
-        placeholder="Select country..."
-        column-class="is-4"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :required="false"
-        @update:modelValue="handleCountryChange"
-        :initial-label="form.companyCountry?.name"
-      />
+        <CompactTextArea
+          label="Company Address"
+          v-model="form.companyAddress"
+          :disabled="!isEditMode"
+          column-class="is-12"
+          :rules="[required]"
+        />
 
-      <SingleSelect
-        :key="`city-${form.companyCountryId || 'empty'}`"
-        label="City"
-        v-model="form.companyCityId"
-        :url="`/api/hcadmin/cities?countryId=${form.companyCountryId}`"
-        label-key="name"
-        value-key="id"
-        placeholder="Select city..."
-        column-class="is-4"
-        :searchable="true"
-        :disabled="!isEditMode || !form.companyCountryId"
-        :required="false"
-        :initial-label="form.companyCity?.name"
-      />
+        <SingleSelect
+          label="Country"
+          v-model="form.companyCountryId"
+          url="/api/hcadmin/countries"
+          label-key="name"
+          value-key="id"
+          placeholder="Select country..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :required="false"
+          @update:modelValue="handleCountryChange"
+          :initial-label="form.companyCountry?.name"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Zip Code"
-        v-model="form.companyZipCode"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+        <SingleSelect
+          :key="`city-${form.companyCountryId || 'empty'}`"
+          label="City"
+          v-model="form.companyCityId"
+          :url="`/api/hcadmin/cities?countryId=${form.companyCountryId}`"
+          label-key="name"
+          value-key="id"
+          placeholder="Select city..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode || !form.companyCountryId"
+          :required="false"
+          :initial-label="form.companyCity?.name"
+          :rules="[required]"
+        />
 
-      <SingleSelect
-        label="Bank"
-        v-model="form.bankId"
-        url="/api/hcadmin/banks"
-        label-key="name"
-        value-key="id"
-        placeholder="Select bank..."
-        column-class="is-4"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :required="false"
-        :initial-label="form.bank?.name"
-      />
+        <CompactField
+          label="Zip Code"
+          v-model="form.companyZipCode"
+          :disabled="!isEditMode"
+          column-class="is-4"
+          :rules="[required]"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactField
-        label="Bank Account"
-        v-model="form.bankAccount"
-        :disabled="!isEditMode"
-        column-class="is-4"
-      />
+    <!-- Bank & Tax Information -->
+    <CollabsibleSection title="Bank & Tax Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <SingleSelect
+          label="Bank"
+          v-model="form.bankId"
+          url="/api/hcadmin/banks"
+          label-key="name"
+          value-key="id"
+          placeholder="Select bank..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :required="false"
+          :initial-label="form.bank?.name"
+          :rules="[required]"
+        />
 
-      <SingleSelect
-        label="Tax Location"
-        v-model="form.taxLocationId"
-        url="/api/hcadmin/tax-locations"
-        label-key="name"
-        value-key="id"
-        placeholder="Select tax location..."
-        column-class="is-4"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :required="false"
-        :initial-label="form.taxLocation?.name"
-      />
+        <CompactField
+          label="Bank Account"
+          v-model="form.bankAccount"
+          :disabled="!isEditMode"
+          column-class="is-4"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Tax File Number (NPWP)"
-        v-model="form.taxFileNumber"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <SingleSelect
+          label="Tax Location"
+          v-model="form.taxLocationId"
+          url="/api/hcadmin/tax-locations"
+          label-key="name"
+          value-key="id"
+          placeholder="Select tax location..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :required="false"
+          :initial-label="form.taxLocation?.name"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Company Vision"
-        v-model="form.companyVision"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <CompactField
+          label="Tax File Number (NPWP)"
+          v-model="form.taxFileNumber"
+          :disabled="!isEditMode"
+          column-class="is-12"
+          :rules="[required]"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <CompactField
-        label="Company Mission"
-        v-model="form.companyMission"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+    <!-- Vision, Mission & Culture -->
+    <CollabsibleSection title="Vision, Mission & Culture" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactTextArea
+          label="Company Vision"
+          v-model="form.companyVision"
+          :disabled="!isEditMode"
+          column-class="is-12"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Corporate Culture"
-        v-model="form.corporateCulture"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
+        <CompactTextArea
+          label="Company Mission"
+          v-model="form.companyMission"
+          :disabled="!isEditMode"
+          column-class="is-12"
+          :rules="[required]"
+        />
 
-      <CompactField
-        label="Remark"
-        v-model="form.remark"
-        :disabled="!isEditMode"
-        column-class="is-12"
-      />
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Created By"
-        :name="form.createdBy"
-        :date="form.createdDate"
-        column-class="is-6"
-      ></SystemInfo>
+        <CompactTextArea
+          label="Corporate Culture"
+          v-model="form.corporateCulture"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
 
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Modified By"
-        :name="form.modifiedBy"
-        :date="form.modifiedDate"
-        column-class="is-6"
-      ></SystemInfo>
-    </div>
+        <CompactTextArea
+          label="Remark"
+          v-model="form.remark"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
+      </div>
+    </CollabsibleSection>
+
+    <!-- System Information -->
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Last Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
+
   <HistoryTable
     v-if="!isEditMode && form.id"
     type="organization"
     label="Company History"
     :entity-id="form.id"
     :show-divider="true"
+    class="mt-3"
   />
 </template>
 
@@ -257,6 +302,8 @@ import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 const { required } = useValidation();
 
@@ -275,15 +322,11 @@ const emit = defineEmits<{
 const { getStorageImage } = useStorage();
 
 const companyLogoFileName = ref('');
-
 const cultureLogoFileName = ref('');
-
 const companyLogoUrl = ref<string | null>(null);
-
 const cultureLogoUrl = ref<string | null>(null);
 
 let companyObjectUrl: string | null = null;
-
 let cultureObjectUrl: string | null = null;
 
 watch(
@@ -336,7 +379,6 @@ const onCompanyLogoChange = (file: File | null) => {
   }
 
   companyObjectUrl = URL.createObjectURL(file);
-
   companyLogoUrl.value = companyObjectUrl;
 
   emit('update:company-logo', file);
@@ -354,7 +396,6 @@ const onCultureLogoChange = (file: File | null) => {
   }
 
   cultureObjectUrl = URL.createObjectURL(file);
-
   cultureLogoUrl.value = cultureObjectUrl;
 
   emit('update:culture-logo', file);

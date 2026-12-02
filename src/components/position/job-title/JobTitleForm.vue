@@ -1,6 +1,7 @@
 <template>
   <AppForm id="job-title-form" @submit="$emit('submit')">
-    <CollapsibleSection title="Letter Information">
+    <!-- Letter Information -->
+    <CollabsibleSection title="Job Title Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <SingleSelect
           label="Submitted By"
@@ -14,6 +15,7 @@
           :disabled="!isEditMode"
           :initial-label="form.submittedByPositionName"
         />
+
         <CompactField
           label="Letter No."
           v-model="form.letterNo"
@@ -33,6 +35,7 @@
           :disabled="!isEditMode"
           :initial-label="form.approvedByPositionName"
         />
+
         <CompactField
           label="Letter No. II"
           v-model="form.letterNoIi"
@@ -51,6 +54,7 @@
           :initial-label="form.flagIncentive"
           :rules="[required]"
         />
+
         <CompactField
           label="Revision No."
           v-model="form.revisionNo"
@@ -64,6 +68,7 @@
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
         <CompactField
           label="Job Code"
           v-model="form.jobNo"
@@ -103,6 +108,7 @@
           :initial-label="form.jobFamilyName"
           redirect-route-name="job-family-detail"
         />
+
         <DatePicker
           label="End Date"
           v-model="form.endDate"
@@ -126,6 +132,7 @@
           :initial-label="form.jobTitleGroupName"
           redirect-route-name="job-title-group-detail"
         />
+
         <CompactField
           label="Contract Month"
           v-model="form.contractMonth"
@@ -183,9 +190,10 @@
           :rules="[required]"
         />
       </div>
-    </CollapsibleSection>
+    </CollabsibleSection>
 
-    <CollapsibleSection title="Other Information">
+    <!-- Other Information -->
+    <CollabsibleSection title="Other Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <SingleSelect
           label="Structure Reference"
@@ -199,6 +207,7 @@
           :disabled="!isEditMode"
           :initial-label="form.organizationName"
         />
+
         <SingleSelect
           label="From Grade"
           v-model="form.fromGradeId"
@@ -212,12 +221,14 @@
           :initial-label="form.fromGradeName"
         />
 
-        <CompactField
+        <Dropdown
           label="Subordinate Type"
           v-model="form.subordinateType"
+          :options="subordinateOption"
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
         <SingleSelect
           label="To Grade"
           v-model="form.toGradeId"
@@ -245,16 +256,19 @@
           column-class="is-3"
         />
 
-        <ToggleButton
+        <Dropdown
           label="Flag Overtime"
           v-model="form.flagOvertime"
+          :options="flagOvertimeOption"
           :disabled="!isEditMode"
           :rules="[required]"
+          column-class="is-6"
         />
       </div>
-    </CollapsibleSection>
+    </CollabsibleSection>
 
-    <CollapsibleSection title="Interaction Information">
+    <!-- Interaction Information -->
+    <CollabsibleSection title="Interaction Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <CompactTextArea
           label="Internal Side"
@@ -262,6 +276,7 @@
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
         <CompactTextArea
           label="External Side"
           v-model="form.externalSide"
@@ -275,6 +290,7 @@
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
         <CompactTextArea
           label="External Interaction Activity"
           v-model="form.externalInteractionActivity"
@@ -288,6 +304,7 @@
           :disabled="!isEditMode"
           column-class="is-6"
         />
+
         <CompactTextArea
           label="External Frequency"
           v-model="form.externalFrequency"
@@ -295,9 +312,13 @@
           column-class="is-6"
         />
       </div>
-    </CollapsibleSection>
+    </CollabsibleSection>
 
-    <CollapsibleSection title="Minimum Qualification Information">
+    <!-- Minimum Qualification Information -->
+    <CollabsibleSection
+      title="Minimum Qualification Information"
+      :default-open="true"
+    >
       <div class="columns is-multiline is-variable is-1">
         <CompactTextArea
           label="Education"
@@ -320,23 +341,32 @@
           column-class="is-6"
         />
       </div>
-    </CollapsibleSection>
-    <div v-if="!isEditMode" class="columns is-multiline is-variable is-1">
-      <SystemInfo
-        label="Created By"
-        :name="form.createdBy"
-        :date="form.createdDate"
-        column-class="is-6"
-      />
+    </CollabsibleSection>
 
-      <SystemInfo
-        label="Modified By"
-        :name="form.modifiedBy"
-        :date="form.modifiedDate"
-        column-class="is-6"
-      />
-    </div>
+    <!-- System Information -->
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Last Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
+
   <HistoryTable
     v-if="!isEditMode && form.id"
     type="job_title"
@@ -355,11 +385,12 @@ import useValidation from '@/composables/validation';
 import {
   FlagIncentiveType,
   ResponsibilityType,
+  SubordinateType,
   type JobTitleDto,
 } from './JobTitle';
 
-import CollapsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
-import ToggleButton from '@/components/~global/ToggleButton.vue'; // <-- Asumsi Anda memiliki atau menggunakan checkbox component
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import ToggleButton from '@/components/~global/ToggleButton.vue';
 
 import AppForm from '@/components/~global/AppForm.vue';
 import CompactField from '@/components/~global/CompactField.vue';
@@ -377,6 +408,8 @@ defineProps<{
   jobTitleGroupId?: string;
 }>();
 
+defineEmits(['submit']);
+
 const { required } = useValidation();
 
 const flagIncentiveOptions = Object.values(FlagIncentiveType).map((value) => ({
@@ -385,6 +418,11 @@ const flagIncentiveOptions = Object.values(FlagIncentiveType).map((value) => ({
 }));
 
 const responsibilityOption = Object.values(ResponsibilityType).map((value) => ({
+  label: value,
+  value,
+}));
+
+const subordinateOption = Object.values(SubordinateType).map((value) => ({
   label: value,
   value,
 }));

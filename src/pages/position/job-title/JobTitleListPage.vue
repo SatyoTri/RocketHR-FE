@@ -57,11 +57,24 @@
             Add Job Title
           </Button>
         </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            :loading="bulkDeleting"
+            permission="position.job-title.delete"
+            @click="handleBulkDelete"
+          >
+            Delete
+          </Button>
+        </div>
       </div>
     </div>
 
     <JobTitleTable
       ref="tableComponentRef"
+      v-model:selected="selectedRows"
       :search-keyword="searchKeyword"
       :job-title-group-id="jobTitleGroupId"
       :filters="jobTitleFilters"
@@ -81,6 +94,10 @@ import JobTitleFilter, {
   type JobTitleFilterValues,
 } from '@/components/position/job-title/JobTitleFilter.vue';
 import { useRelativeUpdatedLabel } from '@/composables/useRelativeUpdatedLabel';
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import type { JobTitleDto } from '@/components/position/job-title/JobTitle';
 
 defineProps<{
   jobTitleGroupId?: string;
@@ -88,8 +105,12 @@ defineProps<{
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'job-title-create' });
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
 
 const searchKeyword = ref('');
+const selectedRows = ref<JobTitleDto[]>([]);
+const bulkDeleting = ref(false);
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 
@@ -140,6 +161,53 @@ const applyFilters = (filters: JobTitleFilterValues) => {
 
 const clearFilters = () => {
   jobTitleFilters.value = emptyJobTitleFilters();
+};
+
+const handleBulkDelete = async () => {
+  const ids = selectedRows.value
+    .map((row) => row.id)
+    .filter((id): id is string => typeof id === 'string' && id.length > 0);
+
+  if (ids.length === 0) {
+    notify({
+      type: 'warning',
+      message: 'Please select at least one Job Title record to delete.',
+    });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Bulk Delete Job Titles',
+    message: `Are you sure you want to delete ${ids.length} selected Job Title records?`,
+    confirmText: 'Yes, Delete All',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    bulkDeleting.value = true;
+    await api.delete('/api/hcadmin/job-titles/bulk-deletes', {
+      data: { ids },
+    });
+
+    notify({
+      type: 'success',
+      message: `${ids.length} Job Title records deleted successfully.`,
+    });
+
+    selectedRows.value = [];
+    tableComponentRef.value?.refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Job Title records.',
+    });
+    console.error(error);
+  } finally {
+    bulkDeleting.value = false;
+  }
 };
 
 onMounted(start);

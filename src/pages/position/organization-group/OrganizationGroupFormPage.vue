@@ -21,8 +21,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.organization-group.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -38,7 +48,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.organization-group.clone"
@@ -62,6 +72,30 @@
       :is-create-mode="isCreateMode"
       @submit="handleSave"
     />
+
+    <div v-if="!isCreateMode && form.id" class="mt-6">
+      <div class="level mb-4">
+        <div class="level-left">
+          <h2 class="title is-5 mb-0">Organization List</h2>
+        </div>
+
+        <div class="level-right">
+          <Button
+            color="secondary"
+            size="small"
+            @click="goCreateOrganization"
+            permission="position.organization.create"
+          >
+            Add Organization
+          </Button>
+        </div>
+      </div>
+
+      <OrganizationTable
+        :search-keyword="''"
+        :organization-group-id="form.id"
+      />
+    </div>
   </div>
 </template>
 
@@ -80,12 +114,23 @@ import type { DefaultResponse } from '@/types/response';
 
 import OrganizationGroupForm from '@/components/position/organization-group/OrganizationGroupForm.vue';
 import type { OrganizationGroup } from '@/components/position/organization-group/organization-group';
+import OrganizationTable from '@/components/position/organization/OrganizationTable.vue';
 
 const route = useRoute();
 const router = useRouter();
 
 const { notify } = useNotify();
 const { confirm } = useConfirmDialog();
+
+const goCreateOrganization = () => {
+  router.push({
+    name: 'organization-create',
+    query: {
+      organizationGroupId: form.id ?? '',
+      organizationGroupName: form.name ?? '',
+    },
+  });
+};
 
 const loading = ref(false);
 const saving = ref(false);
@@ -195,10 +240,10 @@ const handleSave = async () => {
 
       router.back();
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message: e.message || 'Failed to save data.',
     });
 
     console.error(e);
@@ -224,6 +269,37 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Organization Group',
+    message: `Are you sure you want to delete Organization Group "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/organization-groups/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Organization Group deleted successfully.',
+    });
+
+    router.push({ name: 'organization-group' });
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Organization Group.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

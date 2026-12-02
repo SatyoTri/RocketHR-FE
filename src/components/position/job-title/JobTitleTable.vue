@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="roleData"
         :loading="loading"
@@ -31,16 +32,6 @@
             >
               Edit
             </Button>
-
-            <Button
-              color="secondary"
-              size="small"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.job-title.delete"
-            >
-              Delete
-            </Button>
           </div>
         </template>
       </BaseTable>
@@ -49,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -60,9 +51,6 @@ import { JobTitleDto } from './JobTitle';
 import type { JobTitleFilterValues } from './JobTitleFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
@@ -78,11 +66,18 @@ const props = defineProps<{
   jobTitleGroupId?: string;
   jobFamilyId?: string;
   filters?: JobTitleFilterValues;
+  selected?: JobTitleDto[];
 }>();
 
 const emit = defineEmits<{
+  'update:selected': [value: JobTitleDto[]];
   refreshed: [timestamp: number];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: JobTitleDto[]) => emit('update:selected', value),
+});
 
 const dateFilterFields = new Set([
   'startDateFrom',
@@ -175,40 +170,6 @@ const handleEdit = (row: JobTitleDto) => {
     params: { id: row.id },
     query: getQueryParams(),
   });
-};
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: JobTitleDto) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Job Title',
-    message: 'Are you sure you want to delete this Job Title?',
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/job-titles/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Job Title deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed',
-    });
-
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {

@@ -93,14 +93,6 @@
         </div>
 
         <JobTitleTable :search-keyword="''" :job-title-group-id="form.id" />
-        <HistoryTable
-          v-if="!isEditMode && form.id"
-          type="job_title"
-          label="Job Title Group History"
-          :entity-id="form.id"
-          :show-divider="true"
-          class="mt-3"
-        />
       </div>
     </div>
   </div>
@@ -122,7 +114,6 @@ import type { DefaultResponse } from '@/types/response';
 import JobTitleGroupForm from '@/components/position/job-title-group/JobTitleGroupForm.vue';
 import { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
 import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
-import HistoryTable from '@/components/history/HistoryTable.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -171,10 +162,10 @@ const fetchDetail = async (id: string) => {
     );
 
     Object.assign(form, response.data);
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to load Job Title Group data.',
+      message: e.message || 'Failed to load Job Title Group data.',
     });
     console.error(e);
   } finally {
@@ -348,30 +339,4 @@ watch(
     }
   }
 );
-
-defineExpose({
-  actions: {
-    edit: {
-      visible: true,
-      permission: 'position.job-title-group.edit',
-      execute: toggleEditMode,
-    },
-    save: {
-      visible: true,
-      permission: 'position.job-title-group.edit',
-      execute: handleSave,
-    },
-    clone: {
-      visible: true,
-      permission: 'position.job-title-group.clone',
-      detailOnly: true,
-      execute: handleClone,
-    },
-    delete: {
-      visible: true,
-      permission: 'position.job-title-group.delete',
-      execute: handleDelete,
-    },
-  },
-});
 </script>

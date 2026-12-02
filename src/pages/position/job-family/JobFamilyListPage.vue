@@ -57,11 +57,24 @@
             Add Job Family
           </Button>
         </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            :loading="bulkDeleting"
+            permission="position.job-family.delete"
+            @click="handleBulkDelete"
+          >
+            Delete
+          </Button>
+        </div>
       </div>
     </div>
 
     <JobFamilyTable
       ref="tableComponentRef"
+      v-model:selected="selectedRows"
       :search-keyword="searchKeyword"
       :filters="jobFamilyFilters"
       @refreshed="handleTableRefreshed"
@@ -80,11 +93,19 @@ import JobFamilyFilter, {
   type JobFamilyFilterValues,
 } from '@/components/position/job-family/JobFamilyFilter.vue';
 import { useRelativeUpdatedLabel } from '@/composables/useRelativeUpdatedLabel';
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import type { JobFamily } from '@/components/position/job-family/job-family';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'job-family-create' });
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
 
 const searchKeyword = ref('');
+const selectedRows = ref<JobFamily[]>([]);
+const bulkDeleting = ref(false);
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 
@@ -123,6 +144,53 @@ const applyFilters = (filters: JobFamilyFilterValues) => {
 
 const clearFilters = () => {
   jobFamilyFilters.value = emptyJobFamilyFilters();
+};
+
+const handleBulkDelete = async () => {
+  const ids = selectedRows.value
+    .map((row) => row.id)
+    .filter((id): id is string => typeof id === 'string' && id.length > 0);
+
+  if (ids.length === 0) {
+    notify({
+      type: 'warning',
+      message: 'Please select at least one Job Family record to delete.',
+    });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Bulk Delete Job Families',
+    message: `Are you sure you want to delete ${ids.length} selected Job Family records?`,
+    confirmText: 'Yes, Delete All',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    bulkDeleting.value = true;
+    await api.delete('/api/hcadmin/job-families/bulk-deletes', {
+      data: { ids },
+    });
+
+    notify({
+      type: 'success',
+      message: `${ids.length} Job Family records deleted successfully.`,
+    });
+
+    selectedRows.value = [];
+    tableComponentRef.value?.refreshTable();
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Job Families',
+    });
+    console.error(error);
+  } finally {
+    bulkDeleting.value = false;
+  }
 };
 
 onMounted(start);

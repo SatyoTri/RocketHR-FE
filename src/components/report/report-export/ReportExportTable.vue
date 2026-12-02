@@ -87,6 +87,7 @@ import Button from '@/components/~global/Button.vue';
 import { ExportReport } from './report-export';
 import { formatDateID, useDateFormat } from '@/composables/useDateFormat';
 import { api } from '@/boot/axios';
+import { Refresh } from '@iconoir/vue';
 
 type BaseTableExpose = {
   requestServerInteraction(): void;

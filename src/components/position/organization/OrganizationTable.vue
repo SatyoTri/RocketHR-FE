@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="organizationData"
         :loading="loading"
@@ -14,27 +15,13 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.organization.edit"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.organization.delete"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -44,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,6 +39,7 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { Organization } from './organization'; // Sesuaikan path interface Organization Anda
+import type { ColumnFilterValues } from '@/components/position/ColumnFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
 import { useNotify } from '@/composables/notify';
@@ -69,7 +57,20 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  organizationGroupId?: string;
+  filters?: ColumnFilterValues;
+  selected?: Organization[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: Organization[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: Organization[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -91,7 +92,15 @@ const organizationData = ref<PageDto<Organization>>({
 });
 
 const columns: TableColumn<Organization>[] = [
-  { key: 'name', label: 'Organization Name', sortable: true },
+  {
+    key: 'name',
+    label: 'Organization Name',
+    sortable: true,
+    redirect: {
+      routeName: 'organization-detail',
+      params: (row: Organization) => ({ id: row.id }),
+    },
+  },
   { key: 'organizationCode', label: 'Organization ID', sortable: false },
   {
     key: 'organizationParentName',
@@ -177,41 +186,10 @@ const handleEdit = (row: Organization) => {
     params: {
       id: row.id,
     },
+    query: props.organizationGroupId
+      ? { organizationGroupId: props.organizationGroupId }
+      : undefined,
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: Organization) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Organization',
-    message: `Are you sure you want to delete organization "${row.name}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/organizations/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Organization deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete Organization',
-    });
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {
@@ -222,6 +200,14 @@ const onRequest = async (tableProps: TableRequestDto) => {
   if (props.searchKeyword) {
     searchParams.append('search', props.searchKeyword);
   }
+
+  if (props.organizationGroupId) {
+    searchParams.append('organizationGroupId', props.organizationGroupId);
+  }
+
+  Object.entries(props.filters ?? {}).forEach(([field, values]) => {
+    if (values.length) searchParams.append(field, values.join(','));
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -235,6 +221,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     organizationData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -248,6 +235,9 @@ const handleDetail = (row: Organization) => {
     params: {
       id: row.id,
     },
+    query: props.organizationGroupId
+      ? { organizationGroupId: props.organizationGroupId }
+      : undefined,
   });
 };
 
@@ -255,6 +245,12 @@ const refreshTable = () => {
   pagination.value.page = 1;
   tableRef.value?.requestServerInteraction();
 };
+
+watch(
+  () => [props.filters, props.organizationGroupId],
+  () => refreshTable(),
+  { deep: true }
+);
 
 defineExpose({
   refreshTable,

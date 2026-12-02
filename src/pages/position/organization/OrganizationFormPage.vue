@@ -21,6 +21,16 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.organization.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="isEditMode"
             color="info"
             size="small"
@@ -38,7 +48,7 @@
 
           <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.organization.clone"
@@ -122,6 +132,8 @@ const createEmptyForm = (): Organization => ({
   organizationParentId: null,
   workUnit: null,
   organizationCode: null,
+  isNeck: false,
+  isSolidLine: false,
 });
 
 const form = reactive<Organization>(createEmptyForm());
@@ -135,10 +147,10 @@ const fetchDetail = async (id: string) => {
     );
 
     Object.assign(form, response.data);
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to load data Organization.',
+      message: e.message || 'Failed to load data Organization.',
     });
   } finally {
     loading.value = false;
@@ -206,10 +218,10 @@ const handleSave = async () => {
 
       router.back();
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message: e.message || 'Failed to save data.',
     });
 
     console.error(e);
@@ -237,6 +249,45 @@ const handleClone = () => {
   });
 };
 
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Organization',
+    message: `Are you sure you want to delete Organization "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/organizations/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Organization deleted successfully.',
+    });
+
+    const organizationGroupId = route.query.organizationGroupId;
+    if (typeof organizationGroupId === 'string') {
+      router.push({
+        name: 'organization-group-detail',
+        params: { id: organizationGroupId },
+      });
+    } else {
+      router.push({ name: 'organization' });
+    }
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error.message || 'Failed to delete Organization.',
+    });
+    console.error(error);
+  }
+};
+
 onMounted(() => {
   if (isCreateMode.value) {
     Object.assign(form, createEmptyForm());
@@ -246,6 +297,21 @@ onMounted(() => {
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));
       form.id = '';
+    }
+
+    const organizationGroupId = route.query.organizationGroupId;
+    if (typeof organizationGroupId === 'string') {
+      const organizationGroupName =
+        typeof route.query.organizationGroupName === 'string'
+          ? route.query.organizationGroupName
+          : null;
+
+      form.organizationGroupId = organizationGroupId;
+      form.organizationGroup = {
+        id: organizationGroupId,
+        name: organizationGroupName,
+        picRecruitmentEmploymentId: null,
+      };
     }
 
     return;

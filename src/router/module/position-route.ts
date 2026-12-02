@@ -178,9 +178,10 @@ const positionRoutes: RouteRecordRaw[] = [
             '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
           ),
         meta: {
-          ...adminPermissionMeta('position.organization-group.view'),
+          ...adminPermissionMeta('position.organization-group.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Organization Group Detail',
         },
       },
       {
@@ -191,9 +192,10 @@ const positionRoutes: RouteRecordRaw[] = [
             '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
           ),
         meta: {
-          ...adminPermissionMeta('position.organization-group.create'),
+          ...adminPermissionMeta('position.organization-group.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Organization Group',
         },
       },
       {
@@ -204,9 +206,10 @@ const positionRoutes: RouteRecordRaw[] = [
             '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
           ),
         meta: {
-          ...adminPermissionMeta('position.organization-group.edit'),
+          ...adminPermissionMeta('position.organization-group.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Organization Group',
         },
       },
       {
@@ -226,9 +229,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/organization/OrganizationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.view'),
+          ...adminPermissionMeta('position.organization.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Organization Detail',
         },
       },
       {
@@ -237,9 +241,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/organization/OrganizationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.create'),
+          ...adminPermissionMeta('position.organization.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Organization',
         },
       },
       {
@@ -248,9 +253,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/organization/OrganizationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.edit'),
+          ...adminPermissionMeta('position.organization.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Organization',
         },
       },
       {
@@ -270,9 +276,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.view'),
+          ...adminPermissionMeta('position.organization.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Tax Location',
         },
       },
       {
@@ -281,9 +288,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.view'),
+          ...adminPermissionMeta('position.organization.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Tax Location',
         },
       },
       {
@@ -292,9 +300,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/tax-location/TaxLocationFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.organization.view'),
+          ...adminPermissionMeta('position.organization.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Tax Location Detail',
         },
       },
       {
@@ -312,9 +321,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'company/create',
         component: () => import('@/pages/position/company/CompanyForm.vue'),
         meta: {
-          ...adminPermissionMeta('position.company.create'),
+          ...adminPermissionMeta('position.company.create', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Company',
         },
       },
       {
@@ -322,9 +332,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'company/:id/edit',
         component: () => import('@/pages/position/company/CompanyForm.vue'),
         meta: {
-          ...adminPermissionMeta('position.company.edit'),
+          ...adminPermissionMeta('position.company.edit', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Company',
         },
       },
       {
@@ -332,9 +343,10 @@ const positionRoutes: RouteRecordRaw[] = [
         path: 'company/:id',
         component: () => import('@/pages/position/company/CompanyForm.vue'),
         meta: {
-          ...adminPermissionMeta('position.company.view'),
+          ...adminPermissionMeta('position.company.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Company Detail',
         },
       },
       {
@@ -354,9 +366,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/cost-center/CostCenterFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.cost-center.view'),
+          ...adminPermissionMeta('position.cost-center.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Create Cost Center',
         },
       },
       {
@@ -365,9 +378,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/cost-center/CostCenterFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.cost-center.view'),
+          ...adminPermissionMeta('position.cost-center.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Cost Center Detail',
         },
       },
       {
@@ -376,9 +390,10 @@ const positionRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/position/cost-center/CostCenterFormPage.vue'),
         meta: {
-          ...adminPermissionMeta('position.company.view'),
+          ...adminPermissionMeta('position.company.view', 'detail'),
           ...adminPrivateMeta,
           moduleKey: 'position',
+          breadcrumb: 'Edit Cost Center',
         },
       },
       {

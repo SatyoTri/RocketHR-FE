@@ -5,6 +5,7 @@ export interface CostCenter {
   modifiedBy?: string;
   modifiedDate?: string;
 
+  recordType: string | null;
   name: string | null;
   code: string | null;
   displayOrder?: number;

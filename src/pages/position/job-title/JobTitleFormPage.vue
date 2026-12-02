@@ -128,7 +128,7 @@ const createEmptyForm = (): JobTitleDto => ({
   flagIncentive: null,
   contractMonth: 0,
   criteriaPerformance: null,
-  flagOvertime: false,
+  flagOvertime: null,
   jobFamilyId: null,
   jobTitleGroup: null,
   mainFunction: null,
@@ -430,30 +430,4 @@ watch(
     }
   }
 );
-
-defineExpose({
-  actions: {
-    edit: {
-      visible: true,
-      permission: 'position.job-title.edit',
-      execute: toggleEditMode,
-    },
-    save: {
-      visible: true,
-      permission: 'position.job-title.edit',
-      execute: handleSave,
-    },
-    clone: {
-      visible: true,
-      permission: 'position.job-title.clone',
-      detailOnly: true,
-      execute: handleClone,
-    },
-    delete: {
-      visible: true,
-      permission: 'position.job-title.delete',
-      execute: handleDelete,
-    },
-  },
-});
 </script>

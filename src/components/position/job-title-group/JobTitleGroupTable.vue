@@ -42,9 +42,6 @@ import type { JobTitleGroup } from './job-title-group';
 import type { JobTitleGroupFilterValues } from './JobTitleGroupFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
@@ -108,41 +105,6 @@ const handleEdit = (row: JobTitleGroup) => {
       id: row.id,
     },
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: JobTitleGroup) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Job Title Group',
-    message: 'Are you sure you want to delete this Job Title Group?',
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/job-title-groups/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Job Title Group deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed',
-    });
-
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {

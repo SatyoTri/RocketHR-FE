@@ -16,7 +16,7 @@ export interface JobTitleDto {
   mainFunction: string | null;
   responsibility: string | null;
   criteriaPerformance: string | null;
-  flagOvertime: boolean;
+  flagOvertime: number | null;
 
   // Existing Relational Names
   jobTitleGroupName?: string | null;
@@ -72,4 +72,17 @@ export enum ResponsibilityType {
   PENUH = 'Penuh',
   SEBAGIAN = 'Sebagian',
   SUPPORT = 'Support',
+}
+
+export enum SubordinateType {
+  NONE = 'None',
+  MANAJERIAL = 'Manajerial',
+  ADMINISTRATIF = 'Administratif',
+  ANALISIS = 'Analisis',
+}
+
+export enum FlagOvertime {
+  O = 0,
+  I = 1,
+  II = 2,
 }

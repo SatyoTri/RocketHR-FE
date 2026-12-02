@@ -61,6 +61,7 @@
         <Button
           color="secondary"
           size="small"
+          :loading="loading"
           permission="position.job-title-group.delete"
           @click="handleBulkDelete"
         >
@@ -93,6 +94,7 @@ import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
+import { useRelativeUpdatedLabel } from '@/composables/useRelativeUpdatedLabel';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'job-title-group-create' });
@@ -139,28 +141,8 @@ const filterSummary = computed(() => {
     : 'Filtered by All Job Title Groups';
 });
 
-const updatedLabel = computed(() => {
-  if (lastRefreshedAt.value === null) return 'Not updated yet';
-
-  const seconds = Math.max(
-    0,
-    Math.floor((currentTime.value - lastRefreshedAt.value) / 1000)
-  );
-
-  if (seconds < 5) return 'Updated just now';
-  if (seconds < 60) return `Updated ${seconds} seconds ago`;
-
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 60)
-    return `Updated ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
-
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24)
-    return `Updated ${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
-
-  const days = Math.floor(hours / 24);
-  return `Updated ${days} ${days === 1 ? 'day' : 'days'} ago`;
-});
+const { updatedLabel, handleTableRefreshed, start, stop } =
+  useRelativeUpdatedLabel();
 
 const applyFilters = (filters: JobTitleGroupFilterValues) => {
   jobTitleGroupFilters.value = filters;
@@ -169,11 +151,6 @@ const applyFilters = (filters: JobTitleGroupFilterValues) => {
 
 const clearFilters = () => {
   jobTitleGroupFilters.value = emptyJobTitleGroupFilters();
-};
-
-const handleTableRefreshed = (timestamp: number) => {
-  lastRefreshedAt.value = timestamp;
-  currentTime.value = Date.now();
 };
 
 const handleBulkDelete = async () => {
@@ -210,29 +187,18 @@ const handleBulkDelete = async () => {
 
     selectedRows.value = [];
     tableComponentRef.value?.refreshTable();
-  } catch (error: unknown) {
-    const message =
-      error instanceof Error
-        ? error.message
-        : 'Failed to delete job title group records';
+  } catch (error: any) {
     notify({
       type: 'error',
-      message,
+      message: error.message || 'Failed to delete job title group records',
     });
   } finally {
     loading.value = false;
   }
 };
 
-onMounted(() => {
-  relativeTimeTimer = setInterval(() => {
-    currentTime.value = Date.now();
-  }, 1000);
-});
-
-onBeforeUnmount(() => {
-  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
-});
+onMounted(start);
+onBeforeUnmount(stop);
 </script>
 
 <style scoped>

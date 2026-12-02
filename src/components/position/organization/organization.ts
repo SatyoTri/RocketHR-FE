@@ -35,6 +35,9 @@ export interface Organization {
 
   organizationCode: string | null;
   workUnit: string | null;
+
+  isNeck: boolean | null;
+  isSolidLine: boolean | null;
   createdDate?: string;
   createdBy?: string;
   modifiedBy?: string;

@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="roleData"
         :loading="loading"
@@ -22,16 +23,6 @@
             >
               Edit
             </Button>
-
-            <Button
-              color="secondary"
-              size="small"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.job-family.delete"
-            >
-              Delete
-            </Button>
           </div>
         </template>
       </BaseTable>
@@ -40,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -51,9 +42,6 @@ import { JobFamily } from './job-family';
 import type { JobFamilyFilterValues } from './JobFamilyFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
@@ -66,11 +54,18 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword: string;
   filters?: JobFamilyFilterValues;
+  selected?: JobFamily[];
 }>();
 
 const emit = defineEmits<{
+  'update:selected': [value: JobFamily[]];
   refreshed: [timestamp: number];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: JobFamily[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -115,41 +110,6 @@ const handleEdit = (row: JobFamily) => {
       id: row.id,
     },
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: JobFamily) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Job Family',
-    message: 'Are you sure you want to delete this Job Family?',
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/job-families/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Job Family deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed',
-    });
-
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {
