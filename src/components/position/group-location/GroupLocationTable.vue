@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="groupLocationData"
         :loading="loading"
@@ -14,27 +15,12 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
-              data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.group-location.edit"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.group-location.delete"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -44,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,11 +38,9 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import { GroupLocation } from './group-location'; // Pastikan path file interface sesuai
+import type { ColumnFilterValues } from '@/components/position/ColumnFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 
@@ -68,7 +52,19 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: ColumnFilterValues;
+  selected?: GroupLocation[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: GroupLocation[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: GroupLocation[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -95,6 +91,10 @@ const columns: TableColumn<GroupLocation>[] = [
     key: 'name',
     label: 'Name',
     sortable: true,
+    redirect: {
+      routeName: 'group-location-detail',
+      params: (row: GroupLocation) => ({ id: row.id }),
+    },
   },
   {
     key: 'code',
@@ -122,41 +122,6 @@ const handleEdit = (row: GroupLocation) => {
   });
 };
 
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: GroupLocation) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Group Location',
-    message: 'Are you sure you want to delete this Group Location?',
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/group-locations/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Group Location deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete Group Location',
-    });
-
-    console.error(error);
-  }
-};
-
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -165,6 +130,9 @@ const onRequest = async (tableProps: TableRequestDto) => {
   if (props.searchKeyword) {
     searchParams.append('search', props.searchKeyword);
   }
+  Object.entries(props.filters ?? {}).forEach(([field, values]) => {
+    if (values.length) searchParams.append(field, values.join(','));
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -178,12 +146,19 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     groupLocationData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
     loading.value = false;
   }
 };
+
+watch(
+  () => props.filters,
+  () => refreshTable(),
+  { deep: true }
+);
 
 const handleDetail = (row: GroupLocation) => {
   router.push({

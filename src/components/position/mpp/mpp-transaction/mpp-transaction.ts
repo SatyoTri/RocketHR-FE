@@ -3,26 +3,45 @@ import { MPP } from '../mpp';
 export interface MppTransaction {
   id?: string;
   name?: string;
-  recordType?: string;
-  referenceNo?: string;
+  uuid?: string;
+  requestNo?: string;
   requestDate?: string | Date;
-  isTemporary?: boolean;
+  remark?: string;
+  requestEmploymentId?: string;
+  requestType?: string;
   effectiveDate?: string | Date;
-  mppDestinationId?: string;
-  mppOriginId?: string;
-  mppTotal?: number;
+
+  mppIdDest?: string;
+  mppAwal?: number;
+  mppSwitch?: number;
+  mppAdditional?: number;
+  mppFinal?: number;
+  mpeFinal?: number;
+  startDate?: string | Date;
+  endDate?: string | Date;
+
+  mppIdSource?: string;
+  mppAwalSource?: number;
+  mppSwitchSource?: number;
+  mppAdditionalSource?: number;
+  mppFinalSource?: number;
+  mpeFinalSource?: number;
+
+  mppAddChanges?: number;
+  startDateSource?: string | Date;
+  endDateSource?: string | Date;
+
   extId?: string;
+  needSync?: boolean;
+  syncDate?: string | Date;
+
   createdBy?: string;
   createdDate?: string | Date;
   modifiedBy?: string;
   modifiedDate?: string | Date;
-  uuid?: string;
-  needSync?: boolean;
-  syncDate?: string | Date;
-  remark?: string;
 
-  mppDestination?: MPP;
-  mppOrigin?: MPP;
+  mppSource?: MPP;
+  mppDest?: MPP;
 }
 
 export enum RecordType {

@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isEditMode && !isCreateMode"
+            color="secondary"
+            size="small"
+            permission="position.fkp-header.delete"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.fkp-header.clone"
@@ -187,16 +197,14 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const {
-      id,
-      createdDate,
-      createdBy,
-      modifiedDate,
-      modifiedBy,
-      requestEmployment,
-      position,
-      ...payload
-    } = form;
+    const payload = { ...form };
+    delete payload.id;
+    delete payload.createdDate;
+    delete payload.createdBy;
+    delete payload.modifiedDate;
+    delete payload.modifiedBy;
+    delete payload.requestEmployment;
+    delete payload.position;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/fkp-headers', payload);
@@ -248,6 +256,29 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete FKP Header',
+    message: `Are you sure you want to delete FKP Header "${form.requestNo ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/fkp-headers/${route.params.id}`);
+    notify({ type: 'success', message: 'FKP Header deleted successfully.' });
+    router.push({ name: 'fkp-header' });
+  } catch (error) {
+    notify({
+      type: 'error',
+      message: error instanceof Error ? error.message : 'Failed to delete FKP Header.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

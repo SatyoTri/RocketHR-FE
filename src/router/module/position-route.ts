@@ -192,7 +192,10 @@ const positionRoutes: RouteRecordRaw[] = [
             '@/pages/position/organization-group/OrganizationGroupFormPage.vue'
           ),
         meta: {
-          ...adminPermissionMeta('position.organization-group.create', 'detail'),
+          ...adminPermissionMeta(
+            'position.organization-group.create',
+            'detail'
+          ),
           ...adminPrivateMeta,
           moduleKey: 'position',
           breadcrumb: 'Create Organization Group',
@@ -512,7 +515,7 @@ const positionRoutes: RouteRecordRaw[] = [
       },
       {
         name: 'attendance-group-edit',
-        path: 'attendance-group/:id/id',
+        path: 'attendance-group/:id/edit',
         component: () =>
           import(
             '@/pages/position/attendance-group/AttendanceGroupFormPage.vue'

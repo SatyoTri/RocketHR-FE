@@ -1,6 +1,7 @@
 <template>
   <AppForm id="fkp-header-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
+    <CollabsibleSection title="General Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
       <CompactField
         label="No FKP"
         v-model="form.requestNo"
@@ -204,22 +205,18 @@
         :decimal-places="0"
       />
 
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Created By"
-        :name="form.createdBy"
-        :date="form.createdDate"
-        column-class="is-6"
-      />
-
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Modified By"
-        :name="form.modifiedBy"
-        :date="form.modifiedDate"
-        column-class="is-6"
-      />
-    </div>
+      </div>
+    </CollabsibleSection>
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo label="Created By" :name="form.createdBy" :date="form.createdDate" column-class="is-6" />
+        <SystemInfo label="Modified By" :name="form.modifiedBy" :date="form.modifiedDate" column-class="is-6" />
+      </div>
+    </CollabsibleSection>
   </AppForm>
 </template>
 
@@ -231,6 +228,7 @@ import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 import useValidation from '@/composables/validation';
 

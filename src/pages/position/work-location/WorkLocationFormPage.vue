@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.work-location.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.work-location.clone"
@@ -242,6 +252,38 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Work Location',
+    message: `Are you sure you want to delete Work Location "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/work-locations/${route.params.id}`);
+    notify({
+      type: 'success',
+      message: 'Work Location deleted successfully.',
+    });
+    router.push({ name: 'work-location' });
+  } catch (error: unknown) {
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Failed to delete Work Location.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

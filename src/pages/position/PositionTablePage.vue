@@ -57,11 +57,23 @@
             Add Position
           </Button>
         </div>
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            :loading="bulkDeleting"
+            permission="position.position.delete"
+            @click="handleBulkDelete"
+          >
+            Delete
+          </Button>
+        </div>
       </div>
     </div>
 
     <PositionTable
       ref="tableComponentRef"
+      v-model:selected="selectedRows"
       :search-keyword="searchKeyword"
       :filters="positionFilters"
       @refreshed="handleTableRefreshed"
@@ -80,11 +92,19 @@ import PositionFilter, {
   type PositionFilterValues,
 } from '@/components/position/PositionFilter.vue';
 import { useRelativeUpdatedLabel } from '@/composables/useRelativeUpdatedLabel';
+import { api } from '@/boot/axios';
+import { useNotify } from '@/composables/notify';
+import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import type { Position } from '@/components/position/position';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'position-create' });
+const { notify } = useNotify();
+const { confirm } = useConfirmDialog();
 
 const searchKeyword = ref('');
+const selectedRows = ref<Position[]>([]);
+const bulkDeleting = ref(false);
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 
@@ -137,6 +157,42 @@ const applyFilters = (filters: PositionFilterValues) => {
 
 const clearFilters = () => {
   positionFilters.value = emptyPositionFilters();
+};
+
+const handleBulkDelete = async () => {
+  const ids = selectedRows.value
+    .map((row) => row.id)
+    .filter((id): id is string => typeof id === 'string' && id.length > 0);
+
+  if (!ids.length) {
+    notify({ type: 'warning', message: 'Please select at least one Position record to delete.' });
+    return;
+  }
+
+  const isConfirmed = await confirm({
+    title: 'Bulk Delete Positions',
+    message: `Are you sure you want to delete ${ids.length} selected Position records?`,
+    confirmText: 'Yes, Delete All',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+  if (!isConfirmed) return;
+
+  try {
+    bulkDeleting.value = true;
+    await api.delete('/api/hcadmin/positions/bulk-deletes', { data: { ids } });
+    notify({ type: 'success', message: `${ids.length} Position records deleted successfully.` });
+    selectedRows.value = [];
+    tableComponentRef.value?.refreshTable();
+  } catch (error) {
+    notify({
+      type: 'error',
+      message: error instanceof Error ? error.message : 'Failed to delete Positions',
+    });
+    console.error(error);
+  } finally {
+    bulkDeleting.value = false;
+  }
 };
 
 onMounted(start);

@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.branch-class.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.branch-class.clone"
@@ -167,7 +177,8 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const { id, ...payload } = form;
+    const payload = { ...form };
+    delete payload.id;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/branch-classes', payload);
@@ -221,6 +232,38 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Branch Class',
+    message: `Are you sure you want to delete Branch Class "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/branch-classes/${route.params.id}`);
+    notify({
+      type: 'success',
+      message: 'Branch Class deleted successfully.',
+    });
+    router.push({ name: 'branch-class' });
+  } catch (error: unknown) {
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Failed to delete Branch Class.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

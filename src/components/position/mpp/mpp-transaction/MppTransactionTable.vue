@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="mppTransactionData"
         :loading="loading"
@@ -14,27 +15,13 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.mpp-transaction.edit"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.mpp-transaction.delete"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -44,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,13 +39,12 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { MppTransaction } from './mpp-transaction';
+import type { ColumnFilterValues } from '@/components/position/ColumnFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
 
@@ -70,7 +56,19 @@ const props = defineProps<{
   searchKeyword: string;
   mppDestinationId?: string;
   mppOriginId?: string;
+  filters?: ColumnFilterValues;
+  selected?: MppTransaction[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: MppTransaction[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: MppTransaction[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -94,21 +92,64 @@ const mppTransactionData = ref<PageDto<MppTransaction>>({
 const columns: TableColumn<MppTransaction>[] = [
   {
     key: 'name',
-    label: 'Name',
+    label: 'Request No',
     sortable: true,
+    redirect: {
+      routeName: 'mpp-transaction-detail',
+      params: (row) => ({ id: row.id }),
+    },
   },
   {
-    key: 'recordType',
-    label: 'Record Type',
-    sortable: true,
-  },
-  {
-    key: 'referenceNo',
+    key: 'requestNo',
     label: 'Reference No',
     sortable: true,
   },
   {
-    key: 'mppTotal',
+    key: 'mppIdDest',
+    label: 'Mpp Group Name Destination',
+    sortable: false,
+    field: (row) => row.mppDest?.name ?? '',
+    redirect: {
+      routeName: 'mpp-detail',
+      params: (row) => ({ id: row.mppDest?.id }),
+    },
+  },
+  {
+    key: 'mppIdSource',
+    label: 'Mpp Group Name Origin',
+    sortable: false,
+    field: (row) => row.mppSource?.name ?? '',
+    redirect: {
+      routeName: 'mpp-detail',
+      params: (row) => ({ id: row.mppSource?.id }),
+    },
+  },
+  {
+    key: 'companyOfficeDestinationId',
+    label: 'Company Office Destination',
+    sortable: false,
+    field: (row) => row.mppDest?.companyOffice?.name ?? '',
+  },
+  {
+    key: 'companyOfficeOriginId',
+    label: 'Company Office Origin',
+    sortable: false,
+    field: (row) => row.mppSource?.companyOffice?.name ?? '',
+  },
+  {
+    key: 'requestDate',
+    label: 'Request Date',
+    sortable: true,
+    field: (row) =>
+      row.requestDate ? useDateFormat(row.requestDate, 'DD MMMM YYYY') : '-',
+  },
+  {
+    key: 'mppSwitch',
+    label: 'MPP Switching',
+    sortable: true,
+  },
+  {
+    key: 'mppFinal',
     label: 'MPP Total',
     sortable: true,
   },
@@ -123,41 +164,6 @@ const handleEdit = (row: MppTransaction) => {
   });
 };
 
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: MppTransaction) => {
-  const isConfirmed = await confirm({
-    title: 'Delete MPP Transaction',
-    message: `Are you sure you want to delete MPP Transaction "${row.name}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/mpp-transactions/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'MPP Transaction deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete MPP Transaction',
-    });
-
-    console.error(error);
-  }
-};
-
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -168,12 +174,26 @@ const onRequest = async (tableProps: TableRequestDto) => {
   }
 
   if (props.mppDestinationId) {
-    searchParams.append('mppDestinationId', props.mppDestinationId);
+    searchParams.append('mppIdDest', props.mppDestinationId);
   }
 
   if (props.mppOriginId) {
-    searchParams.append('mppOriginId', props.mppOriginId);
+    searchParams.append('mppIdSource', props.mppOriginId);
   }
+  Object.entries(props.filters ?? {}).forEach(([field, values]) => {
+    if (!values.length) return;
+    const parentValue =
+      field === 'mppIdDest'
+        ? props.mppDestinationId
+        : field === 'mppIdSource'
+        ? props.mppOriginId
+        : undefined;
+    if (parentValue) {
+      searchParams.set(field, [...new Set([parentValue, ...values])].join(','));
+    } else {
+      searchParams.append(field, values.join(','));
+    }
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -187,6 +207,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     mppTransactionData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -211,6 +232,12 @@ const refreshTable = () => {
 defineExpose({
   refreshTable,
 });
+
+watch(
+  () => props.filters,
+  () => refreshTable(),
+  { deep: true }
+);
 
 onMounted(() => {
   tableRef.value?.requestServerInteraction();

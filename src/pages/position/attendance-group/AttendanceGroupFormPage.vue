@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.attendance-group.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.attendance-group.clone"
@@ -169,7 +179,8 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const { id, ...payload } = form;
+    const payload = { ...form };
+    delete payload.id;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/attendance-groups', payload);
@@ -223,6 +234,38 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Attendance Group',
+    message: `Are you sure you want to delete Attendance Group "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/attendance-groups/${route.params.id}`);
+    notify({
+      type: 'success',
+      message: 'Attendance Group deleted successfully.',
+    });
+    router.push({ name: 'attendance-group' });
+  } catch (error: unknown) {
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Failed to delete Attendance Group.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

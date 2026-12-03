@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.position-group.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.position-group.clone"
@@ -170,16 +180,17 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/position-groups', form);
+      await api.post('/api/hcadmin/position-groups', {
+        ...form,
+        id: undefined,
+      });
 
       notify({
         type: 'success',
         message: 'Position Group created successfully.',
       });
 
-      router.push({
-        name: 'position-group',
-      });
+      router.back();
     } else {
       const id = route.params.id as string;
 
@@ -221,6 +232,40 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Position Group',
+    message: `Are you sure you want to delete Position Group "${
+      form.name ?? ''
+    }"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/position-groups/${route.params.id}`);
+
+    notify({
+      type: 'success',
+      message: 'Position Group deleted successfully.',
+    });
+
+    router.push({ name: 'position-group' });
+  } catch (error: unknown) {
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Failed to delete Position Group.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

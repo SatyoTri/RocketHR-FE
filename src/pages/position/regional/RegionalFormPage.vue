@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isCreateMode && !isEditMode"
+            color="secondary"
+            size="small"
+            @click="handleDelete"
+            permission="position.regional.delete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.regional.clone"
@@ -217,6 +227,34 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete Regional',
+    message: `Are you sure you want to delete Regional "${form.name ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/regionals/${route.params.id}`);
+    notify({
+      type: 'success',
+      message: 'Regional deleted successfully.',
+    });
+    router.push({ name: 'regional' });
+  } catch (error: unknown) {
+    notify({
+      type: 'error',
+      message:
+        error instanceof Error ? error.message : 'Failed to delete Regional.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

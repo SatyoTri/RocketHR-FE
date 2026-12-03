@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="fkpHeaderData"
         :loading="loading"
@@ -14,10 +15,8 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.fkp-header.edit"
@@ -25,17 +24,6 @@
               Edit
             </Button>
 
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.fkp-header.delete"
-            >
-              Delete
-            </Button>
           </div>
         </template>
       </BaseTable>
@@ -44,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -52,11 +40,9 @@ import type {
   TableRequestDto,
 } from '@/types/pagination/pagination';
 import type { FkpHeader } from './fkp-header';
+import type { ColumnFilterValues } from '@/components/position/ColumnFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
@@ -71,7 +57,19 @@ const props = defineProps<{
   searchKeyword: string;
   positionId?: string;
   requestEmploymentId?: string;
+  filters?: ColumnFilterValues;
+  selected?: FkpHeader[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: FkpHeader[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: FkpHeader[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -97,6 +95,10 @@ const columns: TableColumn<FkpHeader>[] = [
     key: 'requestNo',
     label: 'No FKP',
     sortable: true,
+    redirect: {
+      routeName: 'fkp-header-detail',
+      params: (row) => ({ id: row.id }),
+    },
   },
   {
     key: 'createdDate',
@@ -137,41 +139,6 @@ const handleEdit = (row: FkpHeader) => {
   });
 };
 
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: FkpHeader) => {
-  const isConfirmed = await confirm({
-    title: 'Delete FKP Header',
-    message: `Are you sure you want to delete FKP Header "${row.requestNo}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/fkp-headers/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'FKP Header deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete FKP Header',
-    });
-
-    console.error(error);
-  }
-};
-
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
@@ -188,6 +155,9 @@ const onRequest = async (tableProps: TableRequestDto) => {
   if (props.requestEmploymentId) {
     searchParams.append('requestEmploymentId', props.requestEmploymentId);
   }
+  Object.entries(props.filters ?? {}).forEach(([field, values]) => {
+    if (values.length) searchParams.append(field, values.join(','));
+  });
 
   const tablePropsRequest: TableRequestDto = {
     ...tableProps,
@@ -201,6 +171,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
 
     fkpHeaderData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -225,6 +196,12 @@ const refreshTable = () => {
 defineExpose({
   refreshTable,
 });
+
+watch(
+  () => props.filters,
+  () => refreshTable(),
+  { deep: true }
+);
 
 onMounted(() => {
   tableRef.value?.requestServerInteraction();

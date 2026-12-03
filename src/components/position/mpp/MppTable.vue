@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="mppData"
         :loading="loading"
@@ -14,27 +15,13 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              color="info"
-              light
+              color="secondary"
               size="small"
-              icon-left="fas fa-pen"
               data-testid="btn-edit"
               @click.stop="handleEdit(row)"
               permission="position.mpp.edit"
             >
               Edit
-            </Button>
-
-            <Button
-              color="danger"
-              light
-              size="small"
-              icon-left="fas fa-trash"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.mpp.delete"
-            >
-              Delete
             </Button>
           </div>
         </template>
@@ -44,19 +31,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import type { MPP } from './mpp'; // Sesuaikan path interface MPP Anda
+import type { MPP } from './mpp';
+import type { ColumnFilterValues } from '@/components/position/ColumnFilter.vue';
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
@@ -69,7 +54,19 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  filters?: ColumnFilterValues;
+  selected?: MPP[];
 }>();
+
+const emit = defineEmits<{
+  'update:selected': [value: MPP[]];
+  refreshed: [timestamp: number];
+}>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: MPP[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -91,7 +88,15 @@ const mppData = ref<PageDto<MPP>>({
 });
 
 const columns: TableColumn<MPP>[] = [
-  { key: 'name', label: 'MPP Name', sortable: true },
+  {
+    key: 'name',
+    label: 'MPP Name',
+    sortable: true,
+    redirect: {
+      routeName: 'mpp-detail',
+      params: (row) => ({ id: row.id }),
+    },
+  },
   { key: 'type', label: 'Type', sortable: true },
   {
     key: 'companyOfficeName',
@@ -100,9 +105,7 @@ const columns: TableColumn<MPP>[] = [
     field: (row) => row.companyOffice?.name || '-',
     redirect: {
       routeName: 'work-location-detail',
-      params: (row) => ({
-        id: row.companyOffice?.id,
-      }),
+      params: (row) => ({ id: row.companyOffice?.id }),
     },
   },
   {
@@ -112,9 +115,7 @@ const columns: TableColumn<MPP>[] = [
     field: (row) => row.positionGroup?.name || '-',
     redirect: {
       routeName: 'position-group-detail',
-      params: (row) => ({
-        id: row.positionGroup?.id,
-      }),
+      params: (row) => ({ id: row.positionGroup?.id }),
     },
   },
   {
@@ -129,67 +130,28 @@ const columns: TableColumn<MPP>[] = [
 const handleEdit = (row: MPP) => {
   router.push({
     name: 'mpp-edit',
-    params: {
-      id: row.id,
-    },
+    params: { id: row.id },
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: MPP) => {
-  const isConfirmed = await confirm({
-    title: 'Delete MPP',
-    message: `Are you sure you want to delete MPP "${row.name}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    await api.delete(`/api/hcadmin/mpps/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'MPP deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete MPP',
-    });
-    console.error(error);
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {
   loading.value = true;
 
   const searchParams = new URLSearchParams();
-
-  if (props.searchKeyword) {
-    searchParams.append('search', props.searchKeyword);
+  if (props.searchKeyword?.trim()) {
+    searchParams.append('search', props.searchKeyword.trim());
   }
-
-  const tablePropsRequest: TableRequestDto = {
-    ...tableProps,
-    params: searchParams,
-  };
+  Object.entries(props.filters ?? {}).forEach(([field, values]) => {
+    if (values.length) searchParams.append(field, values.join(','));
+  });
 
   try {
-    const response = await paginationRequest<MPP>(
-      '/api/hcadmin/mpps',
-      tablePropsRequest
-    );
-
+    const response = await paginationRequest<MPP>('/api/hcadmin/mpps', {
+      ...tableProps,
+      params: searchParams,
+    });
     mppData.value = response.data;
+    emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);
   } finally {
@@ -200,9 +162,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
 const handleDetail = (row: MPP) => {
   router.push({
     name: 'mpp-detail',
-    params: {
-      id: row.id,
-    },
+    params: { id: row.id },
   });
 };
 
@@ -211,9 +171,13 @@ const refreshTable = () => {
   tableRef.value?.requestServerInteraction();
 };
 
-defineExpose({
-  refreshTable,
-});
+watch(
+  () => props.filters,
+  () => refreshTable(),
+  { deep: true }
+);
+
+defineExpose({ refreshTable });
 
 onMounted(() => {
   tableRef.value?.requestServerInteraction();

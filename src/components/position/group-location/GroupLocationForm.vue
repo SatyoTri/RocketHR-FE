@@ -1,64 +1,72 @@
 <template>
   <AppForm id="group-location-form" @submit="$emit('submit')">
-    <div class="columns is-multiline is-variable is-1">
-      <CompactField
-        label="Name"
-        v-model="form.name"
-        :disabled="!isEditMode"
-        :rules="[required]"
-        column-class="is-6"
-      />
+    <CollabsibleSection title="General Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactField
+          label="Name"
+          v-model="form.name"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Code"
-        v-model="form.code"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Code"
+          v-model="form.code"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Group Level"
-        v-model="form.groupLevel"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Group Level"
+          v-model="form.groupLevel"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <CompactField
-        label="Description"
-        v-model="form.description"
-        :disabled="!isEditMode"
-        column-class="is-6"
-      />
+        <CompactField
+          label="Description"
+          v-model="form.description"
+          :disabled="!isEditMode"
+          column-class="is-6"
+        />
 
-      <SingleSelect
-        label="Parent Group Location"
-        v-model="form.groupLocationParentId"
-        url="/api/hcadmin/group-locations"
-        label-key="name"
-        value-key="id"
-        placeholder="Select parent group..."
-        column-class="is-12"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :initial-label="form.groupLocationParent?.name"
-      />
+        <SingleSelect
+          label="Parent Group Location"
+          v-model="form.groupLocationParentId"
+          url="/api/hcadmin/group-locations"
+          label-key="name"
+          value-key="id"
+          placeholder="Select parent group..."
+          column-class="is-12"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.groupLocationParent?.name"
+        />
+      </div>
+    </CollabsibleSection>
 
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Created By"
-        :name="form.createdBy"
-        :date="form.createdDate"
-        column-class="is-6"
-      ></SystemInfo>
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        ></SystemInfo>
 
-      <SystemInfo
-        v-if="!isEditMode"
-        label="Modified By"
-        :name="form.modifiedBy"
-        :date="form.modifiedDate"
-        column-class="is-6"
-      ></SystemInfo>
-    </div>
+        <SystemInfo
+          label="Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        ></SystemInfo>
+      </div>
+    </CollabsibleSection>
   </AppForm>
   <HistoryTable
     v-if="!isEditMode && form.id"
@@ -77,6 +85,7 @@ import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 const { required } = useValidation();
 

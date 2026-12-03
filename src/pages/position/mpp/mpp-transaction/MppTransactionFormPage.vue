@@ -22,7 +22,7 @@
 
           <Button
             v-if="isEditMode"
-            color="info"
+            color="secondary"
             size="small"
             :loading="saving"
             type="submit"
@@ -37,8 +37,18 @@
           </Button>
 
           <Button
+            v-if="!isEditMode && !isCreateMode"
+            color="secondary"
+            size="small"
+            permission="position.mpp-transaction.delete"
+            @click="handleDelete"
+          >
+            Delete
+          </Button>
+
+          <Button
             v-if="!isEditMode"
-            color="success"
+            color="secondary"
             size="small"
             @click="handleClone"
             permission="position.mpp-transaction.clone"
@@ -104,22 +114,41 @@ const pageTitle = computed(() => {
 const createEmptyForm = (): MppTransaction => ({
   id: '',
   name: undefined,
-  recordType: undefined,
-  referenceNo: undefined,
+  requestNo: undefined,
+  requestType: undefined,
   requestDate: undefined,
-  isTemporary: false,
+  remark: undefined,
+  requestEmploymentId: undefined,
   effectiveDate: undefined,
-  mppDestinationId:
+  mppIdDest:
+    (route.query.mppIdDest as string) ||
     (route.query.mppDestinationId as string) ||
+    (history.state?.defaultMppIdDest as string) ||
     (history.state?.defaultMppDestinationId as string) ||
     undefined,
-  mppOriginId:
+  mppAwal: undefined,
+  mppSwitch: undefined,
+  mppAdditional: undefined,
+  mppFinal: undefined,
+  mpeFinal: undefined,
+  startDate: undefined,
+  endDate: undefined,
+  mppIdSource:
+    (route.query.mppIdSource as string) ||
     (route.query.mppOriginId as string) ||
+    (history.state?.defaultMppIdSource as string) ||
     (history.state?.defaultMppOriginId as string) ||
     undefined,
-  mppTotal: undefined,
+  mppAwalSource: undefined,
+  mppSwitchSource: undefined,
+  mppAdditionalSource: undefined,
+  mppFinalSource: undefined,
+  mpeFinalSource: undefined,
+  mppAddChanges: undefined,
+  startDateSource: undefined,
+  endDateSource: undefined,
   extId: undefined,
-  remark: undefined,
+  needSync: true,
 });
 
 const form = reactive<MppTransaction>(createEmptyForm());
@@ -183,16 +212,16 @@ const handleSave = async () => {
   saving.value = true;
 
   try {
-    const {
-      id,
-      createdDate,
-      createdBy,
-      modifiedDate,
-      modifiedBy,
-      mppDestination,
-      mppOrigin,
-      ...payload
-    } = form;
+    const payload = { ...form };
+    delete payload.id;
+    delete payload.createdDate;
+    delete payload.createdBy;
+    delete payload.modifiedDate;
+    delete payload.modifiedBy;
+    delete payload.uuid;
+    delete payload.syncDate;
+    delete payload.mppDest;
+    delete payload.mppSource;
 
     if (isCreateMode.value) {
       await api.post('/api/hcadmin/mpp-transactions', payload);
@@ -231,6 +260,7 @@ const handleClone = () => {
   const clonedData = {
     ...form,
     id: null,
+    requestNo: undefined,
   };
 
   notify({
@@ -244,6 +274,31 @@ const handleClone = () => {
       clonedData: JSON.stringify(clonedData),
     },
   });
+};
+
+const handleDelete = async () => {
+  const isConfirmed = await confirm({
+    title: 'Delete MPP Transaction',
+    message: `Are you sure you want to delete MPP Transaction "${form.name ?? ''}"?`,
+    confirmText: 'Yes, Delete',
+    cancelText: 'Cancel',
+    type: 'is-danger',
+  });
+  if (!isConfirmed) return;
+
+  try {
+    await api.delete(`/api/hcadmin/mpp-transactions/${route.params.id}`);
+    notify({ type: 'success', message: 'MPP Transaction deleted successfully.' });
+    router.push({ name: 'mpp-transaction' });
+  } catch (error) {
+    notify({
+      type: 'error',
+      message: error instanceof Error
+        ? error.message
+        : 'Failed to delete MPP Transaction.',
+    });
+    console.error(error);
+  }
 };
 
 onMounted(() => {

@@ -4,6 +4,7 @@
       <BaseTable
         ref="tableRef"
         v-model:pagination="pagination"
+        v-model:selected="selectedRowsModel"
         :columns="columns"
         :data="positionData"
         :loading="loading"
@@ -23,15 +24,6 @@
               Edit
             </Button>
 
-            <Button
-              color="secondary"
-              size="small"
-              data-testid="btn-delete"
-              @click.stop="handleDelete(row)"
-              permission="position.position.delete"
-            >
-              Delete
-            </Button>
           </div>
         </template>
       </BaseTable>
@@ -40,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import type {
   TableColumn,
   PageDto,
@@ -53,9 +45,6 @@ import type { PositionFilterValues } from './PositionFilter.vue';
 
 import { paginationRequest } from '@/types/pagination/apiHelper';
 import { useRouter } from 'vue-router';
-import { useNotify } from '@/composables/notify';
-import { api } from '@/boot/axios';
-import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useDateFormat } from '@/composables/useDateFormat';
@@ -69,11 +58,18 @@ type BaseTableExpose = {
 const props = defineProps<{
   searchKeyword: string;
   filters?: PositionFilterValues;
+  selected?: Position[];
 }>();
 
 const emit = defineEmits<{
+  'update:selected': [value: Position[]];
   refreshed: [timestamp: number];
 }>();
+
+const selectedRowsModel = computed({
+  get: () => props.selected ?? [],
+  set: (value: Position[]) => emit('update:selected', value),
+});
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -96,7 +92,15 @@ const positionData = ref<PageDto<Position>>({
 
 // Menyesuaikan kolom dengan DTO Position
 const columns: TableColumn<Position>[] = [
-  { key: 'name', label: 'Position Name', sortable: true },
+  {
+    key: 'name',
+    label: 'Position Name',
+    sortable: true,
+    redirect: {
+      routeName: 'position-detail',
+      params: (row) => ({ id: row.id }),
+    },
+  },
   { key: 'code', label: 'Code', sortable: true },
   {
     key: 'organizationName',
@@ -188,41 +192,6 @@ const handleEdit = (row: Position) => {
       id: row.id,
     },
   });
-};
-
-const { confirm } = useConfirmDialog();
-const { notify } = useNotify();
-
-const handleDelete = async (row: Position) => {
-  const isConfirmed = await confirm({
-    title: 'Delete Position',
-    message: `Are you sure you want to delete Position "${row.name}"?`,
-    confirmText: 'Yes, Delete',
-    cancelText: 'Cancel',
-    type: 'is-danger',
-  });
-
-  if (!isConfirmed) {
-    return;
-  }
-
-  try {
-    // Memanggil endpoint Position Controller yang sudah kita buat
-    await api.delete(`/api/hcadmin/positions/${row.id}`);
-
-    notify({
-      type: 'success',
-      message: 'Position deleted successfully.',
-    });
-
-    refreshTable();
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message: error.message || 'Failed to delete Position',
-    });
-    console.error(error);
-  }
 };
 
 const dateFilterFields = new Set([
