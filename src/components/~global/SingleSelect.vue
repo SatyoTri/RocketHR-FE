@@ -167,6 +167,7 @@ const props = defineProps<{
   label?: string;
   modelValue: string | number | null | undefined;
   url?: string | null;
+  queryParams?: Record<string, string | number | boolean | null | undefined>;
   labelKey: string;
   labelFormatter?: (item: any) => string;
   valueKey: string;
@@ -225,7 +226,11 @@ const {
   toggleDropdown,
   closeDropdown,
   handleScroll,
-} = usePaginatedSelect(props.url ?? '', props.sortBy ?? props.labelKey);
+} = usePaginatedSelect(
+  props.url ?? '',
+  props.sortBy ?? props.labelKey,
+  () => props.queryParams ?? {}
+);
 
 const { menuRef, menuStyle, optionsMaxHeight } = useDropdownMenuPosition(
   dropdownRef,

@@ -101,12 +101,12 @@ const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 const filterFields: ColumnFilterField[] = [
   { key: 'name', label: 'Name', url: '/api/hcadmin/attendance-groups' },
-  { key: 'code', label: 'Code', url: '/api/hcadmin/attendance-groups' },
-  {
-    key: 'description',
-    label: 'Description',
-    url: '/api/hcadmin/attendance-groups',
-  },
+  // { key: 'code', label: 'Code', url: '/api/hcadmin/attendance-groups' },
+  // {
+  //   key: 'description',
+  //   label: 'Description',
+  //   url: '/api/hcadmin/attendance-groups',
+  // },
 ];
 const emptyFilters = (): ColumnFilterValues =>
   Object.fromEntries(filterFields.map(({ key }) => [key, []]));

@@ -125,6 +125,18 @@ const columns: TableColumn<MppTransaction>[] = [
     },
   },
   {
+    key: 'positionGroupCodeDest',
+    label: 'Position Group Code Destination',
+    sortable: false,
+    field: (row) => row.mppDest?.positionGroup?.code ?? '-',
+  },
+  {
+    key: 'positionGroupCodeSource',
+    label: 'Position Group Code Origin',
+    sortable: false,
+    field: (row) => row.mppSource?.positionGroup?.code ?? '-',
+  },
+  {
     key: 'companyOfficeDestinationId',
     label: 'Company Office Destination',
     sortable: false,
@@ -234,7 +246,7 @@ defineExpose({
 });
 
 watch(
-  () => props.filters,
+  () => [props.filters, props.mppDestinationId, props.mppOriginId],
   () => refreshTable(),
   { deep: true }
 );

@@ -107,6 +107,18 @@ const columns: TableColumn<GroupLocation>[] = [
     sortable: true,
   },
   {
+    key: 'groupLocationParent',
+    label: 'Group Location Parent',
+    sortable: true,
+    field: (row: GroupLocation) => row.groupLocationParent?.name ?? '',
+    redirect: {
+      routeName: 'group-location-detail',
+      params: (row: GroupLocation) => ({
+        id: row.groupLocationParent?.id ?? '',
+      }),
+    },
+  },
+  {
     key: 'description',
     label: 'Description',
     sortable: true,

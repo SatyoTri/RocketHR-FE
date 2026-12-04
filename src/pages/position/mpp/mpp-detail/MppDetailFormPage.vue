@@ -271,6 +271,13 @@ onMounted(() => {
       form.id = '';
     }
 
+    const mppId = route.query.mppId;
+    if (typeof mppId === 'string') {
+      form.mppId = mppId;
+      form.mppName =
+        typeof route.query.mppName === 'string' ? route.query.mppName : null;
+    }
+
     return;
   }
 

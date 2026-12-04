@@ -72,6 +72,23 @@
         :is-create-mode="isCreateMode"
         @submit="handleSave"
       />
+
+      <div v-if="!isCreateMode && form.id" class="mt-6">
+        <CollabsibleSection title="MPP List" :default-open="true">
+          <template #header-actions>
+            <Button
+              color="secondary"
+              size="small"
+              @click="goCreateMpp"
+              permission="position.mpp.create"
+            >
+              Add MPP
+            </Button>
+          </template>
+
+          <MppTable :search-keyword="''" :position-group-id="form.id" />
+        </CollabsibleSection>
+      </div>
     </div>
   </div>
 </template>
@@ -91,6 +108,8 @@ import type { DefaultResponse } from '@/types/response';
 
 import type { PositionGroup } from '@/components/position/position-group/position-group';
 import PositionGroupForm from '@/components/position/position-group/PositionGroupForm.vue';
+import MppTable from '@/components/position/mpp/MppTable.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -100,6 +119,16 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const saving = ref(false);
+
+const goCreateMpp = () => {
+  router.push({
+    name: 'mpp-create',
+    query: {
+      positionGroupId: form.id ?? '',
+      positionGroupName: form.name ?? '',
+    },
+  });
+};
 
 const isCreateMode = computed(() => route.name === 'position-group-create');
 
@@ -116,6 +145,7 @@ const createEmptyForm = (): PositionGroup => ({
   id: null,
   name: null,
   code: null,
+  organizationGroupId: null,
 });
 
 const form = reactive<PositionGroup>(createEmptyForm());

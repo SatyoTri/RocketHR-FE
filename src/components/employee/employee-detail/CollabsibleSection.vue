@@ -11,10 +11,15 @@
         </p>
       </div>
 
-      <i
-        class="fas fa-chevron-up arrow-icon"
-        :class="{ 'is-closed': !isOpen }"
-      ></i>
+      <div class="header-actions">
+        <div @click.stop>
+          <slot name="header-actions"></slot>
+        </div>
+        <i
+          class="fas fa-chevron-up arrow-icon"
+          :class="{ 'is-closed': !isOpen }"
+        ></i>
+      </div>
     </div>
 
     <div v-show="isOpen" class="card-content-custom p-4">
@@ -52,6 +57,12 @@ const isOpen = ref(props.defaultOpen ?? true);
 .header-title {
   color: #1f2937;
   font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .arrow-icon {

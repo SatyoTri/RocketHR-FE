@@ -100,12 +100,24 @@ const columns: TableColumn<Regional>[] = [
     label: 'PIC HC Employment',
     sortable: false,
     field: (row) => row.picHcEmployment?.name || '-',
+    redirect: {
+      routeName: 'employment-detail',
+      params: (row: Regional) => ({
+        id: row.picHcEmployment?.id,
+      }),
+    },
   },
   {
     key: 'picKawilEmploymentName',
     label: 'PIC Kawil Employment',
     sortable: false,
     field: (row) => row.picKawilEmployment?.name || '-',
+    redirect: {
+      routeName: 'employment-detail',
+      params: (row: Regional) => ({
+        id: row.picKawilEmployment?.id,
+      }),
+    },
   },
 ];
 

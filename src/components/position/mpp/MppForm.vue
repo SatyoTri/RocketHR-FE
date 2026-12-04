@@ -89,13 +89,18 @@
       </div>
     </CollabsibleSection>
   </AppForm>
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && form.id"
-    type="MPP"
-    label="MPP History"
-    :entity-id="form.id"
-    :show-divider="true"
-  />
+    title="MPP History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="MPP"
+      label=""
+      :entity-id="form.id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">

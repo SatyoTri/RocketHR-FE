@@ -63,14 +63,67 @@
       </button>
     </div>
 
-    <!-- Pastikan nama komponen dan import sesuai dengan file form MPP yang baru saja dibuat -->
-    <MppForm
-      v-else
-      :form="form"
-      :is-edit-mode="isEditMode"
-      :is-create-mode="isCreateMode"
-      @submit="handleSave"
-    />
+    <div v-else>
+      <MppForm
+        :form="form"
+        :is-edit-mode="isEditMode"
+        :is-create-mode="isCreateMode"
+        @submit="handleSave"
+      />
+
+      <template v-if="!isEditMode && form.id">
+        <CollabsibleSection title="MPP Detail" :default-open="true">
+          <template #header-actions>
+            <Button
+              color="secondary"
+              size="small"
+              permission="position.mpp-detail.create"
+              @click="goCreateMppDetail"
+            >
+              Add MPP Detail
+            </Button>
+          </template>
+          <MppDetailTable :search-keyword="''" :mpp-id="form.id" />
+        </CollabsibleSection>
+
+        <CollabsibleSection
+          title="MPP Transaction (Position Group Code Origin)"
+          :default-open="false"
+        >
+          <template #header-actions>
+            <Button
+              color="secondary"
+              size="small"
+              permission="position.mpp-transaction.create"
+              @click="goCreateMppTransaction('origin')"
+            >
+              Add MPP Transaction
+            </Button>
+          </template>
+          <MppTransactionTable :search-keyword="''" :mpp-origin-id="form.id" />
+        </CollabsibleSection>
+
+        <CollabsibleSection
+          title="MPP Transaction (Position Group Code Destination)"
+          :default-open="false"
+        >
+          <template #header-actions>
+            <Button
+              color="secondary"
+              size="small"
+              permission="position.mpp-transaction.create"
+              @click="goCreateMppTransaction('destination')"
+            >
+              Add MPP Transaction
+            </Button>
+          </template>
+          <MppTransactionTable
+            :search-keyword="''"
+            :mpp-destination-id="form.id"
+          />
+        </CollabsibleSection>
+      </template>
+    </div>
   </div>
 </template>
 
@@ -87,8 +140,11 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 
-import type { MPP } from '@/components/position/mpp/mpp'; // Sesuaikan path jika berbeda
+import type { MPP } from '@/components/position/mpp/mpp';
 import MppForm from '@/components/position/mpp/MppForm.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import MppDetailTable from '@/components/position/mpp/mpp-detail/MppDetailTable.vue';
+import MppTransactionTable from '@/components/position/mpp/mpp-transaction/MppTransactionTable.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -107,7 +163,7 @@ const isEditMode = computed(
 
 const pageTitle = computed(() => {
   if (isCreateMode.value) return 'Create MPP';
-  return isEditMode.value ? 'Edit MPP' : 'MPP Detail';
+  return isEditMode.value ? 'Edit MPP' : 'MPP Master Detail';
 });
 
 const createEmptyForm = (): MPP => ({
@@ -121,6 +177,26 @@ const createEmptyForm = (): MPP => ({
 });
 
 const form = reactive<MPP>(createEmptyForm());
+
+const goCreateMppDetail = () => {
+  router.push({
+    name: 'mpp-details-create',
+    query: {
+      mppId: form.id,
+      mppName: form.name ?? '',
+    },
+  });
+};
+
+const goCreateMppTransaction = (direction: 'origin' | 'destination') => {
+  const isOrigin = direction === 'origin';
+  router.push({
+    name: 'mpp-transaction-create',
+    query: isOrigin
+      ? { mppIdSource: form.id, mppNameSource: form.name ?? '' }
+      : { mppIdDest: form.id, mppNameDest: form.name ?? '' },
+  });
+};
 
 const fetchDetail = async (id: string) => {
   loading.value = true;
@@ -266,6 +342,17 @@ onMounted(() => {
     if (cloned) {
       Object.assign(form, JSON.parse(cloned));
       form.id = '';
+    }
+
+    const positionGroupId = route.query.positionGroupId;
+    if (typeof positionGroupId === 'string') {
+      const positionGroupName = route.query.positionGroupName;
+      form.positionGroupId = positionGroupId;
+      form.positionGroup = {
+        id: positionGroupId,
+        name: typeof positionGroupName === 'string' ? positionGroupName : null,
+        code: null,
+      };
     }
 
     return;

@@ -74,13 +74,9 @@
         @submit="handleSave"
       />
 
-      <div v-if="!isCreateMode && form.id" class="mt-6">
-        <div class="level mb-4">
-          <div class="level-left">
-            <h2 class="title is-5 mb-0">Job Title List</h2>
-          </div>
-
-          <div class="level-right">
+      <div v-if="!isCreateMode && form.id">
+        <CollabsibleSection title="Job Title List" :default-open="true">
+          <template #header-actions>
             <Button
               color="secondary"
               size="small"
@@ -89,10 +85,10 @@
             >
               Add Job Title
             </Button>
-          </div>
-        </div>
+          </template>
 
-        <JobTitleTable :search-keyword="''" :job-title-group-id="form.id" />
+          <JobTitleTable :search-keyword="''" :job-title-group-id="form.id" />
+        </CollabsibleSection>
       </div>
     </div>
   </div>
@@ -114,6 +110,7 @@ import type { DefaultResponse } from '@/types/response';
 import JobTitleGroupForm from '@/components/position/job-title-group/JobTitleGroupForm.vue';
 import { JobTitleGroup } from '@/components/position/job-title-group/job-title-group';
 import JobTitleTable from '@/components/position/job-title/JobTitleTable.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 const route = useRoute();
 const router = useRouter();

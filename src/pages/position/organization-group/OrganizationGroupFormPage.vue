@@ -73,13 +73,9 @@
       @submit="handleSave"
     />
 
-    <div v-if="!isCreateMode && form.id" class="mt-6">
-      <div class="level mb-4">
-        <div class="level-left">
-          <h2 class="title is-5 mb-0">Organization List</h2>
-        </div>
-
-        <div class="level-right">
+    <div v-if="!isCreateMode && form.id">
+      <CollabsibleSection title="Organization List" :default-open="true">
+        <template #header-actions>
           <Button
             color="secondary"
             size="small"
@@ -88,13 +84,13 @@
           >
             Add Organization
           </Button>
-        </div>
-      </div>
+        </template>
 
-      <OrganizationTable
-        :search-keyword="''"
-        :organization-group-id="form.id"
-      />
+        <OrganizationTable
+          :search-keyword="''"
+          :organization-group-id="form.id"
+        />
+      </CollabsibleSection>
     </div>
   </div>
 </template>
@@ -115,6 +111,7 @@ import type { DefaultResponse } from '@/types/response';
 import OrganizationGroupForm from '@/components/position/organization-group/OrganizationGroupForm.vue';
 import type { OrganizationGroup } from '@/components/position/organization-group/organization-group';
 import OrganizationTable from '@/components/position/organization/OrganizationTable.vue';
+import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
 const route = useRoute();
 const router = useRouter();

@@ -312,6 +312,36 @@ onMounted(() => {
       form.id = '';
     }
 
+    const mppIdDest = route.query.mppIdDest;
+    if (typeof mppIdDest === 'string') {
+      form.mppDest = {
+        id: mppIdDest,
+        name:
+          typeof route.query.mppNameDest === 'string'
+            ? route.query.mppNameDest
+            : null,
+        companyOfficeId: null,
+        picPositionId: null,
+        positionGroupId: null,
+        type: null,
+      };
+    }
+
+    const mppIdSource = route.query.mppIdSource;
+    if (typeof mppIdSource === 'string') {
+      form.mppSource = {
+        id: mppIdSource,
+        name:
+          typeof route.query.mppNameSource === 'string'
+            ? route.query.mppNameSource
+            : null,
+        companyOfficeId: null,
+        picPositionId: null,
+        positionGroupId: null,
+        type: null,
+      };
+    }
+
     return;
   }
 

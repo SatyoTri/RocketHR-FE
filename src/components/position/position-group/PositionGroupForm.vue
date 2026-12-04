@@ -42,13 +42,18 @@
       </div>
     </CollabsibleSection>
   </AppForm>
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && form.id"
-    type="work_location"
-    label="Position Group History"
-    :entity-id="form.id"
-    :show-divider="true"
-  />
+    title="Position Group History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="work_location"
+      label=""
+      :entity-id="form.id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">

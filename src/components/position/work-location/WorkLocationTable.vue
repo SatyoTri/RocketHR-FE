@@ -87,7 +87,6 @@ const workLocationData = ref<PageDto<WorkLocation>>({
 });
 
 const columns: TableColumn<WorkLocation>[] = [
-  { key: 'branchId', label: 'Branch ID', sortable: false },
   {
     key: 'name',
     label: 'Location Name',
@@ -97,6 +96,8 @@ const columns: TableColumn<WorkLocation>[] = [
       params: (row: WorkLocation) => ({ id: row.id }),
     },
   },
+  { key: 'branchId', label: 'Branch ID', sortable: false },
+
   {
     key: 'modifiedDate',
     label: 'Last Modified Date',

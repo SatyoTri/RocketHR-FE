@@ -50,14 +50,19 @@
     </CollabsibleSection>
   </AppForm>
 
-  <HistoryTable
-    v-if="!isEditMode && form.id"
-    type="job_title"
-    label="Job Title Group History"
-    :entity-id="form.id"
-    :show-divider="true"
-    class="mt-3"
-  />
+  <CollabsibleSection
+    v-if="!isEditMode"
+    title="Job Title Group History"
+    :default-open="false"
+  >
+    <HistoryTable
+      v-if="!isEditMode && form.id"
+      type="job_title"
+      :entity-id="form.id"
+      label=""
+      :show-divider="true"
+      class="mt-3"
+  /></CollabsibleSection>
 </template>
 
 <script setup lang="ts">

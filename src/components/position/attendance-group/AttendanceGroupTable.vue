@@ -97,18 +97,8 @@ const columns: TableColumn<AttendanceGroup>[] = [
     },
   },
   {
-    key: 'code',
-    label: 'Code',
-    sortable: true,
-  },
-  {
     key: 'description',
     label: 'Description',
-    sortable: true,
-  },
-  {
-    key: 'extId',
-    label: 'Ext ID',
     sortable: true,
   },
 ];

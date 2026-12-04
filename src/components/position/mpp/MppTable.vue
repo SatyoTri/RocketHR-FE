@@ -54,6 +54,7 @@ type BaseTableExpose = {
 
 const props = defineProps<{
   searchKeyword: string;
+  positionGroupId?: string;
   filters?: ColumnFilterValues;
   selected?: MPP[];
 }>();
@@ -144,6 +145,9 @@ const onRequest = async (tableProps: TableRequestDto) => {
   Object.entries(props.filters ?? {}).forEach(([field, values]) => {
     if (values.length) searchParams.append(field, values.join(','));
   });
+  if (props.positionGroupId) {
+    searchParams.set('positionGroupId', props.positionGroupId);
+  }
 
   try {
     const response = await paginationRequest<MPP>('/api/hcadmin/mpps', {
@@ -172,7 +176,7 @@ const refreshTable = () => {
 };
 
 watch(
-  () => props.filters,
+  () => [props.filters, props.positionGroupId],
   () => refreshTable(),
   { deep: true }
 );
