@@ -289,12 +289,14 @@
           url="/api/hcadmin/positions"
           label-key="name"
           value-key="id"
+          :label-formatter="
+            (item) => `${item.name} - ${formatDateID(item.endDate)}`
+          "
           placeholder="Type to search position..."
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
           :rules="[required]"
-          :initial-label="form.position?.name"
           redirect-route-name="position-detail"
         />
 
@@ -461,6 +463,7 @@ import {
   MutationType,
 } from './assignment';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import { formatDateID } from '@/composables/useDateFormat';
 
 const pros = defineProps<{
   form: Assignment;

@@ -6,7 +6,7 @@
           label="Type"
           v-model="form.requestType"
           :disabled="!isEditMode"
-          column-class="is-6"
+          column-class="is-12"
           :options="recordTypeOptions"
           :rules="[required]"
         />
@@ -15,100 +15,97 @@
           label="Request Date"
           v-model="form.requestDate"
           :disabled="!isEditMode"
+          :rules="[required]"
           column-class="is-6"
         />
 
         <DatePicker
-          label="As of Day"
+          label="Effective Date"
           v-model="form.effectiveDate"
           :disabled="!isEditMode"
+          :rules="[required]"
           column-class="is-6"
-          :rules="[required, effectiveDateRule]"
         />
 
-        <template v-if="hasEffectiveDate">
-          <div v-if="isSwitching" class="column is-12 has-text-grey is-size-7">
-            Destination (Penerima)
+        <div v-if="isSwitching" class="column is-12 has-text-grey is-size-7">
+          Destination (Penerima)
+        </div>
+
+        <SingleSelect
+          label="MPP Group Name Destination"
+          v-model="form.mppIdDest"
+          url="/api/hcadmin/mpps"
+          label-key="name"
+          value-key="id"
+          placeholder="Type to search MPP..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.mppDest?.name || form.mppIdDest"
+          :rules="[required]"
+          @change="handleDestinationChange"
+        />
+
+        <template v-if="form.mppIdDest && destinationDetail">
+          <DatePicker
+            label="Destination Start Date"
+            :model-value="destinationDetail.startDate"
+            disabled
+            column-class="is-6"
+          />
+          <DatePicker
+            label="Destination End Date"
+            :model-value="destinationDetail.endDate"
+            disabled
+            column-class="is-6"
+          />
+          <CompactField
+            label="Destination Company Office"
+            :model-value="destinationDetail.companyOfficeName"
+            disabled
+            column-class="is-6"
+          />
+        </template>
+
+        <template v-if="isSwitching && form.mppIdDest">
+          <div class="column is-12 has-text-grey is-size-7">
+            Origin (Pemberi)
           </div>
 
           <SingleSelect
-            label="MPP Group Name Destination"
-            v-model="form.mppIdDest"
-            url="/api/hcadmin/mpp-transactions/candidates"
-            label-key="mppName"
-            value-key="mppId"
+            label="MPP Group Name Origin"
+            v-model="form.mppIdSource"
+            url="/api/hcadmin/mpps"
+            label-key="name"
+            value-key="id"
             placeholder="Type to search MPP..."
             column-class="is-6"
             :searchable="true"
-            :query-params="destinationCandidateParams"
-            :disabled="!isEditMode || !hasEffectiveDate"
-            :initial-label="form.mppDest?.name || form.mppIdDest"
-            :rules="[required, activeDestinationRule]"
-            @change="handleDestinationChange"
+            :disabled="!isEditMode"
+            :initial-label="form.mppSource?.name || form.mppIdSource"
+            :rules="[required, activeOriginRule]"
+            @change="handleOriginChange"
           />
 
-          <template v-if="form.mppIdDest && destinationDetail">
+          <template v-if="form.mppIdSource && originDetail">
             <DatePicker
-              label="Destination Start Date"
-              :model-value="destinationDetail.startDate"
+              label="Origin Start Date"
+              :model-value="originDetail.startDate"
               disabled
               column-class="is-6"
             />
             <DatePicker
-              label="Destination End Date"
-              :model-value="destinationDetail.endDate"
+              label="Origin End Date"
+              :model-value="originDetail.endDate"
               disabled
               column-class="is-6"
             />
             <CompactField
-              label="Destination Company Office"
-              :model-value="destinationDetail.companyOfficeName"
+              label="Origin Company Office"
+              :model-value="originDetail.companyOfficeName"
               disabled
               column-class="is-6"
             />
-          </template>
-
-          <template v-if="isSwitching && form.mppIdDest">
-            <div class="column is-12 has-text-grey is-size-7">
-              Origin (Pemberi)
-            </div>
-
-            <SingleSelect
-              label="MPP Group Name Origin"
-              v-model="form.mppIdSource"
-              url="/api/hcadmin/mpp-transactions/candidates"
-              label-key="mppName"
-              value-key="mppId"
-              placeholder="Type to search MPP..."
-              column-class="is-6"
-              :searchable="true"
-              :query-params="originCandidateParams"
-              :disabled="!isEditMode || !hasEffectiveDate"
-              :initial-label="form.mppSource?.name || form.mppIdSource"
-              :rules="[required, activeOriginRule]"
-              @change="handleOriginChange"
-            />
-
-            <template v-if="form.mppIdSource && originDetail">
-              <DatePicker
-                label="Origin Start Date"
-                :model-value="originDetail.startDate"
-                disabled
-                column-class="is-6"
-              />
-              <DatePicker
-                label="Origin End Date"
-                :model-value="originDetail.endDate"
-                disabled
-                column-class="is-6"
-              />
-              <CompactField
-                label="Origin Company Office"
-                :model-value="originDetail.companyOfficeName"
-                disabled
-                column-class="is-6"
-              />
-            </template>
           </template>
         </template>
 
@@ -259,9 +256,11 @@ import useValidation from '@/composables/validation';
 import type { MppDetail } from '../mpp-detail/mpp-detail';
 
 import { RecordType, type MppTransaction } from './mpp-transaction';
+import type { MPP } from '../mpp';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
-import { api } from '@/boot/axios';
+import { paginationRequest } from '@/types/pagination/apiHelper';
+import type { PageDto } from '@/types/pagination/pagination';
 
 const props = defineProps<{
   form: MppTransaction;
@@ -276,35 +275,16 @@ const { required } = useValidation();
 const destinationDetail = ref<MppDetail | null>(null);
 const originDetail = ref<MppDetail | null>(null);
 
-type MppCandidatePage = {
-  data: {
-    content: MppDetail[];
-    last?: boolean;
-    totalPages?: number;
-  };
-};
+if (props.isCreateMode && !form.effectiveDate) {
+  form.effectiveDate = getTodayDate();
+}
 
 const recordTypeOptions = Object.values(RecordType).map((value) => ({
   label: value,
   value,
 }));
 
-const destinationCandidateParams = computed(() => ({
-  type: 'Destination',
-  effectiveDate: form.effectiveDate
-    ? formatDateForApi(form.effectiveDate)
-    : undefined,
-}));
-const originCandidateParams = computed(() => ({
-  type: 'Origin',
-  effectiveDate: form.effectiveDate
-    ? formatDateForApi(form.effectiveDate)
-    : undefined,
-  destinationMppId: form.mppIdDest,
-}));
-
 const isSwitching = computed(() => form.requestType === RecordType.Switching);
-const hasEffectiveDate = computed(() => Boolean(form.effectiveDate));
 const showCalculation = computed(
   () =>
     Boolean(destinationDetail.value) &&
@@ -320,15 +300,6 @@ const calculatedOrigin = computed(
     Number(originDetail.value?.mppFinal ?? 0) - Number(form.mppAddChanges ?? 0)
 );
 
-const effectiveDateRule = (
-  value: string | number | Date | null | undefined
-) => {
-  if (!value || !props.isCreateMode) return true;
-  const selectedDate = dateOnly(value);
-  const today = dateOnly(new Date());
-  return selectedDate >= today || 'As of Day must be today or a future date';
-};
-
 const nonNegativeAmountRule = (value: unknown) => {
   if (value === null || value === undefined || value === '') return 'Required';
   return Number(value) >= 0 || 'Add / Switch must be a positive number';
@@ -337,16 +308,17 @@ const nonNegativeAmountRule = (value: unknown) => {
 const activeDestinationRule = () => {
   return destinationDetail.value
     ? true
-    : 'MPP Detail for the selected date is required';
+    : 'The selected MPP has no active detail for the transaction date';
 };
 
 const activeOriginRule = () => {
   if (form.mppIdSource && form.mppIdSource === form.mppIdDest) {
     return 'Origin and destination must be different MPP groups';
   }
-  return originDetail.value
-    ? true
-    : 'MPP Detail for the selected date is required';
+  return true;
+  // return originDetail.value
+  //   ? true
+  //   : 'The selected MPP has no active detail for the transaction date';
 };
 
 watch(
@@ -362,22 +334,19 @@ watch(
 let destinationHydrationRequest = 0;
 watch(
   () => [form.mppIdDest, form.effectiveDate, form.mppDest?.name] as const,
-  async ([mppId, effectiveDate, name]) => {
+  async ([mppId, effectiveDate]) => {
     const requestId = ++destinationHydrationRequest;
-    if (!mppId || !effectiveDate || destinationDetail.value?.mppId === mppId) {
+    if (!mppId || destinationDetail.value?.mppId === mppId) {
       return;
     }
 
     try {
-      const detail = await findCandidate(
-        'Destination',
+      const detail = await findActiveMppDetail(
         mppId,
-        effectiveDate,
-        undefined,
-        name
+        effectiveDate ?? getTodayDate()
       );
       if (requestId === destinationHydrationRequest && detail) {
-        handleDestinationChange(detail);
+        applyDestinationDetail(detail);
       }
     } catch (error) {
       if (requestId === destinationHydrationRequest) {
@@ -390,34 +359,20 @@ watch(
 
 let originHydrationRequest = 0;
 watch(
-  () =>
-    [
-      form.mppIdSource,
-      form.effectiveDate,
-      form.mppIdDest,
-      form.mppSource?.name,
-    ] as const,
-  async ([mppId, effectiveDate, destinationMppId, name]) => {
+  () => [form.mppIdSource, form.effectiveDate, form.mppIdDest] as const,
+  async ([mppId, effectiveDate]) => {
     const requestId = ++originHydrationRequest;
-    if (
-      !mppId ||
-      !effectiveDate ||
-      !destinationMppId ||
-      originDetail.value?.mppId === mppId
-    ) {
+    if (!mppId || originDetail.value?.mppId === mppId) {
       return;
     }
 
     try {
-      const detail = await findCandidate(
-        'Origin',
+      const detail = await findActiveMppDetail(
         mppId,
-        effectiveDate,
-        destinationMppId,
-        name
+        effectiveDate ?? getTodayDate()
       );
       if (requestId === originHydrationRequest && detail) {
-        handleOriginChange(detail);
+        applyOriginDetail(detail);
       }
     } catch (error) {
       if (requestId === originHydrationRequest) {
@@ -483,33 +438,25 @@ function setSnapshot(side: 'destination' | 'origin', detail: MppDetail | null) {
   form.endDateSource = detail?.endDate ?? undefined;
 }
 
-function handleDestinationChange(detail: MppDetail | null) {
+function handleDestinationChange(mpp: MPP | null) {
+  destinationDetail.value = null;
+  form.mppDest = mpp ?? undefined;
+  setSnapshot('destination', null);
+}
+
+function applyDestinationDetail(detail: MppDetail) {
   destinationDetail.value = detail;
-  form.mppDest = detail
-    ? {
-        id: detail.mppId ?? '',
-        name: detail.mppName ?? detail.name,
-        companyOfficeId: null,
-        picPositionId: null,
-        positionGroupId: null,
-        type: null,
-      }
-    : undefined;
   setSnapshot('destination', detail);
 }
 
-function handleOriginChange(detail: MppDetail | null) {
+function handleOriginChange(mpp: MPP | null) {
+  originDetail.value = null;
+  form.mppSource = mpp ?? undefined;
+  setSnapshot('origin', null);
+}
+
+function applyOriginDetail(detail: MppDetail) {
   originDetail.value = detail;
-  form.mppSource = detail
-    ? {
-        id: detail.mppId ?? '',
-        name: detail.mppName ?? detail.name,
-        companyOfficeId: null,
-        picPositionId: null,
-        positionGroupId: null,
-        type: null,
-      }
-    : undefined;
   setSnapshot('origin', detail);
 }
 
@@ -530,53 +477,45 @@ function dateOnly(value: string | number | Date): number {
   ).getTime();
 }
 
-async function findCandidate(
-  type: 'Destination' | 'Origin',
+async function findActiveMppDetail(
   mppId: string,
-  effectiveDate: string | number | Date,
-  destinationMppId?: string,
-  name?: string | null
+  effectiveDate: string | number | Date
 ): Promise<MppDetail | null> {
-  let page = 0;
+  let page = 1;
   let lastPage = false;
+  const selectedDate = dateOnly(effectiveDate);
 
   while (!lastPage) {
-    const response = await api.get<MppCandidatePage>(
-      '/api/hcadmin/mpp-transactions/candidates',
+    const response = await paginationRequest<MppDetail>(
+      '/api/hcadmin/mpp-details',
       {
-        params: {
-          type,
-          effectiveDate: formatDateForApi(effectiveDate),
-          destinationMppId,
-          search: name ?? '',
+        pagination: {
           page,
-          size: 20,
+          rowsPerPage: 100,
+          sortBy: 'startDate',
+          descending: true,
         },
+        params: new URLSearchParams([['mppId', mppId]]),
       }
     );
-    const pageData = response.data;
-    const selected = pageData.content.find(
-      (candidate) => candidate.mppId === mppId
-    );
+    const pageData: PageDto<MppDetail> = response.data;
+    const selected = pageData.content.find((detail) => {
+      if (!detail.startDate) return false;
+      const startsOn = dateOnly(detail.startDate);
+      const endsOn = detail.endDate ? dateOnly(detail.endDate) : Infinity;
+      return startsOn <= selectedDate && endsOn >= selectedDate;
+    });
     if (selected) return selected;
 
-    lastPage = pageData.last ?? page + 1 >= (pageData.totalPages ?? page + 1);
+    lastPage = pageData.last;
     page += 1;
   }
 
   return null;
 }
 
-function formatDateForApi(value: string | number | Date): string {
-  let date: Date;
-  if (value instanceof Date || typeof value === 'number') {
-    date = new Date(value);
-  } else {
-    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    date = match
-      ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
-      : new Date(value);
-  }
+function getTodayDate(): string {
+  const date = new Date();
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
