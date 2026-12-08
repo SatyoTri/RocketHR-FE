@@ -52,6 +52,17 @@
           <Button
             color="secondary"
             size="small"
+            :icon-left-component="Network"
+            @click="goToStructure"
+          >
+            Structure Diagram
+          </Button>
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
             @click="goCreate"
             permission="position.organization.create"
           >
@@ -86,7 +97,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { Filter, Refresh } from '@iconoir/vue';
+import { Filter, Network, Refresh } from '@iconoir/vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import OrganizationTable from '@/components/position/organization/OrganizationTable.vue';
@@ -163,6 +174,7 @@ const emptyFilters = (): ColumnFilterValues =>
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'organization-create' });
+const goToStructure = () => router.push({ name: 'organization-structure' });
 const { notify } = useNotify();
 const { confirm } = useConfirmDialog();
 

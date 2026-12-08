@@ -59,6 +59,7 @@
           :disabled="!isEditMode"
           :required="false"
           :initial-label="form.employmentName"
+          redirect-route-name="employment-detail"
         />
 
         <CompactField

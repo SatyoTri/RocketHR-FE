@@ -37,7 +37,7 @@
           v-model="form.address"
           :disabled="!isEditMode"
           :rules="[required]"
-          column-class="is-6"
+          column-class="is-12"
         />
 
         <SingleSelect
@@ -53,6 +53,19 @@
           :rules="[required]"
           :initial-label="form.groupLocation?.name"
           redirect-route-name="group-location-detail"
+        />
+
+        <SingleSelect
+          label="Company Office"
+          v-model="form.companyOfficeId"
+          url="/api/hcadmin/work-locations"
+          label-key="name"
+          value-key="id"
+          placeholder="Search parent office..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.companyOffice?.name"
         />
 
         <CompactField
@@ -109,34 +122,28 @@
           column-class="is-3"
         />
 
-        <SingleSelect
+        <CompactField
           label="Country"
           v-model="form.countryId"
-          url="/api/hcadmin/countries"
           label-key="name"
           value-key="id"
-          placeholder="Search country..."
           column-class="is-4"
-          :searchable="true"
           :disabled="!isEditMode"
           :rules="[required]"
-          :initial-label="form.country?.name"
+          :initial-label="form.countryId"
         />
 
-        <SingleSelect
+        <CompactField
           label="State / Province"
           v-model="form.stateId"
-          url="/api/hcadmin/states"
           label-key="name"
           value-key="id"
-          placeholder="Search state..."
           column-class="is-4"
-          :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.state?.name"
+          :initial-label="form.stateId"
         />
 
-        <SingleSelect
+        <!-- <SingleSelect
           label="City"
           v-model="form.cityId"
           url="/api/hcadmin/cities"
@@ -148,6 +155,39 @@
           :disabled="!isEditMode"
           :rules="[required]"
           :initial-label="form.city?.name"
+        /> -->
+
+        <CompactField
+          label="City"
+          v-model="form.cityId"
+          label-key="name"
+          value-key="id"
+          column-class="is-4"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          :initial-label="form.cityId"
+        />
+
+        <CompactField
+          label="District"
+          v-model="form.district"
+          label-key="name"
+          value-key="id"
+          column-class="is-4"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          :initial-label="form.district"
+        />
+
+        <CompactField
+          label="Sub District"
+          v-model="form.subDistrict"
+          label-key="name"
+          value-key="id"
+          column-class="is-4"
+          :disabled="!isEditMode"
+          :rules="[required]"
+          :initial-label="form.subDistrict"
         />
 
         <CompactField
@@ -222,19 +262,6 @@
           :disabled="!isEditMode"
           column-class="is-4"
         />
-
-        <!-- <SingleSelect
-        label="Company Office (Parent)"
-        v-model="form.companyOfficeId"
-        url="/api/hcadmin/work-locations"
-        label-key="name"
-        value-key="id"
-        placeholder="Search parent office..."
-        column-class="is-6"
-        :searchable="true"
-        :disabled="!isEditMode"
-        :initial-label="form.companyOffice?.name"
-      /> -->
 
         <ToggleButton
           label="Is Company Office?"

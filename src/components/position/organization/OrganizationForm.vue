@@ -59,13 +59,13 @@
           label="Cost Center"
           v-model="form.costCenterId"
           url="/api/hcadmin/cost-centers"
-          label-key="name"
+          label-key="code"
           value-key="id"
           placeholder="Type to search cost center..."
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.costCenter?.name"
+          :initial-label="form.costCenter?.code"
         />
 
         <CompactField
@@ -108,6 +108,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
+          :initial-label="form.organizationParent?.name"
         />
 
         <CompactField
@@ -149,10 +150,11 @@
 
         <CompactField
           label="Organization Order"
-          v-model="form.organizationOrder"
+          v-model="form.organizationSubLevel"
           :disabled="!isEditMode"
           column-class="is-6"
           :rules="[required]"
+          :inital-label="form.organizationSubLevel"
         />
       </div>
     </CollabsibleSection>
@@ -165,6 +167,13 @@
           v-model="form.remark"
           :disabled="!isEditMode"
           column-class="is-6"
+        />
+
+        <ToggleButton
+          label="Is Acitve"
+          v-model="form.isActive"
+          :disabled="!isEditMode"
+          column-class="is-3"
         />
 
         <ToggleButton

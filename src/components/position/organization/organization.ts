@@ -38,10 +38,25 @@ export interface Organization {
 
   isNeck: boolean | null;
   isSolidLine: boolean | null;
+  isActive: boolean | null;
   createdDate?: string;
   createdBy?: string;
   modifiedBy?: string;
   modifiedDate?: string;
+}
+
+export interface OrganizationTreeNode {
+  id: string;
+  code?: string | null;
+  organizationCode?: string | null;
+  name: string;
+  level: number | null;
+  parentId: string | null;
+  depth: number;
+  isNeck?: boolean | null;
+  isSolidLine?: boolean | null;
+  companyId?: string | null;
+  children: OrganizationTreeNode[];
 }
 
 export enum OrganizationType {

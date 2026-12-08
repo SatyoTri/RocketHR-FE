@@ -95,8 +95,8 @@ const columns: TableColumn<Sla>[] = [
       params: (row: Sla) => ({ id: row.id }),
     },
   },
-  { key: 'positionLevel', label: 'Position Level', sortable: false },
-  { key: 'recordType', label: 'Record Type', sortable: false },
+  // { key: 'positionLevel', label: 'Position Level', sortable: false },
+  // { key: 'recordType', label: 'Record Type', sortable: false },
 ];
 
 const handleEdit = (row: Sla) => {

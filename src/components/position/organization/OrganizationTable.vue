@@ -147,7 +147,7 @@ const columns: TableColumn<Organization>[] = [
     key: 'costCenterName',
     label: 'Cost Center Name',
     sortable: false,
-    field: (row) => row.costCenter?.name || '-',
+    field: (row) => row.costCenter?.code || '-',
     redirect: {
       routeName: 'cost-center-detail',
       params: (row) => ({

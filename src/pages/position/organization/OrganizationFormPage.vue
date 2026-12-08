@@ -134,6 +134,7 @@ const createEmptyForm = (): Organization => ({
   organizationCode: null,
   isNeck: false,
   isSolidLine: false,
+  isActive: false,
 });
 
 const form = reactive<Organization>(createEmptyForm());

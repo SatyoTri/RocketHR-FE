@@ -96,6 +96,12 @@ export const positionModule: ModuleConfig = {
           to: '/position/organization',
           permission: 'position.organization.view',
         },
+        {
+          label: 'Organization Structure',
+          icon: Building,
+          to: '/position/organization/structure',
+          permission: 'position.organization.view',
+        },
       ],
     },
 

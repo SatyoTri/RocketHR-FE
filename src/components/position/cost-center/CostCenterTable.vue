@@ -92,24 +92,15 @@ const columns: TableColumn<CostCenter>[] = [
     sortable: true,
   },
   {
-    key: 'name',
-    label: 'Name',
+    key: 'code',
+    label: 'Code',
     sortable: true,
     redirect: {
       routeName: 'cost-center-detail',
       params: (row: CostCenter) => ({ id: row.id }),
     },
   },
-  {
-    key: 'code',
-    label: 'Code',
-    sortable: true,
-  },
-  {
-    key: 'displayOrder',
-    label: 'Display Order',
-    sortable: true,
-  },
+
   {
     key: 'showOnReport',
     label: 'Show on Report',

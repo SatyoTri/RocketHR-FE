@@ -227,6 +227,18 @@ const positionRoutes: RouteRecordRaw[] = [
         },
       },
       {
+        name: 'organization-structure',
+        path: 'organization/structure',
+        component: () =>
+          import('@/pages/position/organization/OrganizationStructurePage.vue'),
+        meta: {
+          ...adminPermissionMeta('position.organization.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'position',
+          breadcrumb: 'Organization Structure',
+        },
+      },
+      {
         name: 'organization-detail',
         path: 'organization/:id',
         component: () =>
