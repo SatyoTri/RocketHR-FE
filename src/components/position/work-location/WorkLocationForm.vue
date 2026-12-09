@@ -1,43 +1,100 @@
 <template>
   <AppForm id="work-location-form" @submit="$emit('submit')">
-    <CollabsibleSection title="General Information" :default-open="true">
+    <!-- SECTION 1: Information -->
+    <CollabsibleSection title="Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
+        <!-- Row 1 -->
         <CompactField
           label="Branch ID"
           v-model="form.branchId"
           :disabled="!isEditMode"
-          column-class="is-4"
+          column-class="is-6"
         />
+        <CompactField
+          label="Astek Base Wage"
+          v-model="form.astekBaseWage"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          numeric-only
+          :decimal-places="0"
+        />
+
+        <!-- Row 2 -->
         <CompactField
           label="Location Name"
           v-model="form.name"
           :disabled="!isEditMode"
           :rules="[required]"
-          column-class="is-4"
+          column-class="is-6"
+        />
+        <ToggleButton
+          label="Is Company Office?"
+          v-model="form.companyOfficeFlag"
+          :disabled="!isEditMode"
+          column-class="is-6"
+          label-key="label"
+          value-key="value"
         />
 
+        <!-- Row 3 -->
         <Dropdown
           label="Type"
           v-model="form.type"
           :options="locationType"
           :disabled="!isEditMode"
           :rules="[required]"
-          column-class="is-4"
+          column-class="is-6"
         />
-
-        <CompactTextArea
-          label="Description"
-          v-model="form.description"
+        <ToggleButton
+          label="Is Not Visible?"
+          v-model="form.isNotVisible"
           :disabled="!isEditMode"
-          column-class="is-12"
+          column-class="is-6"
+          label-key="label"
+          value-key="value"
         />
 
-        <CompactTextArea
-          label="Address"
-          v-model="form.address"
+        <!-- Row 4 & onward (Left column in Salesforce) -->
+        <SingleSelect
+          label="Branch Class"
+          v-model="form.branchClassId"
+          url="/api/hcadmin/branch-classes"
+          label-key="name"
+          value-key="id"
+          placeholder="Search branch class..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.branchClass?.name"
+          redirect-route-name="branch-class-detail"
+        />
+
+        <SingleSelect
+          label="Tax Location"
+          v-model="form.taxLocationId"
+          url="/api/hcadmin/tax-locations"
+          label-key="name"
+          value-key="id"
+          placeholder="Search tax location..."
+          column-class="is-6"
+          :searchable="true"
           :disabled="!isEditMode"
           :rules="[required]"
-          column-class="is-12"
+          :initial-label="form.taxLocation?.name"
+          redirect-route-name="tax-location-detail"
+        />
+
+        <SingleSelect
+          label="Company Office"
+          v-model="form.companyOfficeId"
+          url="/api/hcadmin/work-locations"
+          label-key="name"
+          value-key="id"
+          placeholder="Search parent office..."
+          column-class="is-6"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.companyOffice?.name"
         />
 
         <SingleSelect
@@ -55,39 +112,40 @@
           redirect-route-name="group-location-detail"
         />
 
+        <CompactTextArea
+          label="Description"
+          v-model="form.description"
+          :disabled="!isEditMode"
+          column-class="is-12"
+        />
+
         <SingleSelect
-          label="Company Office"
-          v-model="form.companyOfficeId"
-          url="/api/hcadmin/work-locations"
+          label="Regional"
+          v-model="form.regionalId"
+          url="/api/hcadmin/regionals"
           label-key="name"
           value-key="id"
-          placeholder="Search parent office..."
+          placeholder="Search regional..."
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.companyOffice?.name"
+          :initial-label="form.regional?.name"
+          redirect-route-name="regional-detail"
         />
 
-        <CompactField
-          label="Phone"
-          v-model="form.phone"
+        <SingleSelect
+          label="Attendance Group"
+          v-model="form.attendanceGroupId"
+          url="/api/hcadmin/attendance-groups"
+          label-key="name"
+          value-key="id"
+          placeholder="Search attendance group..."
+          column-class="is-6"
+          :searchable="true"
           :disabled="!isEditMode"
-          column-class="is-4"
-        />
-
-        <CompactField
-          label="Email"
-          v-model="form.email"
-          type="email"
-          :disabled="!isEditMode"
-          column-class="is-4"
-        />
-
-        <CompactField
-          label="Fax"
-          v-model="form.fax"
-          :disabled="!isEditMode"
-          column-class="is-4"
+          :rules="[required]"
+          :initial-label="form.attendanceGroup?.name"
+          redirect-route-name="attendance-group-detail"
         />
 
         <CompactField
@@ -122,50 +180,92 @@
           column-class="is-3"
         />
 
+        <!-- Extra fields not shown in Salesforce screenshot -->
         <CompactField
-          label="Country"
-          v-model="form.countryId"
-          label-key="name"
-          value-key="id"
-          column-class="is-4"
+          label="Phone"
+          v-model="form.phone"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+
+        <CompactField
+          label="Email"
+          v-model="form.email"
+          type="email"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+
+        <CompactField
+          label="Fax"
+          v-model="form.fax"
+          :disabled="!isEditMode"
+          column-class="is-3"
+        />
+
+        <ToggleButton
+          label="Status (Active/Inactive)"
+          v-model="form.isActive"
+          :disabled="!isEditMode"
+          column-class="is-3"
+          label-key="label"
+          value-key="value"
+        />
+      </div>
+    </CollabsibleSection>
+
+    <!-- SECTION 2: Address Information -->
+    <CollabsibleSection title="Address Information" :default-open="true">
+      <div class="columns is-multiline is-variable is-1">
+        <CompactTextArea
+          label="Address"
+          v-model="form.address"
           :disabled="!isEditMode"
           :rules="[required]"
-          :initial-label="form.countryId"
+          column-class="is-6"
         />
+
+        <div class="column is-6">
+          <div class="columns is-multiline is-variable is-1">
+            <CompactField
+              label="City"
+              v-model="form.cityId"
+              label-key="name"
+              value-key="id"
+              column-class="is-12"
+              :disabled="!isEditMode"
+              :rules="[required]"
+              :initial-label="form.cityId"
+            />
+            <CompactField
+              label="Zip Code"
+              v-model="form.zipCode"
+              :disabled="!isEditMode"
+              :rules="[required]"
+              column-class="is-12"
+            />
+          </div>
+        </div>
 
         <CompactField
           label="State / Province"
           v-model="form.stateId"
           label-key="name"
           value-key="id"
-          column-class="is-4"
+          column-class="is-6"
           :disabled="!isEditMode"
           :initial-label="form.stateId"
         />
 
-        <!-- <SingleSelect
-          label="City"
-          v-model="form.cityId"
-          url="/api/hcadmin/cities"
-          label-key="name"
-          value-key="id"
-          placeholder="Search city..."
-          column-class="is-4"
-          :searchable="true"
-          :disabled="!isEditMode"
-          :rules="[required]"
-          :initial-label="form.city?.name"
-        /> -->
-
         <CompactField
-          label="City"
-          v-model="form.cityId"
+          label="Country"
+          v-model="form.countryId"
           label-key="name"
           value-key="id"
-          column-class="is-4"
+          column-class="is-6"
           :disabled="!isEditMode"
           :rules="[required]"
-          :initial-label="form.cityId"
+          :initial-label="form.countryId"
         />
 
         <CompactField
@@ -173,9 +273,8 @@
           v-model="form.district"
           label-key="name"
           value-key="id"
-          column-class="is-4"
+          column-class="is-6"
           :disabled="!isEditMode"
-          :rules="[required]"
           :initial-label="form.district"
         />
 
@@ -184,114 +283,14 @@
           v-model="form.subDistrict"
           label-key="name"
           value-key="id"
-          column-class="is-4"
+          column-class="is-6"
           :disabled="!isEditMode"
-          :rules="[required]"
           :initial-label="form.subDistrict"
-        />
-
-        <CompactField
-          label="Zip Code"
-          v-model="form.zipCode"
-          :disabled="!isEditMode"
-          :rules="[required]"
-          column-class="is-4"
-        />
-
-        <SingleSelect
-          label="Regional"
-          v-model="form.regionalId"
-          url="/api/hcadmin/regionals"
-          label-key="name"
-          value-key="id"
-          placeholder="Search regional..."
-          column-class="is-4"
-          :searchable="true"
-          :disabled="!isEditMode"
-          :initial-label="form.regional?.name"
-          redirect-route-name="regional-detail"
-        />
-
-        <SingleSelect
-          label="Attendance Group"
-          v-model="form.attendanceGroupId"
-          url="/api/hcadmin/attendance-groups"
-          label-key="name"
-          value-key="id"
-          placeholder="Search attendance group..."
-          column-class="is-4"
-          :searchable="true"
-          :disabled="!isEditMode"
-          :rules="[required]"
-          :initial-label="form.attendanceGroup?.name"
-          redirect-route-name="attendance-group-detail"
-        />
-
-        <SingleSelect
-          label="Branch Class"
-          v-model="form.branchClassId"
-          url="/api/hcadmin/branch-classes"
-          label-key="name"
-          value-key="id"
-          placeholder="Search branch class..."
-          column-class="is-4"
-          :searchable="true"
-          :disabled="!isEditMode"
-          :initial-label="form.branchClass?.name"
-          redirect-route-name="branch-class-detail"
-        />
-
-        <SingleSelect
-          label="Tax Location"
-          v-model="form.taxLocationId"
-          url="/api/hcadmin/tax-locations"
-          label-key="name"
-          value-key="id"
-          placeholder="Search tax location..."
-          column-class="is-4"
-          :searchable="true"
-          :disabled="!isEditMode"
-          :rules="[required]"
-          :initial-label="form.taxLocation?.name"
-          redirect-route-name="tax-location-detail"
-        />
-
-        <CompactField
-          label="Astek Base Wage"
-          v-model="form.astekBaseWage"
-          :disabled="!isEditMode"
-          column-class="is-4"
-        />
-
-        <ToggleButton
-          label="Is Company Office?"
-          v-model="form.companyOfficeFlag"
-          :disabled="!isEditMode"
-          column-class="is-4"
-          label-key="label"
-          value-key="value"
-        />
-
-        <ToggleButton
-          label="Is Not Visible?"
-          v-model="form.isNotVisible"
-          :disabled="!isEditMode"
-          column-class="is-4"
-          label-key="label"
-          value-key="value"
-        />
-
-        <ToggleButton
-          label="Status (Active/Inactive)"
-          v-model="form.isActive"
-          :disabled="!isEditMode"
-          column-class="is-4"
-          label-key="label"
-          value-key="value"
         />
       </div>
     </CollabsibleSection>
 
+    <!-- SECTION 3: System Information -->
     <CollabsibleSection
       v-if="!isEditMode"
       title="System Information"
