@@ -1,4 +1,3 @@
-```vue
 <template>
   <nav class="navbar-header">
     <div class="header-titles">
@@ -24,13 +23,7 @@
           >
             <span class="separator">/</span>
 
-            <router-link
-              :to="{
-                name: parent.routeName,
-                params: { id: route.params.id },
-              }"
-              class="breadcrumb-link"
-            >
+            <router-link :to="getParentLink(parent)" class="breadcrumb-link">
               {{ parent.label }}
             </router-link>
           </template>
@@ -82,11 +75,28 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { HomeSimpleDoor } from '@iconoir/vue';
 import { getModuleByKey, type ModuleMenuItem } from '@/config/modules';
 
 const route = useRoute();
+const router = useRouter();
+
+const getParentLink = (parent: { label: string; routeName: string }) => {
+  const targetRoute = router
+    .getRoutes()
+    .find((record) => record.name === parent.routeName);
+  const requiresId = targetRoute?.path.includes(':id');
+
+  if (requiresId && route.params.id) {
+    return {
+      name: parent.routeName,
+      params: { id: route.params.id },
+    };
+  }
+
+  return { name: parent.routeName };
+};
 
 const moduleKey = computed(() => route.meta.moduleKey as string | undefined);
 
@@ -211,4 +221,3 @@ const moduleListPath = computed(() => {
   font-weight: var(--font-weight-regular);
 }
 </style>
-```

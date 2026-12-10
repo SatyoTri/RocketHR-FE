@@ -45,7 +45,7 @@
         value-key="name"
         sort-by="name"
         search-placeholder="Search employment numbers..."
-        :additional-params="employeeStatusParams"
+        :additional-params="employmentActiveParams"
         :active="active"
         @loaded-values="loadedValuesByGroup.employmentName = $event"
         @search-change="searchByGroup.employmentName = $event"
@@ -154,6 +154,12 @@ const draftFilters = reactive<EmployeeFilterValues>(emptyFilters());
 const employeeStatusParams = computed<Record<string, string>>(() => {
   const params: Record<string, string> = {};
   if (draftFilters.employeeStatus) params.employeeStatus = 'true';
+  return params;
+});
+
+const employmentActiveParams = computed<Record<string, string>>(() => {
+  const params: Record<string, string> = {};
+  if (draftFilters.employeeStatus) params.isActive = 'true';
   return params;
 });
 

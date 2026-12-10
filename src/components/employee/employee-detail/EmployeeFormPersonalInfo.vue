@@ -16,7 +16,8 @@
           title="Upload Profile Photo"
           subtitle="Select a profile photo to upload."
           accept="image/png, image/jpeg, image/jpg"
-          hint="JPG or PNG (max 2MB)"
+          hint="JPG or PNG (max 1MB)"
+          :max-size-mb="MAX_EMPLOYEE_PHOTO_SIZE_MB"
           @close="isUploadModalOpen = false"
           @upload="handleFileUpload"
         />
@@ -39,7 +40,7 @@
             placeholder="Type to search employment..."
             column-class="is-6"
             :searchable="true"
-            :disabled="!isEditMode"
+            :disabled="true"
             :initial-label="form.employmentName"
             redirect-route-name="employment-detail"
           />
@@ -122,8 +123,8 @@
             column-class="is-6"
             :rules="[required]"
             :options="[
-              { value: 'male', label: 'Male' },
-              { value: 'female', label: 'Female' },
+              { value: 'Male', label: 'Male' },
+              { value: 'Female', label: 'Female' },
             ]"
           />
 
@@ -202,7 +203,11 @@ import { useStorage } from '@/composables/useStorage';
 import { useNotify } from '@/composables/notify';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import { BloodTypeEnum } from '../family/family.js';
-import { uploadEmployeePhoto } from '../uploadEmployeePhoto.js';
+import {
+  MAX_EMPLOYEE_PHOTO_SIZE_BYTES,
+  MAX_EMPLOYEE_PHOTO_SIZE_MB,
+  uploadEmployeePhoto,
+} from '../uploadEmployeePhoto';
 
 const props = defineProps<{
   form: Employee;
@@ -319,6 +324,14 @@ watch(
 );
 
 const handleFileUpload = (file: File) => {
+  if (file.size > MAX_EMPLOYEE_PHOTO_SIZE_BYTES) {
+    notify({
+      type: 'error',
+      message: `Photo profile size exceeds the maximum limit of ${MAX_EMPLOYEE_PHOTO_SIZE_MB}MB.`,
+    });
+    return;
+  }
+
   // 1. Buat temporary URL untuk di-crop, JANGAN set ke form dulu
   tempImageUrl.value = URL.createObjectURL(file);
 
@@ -349,6 +362,14 @@ const handleCropSuccess = async (finalCroppedUrl: string) => {
       type: contentType,
     });
 
+    if (photoFile.size > MAX_EMPLOYEE_PHOTO_SIZE_BYTES) {
+      notify({
+        type: 'error',
+        message: `Photo profile size exceeds the maximum limit of ${MAX_EMPLOYEE_PHOTO_SIZE_MB}MB.`,
+      });
+      return;
+    }
+
     if (props.form.id || props.form.employeeId) {
       const targetId = (props.form.id || props.form.employeeId) as string;
 
@@ -366,9 +387,12 @@ const handleCropSuccess = async (finalCroppedUrl: string) => {
     }
   } catch (error) {
     console.error('Failed to upload employee profile photo:', error);
+    const errorMessage =
+      (error as { message?: string })?.message ||
+      'Failed to upload profile photo. Please try again.';
     notify({
       type: 'error',
-      message: 'Failed to upload profile photo. Please try again.',
+      message: errorMessage,
     });
   } finally {
     // Tutup modal crop & kurangi memory leak

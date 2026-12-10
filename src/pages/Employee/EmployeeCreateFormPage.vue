@@ -67,7 +67,7 @@ const createEmptyForm = (): Employee => ({
   firstName: null,
   ktpName: null,
   fullNameTitle: null,
-  gender: 'Male',
+  gender: null,
   hireDate: null,
   lastName: null,
   maritalStatus: null,

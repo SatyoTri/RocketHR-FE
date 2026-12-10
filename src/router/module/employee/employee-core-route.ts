@@ -51,6 +51,9 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
       ...adminPermissionMeta('employee.employee-list.create', 'detail'),
       moduleKey: 'employee',
       breadcrumb: 'Personal Create',
+      breadcrumbParents: [
+        { label: 'Personal List', routeName: 'employee-list' },
+      ],
     },
   },
 ];

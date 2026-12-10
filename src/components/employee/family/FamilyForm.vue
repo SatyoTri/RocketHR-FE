@@ -9,7 +9,7 @@
           v-model="form.employeeId"
           url="/api/hcadmin/employees"
           label-key="name"
-          value-key="employeeId"
+          value-key="id"
           placeholder="Type to search employees..."
           column-class="is-4"
           :searchable="true"

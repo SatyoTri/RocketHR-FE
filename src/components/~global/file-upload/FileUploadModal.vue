@@ -139,6 +139,7 @@ const props = withDefaults(
     subtitle?: string;
     accept?: string;
     hint?: string;
+    maxSizeMb?: number;
   }>(),
   {
     title: 'Add New File',
@@ -207,6 +208,15 @@ const validateAndSetFile = (file: File) => {
     if (progressInterval) clearInterval(progressInterval);
     if (fileInput.value) fileInput.value.value = '';
     fileError.value = `Unsupported file type. ${props.hint}`;
+    return;
+  }
+
+  if (props.maxSizeMb && file.size > props.maxSizeMb * 1024 * 1024) {
+    selectedFile.value = null;
+    uploadProgress.value = 0;
+    if (progressInterval) clearInterval(progressInterval);
+    if (fileInput.value) fileInput.value.value = '';
+    fileError.value = `File size exceeds the maximum limit of ${props.maxSizeMb}MB.`;
     return;
   }
 
