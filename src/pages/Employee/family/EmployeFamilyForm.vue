@@ -25,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.family.delete"
           >
             Delete
           </Button>

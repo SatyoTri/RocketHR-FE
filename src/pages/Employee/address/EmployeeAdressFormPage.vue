@@ -25,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.address.delete"
           >
             Delete
           </Button>
@@ -50,7 +50,7 @@
             size="small"
             :loading="saving"
             @click="handleClone"
-            permission="employee.address.delete"
+            permission="employee.address.clone"
           >
             Clone
           </Button>

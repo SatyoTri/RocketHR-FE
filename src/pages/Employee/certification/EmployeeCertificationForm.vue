@@ -15,6 +15,7 @@
             color="secondary"
             size="small"
             @click="toggleEditMode"
+            permission="employee.certification.edit"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
@@ -24,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.certification.delete"
           >
             Delete
           </Button>
@@ -36,6 +37,11 @@
             :loading="saving"
             type="submit"
             form="certification-form"
+            :permission="
+              isCreateMode
+                ? 'employee.certification.create'
+                : 'employee.certification.edit'
+            "
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
@@ -46,6 +52,7 @@
             size="small"
             :loading="saving"
             @click="handleClone"
+            permission="employee.certification.clone"
           >
             Clone
           </Button>

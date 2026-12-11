@@ -19,8 +19,8 @@ import SelectableRecordFilter, {
 export interface FamilyFilterValues extends Record<string, string[]> {
   name: string[];
   employeeName: string[];
+  employmentName: string[];
   relationship: string[];
-  username: string[];
 }
 
 defineProps<{
@@ -35,23 +35,41 @@ const emit = defineEmits<{
   clear: [];
 }>();
 
+const formatEmploymentLabel = (option: Record<string, unknown>): string => {
+  const empNo = String(option.name ?? '');
+  const employee = option.employee as { name?: string } | null | undefined;
+  return employee?.name ? `${empNo} - ${employee.name}` : empNo;
+};
+
 const applyFilters = (filters: Record<string, string[]>) => {
   emit('apply', {
     name: filters.name ?? [],
     employeeName: filters.employeeName ?? [],
+    employmentName: filters.employmentName ?? [],
     relationship: filters.relationship ?? [],
-    username: filters.username ?? [],
   });
 };
 
 const filterGroups: SelectableRecordFilterGroup[] = [
   { key: 'name', label: 'Family Name' },
   { key: 'employeeName', label: 'Employee Name' },
-  { key: 'relationship', label: 'Relationship' },
-  { key: 'username', label: 'Employee No' },
+  {
+    key: 'employmentName',
+    label: 'Employee No',
+    url: '/api/hcadmin/employments',
+    labelKey: formatEmploymentLabel,
+    valueKey: 'name',
+    sortBy: 'name',
+    useEmployeeScope: false,
+  },
+  {
+    key: 'relationship',
+    label: 'Relationship',
+    searchParamKey: 'relationshipSearch',
+  },
 ].map((group) => ({
   ...group,
-  url: '/api/hcadmin/families',
+  url: group.url ?? '/api/hcadmin/families',
   searchPlaceholder: `Search ${group.label.toLowerCase()}...`,
 }));
 </script>

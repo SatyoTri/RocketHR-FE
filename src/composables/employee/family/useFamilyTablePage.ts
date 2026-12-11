@@ -40,8 +40,8 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
   const filters = ref<FamilyFilterValues>({
     name: [],
     employeeName: [],
+    employmentName: [],
     relationship: [],
-    username: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -75,6 +75,15 @@ export const useFamilyTablePage = (options: FamilyTablePageOptions) => {
       },
     },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
+      },
+    },
     { key: 'relationship', label: 'Relationship', sortable: false },
   ];
 

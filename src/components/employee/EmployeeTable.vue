@@ -27,6 +27,7 @@
             <Button
               color="secondary"
               data-testid="btn-edit"
+              permission="employee.employee-list.edit"
               @click.stop="handleEdit(row)"
             >
               Edit

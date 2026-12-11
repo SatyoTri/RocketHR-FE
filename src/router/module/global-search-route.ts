@@ -25,7 +25,7 @@ export const globalSearchRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/employment/form-letter/LetterPreviewPage.vue'),
         meta: {
-          ...adminPermissionMeta('employment.assignment.view'),
+          ...adminPermissionMeta('employment.letter-form.view'),
           ...adminPrivateMeta,
         },
       },

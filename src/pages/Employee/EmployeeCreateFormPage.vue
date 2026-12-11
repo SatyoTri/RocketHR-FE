@@ -15,6 +15,7 @@
           :loading="saving"
           type="submit"
           form="employee-form"
+          permission="employee.employee-list.create"
         >
           Create
         </Button>

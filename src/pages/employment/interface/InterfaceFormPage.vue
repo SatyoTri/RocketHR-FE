@@ -25,7 +25,7 @@
             color="secondary"
             class="is-small"
             data-testid="btn-delete"
-            permission="employment.interface.view"
+            permission="employment.interface.delete"
             @click="handleDelete"
           >
             Delete

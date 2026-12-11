@@ -101,6 +101,7 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
   fullName: [],
+  employmentName: [],
   faculty: [],
   major: [],
 });
@@ -119,6 +120,7 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.educationCode?.length ? ['Education No'] : []),
     ...(filters.fullName?.length ? ['Full Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(filters.faculty?.length ? ['Faculty'] : []),
     ...(filters.major?.length ? ['Major'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),

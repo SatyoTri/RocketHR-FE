@@ -20,6 +20,20 @@
           redirect-route-name="employee-detail"
         />
 
+        <SingleSelect
+          v-if="!isEditMode && !isCreateMode"
+          label="Employee No"
+          :model-value="form.employmentId"
+          url="/api/hcadmin/employments"
+          label-key="name"
+          value-key="id"
+          placeholder="-"
+          column-class="is-4"
+          :disabled="true"
+          :initial-label="form.employmentName"
+          redirect-route-name="employment-detail"
+        />
+
         <CompactField
           label="Family Name"
           v-model="form.name"
@@ -297,9 +311,27 @@
       </div>
     </CollabsibleSection>
 
-    <!-- 6. System Information (Optional / Readonly) -->
-    <CollabsibleSection title="System Information" :default-open="true">
+    <!-- 6. System Information -->
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
       <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+
         <CompactField
           label="External ID"
           v-model="form.id"
@@ -310,14 +342,18 @@
     </CollabsibleSection>
   </AppForm>
 
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && form.id"
-    type="employee"
-    label="Family History"
-    :entity-id="form.id"
-    :show-divider="true"
-    class="mt-6"
-  />
+    title="Family History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="employee"
+      label=""
+      :entity-id="form.id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">
@@ -326,6 +362,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';

@@ -33,7 +33,7 @@
 
         <CompactField
           label="NPWP"
-          :model-value="form.applicant?.npwp"
+          v-model="npwpModel"
           placeholder="Enter NPWP"
           :disabled="!isEditMode || isLocked"
           column-class="is-6"
@@ -368,6 +368,17 @@ defineEmits<{
 }>();
 
 const { required } = useValidation();
+
+const npwpModel = computed({
+  get: () => props.form.npwp ?? props.form.applicant?.npwp ?? '',
+  set: (val: string | number | boolean | Date | null | undefined) => {
+    const normalized = val === null || val === undefined ? '' : String(val);
+    props.form.npwp = normalized;
+    if (props.form.applicant) {
+      props.form.applicant.npwp = normalized;
+    }
+  },
+});
 
 const employeeStatusOptions = Object.values(EmployeeStatus).map((value) => ({
   label: value,

@@ -2,6 +2,8 @@ export interface FamilyDto {
   id: string | null;
   employeeId: string | null;
   employeeName?: string | null;
+  employmentId?: string | null;
+  employmentName?: string | null;
   name: string | null;
   relationship?: FamilyRelationshipEnum;
   gender?: GenderEnum;
@@ -34,6 +36,10 @@ export interface FamilyDto {
   passportNo: string | null;
   faskesTingkatSatu: string | null;
   faskesDokterGigi: string | null;
+  createdBy?: string | null;
+  createdDate?: string | number | Date | null;
+  modifiedBy?: string | null;
+  modifiedDate?: string | number | Date | null;
 }
 
 export enum FamilyRelationshipEnum {

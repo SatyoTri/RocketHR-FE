@@ -15,7 +15,7 @@
             color="secondary"
             size="small"
             @click="toggleEditMode"
-            permission="employee.education.edit"
+            permission="employment.assignment.edit"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>

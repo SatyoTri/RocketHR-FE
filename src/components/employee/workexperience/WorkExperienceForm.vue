@@ -29,6 +29,20 @@
           :rules="[required]"
         />
 
+        <SingleSelect
+          v-if="!isEditMode && !isCreateMode"
+          label="Employee No"
+          :model-value="form.employmentId"
+          url="/api/hcadmin/employments"
+          label-key="name"
+          value-key="id"
+          placeholder="-"
+          column-class="is-4"
+          :disabled="true"
+          :initial-label="form.employmentName"
+          redirect-route-name="employment-detail"
+        />
+
         <CompactField
           label="Job Title"
           v-model="form.jobTittle"
@@ -133,16 +147,43 @@
         />
       </div>
     </CollabsibleSection>
+
+    <!-- System Information -->
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
 
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && form.id"
-    type="employee"
-    label="Work Experience History"
-    :entity-id="form.id"
-    :show-divider="true"
-    class="mt-6"
-  />
+    title="Work Experience History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="employee"
+      label=""
+      :entity-id="form.id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">
@@ -151,6 +192,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
 import AppForm from '@/components/~global/AppForm.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
 

@@ -40,6 +40,7 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
   const filters = ref<AddressFilterValues>({
     addressCode: [],
     employeeName: [],
+    employmentName: [],
     address: [],
     type: [],
     phone: [],
@@ -86,6 +87,15 @@ export const useAddressTablePage = (options: AddressTablePageOptions) => {
       redirect: {
         routeName: 'employee-detail',
         params: 'employeeId',
+      },
+    },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
       },
     },
     { key: 'address', label: 'Address', sortable: false },

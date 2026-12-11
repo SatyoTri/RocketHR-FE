@@ -100,8 +100,8 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 const emptyFamilyFilters = (): FamilyFilterValues => ({
   name: [],
   employeeName: [],
+  employmentName: [],
   relationship: [],
-  username: [],
 });
 
 const familyFilters = ref<FamilyFilterValues>(emptyFamilyFilters());
@@ -118,8 +118,8 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.name?.length ? ['Family Name'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(filters.relationship?.length ? ['Relationship'] : []),
-    ...(filters.username?.length ? ['Employee No'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

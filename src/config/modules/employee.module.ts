@@ -73,7 +73,7 @@ export const employeeModule: ModuleConfig = {
       label: 'Certification',
       icon: DocStar,
       to: '/employee/certification/',
-      permission: 'employee.training.view',
+      permission: 'employee.certification.view',
     },
   ],
 };

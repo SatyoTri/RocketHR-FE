@@ -15,11 +15,7 @@
             color="secondary"
             size="small"
             @click="toggleEditMode"
-            :permission="
-              isCreateMode
-                ? 'employee.work-experience.create'
-                : 'employee.work-experience.edit'
-            "
+            permission="employee.work-experience.edit"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
@@ -29,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.work-experience.delete"
           >
             Delete
           </Button>
@@ -41,7 +37,11 @@
             :loading="saving"
             type="submit"
             form="work-experience-form"
-            permission="employee.work-experience.create"
+            :permission="
+              isCreateMode
+                ? 'employee.work-experience.create'
+                : 'employee.work-experience.edit'
+            "
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>

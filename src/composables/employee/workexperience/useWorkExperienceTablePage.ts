@@ -44,6 +44,7 @@ export const useWorkExperienceTablePage = (
     companyName: [],
     jobTittle: [],
     employeeName: [],
+    employmentName: [],
     startYear: [],
     endYear: [],
   });
@@ -84,6 +85,15 @@ export const useWorkExperienceTablePage = (
     { key: 'companyName', label: 'Company Name', sortable: false },
     { key: 'jobTittle', label: 'Job Title', sortable: false },
     { key: 'employeeName', label: 'Employee Name', sortable: false },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
+      },
+    },
     { key: 'startYear', label: 'Start Year', sortable: false },
     { key: 'endYear', label: 'End Year', sortable: false },
   ];

@@ -19,6 +19,8 @@ export interface Address {
   zipCode: string | null;
   primaryFlag: string | null;
   employeeName: string | null;
+  employmentId?: string | null;
+  employmentName?: string | null;
 }
 
 export enum AddressType {

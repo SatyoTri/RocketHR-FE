@@ -103,6 +103,7 @@ const emptyTrainingFilters = (): TrainingFilterValues => ({
   trainingCourse: [],
   trainingInstitution: [],
   employeeName: [],
+  employmentName: [],
 });
 
 const trainingFilters = ref<TrainingFilterValues>(emptyTrainingFilters());
@@ -121,6 +122,7 @@ const filterSummary = computed(() => {
     ...(filters.trainingCourse?.length ? ['Course'] : []),
     ...(filters.trainingInstitution?.length ? ['Institution'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

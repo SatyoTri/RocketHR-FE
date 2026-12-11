@@ -1,6 +1,6 @@
 import { RouteRecordRaw } from 'vue-router';
 import ModuleLayout from '@/layouts/ModuleLayout.vue';
-import { adminPermissionMeta, adminPrivateMeta } from '@/router/app-type';
+import { adminPrivateMeta } from '@/router/app-type';
 import { assignmentRoutes } from './assignment-route';
 import { employementListRoutes } from './employment-list-routes';
 import { severanceRoutes } from './severance-route';
@@ -20,7 +20,6 @@ const employmentRoutes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: {
       ...adminPrivateMeta,
-      ...adminPermissionMeta,
       moduleKey: 'employment',
     },
     children: [

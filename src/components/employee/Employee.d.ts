@@ -102,4 +102,10 @@ export interface Employee {
   peerIds: number[];
   fkpRequestId: string | null;
   fkpRequestName?: string | null;
+
+  // System Information
+  createdBy?: string | null;
+  createdDate?: string | number | Date | null;
+  modifiedBy?: string | null;
+  modifiedDate?: string | number | Date | null;
 }

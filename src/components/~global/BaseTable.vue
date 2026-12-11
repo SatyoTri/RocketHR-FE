@@ -465,6 +465,13 @@ const handleRedirect = (col: TableColumn<T>, row: T) => {
 
   const { routeName, params } = col.redirect;
 
+  if (typeof params !== 'function') {
+    const paramValue = row[params as keyof T];
+    if (paramValue === null || paramValue === undefined || paramValue === '') {
+      return;
+    }
+  }
+
   const routeParams =
     typeof params === 'function'
       ? params(row)

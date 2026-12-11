@@ -105,6 +105,7 @@ const createEmptyForm = (): ApplicantDetail => ({
 
   applicant: undefined,
   fkpRequest: undefined,
+  npwp: undefined,
   directSpvId: undefined,
   directSpvName: undefined,
   workLocationId: undefined,
@@ -149,6 +150,7 @@ const fetchDetail = async (id: string) => {
     );
 
     Object.assign(form, response.data);
+    form.npwp = response.data.applicant?.npwp ?? null;
   } catch (e) {
     notify({
       type: 'error',
@@ -206,6 +208,7 @@ const handleGenerateEmployee = async () => {
     }
 
     const request: GenerateEmployeeRequest = {
+      npwp: form.npwp ?? form.applicant?.npwp ?? undefined,
       employeeStatus: form.employeeStatus,
       effectiveDate: form.effectiveDate,
       startDateContract: form.startDateContract,

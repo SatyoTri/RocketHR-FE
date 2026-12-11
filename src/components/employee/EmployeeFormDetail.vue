@@ -48,15 +48,40 @@
       :form="form"
       :is-edit-mode="isEditMode"
     />
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && (form.employeeId || (form as any).id)"
-    type="employee"
-    label="Employee History"
-    :entity-id="form.employeeId || (form as any).id"
-    :show-divider="true"
-    class="mt-6"
-  />
+    title="Employee History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="employee"
+      label=""
+      :entity-id="form.employeeId || (form as any).id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">
@@ -68,7 +93,9 @@ import { Employee } from './Employee';
 import DrivingInformation from './employee-detail/DrivingInformation.vue';
 import EmployeeEmergencyContactInformation from './employee-detail/EmployeeEmergencyContactInformation.vue';
 import AppForm from '../~global/AppForm.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '../history/HistoryTable.vue';
+import CollabsibleSection from './employee-detail/CollabsibleSection.vue';
 import EmployeeInformation from './employee-detail/EmployeeInformation.vue';
 import InsuranceInformation from './employee-detail/InsuranceInformation.vue';
 import PassportInformation from './employee-detail/PassportInformation.vue';

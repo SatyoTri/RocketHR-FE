@@ -42,6 +42,7 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
   const filters = ref<EducationFilterValues>({
     educationCode: [],
     fullName: [],
+    employmentName: [],
     faculty: [],
     major: [],
   });
@@ -89,6 +90,15 @@ export const useEducationTablePage = (options: EducationTablePageOptions) => {
           params: 'employeeId',
         },
       }),
+    },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
+      },
     },
     { key: 'faculty', label: 'Faculty', sortable: false },
     { key: 'major', label: 'Major', sortable: false },

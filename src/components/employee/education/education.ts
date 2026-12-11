@@ -14,6 +14,8 @@ export interface EducationDto extends AbstractBaseDto {
   employeeNo: number;
   employeeId: string | null;
   fullName: string | null;
+  employmentId?: string | null;
+  employmentName?: string | null;
   institutionName: string | null;
   educationType: string | null;
   faculty: string | null;

@@ -101,6 +101,7 @@ const emptyCertificationFilters = (): CertificationFilterValues => ({
   type: [],
   principle: [],
   employeeName: [],
+  employmentName: [],
 });
 
 const certificationFilters = ref<CertificationFilterValues>(
@@ -123,6 +124,7 @@ const filterSummary = computed(() => {
     ...(filters.type?.length ? ['Type'] : []),
     ...(filters.principle?.length ? ['Principle'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
 

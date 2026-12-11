@@ -5,6 +5,10 @@ export interface CertificationDto {
 
   employeeName?: string | null;
 
+  employmentId?: string | null;
+
+  employmentName?: string | null;
+
   username?: string | null;
 
   name: string | null;
@@ -23,7 +27,11 @@ export interface CertificationDto {
 
   principle: string | null;
 
+  createdBy?: string | null;
+
   createdDate?: string | null;
+
+  modifiedBy?: string | null;
 
   modifiedDate?: string | null;
 }

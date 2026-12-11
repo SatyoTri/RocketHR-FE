@@ -22,8 +22,9 @@
       <PaginatedCheckboxList
         v-model="draftFilters[group.key]"
         :url="getOptionsUrl(group)"
-        :label-key="group.labelKey ?? group.key"
+        :label-key="getOptionLabelKey(group)"
         :value-key="group.valueKey ?? group.key"
+        :sort-by="group.sortBy"
         :search-param-key="group.searchParamKey ?? 'search'"
         :search-placeholder="group.searchPlaceholder ?? `Search ${group.label.toLowerCase()}...`"
         :active="active"
@@ -46,8 +47,10 @@ import PaginatedCheckboxList from '@/components/~global/PaginatedCheckboxList.vu
 
 export interface SelectableRecordFilterGroup extends FilterGroup {
   url?: string;
-  labelKey?: string;
+  labelKey?: string | ((option: Record<string, unknown>) => string);
   valueKey?: string;
+  sortBy?: string;
+  useEmployeeScope?: boolean;
   searchParamKey?: string;
   searchPlaceholder?: string;
 }
@@ -69,12 +72,32 @@ const emit = defineEmits<{
 const draftFilters = reactive<Record<string, string[]>>({});
 const loadedValuesByGroup = reactive<Record<string, string[]>>({});
 const searchByGroup = reactive<Record<string, string>>({});
+const displayLabelMap = reactive<Record<string, Record<string, string>>>({});
 const { notify } = useNotify();
 
 const getOptionsUrl = (group: SelectableRecordFilterGroup) =>
-  group.url && props.employeeId
+  group.url && props.employeeId && group.useEmployeeScope !== false
     ? `${group.url}/employee/${encodeURIComponent(props.employeeId)}`
     : group.url;
+
+const getOptionLabelKey = (group: SelectableRecordFilterGroup) => {
+  if (typeof group.labelKey !== 'function') {
+    return group.labelKey ?? group.key;
+  }
+
+  const labelFormatter = group.labelKey;
+  const valueKey = group.valueKey ?? group.key;
+
+  return (option: Record<string, unknown>) => {
+    const label = labelFormatter(option);
+    const value = String(option[valueKey] ?? '');
+    if (value) {
+      displayLabelMap[group.key] ??= {};
+      displayLabelMap[group.key][value] = label;
+    }
+    return label;
+  };
+};
 
 watch(
   () => [props.open, props.groups, props.filters] as const,
@@ -95,7 +118,7 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() =>
     (draftFilters[key] ?? []).map((value) => ({
       groupKey: key,
       value,
-      label: value,
+      label: displayLabelMap[key]?.[value] ?? value,
     }))
   )
 );
@@ -153,7 +176,9 @@ const handleToggleGroupSelect = async (key: string, checked: boolean) => {
   const search = searchByGroup[key]?.trim();
   if (!search) return;
 
-  const params: Record<string, string> = { search };
+  const group = props.groups.find((item) => item.key === key);
+  const searchParamKey = group?.searchParamKey ?? 'search';
+  const params: Record<string, string> = { [searchParamKey]: search };
   if (props.employeeId) params.employeeId = props.employeeId;
 
   try {
@@ -163,9 +188,12 @@ const handleToggleGroupSelect = async (key: string, checked: boolean) => {
     );
     draftFilters[key] = [
       ...new Set(
-        response.data
-          .map((option) => String(option[key] ?? '').trim())
-          .filter(Boolean)
+        response.data.flatMap((option) =>
+          String(option[key] ?? '')
+            .split(',')
+            .map((value) => value.trim())
+            .filter(Boolean)
+        )
       ),
     ];
   } catch (error) {

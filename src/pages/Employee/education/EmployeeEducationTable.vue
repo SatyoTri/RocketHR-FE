@@ -93,6 +93,7 @@ const currentTime = ref(Date.now());
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
   fullName: [],
+  employmentName: [],
   faculty: [],
   major: [],
 });
@@ -114,6 +115,7 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.educationCode?.length ? ['Education Code'] : []),
     ...(filters.fullName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(filters.faculty?.length ? ['Faculty'] : []),
     ...(filters.major?.length ? ['Major'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),

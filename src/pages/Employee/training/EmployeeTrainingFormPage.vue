@@ -15,6 +15,7 @@
             color="secondary"
             size="small"
             @click="toggleEditMode"
+            permission="employee.training.edit"
           >
             {{ isEditMode ? 'Cancel' : 'Edit' }}
           </Button>
@@ -24,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.training.delete"
           >
             Delete
           </Button>
@@ -36,6 +37,11 @@
             :loading="saving"
             type="submit"
             form="training-form"
+            :permission="
+              isCreateMode
+                ? 'employee.training.create'
+                : 'employee.training.edit'
+            "
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>
@@ -46,6 +52,7 @@
             size="small"
             :loading="saving"
             @click="handleClone"
+            permission="employee.training.clone"
           >
             Clone
           </Button>

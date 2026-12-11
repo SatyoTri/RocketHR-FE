@@ -375,11 +375,16 @@ defineExpose({
     },
     save: {
       visible: true,
+      get permission() {
+        return isCreateMode.value
+          ? 'employee.employee-list.create'
+          : 'employee.employee-list.edit';
+      },
       execute: triggerSubmit,
     },
     clone: {
       visible: true,
-      permission: 'employee.employee-list.view',
+      permission: 'employee.employee-list.clone',
       execute: handleClone,
     },
 

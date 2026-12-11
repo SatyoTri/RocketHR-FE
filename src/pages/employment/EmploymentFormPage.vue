@@ -28,7 +28,7 @@
             size="small"
             icon-left="fas fa-trash"
             data-testid="btn-delete"
-            permission="employment.employment.view"
+            permission="employment.employment.delete"
             @click="handleDelete"
           >
             Delete
@@ -377,7 +377,11 @@ defineExpose({
     },
     save: {
       visible: true,
-      permission: 'employment.employment.edit',
+      get permission() {
+        return isCreateMode.value
+          ? 'employment.employment.create'
+          : 'employment.employment.edit';
+      },
       execute: handleSave,
     },
     clone: {

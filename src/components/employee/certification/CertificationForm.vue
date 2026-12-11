@@ -10,12 +10,26 @@
           label-key="name"
           value-key="id"
           placeholder="Type to search employees..."
-          column-class="is-12"
+          :column-class="!isEditMode && !isCreateMode ? 'is-6' : 'is-12'"
           :searchable="true"
           :disabled="!isEditMode || isLocked"
           :required="false"
           :initial-label="form.employeeName"
           :rules="[required]"
+        />
+
+        <SingleSelect
+          v-if="!isEditMode && !isCreateMode"
+          label="Employee No"
+          :model-value="form.employmentId"
+          url="/api/hcadmin/employments"
+          label-key="name"
+          value-key="id"
+          placeholder="-"
+          column-class="is-6"
+          :disabled="true"
+          :initial-label="form.employmentName"
+          redirect-route-name="employment-detail"
         />
 
         <CompactField
@@ -92,16 +106,43 @@
         />
       </div>
     </CollabsibleSection>
+
+    <!-- System Information -->
+    <CollabsibleSection
+      v-if="!isEditMode"
+      title="System Information"
+      :default-open="false"
+    >
+      <div class="columns is-multiline is-variable is-1">
+        <SystemInfo
+          label="Created By"
+          :name="form.createdBy"
+          :date="form.createdDate"
+          column-class="is-6"
+        />
+
+        <SystemInfo
+          label="Modified By"
+          :name="form.modifiedBy"
+          :date="form.modifiedDate"
+          column-class="is-6"
+        />
+      </div>
+    </CollabsibleSection>
   </AppForm>
 
-  <HistoryTable
+  <CollabsibleSection
     v-if="!isEditMode && form.id"
-    type="employee"
-    label="Certification History"
-    :entity-id="form.id"
-    :show-divider="true"
-    class="mt-6"
-  />
+    title="Certification History"
+    :default-open="false"
+  >
+    <HistoryTable
+      type="employee"
+      label=""
+      :entity-id="form.id"
+      :show-divider="true"
+    />
+  </CollabsibleSection>
 </template>
 
 <script setup lang="ts">
@@ -112,6 +153,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 import AppForm from '@/components/~global/AppForm.vue';
 import useValidation from '@/composables/validation';
 import DatePicker from '@/components/~global/DatePicker.vue';
+import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CompactFileUpload from '@/components/~global/CompactFileUpload.vue';
 import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';

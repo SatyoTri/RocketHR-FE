@@ -101,6 +101,7 @@ let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 const emptyAddressFilters = (): AddressFilterValues => ({
   addressCode: [],
   employeeName: [],
+  employmentName: [],
   address: [],
   type: [],
   phone: [],
@@ -121,6 +122,7 @@ const filterSummary = computed(() => {
   const activeFilters = [
     ...(filters.addressCode?.length ? ['Address No'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(filters.address?.length ? ['Address'] : []),
     ...(filters.type?.length ? ['Address Type'] : []),
     ...(filters.phone?.length ? ['Phone'] : []),

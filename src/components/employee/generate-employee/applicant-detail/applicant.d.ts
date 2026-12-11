@@ -68,6 +68,7 @@ export interface ApplicantDetail {
 
   applicant?: ApplicantNotGenerated;
   fkpRequest?: FkpRequest;
+  npwp?: string | null;
   directSpvId?: string;
   directSpvName?: string;
   workLocationId?: string;
@@ -108,6 +109,7 @@ export interface ApplicantDetail {
 }
 
 export interface GenerateEmployeeRequest {
+  npwp?: string | null;
   employeeStatus: string;
   effectiveDate?: string | number | Date | null;
   startDateContract?: string | number | Date | null;

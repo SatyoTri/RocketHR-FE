@@ -25,7 +25,7 @@
             color="secondary"
             size="small"
             data-testid="btn-delete"
-            permission="employment.assignment-request.view"
+            permission="employment.assignment-request.delete"
             @click="handleDelete"
           >
             Delete

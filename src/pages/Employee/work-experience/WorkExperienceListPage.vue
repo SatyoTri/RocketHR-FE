@@ -103,6 +103,7 @@ const emptyWorkExperienceFilters = (): WorkExperienceFilterValues => ({
   companyName: [],
   jobTittle: [],
   employeeName: [],
+  employmentName: [],
   startYear: [],
   endYear: [],
 });
@@ -127,6 +128,7 @@ const filterSummary = computed(() => {
     ...(filters.companyName?.length ? ['Company Name'] : []),
     ...(filters.jobTittle?.length ? ['Job Title'] : []),
     ...(filters.employeeName?.length ? ['Employee Name'] : []),
+    ...(filters.employmentName?.length ? ['Employee No'] : []),
     ...(filters.startYear?.length ? ['Start Year'] : []),
     ...(filters.endYear?.length ? ['End Year'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),

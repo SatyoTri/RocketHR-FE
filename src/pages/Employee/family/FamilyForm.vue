@@ -25,7 +25,7 @@
             color="secondary"
             size="small"
             @click="handleDelete"
-            permission="employee.education.delete"
+            permission="employee.family.delete"
           >
             Delete
           </Button>
@@ -37,7 +37,9 @@
             :loading="saving"
             type="submit"
             form="family-form"
-            permission="employee.family.create"
+            :permission="
+              isCreateMode ? 'employee.family.create' : 'employee.family.edit'
+            "
           >
             {{ isCreateMode ? 'Create' : 'Save' }}
           </Button>

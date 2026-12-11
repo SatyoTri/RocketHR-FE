@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-2 mb-2">
+  <div v-if="label" class="mt-2 mb-2">
     <label class="compact-label">{{ label }}</label>
   </div>
 
@@ -10,6 +10,7 @@
     :data="historyData"
     :loading="loading"
     :has-actions="false"
+    :selectable="false"
     @request="onRequest"
   >
     <template #cell-action="{ row }">

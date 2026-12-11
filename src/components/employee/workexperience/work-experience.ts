@@ -3,6 +3,8 @@ export interface WorkExperienceDto {
   workExperienceCode?: string | null;
   employeeId: string | null;
   employeeName?: string | null;
+  employmentId?: string | null;
+  employmentName?: string | null;
   username?: string | null;
   jobTittle: string | null;
   jobDescription: string | null;
@@ -13,7 +15,9 @@ export interface WorkExperienceDto {
   companyName: string | null;
   companyAddress: string | null;
   companyPhone: string | null;
+  createdBy?: string | null;
   createdDate?: string | null;
+  modifiedBy?: string | null;
   modifiedDate?: string | null;
   lastSalary?: number | null;
   startSalary?: number | null;

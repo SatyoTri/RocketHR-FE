@@ -42,6 +42,7 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
     trainingCourse: [],
     trainingInstitution: [],
     employeeName: [],
+    employmentName: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -83,6 +84,15 @@ export const useTrainingTablePage = (options: TrainingTablePageOptions) => {
       redirect: {
         routeName: 'employee-detail',
         params: 'employeeId',
+      },
+    },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
       },
     },
   ];

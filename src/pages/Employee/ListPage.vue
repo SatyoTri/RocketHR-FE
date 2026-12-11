@@ -45,12 +45,22 @@
         </div>
 
         <div class="level-item">
-          <Button color="secondary" size="small" @click="goCreate">
+          <Button
+            color="secondary"
+            size="small"
+            permission="employee.employee-list.create"
+            @click="goCreate"
+          >
             Add
           </Button>
         </div>
         <div class="level-item">
-          <Button color="secondary" size="small" @click="triggerBulkDelete">
+          <Button
+            color="secondary"
+            size="small"
+            permission="employee.employee-list.delete"
+            @click="triggerBulkDelete"
+          >
             Delete
           </Button>
         </div>

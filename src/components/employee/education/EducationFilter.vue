@@ -40,6 +40,20 @@
       />
     </template>
 
+    <template #group-employmentName="{ active }">
+      <PaginatedCheckboxList
+        v-model="draftFilters.employmentName"
+        url="/api/hcadmin/employments"
+        :label-key="formatEmploymentLabel"
+        value-key="name"
+        sort-by="name"
+        search-placeholder="Search employee no..."
+        :active="active"
+        @loaded-values="loadedValuesByGroup.employmentName = $event"
+        @search-change="searchByGroup.employmentName = $event"
+      />
+    </template>
+
     <template #group-faculty="{ active }">
       <PaginatedCheckboxList
         v-model="draftFilters.faculty"
@@ -80,6 +94,7 @@ import FilterPopoverLayout, {
 export interface EducationFilterValues {
   educationCode: string[];
   fullName: string[];
+  employmentName: string[];
   faculty: string[];
   major: string[];
 }
@@ -99,21 +114,41 @@ const emit = defineEmits<{
 const filterGroups = [
   { key: 'educationCode', label: 'Education No' },
   { key: 'fullName', label: 'Full Name' },
+  { key: 'employmentName', label: 'Employee No' },
   { key: 'faculty', label: 'Faculty' },
   { key: 'major', label: 'Major' },
 ];
 
-const filterKeys = ['educationCode', 'fullName', 'faculty', 'major'] as const;
+const filterKeys = [
+  'educationCode',
+  'fullName',
+  'employmentName',
+  'faculty',
+  'major',
+] as const;
 type EducationFilterKey = (typeof filterKeys)[number];
 
 const emptyFilters = (): EducationFilterValues => ({
   educationCode: [],
   fullName: [],
+  employmentName: [],
   faculty: [],
   major: [],
 });
 
 const draftFilters = reactive<EducationFilterValues>(emptyFilters());
+const employmentLabelMap = reactive<Record<string, string>>({});
+
+const formatEmploymentLabel = (option: Record<string, unknown>): string => {
+  const empNo = String(option.name ?? '');
+  const employee = option.employee as { name?: string } | null | undefined;
+  const fullLabel = employee?.name ? `${empNo} - ${employee.name}` : empNo;
+  if (empNo) {
+    employmentLabelMap[empNo] = fullLabel;
+  }
+  return fullLabel;
+};
+
 const optionsUrl = computed(() =>
   props.employeeId
     ? `/api/hcadmin/educations/employee/${props.employeeId}`
@@ -122,12 +157,14 @@ const optionsUrl = computed(() =>
 const loadedValuesByGroup = reactive<Record<EducationFilterKey, string[]>>({
   educationCode: [],
   fullName: [],
+  employmentName: [],
   faculty: [],
   major: [],
 });
 const searchByGroup = reactive<Record<EducationFilterKey, string>>({
   educationCode: '',
   fullName: '',
+  employmentName: '',
   faculty: '',
   major: '',
 });
@@ -141,6 +178,7 @@ watch(
     Object.assign(draftFilters, {
       educationCode: [...(props.filters.educationCode ?? [])],
       fullName: [...(props.filters.fullName ?? [])],
+      employmentName: [...(props.filters.employmentName ?? [])],
       faculty: [...(props.filters.faculty ?? [])],
       major: [...(props.filters.major ?? [])],
     });
@@ -190,7 +228,10 @@ const activeDisplayItems = computed<ActiveDisplayItem[]>(() =>
     getSelectedValues(groupKey).map((value) => ({
       groupKey,
       value,
-      label: value,
+      label:
+        groupKey === 'employmentName'
+          ? employmentLabelMap[value] || value
+          : value,
     }))
   )
 );
@@ -208,6 +249,7 @@ const removeActiveItem = (groupKey: string, value: string | number) => {
 interface EducationFilterOption {
   educationCode?: string | null;
   fullName?: string | null;
+  employmentName?: string | null;
   faculty?: string | null;
   major?: string | null;
 }
@@ -233,9 +275,12 @@ const handleToggleGroupSelect = async (
       '/api/hcadmin/educations/select-all',
       { params }
     );
-    const values = response.data
-      .map((education) => String(education[groupKey] ?? '').trim())
-      .filter(Boolean);
+    const values = response.data.flatMap((education) =>
+      String(education[groupKey] ?? '')
+        .split(',')
+        .map((value) => value.trim())
+        .filter(Boolean)
+    );
     setSelectedValues(groupKey, [...new Set(values)]);
   } catch (error) {
     console.error('Failed to select all education filter options', error);
@@ -250,6 +295,7 @@ const applyFilters = () => {
   emit('apply', {
     educationCode: [...draftFilters.educationCode],
     fullName: [...draftFilters.fullName],
+    employmentName: [...draftFilters.employmentName],
     faculty: [...draftFilters.faculty],
     major: [...draftFilters.major],
   });

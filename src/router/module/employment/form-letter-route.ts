@@ -8,7 +8,7 @@ export const formLetterRoutes: RouteRecordRaw[] = [
     component: () =>
       import('@/pages/employment/form-letter/FormLetterPage.vue'),
     meta: {
-      ...adminPermissionMeta('employment.assignment.view'),
+      ...adminPermissionMeta('employment.letter-form.view'),
       ...adminPrivateMeta,
       moduleKey: 'employment',
     },

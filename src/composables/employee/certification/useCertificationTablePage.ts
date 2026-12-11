@@ -45,6 +45,7 @@ export const useCertificationTablePage = (
     type: [],
     principle: [],
     employeeName: [],
+    employmentName: [],
   });
 
   const pagination = ref<PaginationDto>({
@@ -89,6 +90,15 @@ export const useCertificationTablePage = (
       redirect: {
         routeName: 'employee-detail',
         params: 'employeeId',
+      },
+    },
+    {
+      key: 'employmentName',
+      label: 'Employee No',
+      sortable: false,
+      redirect: {
+        routeName: 'employment-detail',
+        params: 'employmentId',
       },
     },
     {
