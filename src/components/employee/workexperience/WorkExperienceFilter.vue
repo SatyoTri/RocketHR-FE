@@ -70,8 +70,16 @@ const filterGroups: SelectableRecordFilterGroup[] = [
     sortBy: 'name',
     useEmployeeScope: false,
   },
-  { key: 'startYear', label: 'Start Year' },
-  { key: 'endYear', label: 'End Year' },
+  {
+    key: 'startYear',
+    label: 'Start Year',
+    searchParamKey: 'startYearSearch',
+  },
+  {
+    key: 'endYear',
+    label: 'End Year',
+    searchParamKey: 'endYearSearch',
+  },
 ].map((group) => ({
   ...group,
   url: group.url ?? '/api/hcadmin/workexperiences',

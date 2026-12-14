@@ -1,13 +1,7 @@
 import type { ModuleConfig } from './types';
 
 import {
-  TaskList,
-  Cash,
-  Calendar,
   UserBadgeCheck,
-  UserPlus,
-  ArrowRight,
-  SettingsProfiles,
   ListSelect,
   ClipboardCheck,
   Community,
@@ -52,7 +46,7 @@ export const employmentModule: ModuleConfig = {
       label: 'Form Surat',
       icon: ListSelect,
       to: '/employment/letter-form',
-      permission: 'employment.letter-form.view',
+      permission: 'employment.assignment-request.view',
     },
   ],
 };

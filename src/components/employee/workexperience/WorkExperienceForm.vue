@@ -27,6 +27,7 @@
           :required="false"
           :initial-label="form.employeeName"
           :rules="[required]"
+          redirect-route-name="employee-detail"
         />
 
         <SingleSelect

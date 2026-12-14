@@ -61,7 +61,6 @@ const {
   selectedRows,
   handleEdit,
   handleBulkDelete,
-  handleDelete,
   onRequest,
   handleDetail,
   refreshTable,

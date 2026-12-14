@@ -292,6 +292,7 @@
           :label-formatter="
             (item) => `${item.name} - ${formatDateID(item.endDate)}`
           "
+          :initial-label="form.position?.name"
           placeholder="Type to search position..."
           column-class="is-6"
           :searchable="true"

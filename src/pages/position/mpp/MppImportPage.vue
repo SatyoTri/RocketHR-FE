@@ -4,7 +4,7 @@
     title="MPP Master Import"
     subtitle="Upload an MPP spreadsheet and monitor each row."
     info-title="Apa yang akan kamu import?"
-    info-description="Modul ini digunakan untuk memperbarui atau menambahkan rencana kebutuhan tenaga kerja (MPP Master) mencakup judul kebutuhan MPP, grup posisi, jabatan PIC, lokasi cabang perusahaan, tipe pengajuan, dan tanggal berlaku."
+    info-description="Modul ini digunakan untuk memperbarui atau menambahkan rencana kebutuhan tenaga kerja (MPP Master) mencakup nama MPP, code Position Group, code PIC Position, lokasi cabang perusahaan (Company Office), tipe pengajuan (HO/BO), serta Start Date dan End Date."
     upload-title="Unggah File MPP ke Staging Area"
     confirm-dialog-title="Confirm & Import MPP Master"
     confirm-dialog-message="Seluruh baris staging telah valid. Lanjutkan untuk menyimpan data MPP Master ini ke database?"
@@ -21,45 +21,77 @@ import {
 } from '@/components/~global/import';
 import { MppType } from '@/components/position/mpp/mpp';
 
+const mppTypeOptions = [
+  { label: MppType.HO, value: MppType.HO },
+  { label: MppType.BO, value: MppType.BO },
+];
+
 const mppColumnOrder = [
+  'MPP ID',
+  'ID',
+  'MPP Group Name',
+  'MPP Name',
   'name',
   'mppName',
-  'positionGroup',
+  'Position Group Code',
+  'Position Group',
   'positionGroupCode',
-  'positionGroupName',
-  'picPosition',
+  'positionGroup',
+  'PIC Position Code',
+  'PIC Position',
   'picPositionCode',
-  'picPositionName',
+  'picPosition',
+  'Company Office',
   'companyOffice',
-  'companyOfficeCode',
   'companyOfficeName',
+  'Type (HO/BO)',
+  'Type',
   'type',
+  'Start Date',
   'startDate',
+  'End Date',
   'endDate',
 ];
 
 const mppImportColumns: Record<string, ImportColumnConfig> = {
-  name: { label: 'MPP Name', width: '210px' },
-  mppName: { label: 'MPP Name', width: '210px' },
-  positionGroup: { label: 'Position Group', width: '160px' },
-  positionGroupCode: { label: 'Position Group', width: '160px' },
-  positionGroupName: { label: 'Position Group', width: '160px' },
-  picPosition: { label: 'PIC Position', width: '150px' },
-  picPositionCode: { label: 'PIC Position', width: '150px' },
-  picPositionName: { label: 'PIC Position', width: '150px' },
-  companyOffice: { label: 'Company Office', width: '160px' },
-  companyOfficeCode: { label: 'Company Office', width: '160px' },
-  companyOfficeName: { label: 'Company Office', width: '160px' },
-  type: {
-    label: 'Type',
-    width: '100px',
+  'MPP ID': { label: 'MPP ID', width: '160px' },
+  ID: { label: 'MPP ID', width: '160px' },
+  'MPP Group Name': { label: 'MPP Group Name', width: '210px' },
+  'MPP Name': { label: 'MPP Group Name', width: '210px' },
+  name: { label: 'MPP Group Name', width: '210px' },
+  mppName: { label: 'MPP Group Name', width: '210px' },
+  'Position Group Code': { label: 'Position Group Code', width: '180px' },
+  'Position Group': { label: 'Position Group Code', width: '180px' },
+  positionGroupCode: { label: 'Position Group Code', width: '180px' },
+  positionGroup: { label: 'Position Group Code', width: '180px' },
+  'PIC Position Code': { label: 'PIC Position Code', width: '170px' },
+  'PIC Position': { label: 'PIC Position Code', width: '170px' },
+  picPositionCode: { label: 'PIC Position Code', width: '170px' },
+  picPosition: { label: 'PIC Position Code', width: '170px' },
+  'Company Office': { label: 'Company Office', width: '170px' },
+  companyOffice: { label: 'Company Office', width: '170px' },
+  companyOfficeName: { label: 'Company Office', width: '170px' },
+  'Type (HO/BO)': {
+    label: 'Type (HO/BO)',
+    width: '120px',
     type: 'select',
-    options: [
-      { label: MppType.HO, value: MppType.HO },
-      { label: MppType.BO, value: MppType.BO },
-    ],
+    options: mppTypeOptions,
   },
+  Type: {
+    label: 'Type (HO/BO)',
+    width: '120px',
+    type: 'select',
+    options: mppTypeOptions,
+  },
+  type: {
+    label: 'Type (HO/BO)',
+    width: '120px',
+    type: 'select',
+    options: mppTypeOptions,
+  },
+  'Start Date': { label: 'Start Date', width: '130px', type: 'date' },
   startDate: { label: 'Start Date', width: '130px', type: 'date' },
+  'End Date': { label: 'End Date', width: '130px', type: 'date' },
   endDate: { label: 'End Date', width: '130px', type: 'date' },
 };
 </script>

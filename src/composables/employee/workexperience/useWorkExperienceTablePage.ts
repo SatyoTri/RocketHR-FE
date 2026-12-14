@@ -84,7 +84,15 @@ export const useWorkExperienceTablePage = (
     },
     { key: 'companyName', label: 'Company Name', sortable: false },
     { key: 'jobTittle', label: 'Job Title', sortable: false },
-    { key: 'employeeName', label: 'Employee Name', sortable: false },
+    {
+      key: 'employeeName',
+      label: 'Employee Name',
+      sortable: false,
+      redirect: {
+        routeName: 'employee-detail',
+        params: (row) => ({ id: String(row.employeeId) }),
+      },
+    },
     {
       key: 'employmentName',
       label: 'Employee No',
