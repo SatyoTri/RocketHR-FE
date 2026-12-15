@@ -127,6 +127,12 @@
           v-model="form.directSpvId"
           url="/api/hcadmin/employments"
           label-key="name"
+          :label-formatter="
+            (item) =>
+              item.employee?.name
+                ? `${item.name} - ${item.employee.name}`
+                : item.name
+          "
           value-key="id"
           placeholder="Select direct supervisor"
           column-class="is-6"

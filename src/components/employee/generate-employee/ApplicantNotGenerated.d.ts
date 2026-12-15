@@ -3,4 +3,5 @@ export interface ApplicantNotGenerated {
   applicantNo: string | null;
   fullName: string | null;
   npwp: string | null;
+  isGenerate?: boolean | null;
 }

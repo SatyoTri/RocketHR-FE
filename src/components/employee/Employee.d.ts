@@ -96,6 +96,9 @@ export interface Employee {
   lmsSyncDate: string | null; // LocalDateTime biasanya di-serialize ke ISO String
 
   // User & Relations
+  username?: string | null;
+  keycloakSyncDate?: string | number | null;
+  keycloakSynced?: boolean | null;
   employmentName?: string | null;
   employmentId?: string | null;
   photoProfile: string | null;

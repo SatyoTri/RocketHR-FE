@@ -106,6 +106,10 @@ export interface ApplicantDetail {
   grade?: Grade;
   Company?: Company;
   companyOs?: Company;
+
+  generatedEmployeeId?: string | null;
+  generatedEmployeeNo?: string | null;
+  keycloakSynced?: boolean | null;
 }
 
 export interface GenerateEmployeeRequest {
@@ -145,4 +149,14 @@ export interface GenerateEmployeeResponse {
   employeeNo: string;
   employeeId: string;
   employmentId: string;
+  keycloakSynced: boolean;
+  keycloakMessage?: string | null;
+}
+
+export interface KeycloakSyncResponse {
+  employeeId?: string | null;
+  username?: string | null;
+  keycloakSynced: boolean;
+  message?: string | null;
+  keycloakSyncDate?: string | number | null;
 }

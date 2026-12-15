@@ -28,6 +28,7 @@ import { computed, reactive, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
 import type { Employee } from '@/components/employee/Employee';
+import type { KeycloakSyncResponse } from '@/components/employee/generate-employee/applicant-detail/applicant';
 import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
@@ -43,6 +44,7 @@ const { notify } = useNotify();
 const loading = ref(false);
 const saving = ref(false);
 const generatingCv = ref(false);
+const retryingKeycloak = ref(false);
 const pendingPhotoFile = ref<File | null>(null);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
@@ -144,6 +146,9 @@ const createEmptyForm = (): Employee => ({
   lmsSyncDate: null,
 
   // User & Relations
+  username: null,
+  keycloakSyncDate: null,
+  keycloakSynced: null,
   peerIds: [],
   photoProfile: null,
   employmentId: null,
@@ -361,6 +366,49 @@ const generateCv = async () => {
   }
 };
 
+const retryKeycloak = async () => {
+  const employeeId = form.employeeId || form.id;
+
+  if (!employeeId) {
+    notify({
+      type: 'error',
+      message: 'Unable to retry Keycloak sync without an employee ID.',
+    });
+    return;
+  }
+
+  retryingKeycloak.value = true;
+
+  try {
+    const response = await api.post<DefaultResponse<KeycloakSyncResponse>>(
+      `/api/hcadmin/employees/${encodeURIComponent(employeeId)}/retry-keycloak`
+    );
+
+    if (response.data.keycloakSynced) {
+      notify({
+        type: 'success',
+        message: `Keycloak user ${
+          response.data.username || form.username || ''
+        } created successfully.`,
+      });
+      await fetchEmployeeDetail(employeeId);
+    } else {
+      notify({
+        type: 'error',
+        message:
+          response.data.message || 'Failed to create user in Keycloak.',
+      });
+    }
+  } catch (error: any) {
+    notify({
+      type: 'error',
+      message: error?.message || 'Failed to retry Keycloak user creation.',
+    });
+  } finally {
+    retryingKeycloak.value = false;
+  }
+};
+
 defineExpose({
   actions: {
     edit: {
@@ -389,6 +437,25 @@ defineExpose({
     },
 
     customActions: [
+      {
+        id: 'retry-keycloak',
+        label: 'Retry Keycloak',
+        color: 'warning',
+        iconLeft: 'fas fa-rotate-right',
+        get visible() {
+          return Boolean(
+            (form.employeeId || form.id) &&
+              form.username &&
+              form.keycloakSynced === false
+          );
+        },
+        permission: 'employee.employee-list.create',
+        detailOnly: true,
+        get loading() {
+          return retryingKeycloak.value;
+        },
+        execute: retryKeycloak,
+      },
       {
         id: 'generate-cv',
         label: 'Generate CV',

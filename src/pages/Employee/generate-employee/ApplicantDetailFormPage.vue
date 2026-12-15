@@ -11,6 +11,18 @@
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
+            v-if="keycloakSyncFailed"
+            color="warning"
+            size="small"
+            icon-left="fas fa-rotate-right"
+            :loading="retryingKeycloak"
+            permission="employee.employee-list.create"
+            @click="handleRetryKeycloak"
+          >
+            Retry Create Keycloak
+          </Button>
+          <Button
+            v-else-if="!isAlreadyGenerated"
             color="secondary"
             size="small"
             type="submit"
@@ -25,6 +37,20 @@
       </div>
     </div>
 
+    <div
+      v-if="keycloakSyncFailed"
+      class="notification is-warning is-light mb-4"
+    >
+      <p class="has-text-weight-semibold mb-1">
+        Employee
+        {{ generatedEmployeeNo ? `(${generatedEmployeeNo})` : '' }} berhasil
+        digenerate, namun gagal membuat akun di Keycloak.
+      </p>
+      <p v-if="keycloakErrorMessage" class="is-size-7 mb-0">
+        {{ keycloakErrorMessage }}
+      </p>
+    </div>
+
     <div v-if="loading" class="has-text-centered py-6">
       <button class="button is-loading is-text is-large">
         Loading data...
@@ -36,6 +62,7 @@
         :form="form"
         :is-edit-mode="isEditMode"
         :is-create-mode="isCreateMode"
+        :is-locked="isAlreadyGenerated || keycloakSyncFailed"
         @submit="handleGenerateEmployee"
       />
     </div>
@@ -58,6 +85,7 @@ import type {
   ApplicantDetail,
   GenerateEmployeeRequest,
   GenerateEmployeeResponse,
+  KeycloakSyncResponse,
 } from '@/components/employee/generate-employee/applicant-detail/applicant';
 import ApplicantDetailForm from '@/components/employee/generate-employee/applicant-detail/ApplicantDetailForm.vue';
 import { Company } from '@/components/position/company/company';
@@ -71,11 +99,20 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const generating = ref(false);
+const retryingKeycloak = ref(false);
+const generatedEmployeeId = ref<string | null>(null);
+const generatedEmployeeNo = ref<string | null>(null);
+const keycloakSyncFailed = ref(false);
+const keycloakErrorMessage = ref<string | null>(null);
 
 const isCreateMode = computed(() => route.name === 'applicant-detail-create');
 
 const isEditMode = computed(
   () => isCreateMode.value || route.name === 'applicant-detail'
+);
+
+const isAlreadyGenerated = computed(() =>
+  Boolean(form.applicant?.isGenerate || generatedEmployeeId.value)
 );
 
 const createEmptyForm = (): ApplicantDetail => ({
@@ -151,6 +188,16 @@ const fetchDetail = async (id: string) => {
 
     Object.assign(form, response.data);
     form.npwp = response.data.applicant?.npwp ?? null;
+
+    if (response.data.applicant?.isGenerate) {
+      generatedEmployeeId.value = response.data.generatedEmployeeId ?? null;
+      generatedEmployeeNo.value = response.data.generatedEmployeeNo ?? null;
+      if (response.data.keycloakSynced === false) {
+        keycloakSyncFailed.value = true;
+        keycloakErrorMessage.value =
+          'Akun Keycloak belum terbuat. Klik tombol Retry Create Keycloak untuk mencoba kembali.';
+      }
+    }
   } catch (e) {
     notify({
       type: 'error',
@@ -239,14 +286,35 @@ const handleGenerateEmployee = async () => {
       request
     );
 
-    notify({
-      type: 'success',
-      message: `Employee ${response.data.employeeNo} generated successfully.`,
-    });
+    generatedEmployeeId.value = response.data.employeeId;
+    generatedEmployeeNo.value = response.data.employeeNo;
+    if (form.applicant) {
+      form.applicant.isGenerate = true;
+    }
 
-    router.push({
-      name: 'employee-applicants-not-generated',
-    });
+    if (response.data.keycloakSynced) {
+      keycloakSyncFailed.value = false;
+      keycloakErrorMessage.value = null;
+
+      notify({
+        type: 'success',
+        message: `Employee ${response.data.employeeNo} generated and created in Keycloak successfully.`,
+      });
+
+      router.push({
+        name: 'employee-applicants-not-generated',
+      });
+    } else {
+      keycloakSyncFailed.value = true;
+      keycloakErrorMessage.value =
+        response.data.keycloakMessage ||
+        'Failed to create user in Keycloak. Please click Retry Create Keycloak.';
+
+      notify({
+        type: 'warning',
+        message: `Employee ${response.data.employeeNo} generated, but Keycloak user creation failed. Please click Retry Create Keycloak.`,
+      });
+    }
   } catch (error) {
     notify({
       type: 'error',
@@ -260,6 +328,62 @@ const handleGenerateEmployee = async () => {
     });
   } finally {
     generating.value = false;
+  }
+};
+
+const handleRetryKeycloak = async () => {
+  retryingKeycloak.value = true;
+
+  try {
+    const applicantId = route.params.id;
+    const endpoint = generatedEmployeeId.value
+      ? `/api/hcadmin/employees/${generatedEmployeeId.value}/retry-keycloak`
+      : `/api/hcadmin/irc-applicants/${applicantId}/retry-keycloak`;
+
+    const response = await api.post<DefaultResponse<KeycloakSyncResponse>>(
+      endpoint
+    );
+
+    if (response.data.keycloakSynced) {
+      keycloakSyncFailed.value = false;
+      keycloakErrorMessage.value = null;
+
+      notify({
+        type: 'success',
+        message: `Keycloak user ${
+          response.data.username || generatedEmployeeNo.value || ''
+        } created successfully.`,
+      });
+
+      router.push({
+        name: 'employee-applicants-not-generated',
+      });
+    } else {
+      keycloakSyncFailed.value = true;
+      keycloakErrorMessage.value =
+        response.data.message || 'Failed to create user in Keycloak.';
+
+      notify({
+        type: 'error',
+        message: keycloakErrorMessage.value,
+      });
+    }
+  } catch (error) {
+    const message =
+      error &&
+      typeof error === 'object' &&
+      'message' in error &&
+      typeof error.message === 'string'
+        ? error.message
+        : 'Failed to retry Keycloak user creation.';
+
+    keycloakErrorMessage.value = message;
+    notify({
+      type: 'error',
+      message,
+    });
+  } finally {
+    retryingKeycloak.value = false;
   }
 };
 
