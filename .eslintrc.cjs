@@ -84,6 +84,15 @@ module.exports = {
     'no-unused-vars': 'off',
 
     // allow debugger during development only
-    'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off'
+    'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
+
+    'no-restricted-syntax': [
+      'error',
+      {
+        selector: 'SpreadElement > Identifier[name="adminPermissionMeta"]',
+        message:
+          'adminPermissionMeta adalah fungsi. Panggil dengan kode permission seperti ...adminPermissionMeta("module.fitur.view"), atau gunakan ...adminPrivateMeta.'
+      }
+    ]
   }
 }

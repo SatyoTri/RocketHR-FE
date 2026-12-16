@@ -1,6 +1,6 @@
 import { RouteRecordRaw } from 'vue-router';
 import ModuleLayout from '@/layouts/ModuleLayout.vue';
-import { adminPermissionMeta, adminPrivateMeta } from '@/router/app-type';
+import { adminPrivateMeta } from '@/router/app-type';
 import { payrollPeriodRoutes } from './payroll-period-routes';
 import { gradeRoutes } from './grade-routes';
 import { bankRoutes } from './bank-route';
@@ -19,7 +19,6 @@ const payrollRoutes: RouteRecordRaw[] = [
     component: ModuleLayout,
     meta: {
       ...adminPrivateMeta,
-      ...adminPermissionMeta,
       moduleKey: 'payroll',
     },
     children: [

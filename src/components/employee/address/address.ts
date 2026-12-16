@@ -9,6 +9,10 @@ export interface Address {
 
   addresCode?: string;
   address: string | null;
+  rt: string | null;
+  rw: string | null;
+  subDistrict: string | null;
+  district: string | null;
   type: string | null;
   stayStatus: string | null;
   city: string | null;

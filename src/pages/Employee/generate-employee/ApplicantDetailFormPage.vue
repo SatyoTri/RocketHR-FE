@@ -58,12 +58,56 @@
     </div>
 
     <div v-else>
-      <ApplicantDetailForm
-        :form="form"
-        :is-edit-mode="isEditMode"
-        :is-create-mode="isCreateMode"
-        :is-locked="isAlreadyGenerated || keycloakSyncFailed"
-        @submit="handleGenerateEmployee"
+      <BaseTabs
+        :tabs="applicantTabs"
+        :active-tab="activeTab"
+        @change="handleTabChange"
+      />
+
+      <div v-show="activeTab === 'generate-employee'">
+        <ApplicantDetailForm
+          :form="form"
+          :is-edit-mode="isEditMode"
+          :is-create-mode="isCreateMode"
+          :is-locked="isAlreadyGenerated || keycloakSyncFailed"
+          @submit="handleGenerateEmployee"
+        />
+      </div>
+
+      <ApplicantPersonalInfoTab
+        v-if="activeTab === 'personal-info'"
+        :applicant="form.applicant"
+      />
+
+      <ApplicantIrcAddressTab
+        v-if="activeTab === 'irc-address'"
+        :items="ircAddresses"
+        :loading="loadingTab === 'irc-address'"
+        :syncing="syncingAddresses"
+        :can-sync-to-employee="isAlreadyGenerated"
+        @refresh="refreshIrcAddresses"
+        @sync="handleSyncAddresses"
+      />
+
+      <ApplicantIrcEducationTab
+        v-if="activeTab === 'irc-education'"
+        :items="ircEducations"
+        :loading="loadingTab === 'irc-education'"
+        @refresh="refreshIrcEducations"
+      />
+
+      <ApplicantIrcFamilyTab
+        v-if="activeTab === 'irc-family'"
+        :items="ircFamilies"
+        :loading="loadingTab === 'irc-family'"
+        @refresh="refreshIrcFamilies"
+      />
+
+      <ApplicantIrcWorkExperienceTab
+        v-if="activeTab === 'irc-work-experience'"
+        :items="ircWorkExperiences"
+        :loading="loadingTab === 'irc-work-experience'"
+        @refresh="refreshIrcWorkExperiences"
       />
     </div>
   </div>
@@ -75,6 +119,8 @@ import { useRoute, useRouter } from 'vue-router';
 
 import Button from '@/components/~global/Button.vue';
 import BackButton from '@/components/~global/BackButton.vue';
+import BaseTabs from '@/components/~global/BaseTabs.vue';
+import type { TabItem } from '@/config/detail-tabs/types';
 
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
@@ -82,12 +128,23 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
 import type { DefaultResponse } from '@/types/response';
 import type {
+  IrcApplicantAddress,
+  IrcApplicantEducation,
+  IrcApplicantFamily,
+  IrcApplicantWorkingExperience,
+} from '@/components/employee/generate-employee/ApplicantNotGenerated';
+import type {
   ApplicantDetail,
   GenerateEmployeeRequest,
   GenerateEmployeeResponse,
   KeycloakSyncResponse,
 } from '@/components/employee/generate-employee/applicant-detail/applicant';
 import ApplicantDetailForm from '@/components/employee/generate-employee/applicant-detail/ApplicantDetailForm.vue';
+import ApplicantPersonalInfoTab from '@/components/employee/generate-employee/applicant-detail/ApplicantPersonalInfoTab.vue';
+import ApplicantIrcAddressTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcAddressTab.vue';
+import ApplicantIrcEducationTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcEducationTab.vue';
+import ApplicantIrcFamilyTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcFamilyTab.vue';
+import ApplicantIrcWorkExperienceTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcWorkExperienceTab.vue';
 import { Company } from '@/components/position/company/company';
 import { ApiResponse, PageDto } from '@/types/pagination/pagination';
 
@@ -100,10 +157,55 @@ const { confirm } = useConfirmDialog();
 const loading = ref(false);
 const generating = ref(false);
 const retryingKeycloak = ref(false);
+const syncingAddresses = ref(false);
+const loadingTab = ref<string | null>(null);
+const activeTab = ref<string>('generate-employee');
 const generatedEmployeeId = ref<string | null>(null);
 const generatedEmployeeNo = ref<string | null>(null);
 const keycloakSyncFailed = ref(false);
 const keycloakErrorMessage = ref<string | null>(null);
+
+const ircAddresses = ref<IrcApplicantAddress[]>([]);
+const ircEducations = ref<IrcApplicantEducation[]>([]);
+const ircFamilies = ref<IrcApplicantFamily[]>([]);
+const ircWorkExperiences = ref<IrcApplicantWorkingExperience[]>([]);
+
+const applicantTabs = computed<TabItem[]>(() => [
+  {
+    id: 'generate-employee',
+    label: 'Generate Employee',
+    icon: 'fas fa-user-plus',
+  },
+  {
+    id: 'personal-info',
+    label: 'Personal Info',
+    icon: 'fas fa-user',
+  },
+  {
+    id: 'irc-address',
+    label: `Address (${ircAddresses.value.length})`,
+    icon: 'fas fa-location-dot',
+  },
+  {
+    id: 'irc-education',
+    label: `Education (${ircEducations.value.length})`,
+    icon: 'fas fa-graduation-cap',
+  },
+  {
+    id: 'irc-family',
+    label: `Family (${ircFamilies.value.length})`,
+    icon: 'fas fa-users',
+  },
+  {
+    id: 'irc-work-experience',
+    label: `Work Experience (${ircWorkExperiences.value.length})`,
+    icon: 'fas fa-briefcase',
+  },
+]);
+
+const handleTabChange = (tab: TabItem) => {
+  activeTab.value = tab.id;
+};
 
 const isCreateMode = computed(() => route.name === 'applicant-detail-create');
 
@@ -188,6 +290,11 @@ const fetchDetail = async (id: string) => {
 
     Object.assign(form, response.data);
     form.npwp = response.data.applicant?.npwp ?? null;
+    ircAddresses.value = response.data.applicant?.addresses ?? [];
+    ircEducations.value = response.data.applicant?.educations ?? [];
+    ircFamilies.value = response.data.applicant?.families ?? [];
+    ircWorkExperiences.value =
+      response.data.applicant?.workingExperiences ?? [];
 
     if (response.data.applicant?.isGenerate) {
       generatedEmployeeId.value = response.data.generatedEmployeeId ?? null;
@@ -384,6 +491,99 @@ const handleRetryKeycloak = async () => {
     });
   } finally {
     retryingKeycloak.value = false;
+  }
+};
+
+const refreshIrcAddresses = async () => {
+  const id = route.params.id as string;
+  if (!id) return;
+  loadingTab.value = 'irc-address';
+  try {
+    const response = await api.get<DefaultResponse<IrcApplicantAddress[]>>(
+      `/api/hcadmin/irc-applicants/${id}/addresses`
+    );
+    ircAddresses.value = response.data ?? [];
+  } catch {
+    notify({ type: 'error', message: 'Failed to refresh IRC addresses.' });
+  } finally {
+    loadingTab.value = null;
+  }
+};
+
+const refreshIrcEducations = async () => {
+  const id = route.params.id as string;
+  if (!id) return;
+  loadingTab.value = 'irc-education';
+  try {
+    const response = await api.get<DefaultResponse<IrcApplicantEducation[]>>(
+      `/api/hcadmin/irc-applicants/${id}/educations`
+    );
+    ircEducations.value = response.data ?? [];
+  } catch {
+    notify({ type: 'error', message: 'Failed to refresh IRC educations.' });
+  } finally {
+    loadingTab.value = null;
+  }
+};
+
+const refreshIrcFamilies = async () => {
+  const id = route.params.id as string;
+  if (!id) return;
+  loadingTab.value = 'irc-family';
+  try {
+    const response = await api.get<DefaultResponse<IrcApplicantFamily[]>>(
+      `/api/hcadmin/irc-applicants/${id}/families`
+    );
+    ircFamilies.value = response.data ?? [];
+  } catch {
+    notify({ type: 'error', message: 'Failed to refresh IRC families.' });
+  } finally {
+    loadingTab.value = null;
+  }
+};
+
+const refreshIrcWorkExperiences = async () => {
+  const id = route.params.id as string;
+  if (!id) return;
+  loadingTab.value = 'irc-work-experience';
+  try {
+    const response = await api.get<
+      DefaultResponse<IrcApplicantWorkingExperience[]>
+    >(`/api/hcadmin/irc-applicants/${id}/working-experiences`);
+    ircWorkExperiences.value = response.data ?? [];
+  } catch {
+    notify({
+      type: 'error',
+      message: 'Failed to refresh IRC work experiences.',
+    });
+  } finally {
+    loadingTab.value = null;
+  }
+};
+
+const handleSyncAddresses = async () => {
+  const id = route.params.id as string;
+  if (!id) return;
+  syncingAddresses.value = true;
+  try {
+    await api.post(`/api/hcadmin/irc-applicants/${id}/sync-addresses`);
+    notify({
+      type: 'success',
+      message: 'Applicant addresses synchronized to employee successfully.',
+    });
+  } catch (error) {
+    notify({
+      type: 'error',
+      message:
+        error &&
+        typeof error === 'object' &&
+        'message' in error &&
+        typeof error.message === 'string'
+          ? error.message
+          : 'Failed to synchronize applicant addresses.',
+    });
+  } finally {
+    syncingAddresses.value = false;
   }
 };
 

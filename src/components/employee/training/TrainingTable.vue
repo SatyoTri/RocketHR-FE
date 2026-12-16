@@ -59,7 +59,6 @@ const {
   filters,
   selectedRows,
   handleEdit,
-  handleDelete,
   handleBulkDelete,
   onRequest,
   handleDetail,

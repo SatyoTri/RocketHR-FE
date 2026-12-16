@@ -100,6 +100,34 @@
         />
 
         <CompactField
+          label="District (Kecamatan)"
+          v-model="form.district"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <CompactField
+          label="Sub District (Kelurahan)"
+          v-model="form.subDistrict"
+          :disabled="!isEditMode"
+          column-class="is-4"
+        />
+
+        <CompactField
+          label="RT"
+          v-model="form.rt"
+          :disabled="!isEditMode"
+          column-class="is-2"
+        />
+
+        <CompactField
+          label="RW"
+          v-model="form.rw"
+          :disabled="!isEditMode"
+          column-class="is-2"
+        />
+
+        <CompactField
           label="Zip Code"
           v-model="form.zipCode"
           :disabled="!isEditMode"

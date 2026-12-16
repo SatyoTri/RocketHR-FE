@@ -67,7 +67,7 @@ import BackButton from '@/components/~global/BackButton.vue';
 import Button from '@/components/~global/Button.vue';
 import FilterReportDefinition from '@/components/report/report-definition/FilterReportDefinition.vue';
 
-import ExportReportTable from '@/components/report/ExportReportTable.vue';
+import ExportReportTable from '@/components/report/report-export/ReportExportTable.vue';
 
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';

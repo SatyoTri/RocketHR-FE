@@ -7,7 +7,7 @@ export const globalSearchRoutes: RouteRecordRaw[] = [
     path: '/global-search',
     component: SearchLayout,
     meta: {
-      ...adminPermissionMeta,
+      ...adminPrivateMeta,
     },
     children: [
       {
@@ -16,7 +16,7 @@ export const globalSearchRoutes: RouteRecordRaw[] = [
         component: () =>
           import('@/pages/global-search/GlobalSearchResultView.vue'),
         meta: {
-          ...adminPermissionMeta,
+          ...adminPrivateMeta,
         },
       },
       {

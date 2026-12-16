@@ -101,6 +101,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
+import { Filter } from '@iconoir/vue';
 import Button from '@/components/~global/Button.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import CompactField from '@/components/~global/CompactField.vue';
