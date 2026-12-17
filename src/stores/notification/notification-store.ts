@@ -42,7 +42,7 @@ export const useNotificationStore = defineStore('notification', () => {
       return;
     }
 
-    const token = authStore.token;
+    const token = await authStore.ensureValidAccessToken();
 
     if (!token) {
       return;
@@ -64,6 +64,11 @@ export const useNotificationStore = defineStore('notification', () => {
           signal: abortController.signal,
         }
       );
+
+      if (response.status === 401) {
+        await authStore.refreshAccessToken().catch(() => {});
+        throw new Error('SSE connection unauthorized (401)');
+      }
 
       if (!response.ok) {
         throw new Error(`SSE connection failed: ${response.status}`);

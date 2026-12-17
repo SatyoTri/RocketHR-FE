@@ -41,7 +41,7 @@ export const useUserStore = defineStore('user', {
     },
     loadMyProfile() {
       const { getPrefixApiUrl } = useAppStore();
-      api
+      return api
         .get<DefaultResponse<UserDto>>(getPrefixApiUrl('me'))
         .then((response) => {
           const { data } = response;

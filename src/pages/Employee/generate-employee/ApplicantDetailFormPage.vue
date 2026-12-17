@@ -11,18 +11,7 @@
       <div class="level-right">
         <div class="is-flex" style="gap: 5px">
           <Button
-            v-if="keycloakSyncFailed"
-            color="warning"
-            size="small"
-            icon-left="fas fa-rotate-right"
-            :loading="retryingKeycloak"
-            permission="employee.employee-list.create"
-            @click="handleRetryKeycloak"
-          >
-            Retry Create Keycloak
-          </Button>
-          <Button
-            v-else-if="!isAlreadyGenerated"
+            v-if="!isAlreadyGenerated"
             color="secondary"
             size="small"
             type="submit"
@@ -44,10 +33,14 @@
       <p class="has-text-weight-semibold mb-1">
         Employee
         {{ generatedEmployeeNo ? `(${generatedEmployeeNo})` : '' }} berhasil
-        digenerate, namun gagal membuat akun di Keycloak.
+        digenerate, namun gagal create akun HCEazy.
       </p>
-      <p v-if="keycloakErrorMessage" class="is-size-7 mb-0">
+      <p v-if="keycloakErrorMessage" class="is-size-7 mb-1">
         {{ keycloakErrorMessage }}
+      </p>
+      <p class="is-size-7 mb-0">
+        Silakan lakukan retry pada menu Generate Employee tab
+        <strong>Retry Generate</strong>.
       </p>
     </div>
 
@@ -96,13 +89,6 @@
         @refresh="refreshIrcEducations"
       />
 
-      <ApplicantIrcFamilyTab
-        v-if="activeTab === 'irc-family'"
-        :items="ircFamilies"
-        :loading="loadingTab === 'irc-family'"
-        @refresh="refreshIrcFamilies"
-      />
-
       <ApplicantIrcWorkExperienceTab
         v-if="activeTab === 'irc-work-experience'"
         :items="ircWorkExperiences"
@@ -130,20 +116,17 @@ import type { DefaultResponse } from '@/types/response';
 import type {
   IrcApplicantAddress,
   IrcApplicantEducation,
-  IrcApplicantFamily,
   IrcApplicantWorkingExperience,
 } from '@/components/employee/generate-employee/ApplicantNotGenerated';
 import type {
   ApplicantDetail,
   GenerateEmployeeRequest,
   GenerateEmployeeResponse,
-  KeycloakSyncResponse,
 } from '@/components/employee/generate-employee/applicant-detail/applicant';
 import ApplicantDetailForm from '@/components/employee/generate-employee/applicant-detail/ApplicantDetailForm.vue';
 import ApplicantPersonalInfoTab from '@/components/employee/generate-employee/applicant-detail/ApplicantPersonalInfoTab.vue';
 import ApplicantIrcAddressTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcAddressTab.vue';
 import ApplicantIrcEducationTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcEducationTab.vue';
-import ApplicantIrcFamilyTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcFamilyTab.vue';
 import ApplicantIrcWorkExperienceTab from '@/components/employee/generate-employee/applicant-detail/ApplicantIrcWorkExperienceTab.vue';
 import { Company } from '@/components/position/company/company';
 import { ApiResponse, PageDto } from '@/types/pagination/pagination';
@@ -156,7 +139,6 @@ const { confirm } = useConfirmDialog();
 
 const loading = ref(false);
 const generating = ref(false);
-const retryingKeycloak = ref(false);
 const syncingAddresses = ref(false);
 const loadingTab = ref<string | null>(null);
 const activeTab = ref<string>('generate-employee');
@@ -167,39 +149,28 @@ const keycloakErrorMessage = ref<string | null>(null);
 
 const ircAddresses = ref<IrcApplicantAddress[]>([]);
 const ircEducations = ref<IrcApplicantEducation[]>([]);
-const ircFamilies = ref<IrcApplicantFamily[]>([]);
 const ircWorkExperiences = ref<IrcApplicantWorkingExperience[]>([]);
 
 const applicantTabs = computed<TabItem[]>(() => [
   {
     id: 'generate-employee',
     label: 'Generate Employee',
-    icon: 'fas fa-user-plus',
   },
   {
     id: 'personal-info',
     label: 'Personal Info',
-    icon: 'fas fa-user',
   },
   {
     id: 'irc-address',
     label: `Address (${ircAddresses.value.length})`,
-    icon: 'fas fa-location-dot',
   },
   {
     id: 'irc-education',
     label: `Education (${ircEducations.value.length})`,
-    icon: 'fas fa-graduation-cap',
-  },
-  {
-    id: 'irc-family',
-    label: `Family (${ircFamilies.value.length})`,
-    icon: 'fas fa-users',
   },
   {
     id: 'irc-work-experience',
     label: `Work Experience (${ircWorkExperiences.value.length})`,
-    icon: 'fas fa-briefcase',
   },
 ]);
 
@@ -292,7 +263,6 @@ const fetchDetail = async (id: string) => {
     form.npwp = response.data.applicant?.npwp ?? null;
     ircAddresses.value = response.data.applicant?.addresses ?? [];
     ircEducations.value = response.data.applicant?.educations ?? [];
-    ircFamilies.value = response.data.applicant?.families ?? [];
     ircWorkExperiences.value =
       response.data.applicant?.workingExperiences ?? [];
 
@@ -302,7 +272,7 @@ const fetchDetail = async (id: string) => {
       if (response.data.keycloakSynced === false) {
         keycloakSyncFailed.value = true;
         keycloakErrorMessage.value =
-          'Akun Keycloak belum terbuat. Klik tombol Retry Create Keycloak untuk mencoba kembali.';
+          'Gagal create akun HCEazy untuk employee ini.';
       }
     }
   } catch (e) {
@@ -405,7 +375,7 @@ const handleGenerateEmployee = async () => {
 
       notify({
         type: 'success',
-        message: `Employee ${response.data.employeeNo} generated and created in Keycloak successfully.`,
+        message: `Employee ${response.data.employeeNo} berhasil digenerate dan akun HCEazy berhasil dibuat.`,
       });
 
       router.push({
@@ -414,12 +384,11 @@ const handleGenerateEmployee = async () => {
     } else {
       keycloakSyncFailed.value = true;
       keycloakErrorMessage.value =
-        response.data.keycloakMessage ||
-        'Failed to create user in Keycloak. Please click Retry Create Keycloak.';
+        response.data.keycloakMessage || 'Gagal create akun HCEazy.';
 
       notify({
         type: 'warning',
-        message: `Employee ${response.data.employeeNo} generated, but Keycloak user creation failed. Please click Retry Create Keycloak.`,
+        message: `Employee ${response.data.employeeNo} berhasil digenerate, namun gagal create akun HCEazy. Silakan lakukan retry di tab Retry Generate.`,
       });
     }
   } catch (error) {
@@ -435,62 +404,6 @@ const handleGenerateEmployee = async () => {
     });
   } finally {
     generating.value = false;
-  }
-};
-
-const handleRetryKeycloak = async () => {
-  retryingKeycloak.value = true;
-
-  try {
-    const applicantId = route.params.id;
-    const endpoint = generatedEmployeeId.value
-      ? `/api/hcadmin/employees/${generatedEmployeeId.value}/retry-keycloak`
-      : `/api/hcadmin/irc-applicants/${applicantId}/retry-keycloak`;
-
-    const response = await api.post<DefaultResponse<KeycloakSyncResponse>>(
-      endpoint
-    );
-
-    if (response.data.keycloakSynced) {
-      keycloakSyncFailed.value = false;
-      keycloakErrorMessage.value = null;
-
-      notify({
-        type: 'success',
-        message: `Keycloak user ${
-          response.data.username || generatedEmployeeNo.value || ''
-        } created successfully.`,
-      });
-
-      router.push({
-        name: 'employee-applicants-not-generated',
-      });
-    } else {
-      keycloakSyncFailed.value = true;
-      keycloakErrorMessage.value =
-        response.data.message || 'Failed to create user in Keycloak.';
-
-      notify({
-        type: 'error',
-        message: keycloakErrorMessage.value,
-      });
-    }
-  } catch (error) {
-    const message =
-      error &&
-      typeof error === 'object' &&
-      'message' in error &&
-      typeof error.message === 'string'
-        ? error.message
-        : 'Failed to retry Keycloak user creation.';
-
-    keycloakErrorMessage.value = message;
-    notify({
-      type: 'error',
-      message,
-    });
-  } finally {
-    retryingKeycloak.value = false;
   }
 };
 
@@ -521,22 +434,6 @@ const refreshIrcEducations = async () => {
     ircEducations.value = response.data ?? [];
   } catch {
     notify({ type: 'error', message: 'Failed to refresh IRC educations.' });
-  } finally {
-    loadingTab.value = null;
-  }
-};
-
-const refreshIrcFamilies = async () => {
-  const id = route.params.id as string;
-  if (!id) return;
-  loadingTab.value = 'irc-family';
-  try {
-    const response = await api.get<DefaultResponse<IrcApplicantFamily[]>>(
-      `/api/hcadmin/irc-applicants/${id}/families`
-    );
-    ircFamilies.value = response.data ?? [];
-  } catch {
-    notify({ type: 'error', message: 'Failed to refresh IRC families.' });
   } finally {
     loadingTab.value = null;
   }

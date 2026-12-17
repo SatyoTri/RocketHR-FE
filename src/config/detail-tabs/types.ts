@@ -1,8 +1,11 @@
+import type { Component } from 'vue';
+
 export interface TabItem {
   id: string;
   label: string;
   route?: string;
   icon?: string;
+  iconComponent?: Component;
   badge?: string | number;
   permission?: string;
 }

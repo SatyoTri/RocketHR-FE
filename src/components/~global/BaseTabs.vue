@@ -9,6 +9,9 @@
         @click="handleClick(tab)"
       >
         <a class="custom-tab-link">
+          <span v-if="tab.iconComponent" class="custom-tab-icon">
+            <component :is="tab.iconComponent" :width="18" :height="18" />
+          </span>
           <span>{{ tab.label }}</span>
         </a>
       </li>
@@ -58,11 +61,18 @@ const handleClick = (tab: TabItem) => {
 .custom-tab-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   color: var(--color-grey-400);
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-b2);
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.custom-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .custom-tab-item:hover .custom-tab-link {

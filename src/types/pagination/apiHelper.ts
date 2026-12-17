@@ -8,7 +8,7 @@ export const paginationRequest = async <T>(
   requestProps: TableRequestDto,
   store?: any
 ): Promise<ApiResponse<T>> => {
-  const { getTokenFromCookie } = useAuthStore(store);
+  const authStore = useAuthStore(store);
 
   const { pagination, params } = requestProps;
 
@@ -25,15 +25,34 @@ export const paginationRequest = async <T>(
     fullUrl.searchParams.set(key, value);
   });
 
-  const token = getTokenFromCookie();
+  const executeFetch = (token: string) =>
+    fetch(fullUrl, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+    });
 
-  const response = await fetch(fullUrl, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-  });
+  let token = await authStore.ensureValidAccessToken();
+  let response = await executeFetch(token);
+
+  if (response.status === 401) {
+    try {
+      const currentToken = authStore.getTokenFromCookie();
+      token =
+        currentToken &&
+        currentToken !== token &&
+        !authStore.isTokenExpiringSoon(currentToken, 5)
+          ? currentToken
+          : await authStore.refreshAccessToken();
+
+      response = await executeFetch(token);
+    } catch {
+      await authStore.signOut();
+      throw new Error('Unauthorized');
+    }
+  }
 
   if (!response.ok) {
     const errorResponse = (await response.json()) as Partial<ApiResponse<T>>;

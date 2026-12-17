@@ -10,6 +10,26 @@ import { DefaultResponse } from '@/types/response';
 import { useUserStore } from '../user/user-store';
 import { useNotificationStore } from '../notification/notification-store';
 
+let refreshTokenPromise: Promise<string> | null = null;
+
+function decodeJwtExp(token: string): number | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+
+    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(
+      base64.length + ((4 - (base64.length % 4)) % 4),
+      '='
+    );
+    const payload = JSON.parse(atob(padded)) as { exp?: unknown };
+
+    return typeof payload.exp === 'number' ? payload.exp : null;
+  } catch {
+    return null;
+  }
+}
+
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     token: '',
@@ -43,17 +63,23 @@ export const useAuthStore = defineStore('auth', {
             encodeURIComponent(name) +
             '=' +
             encodeURIComponent(value) +
-            '; path=/';
+            '; path=/; SameSite=Lax';
 
           if (opts?.expires) {
             cookie += '; expires=' + new Date(opts.expires).toUTCString();
+          }
+
+          if (window.location.protocol === 'https:') {
+            cookie += '; Secure';
           }
 
           document.cookie = cookie;
         },
 
         remove: (name: string) => {
-          document.cookie = `${encodeURIComponent(name)}=; Max-Age=0; path=/`;
+          const secureFlag =
+            window.location.protocol === 'https:' ? '; Secure' : '';
+          document.cookie = `${encodeURIComponent(name)}=; Max-Age=0; path=/; SameSite=Lax${secureFlag}`;
         },
       };
     },
@@ -81,9 +107,21 @@ export const useAuthStore = defineStore('auth', {
       if (token) {
         this.token = token;
         this.authenticated = true;
+        return token;
       }
 
-      return this.token;
+      this.token = '';
+      this.authenticated = false;
+      return '';
+    },
+
+    isTokenExpiringSoon(token: string, bufferSeconds = 30): boolean {
+      if (!token) return true;
+
+      const exp = decodeJwtExp(token);
+      if (!exp) return false;
+
+      return exp * 1000 <= Date.now() + bufferSeconds * 1000;
     },
 
     removeToken() {
@@ -95,6 +133,7 @@ export const useAuthStore = defineStore('auth', {
     setToken(token: string) {
       const dateExpired = new Date(this.expiredAt);
 
+      this.token = token;
       this.getCookies().set(this.getTokenName(), token, {
         expires: dateExpired.toUTCString(),
       });
@@ -139,45 +178,79 @@ export const useAuthStore = defineStore('auth', {
       return this.getCookies().get(this.getRefreshTokenName());
     },
 
-    async refreshAccessToken() {
-      const refreshToken = this.getRefreshTokenFromCookie();
-
-      if (!refreshToken) {
-        await this.signOut();
-        return;
+    async refreshAccessToken(): Promise<string> {
+      if (refreshTokenPromise) {
+        return refreshTokenPromise;
       }
 
-      const body = new URLSearchParams();
+      refreshTokenPromise = (async () => {
+        const refreshToken = this.getRefreshTokenFromCookie();
 
-      body.append('grant_type', 'refresh_token');
-      body.append('client_id', import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '');
-      body.append('refresh_token', refreshToken);
-
-      const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET;
-
-      if (clientSecret) {
-        body.append('client_secret', clientSecret);
-      }
-
-      const response = await api.post<KeycloakTokenResponse>(
-        import.meta.env.VITE_KEYCLOAK_LOGIN_URL || '',
-        body,
-        {
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
+        if (!refreshToken) {
+          throw new Error('Refresh token is missing');
         }
-      );
 
-      this.token = response.access_token;
-      this.refreshToken = response.refresh_token;
+        const body = new URLSearchParams();
 
-      this.expiredAt = new Date(
-        Date.now() + (response.expires_in ?? 300) * 1000
-      );
+        body.append('grant_type', 'refresh_token');
+        body.append('client_id', import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '');
+        body.append('refresh_token', refreshToken);
 
-      this.setToken(this.token);
-      this.setRefreshToken(this.refreshToken);
+        const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET;
+
+        if (clientSecret) {
+          body.append('client_secret', clientSecret);
+        }
+
+        const response = await api.post<KeycloakTokenResponse>(
+          import.meta.env.VITE_KEYCLOAK_LOGIN_URL || '',
+          body,
+          {
+            skipAuthRefresh: true,
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+          }
+        );
+
+        if (!response?.access_token) {
+          throw new Error('Failed to retrieve refreshed access token');
+        }
+
+        this.token = response.access_token;
+        this.refreshToken = response.refresh_token || refreshToken;
+
+        this.expiredAt = new Date(
+          Date.now() + (response.expires_in ?? 300) * 1000
+        );
+
+        this.setToken(this.token);
+        this.setRefreshToken(this.refreshToken);
+
+        return this.token;
+      })().finally(() => {
+        refreshTokenPromise = null;
+      });
+
+      return refreshTokenPromise;
+    },
+
+    async ensureValidAccessToken(bufferSeconds = 30): Promise<string> {
+      const token = this.getTokenFromCookie();
+
+      if (token && !this.isTokenExpiringSoon(token, bufferSeconds)) {
+        return token;
+      }
+
+      if (!this.getRefreshTokenFromCookie()) {
+        return token;
+      }
+
+      try {
+        return await this.refreshAccessToken();
+      } catch {
+        return token;
+      }
     },
 
     showComingSoonDialog() {

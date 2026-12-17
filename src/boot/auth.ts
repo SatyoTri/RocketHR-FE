@@ -22,7 +22,16 @@ export default function registerAuthRouterGuard(router: any) {
       return;
     }
 
-    const isAuthenticated = authStore.authenticationTokenFromCookie();
+    let isAuthenticated = authStore.authenticationTokenFromCookie();
+    if (!isAuthenticated && authStore.getRefreshTokenFromCookie()) {
+      try {
+        await authStore.refreshAccessToken();
+        isAuthenticated = authStore.authenticationTokenFromCookie();
+      } catch {
+        isAuthenticated = false;
+      }
+    }
+
     if (!isAuthenticated) {
       next(appStore.getDefaultRoute());
       return;

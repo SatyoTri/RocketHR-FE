@@ -25,17 +25,6 @@
         <template #actions="{ row }">
           <div class="buttons are-small">
             <Button
-              v-if="row.username && row.keycloakSynced === false"
-              color="warning"
-              data-testid="btn-retry-keycloak"
-              icon-left="fas fa-rotate-right"
-              :loading="retryingEmployeeId === row.id"
-              permission="employee.employee-list.create"
-              @click.stop="handleRetryKeycloak(row)"
-            >
-              Retry Keycloak
-            </Button>
-            <Button
               color="secondary"
               data-testid="btn-edit"
               permission="employee.employee-list.edit"
@@ -66,8 +55,6 @@ import Button from '../~global/Button.vue';
 
 import type { EmployeeFilterValues } from './EmployeeFilter.vue';
 import { api } from '@/boot/axios';
-import type { DefaultResponse } from '@/types/response';
-import type { KeycloakSyncResponse } from './generate-employee/applicant-detail/applicant';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 
@@ -92,7 +79,6 @@ const emit = defineEmits<{
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
-const retryingEmployeeId = ref<string | null>(null);
 const selectedRows = ref<Employee[]>([]);
 
 const pagination = ref<PaginationDto>({
@@ -142,41 +128,6 @@ const columns: TableColumn<Employee>[] = [
 
 const handleEdit = (row: Employee) => {
   router.push(`/employee/${row.id}/edit`);
-};
-
-const handleRetryKeycloak = async (row: Employee) => {
-  if (!row.id) return;
-
-  retryingEmployeeId.value = row.id;
-  try {
-    const response = await api.post<DefaultResponse<KeycloakSyncResponse>>(
-      `/api/hcadmin/employees/${row.id}/retry-keycloak`
-    );
-
-    if (response.data.keycloakSynced) {
-      notify({
-        type: 'success',
-        message: `Keycloak user ${
-          response.data.username || row.username || ''
-        } created successfully.`,
-      });
-      refreshTable();
-    } else {
-      notify({
-        type: 'error',
-        message:
-          response.data.message || 'Failed to create user in Keycloak.',
-      });
-    }
-  } catch (error: any) {
-    notify({
-      type: 'error',
-      message:
-        error?.message || 'Failed to retry Keycloak user creation.',
-    });
-  } finally {
-    retryingEmployeeId.value = null;
-  }
 };
 
 const onRequest = async (tableProps: TableRequestDto) => {

@@ -124,3 +124,12 @@ export interface ApplicantNotGenerated {
   families?: IrcApplicantFamily[];
   workingExperiences?: IrcApplicantWorkingExperience[];
 }
+
+export interface ApplicantRetryKeycloak {
+  id: string;
+  applicantNo: string | null;
+  fullName: string | null;
+  status: string | null;
+  errorLog: string | null;
+  syncDate?: string | number | null;
+}

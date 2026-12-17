@@ -35,27 +35,6 @@ const api: AxiosInstance = axios.create({
   baseURL: API_URL,
 });
 
-// Prevent multiple simultaneous refresh requests
-let isRefreshing = false;
-
-// Queue requests waiting for a new access token
-let failedQueue: {
-  resolve: (token: string) => void;
-  reject: (error: unknown) => void;
-}[] = [];
-
-const processQueue = (error: unknown, token: string | null = null) => {
-  failedQueue.forEach((request) => {
-    if (error) {
-      request.reject(error);
-    } else if (token) {
-      request.resolve(token);
-    }
-  });
-
-  failedQueue = [];
-};
-
 export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
   const authStore = useAuthStore(pinia);
   const appStore = useAppStore(pinia);
@@ -81,16 +60,18 @@ export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
 
   // REQUEST INTERCEPTOR
   api.interceptors.request.use(
-    (config: InternalAxiosRequestConfig) => {
-      const token = authStore.getTokenFromCookie();
-
+    async (config: InternalAxiosRequestConfig) => {
       const skipAuthorization =
         config.skipAuthRefresh ||
         isPublicEndpoint(config.url) ||
         isKeycloakEndpoint(config.url);
 
-      if (!skipAuthorization && token) {
-        config.headers.set('Authorization', `Bearer ${token}`);
+      if (!skipAuthorization) {
+        const token = await authStore.ensureValidAccessToken();
+
+        if (token) {
+          config.headers.set('Authorization', `Bearer ${token}`);
+        }
       }
 
       return config;
@@ -129,48 +110,38 @@ export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
 
       originalRequest._retry = true;
 
-      // If another request is refreshing, wait for it
-      if (isRefreshing) {
-        return new Promise<string>((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        }).then((token) => {
-          originalRequest.headers.set('Authorization', `Bearer ${token}`);
-
-          return api(originalRequest);
-        });
-      }
-
-      isRefreshing = true;
-
       try {
-        // Refresh access token
-        await authStore.refreshAccessToken();
+        const authHeader = originalRequest.headers?.get?.('Authorization');
+        const sentToken =
+          typeof authHeader === 'string' && authHeader.startsWith('Bearer ')
+            ? authHeader.slice(7)
+            : '';
 
-        const newToken = authStore.getTokenFromCookie();
+        const currentToken = authStore.getTokenFromCookie();
+
+        // If another request already refreshed the token, retry directly without refreshing again
+        const newToken =
+          currentToken &&
+          currentToken !== sentToken &&
+          !authStore.isTokenExpiringSoon(currentToken, 5)
+            ? currentToken
+            : await authStore.refreshAccessToken();
 
         if (!newToken) {
           throw new Error('Failed to retrieve refreshed access token');
         }
-
-        // Resolve all waiting requests
-        processQueue(null, newToken);
 
         // Retry original request
         originalRequest.headers.set('Authorization', `Bearer ${newToken}`);
 
         return api(originalRequest);
       } catch (refreshError) {
-        // Reject all waiting requests
-        processQueue(refreshError, null);
-
         // Refresh failed, terminate session
         await authStore.signOut();
 
         router?.push({ name: 'sign-in' });
 
         return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
       }
     }
   );
