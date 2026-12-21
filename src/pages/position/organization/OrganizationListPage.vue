@@ -110,6 +110,7 @@ import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import type { Organization } from '@/components/position/organization/organization';
+import { formatOrganizationLabel } from '@/utils/dropdownLabelFormatter';
 
 const apiUrl = '/api/hcadmin/organizations';
 
@@ -126,7 +127,13 @@ const formatDateOption = (option: Record<string, unknown>, key: string) => {
 };
 
 const filterFields: ColumnFilterField[] = [
-  { key: 'name', label: 'Organization Name', url: apiUrl },
+  {
+    key: 'name',
+    label: 'Organization Name',
+    url: apiUrl,
+    optionLabel: formatOrganizationLabel,
+    sortBy: 'name',
+  },
   { key: 'organizationCode', label: 'Organization ID', url: apiUrl },
   {
     key: 'organizationParentName',

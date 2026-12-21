@@ -9,7 +9,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picHoPaStaffSectionPosition?.name"
+      :initial-label="formatPositionLabel(form.picHoPaStaffSectionPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -22,7 +22,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picHoPaSpvSectionPosition?.name"
+      :initial-label="formatPositionLabel(form.picHoPaSpvSectionPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -35,7 +35,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picHoPaDeptHeadPosition?.name"
+      :initial-label="formatPositionLabel(form.picHoPaDeptHeadPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -48,7 +48,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picHoPaDivHeadPosition?.name"
+      :initial-label="formatPositionLabel(form.picHoPaDivHeadPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -61,7 +61,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picHoPkwttMtPosition?.name"
+      :initial-label="formatPositionLabel(form.picHoPkwttMtPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -74,7 +74,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picPppMtPosition?.name"
+      :initial-label="formatPositionLabel(form.picPppMtPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -126,7 +126,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picBoPaBmPosition?.name"
+      :initial-label="formatPositionLabel(form.picBoPaBmPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -144,7 +144,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkStaffSectionPosition?.name"
+      :initial-label="formatPositionLabel(form.picSkStaffSectionPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -157,7 +157,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkDeptHeadPosition?.name"
+      :initial-label="formatPositionLabel(form.picSkDeptHeadPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -170,7 +170,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkDivHeadPosition?.name"
+      :initial-label="formatPositionLabel(form.picSkDivHeadPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -183,7 +183,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkStaffSection2Position?.name"
+      :initial-label="formatPositionLabel(form.picSkStaffSection2Position)"
       redirect-route-name="position-detail"
     />
 
@@ -196,7 +196,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkDeptHead2Position?.name"
+      :initial-label="formatPositionLabel(form.picSkDeptHead2Position)"
       redirect-route-name="position-detail"
     />
 
@@ -209,7 +209,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSkDivHead2Position?.name"
+      :initial-label="formatPositionLabel(form.picSkDivHead2Position)"
       redirect-route-name="position-detail"
     />
 
@@ -222,7 +222,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratPeringatanIiiPosition?.name"
+      :initial-label="formatPositionLabel(form.picSuratPeringatanIiiPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -235,7 +235,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratPengajuanPosition?.name"
+      :initial-label="formatPositionLabel(form.picSuratPengajuanPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -248,7 +248,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratResignPosition?.name"
+      :initial-label="formatPositionLabel(form.picSuratResignPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -274,7 +274,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratPromosiGrade2Position?.name"
+      :initial-label="formatPositionLabel(form.picSuratPromosiGrade2Position)"
       redirect-route-name="position-detail"
     />
 
@@ -287,7 +287,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratRangkapPegawaiPosition?.name"
+      :initial-label="formatPositionLabel(form.picSuratRangkapPegawaiPosition)"
       redirect-route-name="position-detail"
     />
 
@@ -300,7 +300,7 @@
       column-class="is-6"
       :disabled="!isEditMode"
       :searchable="true"
-      :initial-label="form.picSuratRangkapPegawai2Position?.name"
+      :initial-label="formatPositionLabel(form.picSuratRangkapPegawai2Position)"
       redirect-route-name="position-detail"
     />
 
@@ -353,6 +353,7 @@ import SingleSelect from '@/components/~global/SingleSelect.vue';
 
 import { HASettingRecordType, type HASettingDTO } from '../setting';
 import CompactTextArea from '@/components/~global/CompactTextArea.vue';
+import { formatPositionLabel } from '@/utils/dropdownLabelFormatter';
 
 defineProps<{
   form: HASettingDTO;

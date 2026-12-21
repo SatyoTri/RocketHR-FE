@@ -51,7 +51,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.position?.name"
+        :initial-label="formatPositionLabel(form.position)"
         redirect-route-name="position-detail"
       />
 
@@ -240,6 +240,7 @@ import {
 } from './fkp-header';
 
 import type { FkpHeader } from './fkp-header';
+import { formatPositionLabel } from '@/utils/dropdownLabelFormatter';
 
 defineProps<{
   form: FkpHeader;

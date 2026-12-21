@@ -289,10 +289,8 @@
           url="/api/hcadmin/positions"
           label-key="name"
           value-key="id"
-          :label-formatter="
-            (item) => `${item.name} - ${formatDateID(item.endDate)}`
-          "
-          :initial-label="form.position?.name"
+          :label-formatter="formatPositionLabel"
+          :initial-label="formatPositionLabel(form.position)"
           placeholder="Type to search position..."
           column-class="is-6"
           :searchable="true"
@@ -464,7 +462,7 @@ import {
   MutationType,
 } from './assignment';
 import HistoryTable from '@/components/history/HistoryTable.vue';
-import { formatDateID } from '@/composables/useDateFormat';
+import { formatPositionLabel } from '@/utils/dropdownLabelFormatter';
 
 const pros = defineProps<{
   form: Assignment;

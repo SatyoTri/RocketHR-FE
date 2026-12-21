@@ -193,7 +193,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.organization?.name"
+        :initial-label="formatOrganizationLabel(form.organization)"
         redirect-route-name="organization-detail"
       />
 
@@ -207,7 +207,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.position?.name"
+        :initial-label="formatPositionLabel(form.position)"
         redirect-route-name="position-detail"
       />
 
@@ -277,6 +277,10 @@ import {
 import Dropdown from '@/components/~global/Dropdown.vue';
 import { AssignmentEmployeeStatus } from '@/components/employment/assignment/assignment';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
+import {
+  formatOrganizationLabel,
+  formatPositionLabel,
+} from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   form: ElementValueCode;

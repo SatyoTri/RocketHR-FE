@@ -155,7 +155,7 @@
       column-class="is-6"
       :searchable="true"
       :disabled="!isEditMode"
-      :initial-label="form.position?.name"
+      :initial-label="formatPositionLabel(form.position)"
       />
 
       <SingleSelect
@@ -168,7 +168,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.organization?.name"
+        :initial-label="formatOrganizationLabel(form.organization)"
       />
 
       <!-- ========================================================= -->
@@ -714,6 +714,10 @@ import { TaxStatus, TaxType } from '../employee-payroll/employee-payroll';
 import Dropdown from '@/components/~global/Dropdown.vue';
 import { MaritalStatus } from '@/components/payroll/element-value-code/element-value-code';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import {
+  formatOrganizationLabel,
+  formatPositionLabel,
+} from '@/utils/dropdownLabelFormatter';
 
 defineProps<{
   form: YearToDateHeader;

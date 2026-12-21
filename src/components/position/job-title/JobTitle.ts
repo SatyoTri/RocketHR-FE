@@ -52,9 +52,12 @@ export interface JobTitleDto {
   // NEW RELATIONAL NAMES (Opsional untuk Display di Frontend)
   // ==========================================
   submittedByPositionName?: string | null;
+  submittedByPositionCode?: string | null;
   approvedByPositionName?: string | null;
+  approvedByPositionCode?: string | null;
   jobTitleParentName?: string | null;
   organizationName?: string | null;
+  organizationCode?: string | null;
   toGradeName?: string | null;
   fromGradeName?: string | null;
   createdDate?: string;

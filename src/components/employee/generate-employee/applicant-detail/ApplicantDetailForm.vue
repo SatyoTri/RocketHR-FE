@@ -105,7 +105,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="true"
-          :initial-label="form.fkpRequest?.position?.name"
+          :initial-label="formatPositionLabel(form.fkpRequest?.position)"
         />
 
         <SingleSelect
@@ -361,6 +361,7 @@ import {
   BatchProgram,
 } from '@/components/employment/assignment/assignment';
 import { TaxStatus } from '@/components/employment/employee-payroll/employee-payroll';
+import { formatPositionLabel } from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   form: ApplicantDetail;

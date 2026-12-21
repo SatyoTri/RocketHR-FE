@@ -13,7 +13,12 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.submittedByPositionName"
+          :initial-label="
+            formatNameCodeLabel(
+              form.submittedByPositionName,
+              form.submittedByPositionCode
+            )
+          "
         />
 
         <CompactField
@@ -33,7 +38,12 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.approvedByPositionName"
+          :initial-label="
+            formatNameCodeLabel(
+              form.approvedByPositionName,
+              form.approvedByPositionCode
+            )
+          "
         />
 
         <CompactField
@@ -205,7 +215,9 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.organizationName"
+          :initial-label="
+            formatNameCodeLabel(form.organizationName, form.organizationCode)
+          "
         />
 
         <SingleSelect
@@ -400,6 +412,7 @@ import Dropdown from '@/components/~global/Dropdown.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
+import { formatNameCodeLabel } from '@/utils/dropdownLabelFormatter';
 
 defineProps<{
   form: JobTitleDto;

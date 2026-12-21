@@ -108,7 +108,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.organizationParent?.name"
+          :initial-label="formatOrganizationLabel(form.organizationParent)"
         />
 
         <CompactField
@@ -242,6 +242,7 @@ import Dropdown from '@/components/~global/Dropdown.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import ToggleButton from '@/components/~global/ToggleButton.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import { formatOrganizationLabel } from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   form: Organization;

@@ -17,6 +17,7 @@
           label="Request Date"
           v-model="form.requestDate"
           :disabled="!isEditMode"
+          :rules="[required]"
           column-class="is-6"
         />
 

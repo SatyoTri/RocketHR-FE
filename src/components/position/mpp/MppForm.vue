@@ -59,7 +59,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.picPosition?.name"
+        :initial-label="formatPositionLabel(form.picPosition)"
         redirect-route-name="position-detail"
       />
 
@@ -114,6 +114,7 @@ import useValidation from '@/composables/validation';
 import { MppType, type MPP } from './mpp';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import { formatPositionLabel } from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   form: MPP;

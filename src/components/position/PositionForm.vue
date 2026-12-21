@@ -45,7 +45,7 @@
         :searchable="true"
         :disabled="!isEditMode"
         :rules="[required]"
-        :initial-label="form.organization?.name"
+        :initial-label="formatOrganizationLabel(form.organization)"
         redirect-route-name="organization-detail"
       />
 
@@ -102,7 +102,7 @@
         column-class="is-6"
         :searchable="true"
         :disabled="!isEditMode"
-        :initial-label="form.parentPosition?.name"
+        :initial-label="formatPositionLabel(form.parentPosition)"
         redirect-route-name="position-detail"
       />
 
@@ -223,6 +223,10 @@ import type { Position } from './position';
 import { OrganizationType } from './organization/organization';
 import HistoryTable from '../history/HistoryTable.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
+import {
+  formatOrganizationLabel,
+  formatPositionLabel,
+} from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   form: Position;

@@ -162,6 +162,7 @@ import {
 import { useRouter } from 'vue-router';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
+import { resolveDefaultDropdownLabel } from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   label?: string;
@@ -300,10 +301,11 @@ const options = computed(() => {
 // 2. Update computed mappedOptions
 const mappedOptions = computed(() => {
   return options.value.reduce((acc: any[], item: any) => {
-    // Jika ada labelFormatter, gunakan itu. Jika tidak, fallback ke labelKey
+    // Jika ada labelFormatter, gunakan itu. Jika tidak, cek default formatter (position/organization), lalu fallback ke labelKey
     const rawLabel = props.labelFormatter
       ? props.labelFormatter(item)
-      : getNestedValue(item, props.labelKey);
+      : (resolveDefaultDropdownLabel(props.url, props.labelKey, item) ??
+        getNestedValue(item, props.labelKey));
 
     if (
       rawLabel === null ||

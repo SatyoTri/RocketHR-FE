@@ -24,7 +24,8 @@
       <PaginatedCheckboxList
         v-model="draftFilters.name"
         url="/api/hcadmin/positions"
-        label-key="name"
+        :label-key="formatPositionLabel"
+        sort-by="name"
         value-key="name"
         search-placeholder="Search position names..."
         :additional-params="activeStatusParams"
@@ -38,7 +39,8 @@
       <PaginatedCheckboxList
         v-model="draftFilters.organizationName"
         url="/api/hcadmin/organizations"
-        label-key="name"
+        :label-key="formatOrganizationLabel"
+        sort-by="name"
         value-key="name"
         search-placeholder="Search organizations..."
         :active="active"
@@ -113,6 +115,10 @@ import FilterPopoverLayout, {
   type ActiveDisplayItem,
 } from '@/components/~global/FilterPopoverLayout.vue';
 import ToggleButton from '@/components/~global/ToggleButton.vue';
+import {
+  formatOrganizationLabel,
+  formatPositionLabel,
+} from '@/utils/dropdownLabelFormatter';
 
 export interface PositionFilterValues {
   name: string[];

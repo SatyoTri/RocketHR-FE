@@ -99,7 +99,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.organization?.name"
+          :initial-label="formatOrganizationLabel(form.organization)"
           redirect-route-name="organization-detail"
         />
 
@@ -139,7 +139,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.position?.name"
+          :initial-label="formatPositionLabel(form.position)"
           redirect-route-name="position-detail"
         />
 
@@ -165,6 +165,10 @@ import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 import type { MonthToDateHeader } from '../month-to-date-header';
+import {
+  formatOrganizationLabel,
+  formatPositionLabel,
+} from '@/utils/dropdownLabelFormatter';
 
 defineProps<{
   form: MonthToDateHeader;

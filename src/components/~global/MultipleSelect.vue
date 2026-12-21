@@ -171,12 +171,14 @@ import {
 } from 'vue';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
+import { resolveDefaultDropdownLabel } from '@/utils/dropdownLabelFormatter';
 
 const props = defineProps<{
   label?: string;
   modelValue: (string | number)[];
   url: string;
   labelKey: string;
+  labelFormatter?: (item: any) => string;
   valueKey: string;
   placeholder?: string;
   searchable?: boolean;
@@ -253,10 +255,20 @@ watch(isOpen, async (newVal, oldVal) => {
 const selectedOriginals = ref<any[]>([]);
 const cachedLabels = ref<Record<string | number, string>>({});
 
+const formatItemLabel = (item: any) => {
+  if (props.labelFormatter) {
+    return props.labelFormatter(item);
+  }
+  return (
+    resolveDefaultDropdownLabel(props.url, props.labelKey, item) ??
+    item[props.labelKey]
+  );
+};
+
 const initializeLabels = (items?: any[]) => {
   if (!items) return;
   items.forEach((item) => {
-    cachedLabels.value[item[props.valueKey]] = item[props.labelKey];
+    cachedLabels.value[item[props.valueKey]] = formatItemLabel(item);
   });
 };
 
@@ -270,7 +282,7 @@ watch(
 
 const mappedOptions = computed(() => {
   return options.value.map((item: any) => ({
-    label: item[props.labelKey],
+    label: formatItemLabel(item),
     value: item[props.valueKey],
     original: item,
   }));
