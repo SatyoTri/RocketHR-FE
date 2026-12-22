@@ -1,16 +1,20 @@
 <template>
-  <section class="data-import-workspace">
+  <section class="flex w-full flex-col">
     <!-- Top Page Header -->
-    <header class="workspace-header">
-      <div class="header-copy">
-        <h1 class="workspace-title">{{ title }}</h1>
-        <p v-if="subtitle" class="workspace-subtitle">{{ subtitle }}</p>
+    <header
+      class="mb-5 flex flex-wrap items-start justify-between gap-4"
+    >
+      <div class="flex flex-col gap-1">
+        <h1 class="text-xl font-semibold tracking-tight text-ink-primary">
+          {{ title }}
+        </h1>
+        <p v-if="subtitle" class="text-sm text-ink-muted">{{ subtitle }}</p>
       </div>
 
-      <div class="header-actions">
+      <div class="flex items-center gap-2">
         <slot name="header-actions" />
 
-        <div ref="templateDropdownRef" class="template-dropdown">
+        <div ref="templateDropdownRef" class="relative">
           <Button
             color="secondary"
             size="small"
@@ -25,28 +29,34 @@
 
           <div
             v-if="isTemplateMenuOpen"
-            class="template-dropdown-menu"
+            class="absolute top-[calc(100%+6px)] right-0 z-40 min-w-[200px] rounded-xl border border-border bg-surface p-1.5 shadow-popover"
             role="menu"
           >
-            <div v-if="enableModeSelection" class="dropdown-mode-header">
-              Template Mode: <strong>{{ selectedMode }}</strong>
+            <div
+              v-if="enableModeSelection"
+              class="mb-1 border-b border-border px-2.5 py-1.5 text-xs text-ink-muted"
+            >
+              Template Mode:
+              <strong class="font-semibold text-ink-primary">{{
+                selectedMode
+              }}</strong>
             </div>
             <button
               type="button"
-              class="template-menu-item"
+              class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
               role="menuitem"
               @click="handleDownloadTemplate('xlsx')"
             >
-              <Download :width="15" :height="15" />
+              <Download :width="15" :height="15" class="text-brand-primary" />
               <span>Excel (.xlsx)</span>
             </button>
             <button
               type="button"
-              class="template-menu-item"
+              class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
               role="menuitem"
               @click="handleDownloadTemplate('csv')"
             >
-              <Download :width="15" :height="15" />
+              <Download :width="15" :height="15" class="text-brand-primary" />
               <span>CSV (.csv)</span>
             </button>
           </div>
@@ -55,34 +65,53 @@
     </header>
 
     <!-- Workspace / History Tabs -->
-    <div class="workspace-tabs-bar" role="tablist">
+    <div
+      class="mb-4 flex items-center gap-6 border-b border-border"
+      role="tablist"
+    >
       <button
         type="button"
         role="tab"
-        class="workspace-tab-btn"
-        :class="{ 'is-active': activeTab === 'workspace' }"
+        class="relative inline-flex cursor-pointer items-center gap-2 pb-3 text-sm transition-colors"
+        :class="
+          activeTab === 'workspace'
+            ? 'font-semibold text-brand-primary'
+            : 'font-medium text-ink-muted hover:text-ink-primary'
+        "
         :aria-selected="activeTab === 'workspace'"
         @click="switchTab('workspace')"
       >
         <UploadDataWindow :width="17" :height="17" />
         <span>Import Workspace</span>
+        <span
+          v-if="activeTab === 'workspace'"
+          class="absolute right-0 -bottom-px left-0 h-0.5 rounded-t-full bg-brand-primary"
+        ></span>
       </button>
 
       <button
         type="button"
         role="tab"
-        class="workspace-tab-btn"
-        :class="{ 'is-active': activeTab === 'history' }"
+        class="relative inline-flex cursor-pointer items-center gap-2 pb-3 text-sm transition-colors"
+        :class="
+          activeTab === 'history'
+            ? 'font-semibold text-brand-primary'
+            : 'font-medium text-ink-muted hover:text-ink-primary'
+        "
         :aria-selected="activeTab === 'history'"
         @click="switchTab('history')"
       >
         <ClockRotateRight :width="17" :height="17" />
         <span>Import History</span>
+        <span
+          v-if="activeTab === 'history'"
+          class="absolute right-0 -bottom-px left-0 h-0.5 rounded-t-full bg-brand-primary"
+        ></span>
       </button>
     </div>
 
     <!-- Tab 1: Import Workspace -->
-    <div v-if="activeTab === 'workspace'" class="workspace-body">
+    <div v-if="activeTab === 'workspace'" class="w-full">
       <ImportStepper
         :current-step="currentStep"
         :steps="steps"
@@ -167,7 +196,7 @@
     </div>
 
     <!-- Tab 2: Import History -->
-    <div v-else class="workspace-body">
+    <div v-else class="w-full">
       <ImportHistoryTab
         ref="historyTabRef"
         v-model:pagination="historyPagination"
@@ -910,142 +939,3 @@ onBeforeUnmount(() => {
   stopProgressPolling();
 });
 </script>
-
-<style scoped lang="scss">
-.data-import-workspace {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.workspace-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.header-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.workspace-title {
-  font-size: var(--font-size-h4);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  line-height: 1.3;
-}
-
-.workspace-subtitle {
-  font-size: var(--font-size-b3);
-  color: var(--color-grey-500);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.template-dropdown {
-  position: relative;
-}
-
-.template-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  min-width: 195px;
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-container);
-  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
-  padding: 0.35rem;
-  z-index: 40;
-}
-
-.dropdown-mode-header {
-  padding: 0.4rem 0.65rem 0.5rem;
-  margin-bottom: 0.25rem;
-  border-bottom: 1px solid var(--color-grey-100);
-  font-size: var(--font-size-c2);
-  color: var(--color-grey-500);
-
-  strong {
-    color: var(--color-primary-800);
-  }
-}
-
-.template-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: 100%;
-  padding: 0.5rem 0.65rem;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-primary-800);
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--color-grey-100);
-  }
-}
-
-/* Workspace Tabs */
-.workspace-tabs-bar {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  border-bottom: 1px solid var(--color-grey-200);
-  margin-bottom: 0.75rem;
-}
-
-.workspace-tab-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0.25rem 0.75rem;
-  border: none;
-  background: transparent;
-  color: var(--color-grey-400);
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: color 0.15s ease;
-
-  &:hover {
-    color: var(--color-grey-600);
-  }
-
-  &.is-active {
-    color: var(--color-primary-800);
-    font-weight: var(--font-weight-semibold);
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background-color: var(--color-primary-700);
-      border-radius: 2px 2px 0 0;
-    }
-  }
-}
-
-.workspace-body {
-  width: 100%;
-}
-</style>

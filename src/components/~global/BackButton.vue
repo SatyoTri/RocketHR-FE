@@ -1,11 +1,12 @@
 <template>
   <button
-    class="button no-border is-ghost"
-    :class="[colorClass, size]"
+    type="button"
+    class="inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent bg-transparent font-medium transition-colors duration-150 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40 cursor-pointer"
+    :class="[colorClass, sizeClass]"
     @click="navigateBack"
   >
-    <span class="icon" v-if="icon">
-      <ArrowLeft />
+    <span v-if="icon" class="inline-flex items-center justify-center shrink-0">
+      <ArrowLeft :width="18" :height="18" />
     </span>
     <span v-if="label">{{ label }}</span>
   </button>
@@ -42,7 +43,27 @@ const props = defineProps({
 const router = useRouter();
 
 const colorClass = computed(() => {
-  return props.color ? `is-${props.color}` : 'is-primary';
+  switch (props.color) {
+    case 'danger':
+      return 'text-semantic-danger-ink hover:bg-semantic-danger-soft';
+    case 'primary':
+      return 'text-brand-primary hover:text-brand-hover hover:bg-brand-soft';
+    default:
+      return 'text-ink-secondary hover:text-ink-primary';
+  }
+});
+
+const sizeClass = computed(() => {
+  switch (props.size) {
+    case 'is-small':
+    case 'small':
+      return 'h-8 px-2 text-xs';
+    case 'is-large':
+    case 'large':
+      return 'h-10 px-3 text-base';
+    default:
+      return 'h-9 px-2.5 text-sm';
+  }
 });
 
 const navigateBack = () => {
@@ -53,17 +74,3 @@ const navigateBack = () => {
   }
 };
 </script>
-
-<style scoped>
-.button.no-border {
-  border: none;
-  background-color: transparent;
-  box-shadow: none;
-  color: var(--color-primary-500);
-}
-
-.button.no-border:hover {
-  color: var(--color-primary-600);
-  background-color: var(--color-bg-hover);
-}
-</style>

@@ -1,11 +1,13 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
+import tailwindcss from '@tailwindcss/vite';
 import checker from 'vite-plugin-checker';
 import { routeValidatorPlugin } from './scripts/route-validator.mjs';
 
 export default defineConfig({
   plugins: [
     vue(),
+    tailwindcss(),
     routeValidatorPlugin(),
     checker({
       vueTsc: {

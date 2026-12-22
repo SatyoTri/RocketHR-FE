@@ -1,18 +1,22 @@
 <template>
-  <div v-if="canAccess" class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div v-if="canAccess" :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
-        <div ref="datePickerRef" class="date-picker-container">
-          <div class="date-input-wrapper">
+      <div>
+        <div ref="datePickerRef" class="relative w-full">
+          <div class="relative flex items-center">
             <input
               ref="inputRef"
-              class="input compact-input"
-              :class="{ 'is-danger': errorMessage }"
+              class="h-9 w-full rounded-md border bg-surface pl-3 pr-9 text-sm tabular-nums text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted"
+              :class="
+                errorMessage
+                  ? 'border-semantic-danger focus:border-semantic-danger focus:ring-2 focus:ring-semantic-danger/20'
+                  : 'border-border hover:border-border-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-ring/20'
+              "
               type="text"
               :value="inputText"
               placeholder="DD/MM/YYYY"
@@ -29,13 +33,20 @@
             />
 
             <Calendar
-              class="calendar-icon"
-              :class="{ 'is-disabled': props.disabled }"
+              class="absolute right-2.5 h-4 w-4 transition-colors"
+              :class="
+                props.disabled
+                  ? 'cursor-not-allowed text-ink-subtle'
+                  : 'cursor-pointer text-ink-muted hover:text-brand-primary'
+              "
               @click="openDatePicker"
             />
           </div>
 
-          <p v-if="errorMessage" class="help is-danger">
+          <p
+            v-if="errorMessage"
+            class="mt-1 text-xs font-medium text-semantic-danger"
+          >
             {{ errorMessage }}
           </p>
         </div>
@@ -47,7 +58,7 @@
     <div
       v-if="canAccess && isOpen"
       ref="popupRef"
-      class="calendar-popup"
+      class="fixed z-[99999] max-h-[calc(100vh-16px)] w-[320px] max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-border bg-surface p-2 shadow-popover"
       :style="popupStyle"
       role="dialog"
       aria-label="Pilih tanggal"
@@ -89,6 +100,7 @@ import { enUS as englishLocale } from 'date-fns/locale';
 import { Calendar } from '@iconoir/vue';
 
 import { usePermission } from '@/composables/permission';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label: string;
@@ -115,6 +127,9 @@ const inputText = ref('');
 
 const { hasPermission } = usePermission();
 const canAccess = computed(() => hasPermission(props.permission));
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 function toDate(value: unknown): Date | null {
   if (value === null || value === undefined || value === '') {
@@ -563,150 +578,28 @@ defineExpose({ validate });
 </script>
 
 <style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  /* Sudah sesuai dengan komponen pertama */
-  color: var(--color-text-heading);
-  margin-bottom: 0.25rem;
-}
-
-.date-picker-container {
-  position: relative;
-  width: 100%;
-}
-
-.date-input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.compact-input {
-  width: 100%;
-  height: 32px;
-  min-height: 32px;
-  padding: 0 2rem 0 0.65rem;
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-b3);
-}
-
-.compact-input:focus {
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 1px var(--color-border-focus);
-}
-
-.compact-input.is-danger {
-  border-color: var(--color-border-danger);
-}
-
-.compact-input:disabled {
-  /* Disamakan dengan komponen pertama */
-  background-color: var(--color-grey-50);
-  border-color: var(--color-grey-200);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-  opacity: 1;
-}
-
-.calendar-icon {
-  position: absolute;
-  right: 0.65rem;
-  width: 16px;
-  height: 16px;
-  color: var(--color-grey-500);
-  cursor: pointer;
-}
-
-.calendar-icon.is-disabled {
-  /* Disamakan dengan komponen pertama */
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-/* Popup kalender - disesuaikan dengan shadow dan border radius gambar */
-.calendar-popup {
-  position: fixed;
-  z-index: 99999;
-  width: 320px;
-  max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 16px);
-  box-sizing: border-box;
-  overflow-y: auto;
-}
-
 .library-calendar :deep(.dp__main) {
-  --dp-font-family: inherit;
-  --dp-font-size: var(--font-size-b2);
   --dp-cell-size: 38px;
   --dp-cell-padding: 0px;
-  --dp-border-radius: 50%;
-  --dp-primary-color: var(--color-interactive-link);
-  --dp-background-color: var(--color-bg-surface);
-  --dp-text-color: var(--color-text-body);
   --dp-border-color: transparent;
   --dp-menu-border-color: transparent;
-  --dp-hover-color: var(--color-bg-hover);
-  --dp-secondary-color: var(--color-text-helper);
 }
 
-/* Hapus garis bawah pada nama-nama hari */
 .library-calendar :deep(.dp__calendar_header_separator) {
   display: none;
 }
 
-/* Gaya teks bulan dan tahun di header */
 .library-calendar :deep(.dp__month_year_row) {
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-h5);
-  color: var(--color-grey-800);
-  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-ink-primary);
+  margin-bottom: 6px;
 }
 
-/* Gaya teks nama hari (Sun, Mon, Tue) */
 .library-calendar :deep(.dp__calendar_header_item) {
-  color: var(--color-grey-500);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-b2);
-  padding: 8px 0;
-}
-
-/* Menghilangkan border pada setiap cell tanggal */
-.library-calendar :deep(.dp__cell_inner) {
-  border: none !important;
-}
-
-/* Footer opsional */
-.calendar-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-grey-100);
-}
-
-.calendar-action {
-  padding: 5px 8px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--color-grey-700);
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-}
-
-.calendar-action:hover {
-  background: var(--color-bg-hover);
-}
-
-.calendar-clear {
-  color: var(--color-grey-400);
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 6px 0;
 }
 </style>

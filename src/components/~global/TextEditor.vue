@@ -1,13 +1,16 @@
 <template>
-  <div class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
-        <div class="ckeditor-wrapper" :class="{ 'is-danger': errorMessage }">
+      <div>
+        <div
+          class="ckeditor-wrapper overflow-hidden rounded-md"
+          :class="{ 'is-danger': errorMessage }"
+        >
           <Ckeditor
             :editor="editor"
             v-model="internalValue"
@@ -17,7 +20,10 @@
           />
         </div>
 
-        <p v-if="errorMessage" class="help is-danger">
+        <p
+          v-if="errorMessage"
+          class="mt-1 text-xs font-medium text-semantic-danger"
+        >
           {{ errorMessage }}
         </p>
       </div>
@@ -28,6 +34,7 @@
 <script setup lang="ts">
 import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
 import { Ckeditor } from '@ckeditor/ckeditor5-vue';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 import {
   ClassicEditor,
   FileRepository,
@@ -168,6 +175,9 @@ const internalValue = computed({
 });
 
 const errorMessage = ref<string>('');
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -228,40 +238,15 @@ defineExpose({ validate });
 </script>
 
 <style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-}
-
 .ckeditor-wrapper :deep(.ck-editor__editable) {
   min-height: 120px;
-  font-size: var(--font-size-b3); /* Font size compact */
-  border-bottom-left-radius: 4px !important;
-  border-bottom-right-radius: 4px !important;
+  font-size: 0.875rem;
 }
 
-.ckeditor-wrapper :deep(.ck-toolbar) {
-  border-top-left-radius: 4px !important;
-  border-top-right-radius: 4px !important;
-}
-
-.ckeditor-wrapper.is-danger :deep(.ck-toolbar),
-.ckeditor-wrapper.is-danger :deep(.ck-editor__editable) {
-  border-color: var(--color-red-500) !important;
-}
-
-.ckeditor-wrapper :deep(.ck-editor__editable.ck-focused) {
-  border-color: var(--color-blue-600) !important;
-  box-shadow: 0 0 0 1px var(--color-blue-600) !important;
-}
-.ckeditor-wrapper.is-danger :deep(.ck-editor__editable.ck-focused) {
-  border-color: var(--color-red-500) !important;
-  box-shadow: 0 0 0 1px var(--color-red-500) !important;
+.ckeditor-wrapper.is-danger :deep(.ck-editor) {
+  --ck-color-base-border: var(--color-semantic-danger);
+  --ck-color-focus-border: var(--color-semantic-danger);
+  --ck-focus-ring: 1px solid var(--color-semantic-danger);
+  --ck-focus-outer-shadow: 0 0 0 3px rgb(239 68 68 / 0.15);
 }
 </style>

@@ -1,9 +1,9 @@
 <template>
-  <div class="import-history-tab">
-    <div class="history-toolbar">
+  <div class="flex flex-col gap-4 pt-2">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h2 class="history-title">Import History</h2>
-        <p class="history-subtitle">
+        <h2 class="text-base font-semibold text-ink-primary">Import History</h2>
+        <p class="mt-0.5 text-xs text-ink-muted">
           Riwayat proses import dan detail hasil validasi sebelumnya.
         </p>
       </div>
@@ -36,14 +36,17 @@
       </template>
 
       <template #cell-status="{ row }">
-        <span class="history-status-pill" :class="statusClass(row.status)">
-          <span class="status-dot" />
+        <span
+          class="inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+          :class="statusClass(row.status)"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-current" />
           {{ formatImportStatus(row.status) }}
         </span>
       </template>
 
       <template #actions="{ row }">
-        <div class="history-row-actions">
+        <div class="inline-flex flex-nowrap items-center justify-center gap-1.5">
           <Button
             v-if="row.status === 'PENDING'"
             color="primary"
@@ -69,173 +72,220 @@
     </BaseTable>
 
     <!-- History Detail Modal -->
-    <div
-      v-if="selectedDetail"
-      class="modal is-active import-history-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="import-history-detail-title"
-    >
-      <div class="modal-background" @click="$emit('closeDetail')" />
-      <div class="modal-card">
-        <header class="modal-card-head">
-          <div>
-            <p id="import-history-detail-title" class="modal-card-title">
-              Import Details
-            </p>
-            <p class="modal-subtitle mt-1">
-              {{ selectedDetail.item.fileName }}
-            </p>
-          </div>
-          <button
-            class="delete"
-            aria-label="Close details"
-            @click="$emit('closeDetail')"
-          />
-        </header>
-
-        <section class="modal-card-body">
-          <div class="detail-meta-grid">
-            <div class="meta-cell">
-              <span class="meta-label">Mode</span>
-              <span class="meta-value">{{ selectedDetail.item.mode }}</span>
-            </div>
-            <div class="meta-cell">
-              <span class="meta-label">Status</span>
-              <span
-                class="history-status-pill"
-                :class="statusClass(selectedDetail.item.status)"
+    <Teleport to="body">
+      <div
+        v-if="selectedDetail"
+        class="fixed inset-0 z-[1000] flex items-center justify-center bg-ink-primary/40 p-4 backdrop-blur-xs"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="import-history-detail-title"
+        @click.self="$emit('closeDetail')"
+      >
+        <div
+          class="flex max-h-[calc(100vh-2rem)] w-full max-w-[760px] flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-modal"
+        >
+          <header
+            class="flex items-start justify-between gap-4 border-b border-border px-6 py-4"
+          >
+            <div>
+              <p
+                id="import-history-detail-title"
+                class="text-base font-semibold text-ink-primary"
               >
-                <span class="status-dot" />
-                {{ formatImportStatus(selectedDetail.item.status) }}
-              </span>
-            </div>
-            <div class="meta-cell">
-              <span class="meta-label">Uploaded By</span>
-              <span class="meta-value">
-                {{ selectedDetail.item.uploadedBy || '-' }}
-              </span>
-            </div>
-            <div class="meta-cell">
-              <span class="meta-label">Imported At</span>
-              <span class="meta-value">
-                {{ formatImportDateTime(selectedDetail.item.createdDate) }}
-              </span>
-            </div>
-          </div>
-
-          <div class="detail-counts-grid">
-            <div class="count-box">
-              <span class="meta-label">Total</span>
-              <span class="count-value">
-                {{ selectedDetail.item.summary.totalRows }}
-              </span>
-            </div>
-            <div class="count-box">
-              <span class="meta-label">Success</span>
-              <span class="count-value is-success">
-                {{ selectedDetail.item.summary.successCount }}
-              </span>
-            </div>
-            <div class="count-box">
-              <span class="meta-label">Failed</span>
-              <span class="count-value is-danger">
-                {{ selectedDetail.item.summary.failedCount }}
-              </span>
-            </div>
-          </div>
-
-          <div
-            v-if="
-              selectedDetail.item.resultFileUrl ||
-              selectedDetail.item.errorReportUrl
-            "
-            class="detail-report-actions"
-          >
-            <Button
-              v-if="selectedDetail.item.resultFileUrl"
-              color="secondary"
-              size="small"
-              :icon-left-component="Download"
-              :loading="downloadingReport === 'result'"
-              :disabled="downloadingReport !== null"
-              @click="
-                $emit('downloadReport', {
-                  url: selectedDetail.item.resultFileUrl,
-                  type: 'result',
-                })
-              "
-            >
-              Download Result
-            </Button>
-            <Button
-              v-if="selectedDetail.item.errorReportUrl"
-              color="secondary"
-              size="small"
-              :icon-left-component="Download"
-              :loading="downloadingReport === 'error'"
-              :disabled="downloadingReport !== null"
-              @click="
-                $emit('downloadReport', {
-                  url: selectedDetail.item.errorReportUrl,
-                  type: 'error',
-                })
-              "
-            >
-              Download Error Report
-            </Button>
-          </div>
-
-          <h3 class="log-section-title">Processing Log</h3>
-          <div v-if="selectedDetail.logs.length" class="history-log-list">
-            <article
-              v-for="entry in selectedDetail.logs"
-              :key="entry.logId"
-              class="history-log-item"
-              :class="`is-${entry.level.toLowerCase()}`"
-            >
-              <div class="log-item-header">
-                <span class="tag" :class="logLevelClass(entry.level)">
-                  {{ entry.level }}
-                </span>
-                <time class="log-time">
-                  {{ formatImportDateTime(entry.timestamp) }}
-                </time>
-              </div>
-              <p class="log-message">{{ entry.message }}</p>
-              <p v-if="entry.rowNumber || entry.columnName" class="log-meta">
-                <span v-if="entry.rowNumber">Row {{ entry.rowNumber }}</span>
-                <span v-if="entry.rowNumber && entry.columnName"> · </span>
-                <span v-if="entry.columnName">
-                  {{ formatImportColumnLabel(entry.columnName, columns) }}
-                </span>
+                Import Details
               </p>
-            </article>
-          </div>
-          <p v-else class="log-empty">
-            Belum ada log pemrosesan untuk riwayat import ini.
-          </p>
-        </section>
+              <p class="mt-0.5 text-xs text-ink-muted">
+                {{ selectedDetail.item.fileName }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+              aria-label="Close details"
+              @click="$emit('closeDetail')"
+            >
+              <i class="fas fa-times text-sm"></i>
+            </button>
+          </header>
 
-        <footer class="modal-card-foot is-justify-content-flex-end">
-          <Button
-            v-if="selectedDetail.item.status === 'PENDING'"
-            color="primary"
-            size="small"
-            class="mr-2"
-            :icon-left-component="EditPencil"
-            :loading="resumingJobId === selectedDetail.item.jobId"
-            :disabled="resumingJobId !== null"
-            @click="$emit('resume', selectedDetail.item)"
+          <section class="flex-1 overflow-y-auto px-6 py-5">
+            <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="flex flex-col gap-1">
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Mode
+                </span>
+                <span class="text-sm font-medium text-ink-primary">
+                  {{ selectedDetail.item.mode }}
+                </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Status
+                </span>
+                <span
+                  class="inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+                  :class="statusClass(selectedDetail.item.status)"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-current" />
+                  {{ formatImportStatus(selectedDetail.item.status) }}
+                </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Uploaded By
+                </span>
+                <span class="text-sm font-medium text-ink-primary">
+                  {{ selectedDetail.item.uploadedBy || '-' }}
+                </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Imported At
+                </span>
+                <span class="text-sm font-medium tabular-nums text-ink-primary">
+                  {{ formatImportDateTime(selectedDetail.item.createdDate) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="mb-5 grid grid-cols-3 gap-3">
+              <div
+                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
+              >
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Total
+                </span>
+                <span class="text-lg font-bold tabular-nums text-ink-primary">
+                  {{ selectedDetail.item.summary.totalRows }}
+                </span>
+              </div>
+              <div
+                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
+              >
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Success
+                </span>
+                <span class="text-lg font-bold tabular-nums text-brand-primary">
+                  {{ selectedDetail.item.summary.successCount }}
+                </span>
+              </div>
+              <div
+                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
+              >
+                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+                  Failed
+                </span>
+                <span class="text-lg font-bold tabular-nums text-semantic-danger">
+                  {{ selectedDetail.item.summary.failedCount }}
+                </span>
+              </div>
+            </div>
+
+            <div
+              v-if="
+                selectedDetail.item.resultFileUrl ||
+                selectedDetail.item.errorReportUrl
+              "
+              class="mb-5 flex flex-wrap gap-2"
+            >
+              <Button
+                v-if="selectedDetail.item.resultFileUrl"
+                color="secondary"
+                size="small"
+                :icon-left-component="Download"
+                :loading="downloadingReport === 'result'"
+                :disabled="downloadingReport !== null"
+                @click="
+                  $emit('downloadReport', {
+                    url: selectedDetail.item.resultFileUrl,
+                    type: 'result',
+                  })
+                "
+              >
+                Download Result
+              </Button>
+              <Button
+                v-if="selectedDetail.item.errorReportUrl"
+                color="secondary"
+                size="small"
+                :icon-left-component="Download"
+                :loading="downloadingReport === 'error'"
+                :disabled="downloadingReport !== null"
+                @click="
+                  $emit('downloadReport', {
+                    url: selectedDetail.item.errorReportUrl,
+                    type: 'error',
+                  })
+                "
+              >
+                Download Error Report
+              </Button>
+            </div>
+
+            <h3 class="mb-3 text-sm font-semibold text-ink-primary">
+              Processing Log
+            </h3>
+            <div v-if="selectedDetail.logs.length" class="flex flex-col gap-2.5">
+              <article
+                v-for="entry in selectedDetail.logs"
+                :key="entry.logId"
+                class="rounded-lg border px-4 py-3"
+                :class="
+                  entry.level === 'ERROR'
+                    ? 'border-semantic-danger-border bg-semantic-danger-soft'
+                    : 'border-border bg-canvas'
+                "
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold"
+                    :class="logLevelClass(entry.level)"
+                  >
+                    {{ entry.level }}
+                  </span>
+                  <time class="text-xs tabular-nums text-ink-muted">
+                    {{ formatImportDateTime(entry.timestamp) }}
+                  </time>
+                </div>
+                <p class="mt-2 text-xs text-ink-primary">{{ entry.message }}</p>
+                <p
+                  v-if="entry.rowNumber || entry.columnName"
+                  class="mt-1 text-xs text-ink-muted"
+                >
+                  <span v-if="entry.rowNumber">Row {{ entry.rowNumber }}</span>
+                  <span v-if="entry.rowNumber && entry.columnName"> · </span>
+                  <span v-if="entry.columnName">
+                    {{ formatImportColumnLabel(entry.columnName, columns) }}
+                  </span>
+                </p>
+              </article>
+            </div>
+            <p v-else class="text-xs text-ink-muted">
+              Belum ada log pemrosesan untuk riwayat import ini.
+            </p>
+          </section>
+
+          <footer
+            class="flex items-center justify-end gap-2 border-t border-border bg-canvas px-6 py-3.5"
           >
-            Lanjutkan ke Perbaikan
-          </Button>
-          <Button color="secondary" size="small" @click="$emit('closeDetail')">
-            Close
-          </Button>
-        </footer>
+            <Button
+              v-if="selectedDetail.item.status === 'PENDING'"
+              color="primary"
+              size="small"
+              :icon-left-component="EditPencil"
+              :loading="resumingJobId === selectedDetail.item.jobId"
+              :disabled="resumingJobId !== null"
+              @click="$emit('resume', selectedDetail.item)"
+            >
+              Lanjutkan ke Perbaikan
+            </Button>
+            <Button color="secondary" size="small" @click="$emit('closeDetail')">
+              Close
+            </Button>
+          </footer>
+        </div>
       </div>
-    </div>
+    </Teleport>
   </div>
 </template>
 
@@ -328,17 +378,29 @@ const historyColumns: TableColumn<ImportHistoryItem>[] = [
 ];
 
 function statusClass(status: ImportJobStatus): string {
-  if (status === 'COMPLETED') return 'is-valid';
-  if (status === 'FAILED') return 'is-error';
-  if (status === 'PENDING') return 'is-pending';
-  if (status === 'CANCELLED') return 'is-cancelled';
-  return 'is-neutral';
+  if (status === 'COMPLETED') {
+    return 'border-semantic-success-border bg-semantic-success-soft text-semantic-success-ink';
+  }
+  if (status === 'FAILED') {
+    return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink';
+  }
+  if (status === 'PENDING') {
+    return 'border-semantic-warning-border bg-semantic-warning-soft text-semantic-warning-ink';
+  }
+  if (status === 'CANCELLED') {
+    return 'border-border bg-surface-subtle text-ink-secondary';
+  }
+  return 'border-semantic-info-border bg-semantic-info-soft text-semantic-info-ink';
 }
 
 function logLevelClass(level: 'INFO' | 'WARNING' | 'ERROR'): string {
-  if (level === 'ERROR') return 'is-danger is-light';
-  if (level === 'WARNING') return 'is-warning is-light';
-  return 'is-info is-light';
+  if (level === 'ERROR') {
+    return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink';
+  }
+  if (level === 'WARNING') {
+    return 'border-semantic-warning-border bg-semantic-warning-soft text-semantic-warning-ink';
+  }
+  return 'border-semantic-info-border bg-semantic-info-soft text-semantic-info-ink';
 }
 
 function requestServerInteraction(): void {
@@ -349,226 +411,3 @@ defineExpose({
   requestServerInteraction,
 });
 </script>
-
-<style scoped lang="scss">
-.import-history-tab {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding-top: 0.5rem;
-}
-
-.history-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.history-title {
-  font-size: var(--font-size-s1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-}
-
-.history-subtitle {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-  margin-top: 0.1rem;
-}
-
-.history-row-actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  flex-wrap: nowrap;
-}
-
-.history-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 6px;
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  width: fit-content;
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: currentColor;
-  }
-
-  &.is-valid {
-    background-color: var(--color-green-50);
-    border: 1px solid var(--color-green-300);
-    color: var(--color-green-700);
-  }
-
-  &.is-error {
-    background-color: var(--color-red-50);
-    border: 1px solid var(--color-red-300);
-    color: var(--color-red-600);
-  }
-
-  &.is-pending {
-    background-color: var(--color-yellow-50);
-    border: 1px solid var(--color-yellow-400);
-    color: var(--color-yellow-800);
-  }
-
-  &.is-cancelled {
-    background-color: var(--color-grey-100);
-    border: 1px solid var(--color-grey-300);
-    color: var(--color-grey-600);
-  }
-
-  &.is-neutral {
-    background-color: var(--color-blue-50);
-    border: 1px solid var(--color-blue-200);
-    color: var(--color-blue-700);
-  }
-}
-
-.import-history-modal {
-  z-index: 1000;
-
-  .modal-card {
-    width: min(760px, 95vw);
-    max-height: calc(100vh - 2rem);
-    border-radius: var(--radius-large);
-    overflow: hidden;
-  }
-
-  .modal-card-body {
-    overflow-y: auto;
-  }
-}
-
-.modal-subtitle {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-}
-
-.detail-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.meta-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.meta-label {
-  font-size: var(--font-size-c2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-grey-500);
-}
-
-.meta-value {
-  font-size: var(--font-size-b2);
-  color: var(--color-primary-800);
-  font-weight: var(--font-weight-medium);
-}
-
-.detail-counts-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-.count-box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--color-grey-200);
-  background-color: var(--color-grey-50);
-}
-
-.count-value {
-  font-size: var(--font-size-h5);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary-800);
-
-  &.is-success {
-    color: var(--color-green-600);
-  }
-
-  &.is-danger {
-    color: var(--color-red-600);
-  }
-}
-
-.detail-report-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.log-section-title {
-  font-size: var(--font-size-s2);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: 0.75rem;
-}
-
-.history-log-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.history-log-item {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-container);
-  background-color: var(--color-grey-50);
-
-  &.is-error {
-    border-color: var(--color-red-200);
-    background-color: var(--color-red-50);
-  }
-}
-
-.log-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.log-time {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-}
-
-.log-message {
-  margin-top: 0.45rem;
-  font-size: var(--font-size-b3);
-  color: var(--color-primary-800);
-}
-
-.log-meta {
-  margin-top: 0.25rem;
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-}
-
-.log-empty {
-  font-size: var(--font-size-b3);
-  color: var(--color-grey-500);
-}
-</style>

@@ -1,19 +1,28 @@
 <template>
-  <div class="import-staging-step">
+  <div class="flex flex-col gap-5 pb-6">
     <!-- Staging Warning Banner -->
-    <div class="staging-banner">
-      <span class="staging-banner-icon" aria-hidden="true">
+    <div
+      class="flex items-start gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft px-4 py-3.5"
+    >
+      <span class="mt-0.5 shrink-0 text-semantic-warning" aria-hidden="true">
         <ShieldCheck :width="20" :height="20" />
       </span>
-      <div class="staging-banner-text">
-        <p class="staging-banner-title">
-          Mode Pertinjau &amp; Validasi (Staging) - Data belum disimpan ke
-          database
-          <span v-if="fileName" class="staging-file-chip">
+      <div>
+        <p
+          class="mb-0.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-semantic-warning-ink"
+        >
+          <span>
+            Mode Pertinjau &amp; Validasi (Staging) - Data belum disimpan ke
+            database
+          </span>
+          <span
+            v-if="fileName"
+            class="inline-flex items-center rounded-full border border-semantic-warning-border bg-surface px-2.5 py-0.5 text-xs font-medium text-semantic-warning-ink"
+          >
             {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
           </span>
         </p>
-        <p class="staging-banner-subtitle">
+        <p class="text-xs text-semantic-warning-ink/90">
           Periksa ringkasan dibawah. Anda dapat mengedit sel yang ditandai merah
           secara langsung di tabel sebelum melakukan import final.
         </p>
@@ -21,74 +30,100 @@
     </div>
 
     <!-- 4 KPI Summary Cards -->
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <p class="kpi-label">Total Rows Parsed</p>
-        <p class="kpi-value">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div
+        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
+      >
+        <p class="text-xs font-medium text-ink-muted">Total Rows Parsed</p>
+        <p class="my-1.5 text-3xl leading-tight font-bold tabular-nums text-ink-primary">
           {{ formatNumber(summaryCounts.totalRows) }}
         </p>
-        <p class="kpi-helper">Baris terbaca dari file</p>
+        <p class="text-xs text-ink-subtle">Baris terbaca dari file</p>
       </div>
 
-      <div class="kpi-card">
-        <p class="kpi-label">Valid / Ready to Import</p>
-        <p class="kpi-value">
+      <div
+        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
+      >
+        <p class="text-xs font-medium text-ink-muted">Valid / Ready to Import</p>
+        <p class="my-1.5 text-3xl leading-tight font-bold tabular-nums text-brand-primary">
           {{ formatNumber(summaryCounts.validCount) }}
         </p>
-        <p class="kpi-helper">Memenuhi seluruh aturan</p>
+        <p class="text-xs text-ink-subtle">Memenuhi seluruh aturan</p>
       </div>
 
-      <div class="kpi-card">
-        <p class="kpi-label">Needs Attention (Error)</p>
+      <div
+        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
+      >
+        <p class="text-xs font-medium text-ink-muted">Needs Attention (Error)</p>
         <p
-          class="kpi-value"
-          :class="{ 'is-error-value': summaryCounts.errorCount > 0 }"
+          class="my-1.5 text-3xl leading-tight font-bold tabular-nums"
+          :class="
+            summaryCounts.errorCount > 0
+              ? 'text-semantic-danger'
+              : 'text-ink-primary'
+          "
         >
           {{ formatNumber(summaryCounts.errorCount) }}
         </p>
-        <p class="kpi-helper">Perlu diperbaiki sebelum import</p>
+        <p class="text-xs text-ink-subtle">Perlu diperbaiki sebelum import</p>
       </div>
 
-      <div class="kpi-card">
-        <p class="kpi-label">Data Readiness</p>
-        <div class="readiness-row">
-          <span class="readiness-percent">{{ readinessPercentage }}%</span>
-          <div class="readiness-track">
+      <div
+        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
+      >
+        <p class="text-xs font-medium text-ink-muted">Data Readiness</p>
+        <div class="my-2 flex items-center gap-2.5">
+          <span class="min-w-[36px] text-sm font-bold tabular-nums text-ink-primary">
+            {{ readinessPercentage }}%
+          </span>
+          <div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-subtle">
             <div
-              class="readiness-fill"
+              class="h-full rounded-full bg-brand-primary transition-all duration-300"
               :style="{ width: `${readinessPercentage}%` }"
             />
           </div>
         </div>
-        <p class="kpi-helper">Target 100% valid untuk import penuh</p>
+        <p class="text-xs text-ink-subtle">Target 100% valid untuk import penuh</p>
       </div>
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="staging-toolbar">
-      <div class="filter-group">
-        <span class="filter-label">Tampilkan:</span>
-        <div class="filter-buttons" role="group" aria-label="Filter baris">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-semibold text-ink-primary">Tampilkan:</span>
+        <div class="inline-flex items-center gap-1.5" role="group" aria-label="Filter baris">
           <button
             type="button"
-            class="filter-btn"
-            :class="{ 'is-active': filterMode === 'ERROR' }"
+            class="h-9 cursor-pointer rounded-md border px-3.5 text-xs font-medium transition-colors"
+            :class="
+              filterMode === 'ERROR'
+                ? 'border-brand-primary bg-brand-primary font-semibold text-white'
+                : 'border-border-strong bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+            "
             @click="emitFilterChange('ERROR')"
           >
             Errors Only
           </button>
           <button
             type="button"
-            class="filter-btn"
-            :class="{ 'is-active': filterMode === 'ALL' }"
+            class="h-9 cursor-pointer rounded-md border px-3.5 text-xs font-medium transition-colors"
+            :class="
+              filterMode === 'ALL'
+                ? 'border-brand-primary bg-brand-primary font-semibold text-white'
+                : 'border-border-strong bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+            "
             @click="emitFilterChange('ALL')"
           >
             All Rows
           </button>
           <button
             type="button"
-            class="filter-btn"
-            :class="{ 'is-active': filterMode === 'VALID' }"
+            class="h-9 cursor-pointer rounded-md border px-3.5 text-xs font-medium transition-colors"
+            :class="
+              filterMode === 'VALID'
+                ? 'border-brand-primary bg-brand-primary font-semibold text-white'
+                : 'border-border-strong bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+            "
             @click="emitFilterChange('VALID')"
           >
             Valid Only
@@ -96,14 +131,16 @@
         </div>
       </div>
 
-      <div class="search-group">
-        <div class="staging-search-box">
-          <span class="search-left-icon" aria-hidden="true">
-            <Search :width="16" :height="16" />
+      <div class="flex items-center gap-2">
+        <div
+          class="flex h-9 items-center overflow-hidden rounded-md border border-border-strong bg-surface focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-ring/20"
+        >
+          <span class="flex items-center pl-2.5 text-ink-subtle" aria-hidden="true">
+            <Search :width="15" :height="15" />
           </span>
           <input
             type="text"
-            class="staging-search-input"
+            class="h-full w-40 border-0 bg-transparent px-2 text-xs text-ink-primary placeholder:text-ink-subtle focus:outline-none sm:w-52"
             placeholder="Cari data staging..."
             :value="searchText"
             @input="handleSearchInput"
@@ -112,7 +149,7 @@
           <button
             v-if="searchText"
             type="button"
-            class="search-clear-btn"
+            class="flex cursor-pointer items-center justify-center px-1.5 text-ink-muted hover:text-ink-primary"
             title="Hapus pencarian"
             @click="clearSearch"
           >
@@ -120,7 +157,7 @@
           </button>
           <button
             type="button"
-            class="search-submit-btn"
+            class="h-full cursor-pointer bg-brand-primary px-3.5 text-xs font-medium text-white transition-colors hover:bg-brand-hover"
             @click="$emit('search')"
           >
             Search
@@ -129,7 +166,7 @@
 
         <button
           type="button"
-          class="refresh-icon-btn"
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border-strong bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-50"
           title="Muat ulang data staging"
           :disabled="loadingRows"
           @click="$emit('refresh')"
@@ -137,15 +174,18 @@
           <Refresh
             :width="17"
             :height="17"
-            :class="{ 'is-spinning': loadingRows }"
+            :class="{ 'animate-spin': loadingRows }"
           />
         </button>
       </div>
     </div>
 
     <!-- Error Notice -->
-    <p v-if="requestError" class="staging-request-error">
-      <WarningCircle :width="16" :height="16" />
+    <p
+      v-if="requestError"
+      class="flex items-center gap-2 rounded-md border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
+    >
+      <WarningCircle :width="16" :height="16" class="shrink-0" />
       <span>{{ requestError }}</span>
     </p>
 
@@ -181,12 +221,16 @@
           <div
             v-else-if="editingRowId === row.rowId"
             :key="`${row.rowId}-${columnKey}-edit`"
-            class="inline-editor"
+            class="min-w-[130px]"
           >
             <select
               v-if="getColumnConfig(columnKey)?.type === 'select'"
-              class="inline-input"
-              :class="{ 'is-invalid': Boolean(row.errors[columnKey]) }"
+              class="h-8 w-full rounded-md border bg-surface px-2 text-xs text-ink-primary focus:outline-none focus:ring-2"
+              :class="
+                Boolean(row.errors[columnKey])
+                  ? 'border-semantic-danger text-semantic-danger-ink focus:ring-semantic-danger/20'
+                  : 'border-border-strong focus:border-brand-primary focus:ring-brand-ring/20'
+              "
               :value="String(draftData[columnKey] ?? '')"
               @change="
                 updateDraftValue(
@@ -209,10 +253,11 @@
 
             <label
               v-else-if="isBooleanField(columnKey, row.data[columnKey])"
-              class="inline-checkbox"
+              class="inline-flex cursor-pointer items-center gap-1.5 text-xs text-ink-primary"
             >
               <input
                 type="checkbox"
+                class="h-4 w-4 rounded border-border-strong accent-brand-primary"
                 :checked="draftData[columnKey] === true"
                 @change="
                   updateDraftValue(
@@ -226,8 +271,12 @@
 
             <input
               v-else
-              class="inline-input"
-              :class="{ 'is-invalid': Boolean(row.errors[columnKey]) }"
+              class="h-8 w-full rounded-md border bg-surface px-2 text-xs text-ink-primary focus:outline-none focus:ring-2"
+              :class="
+                Boolean(row.errors[columnKey])
+                  ? 'border-semantic-danger text-semantic-danger-ink focus:ring-semantic-danger/20'
+                  : 'border-border-strong focus:border-brand-primary focus:ring-brand-ring/20'
+              "
               :type="resolveInputType(columnKey, draftData[columnKey])"
               :value="normalizeInputValue(draftData[columnKey])"
               :placeholder="getColumnConfig(columnKey)?.placeholder || ''"
@@ -250,11 +299,12 @@
             v-else
             :key="`${row.rowId}-${columnKey}-view`"
             type="button"
-            class="staging-cell-btn"
-            :class="{
-              'is-editable': isRowEditable(row),
-              'has-cell-error': Boolean(row.errors[columnKey]),
-            }"
+            class="inline-flex min-h-[30px] w-full items-center rounded-md px-1 py-0.5 text-left text-xs text-ink-primary"
+            :class="
+              isRowEditable(row)
+                ? 'cursor-pointer hover:underline hover:decoration-dotted'
+                : 'cursor-default'
+            "
             :title="
               row.errors[columnKey] ||
               (isRowEditable(row) ? 'Klik untuk mengedit baris ini' : undefined)
@@ -262,8 +312,12 @@
             @click="beginEdit(row)"
           >
             <span
-              class="cell-value"
-              :class="{ 'error-pill-box': Boolean(row.errors[columnKey]) }"
+              class="break-words"
+              :class="
+                Boolean(row.errors[columnKey])
+                  ? 'inline-block rounded-md border border-semantic-danger-border bg-surface px-2.5 py-0.5 font-medium text-semantic-danger-ink'
+                  : ''
+              "
             >
               {{ formatCellDisplay(columnKey, row) || '-' }}
             </span>
@@ -273,24 +327,24 @@
         <!-- Status Column -->
         <template #cell-status="{ row }">
           <span
-            class="status-pill"
+            class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold"
             :class="statusBadgeClass(row.status)"
             :title="Object.values(row.errors).join('; ') || undefined"
           >
-            <span class="status-dot" />
+            <span class="h-1.5 w-1.5 rounded-full bg-current" />
             {{ formatImportStatus(row.status) }}
           </span>
           <span
             v-if="row.status === 'ERROR' || Object.keys(row.errors).length > 0"
-            class="row-error-marker is-hidden"
+            class="row-error-marker hidden"
             aria-hidden="true"
           />
         </template>
 
         <!-- Validate Message & Action Column -->
         <template #cell-validateMessage="{ row }">
-          <div class="validate-action-cell">
-            <div v-if="editingRowId === row.rowId" class="inline-edit-actions">
+          <div class="flex items-center gap-2">
+            <div v-if="editingRowId === row.rowId" class="flex items-center gap-1.5">
               <Button
                 size="small"
                 color="primary"
@@ -298,7 +352,7 @@
                 :disabled="updatingRowId !== null || !hasDraftChanges"
                 @click="saveEdit(row)"
               >
-                <Check :width="15" :height="15" class="mr-1" />
+                <Check :width="14" :height="14" class="mr-1" />
                 Simpan
               </Button>
               <Button
@@ -314,16 +368,16 @@
             <template v-else>
               <div
                 v-if="Object.keys(row.errors).length > 0"
-                class="validation-message-block"
+                class="flex w-full items-start gap-2"
               >
-                <span class="validation-icon" aria-hidden="true">
+                <span class="mt-0.5 shrink-0 text-semantic-danger" aria-hidden="true">
                   <WarningCircle :width="16" :height="16" />
                 </span>
-                <div class="validation-messages">
+                <div class="min-w-0 flex-1 space-y-0.5">
                   <p
                     v-for="(message, field) in row.errors"
                     :key="`${row.rowId}-${field}`"
-                    class="validation-message-line"
+                    class="whitespace-normal text-xs leading-snug text-ink-secondary"
                   >
                     {{ message }}
                   </p>
@@ -331,14 +385,17 @@
                 <button
                   v-if="isRowEditable(row)"
                   type="button"
-                  class="row-edit-trigger"
+                  class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink-secondary transition-colors hover:border-brand-primary hover:bg-brand-soft hover:text-brand-primary"
                   title="Edit baris ini"
                   @click="beginEdit(row)"
                 >
-                  <EditPencil :width="15" :height="15" />
+                  <EditPencil :width="14" :height="14" />
                 </button>
               </div>
-              <span v-else class="valid-message-text">
+              <span
+                v-else
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary"
+              >
                 <CheckCircle :width="15" :height="15" />
                 <span>Valid</span>
               </span>
@@ -349,21 +406,23 @@
     </div>
 
     <!-- Bottom Footer Actions -->
-    <div class="staging-footer">
-      <p class="footer-hint">
+    <div
+      class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4"
+    >
+      <p class="text-xs text-ink-muted">
         <template v-if="summaryCounts.errorCount > 0">
           Masih terdapat
-          <strong>{{ summaryCounts.errorCount }} baris error</strong>. Perbaiki
-          seluruh error terlebih dahulu sebelum melakukan import ke database.
+          <strong class="font-semibold text-ink-primary">{{ summaryCounts.errorCount }} baris error</strong>.
+          Perbaiki seluruh error terlebih dahulu sebelum melakukan import ke database.
         </template>
         <template v-else-if="summaryCounts.validCount > 0">
           Seluruh
-          <strong>{{ formatNumber(summaryCounts.validCount) }} baris</strong>
+          <strong class="font-semibold text-ink-primary">{{ formatNumber(summaryCounts.validCount) }} baris</strong>
           telah valid dan siap disimpan ke database.
         </template>
       </p>
 
-      <div class="footer-actions">
+      <div class="ml-auto flex items-center gap-2.5">
         <Button
           color="secondary"
           size="small"
@@ -652,9 +711,13 @@ function clearSearch(): void {
 }
 
 function statusBadgeClass(status: StagingRowStatus): string {
-  if (status === 'ERROR' || status === 'FAILED') return 'is-error';
-  if (status === 'VALID' || status === 'COMPLETED') return 'is-valid';
-  return 'is-neutral';
+  if (status === 'ERROR' || status === 'FAILED') {
+    return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink';
+  }
+  if (status === 'VALID' || status === 'COMPLETED') {
+    return 'border-semantic-success-border bg-semantic-success-soft text-semantic-success-ink';
+  }
+  return 'border-border bg-surface-subtle text-ink-secondary';
 }
 
 function requestServerInteraction(): void {
@@ -667,530 +730,12 @@ defineExpose({
 });
 </script>
 
-<style scoped lang="scss">
-.import-staging-step {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding-bottom: 1.5rem;
+<style scoped>
+.staging-table-wrapper :deep(tbody tr:has(.row-error-marker) td) {
+  background-color: var(--color-semantic-danger-soft);
 }
 
-/* Staging Info Banner */
-.staging-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.9rem 1.15rem;
-  border-radius: 10px;
-  border: 1px solid var(--color-yellow-400);
-  background-color: var(--color-yellow-50);
-}
-
-.staging-banner-icon {
-  color: var(--color-yellow-600);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.staging-banner-title {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: var(--font-size-b2);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-yellow-700);
-  margin-bottom: 0.15rem;
-}
-
-.staging-file-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-yellow-300);
-  font-size: var(--font-size-c2);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-yellow-900);
-}
-
-.staging-banner-subtitle {
-  font-size: var(--font-size-c1);
-  color: var(--color-yellow-800);
-}
-
-/* KPI Grid */
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.kpi-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.15rem 1.25rem;
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-grey-100);
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-  min-height: 112px;
-}
-
-.kpi-label {
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-grey-700);
-}
-
-.kpi-value {
-  font-size: 1.85rem;
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
-  color: var(--color-primary-800);
-  margin: 0.35rem 0;
-
-  &.is-error-value {
-    color: var(--color-red-600);
-  }
-}
-
-.kpi-helper {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-400);
-}
-
-.readiness-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0.6rem 0;
-}
-
-.readiness-percent {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary-800);
-  min-width: 34px;
-}
-
-.readiness-track {
-  flex: 1;
-  height: 7px;
-  border-radius: 999px;
-  background-color: var(--color-grey-200);
-  overflow: hidden;
-}
-
-.readiness-fill {
-  height: 100%;
-  border-radius: 999px;
-  background-color: var(--color-green-600);
-  transition: width 0.3s ease;
-}
-
-/* Toolbar */
-.staging-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.filter-group {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.filter-label {
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-}
-
-.filter-buttons {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.filter-btn {
-  height: 36px;
-  padding: 0 1rem;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-grey-300);
-  background-color: var(--color-white-100);
-  color: var(--color-primary-700);
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &:hover:not(.is-active) {
-    background-color: var(--color-grey-50);
-    border-color: var(--color-grey-400);
-  }
-
-  &.is-active {
-    background-color: var(--color-primary-600);
-    border-color: var(--color-primary-600);
-    color: var(--color-white-100);
-    font-weight: var(--font-weight-semibold);
-  }
-}
-
-.search-group {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.staging-search-box {
-  display: flex;
-  align-items: center;
-  height: 36px;
-  border: 1px solid var(--color-grey-300);
-  border-radius: var(--radius-control);
-  background-color: var(--color-white-100);
-  overflow: hidden;
-
-  &:focus-within {
-    border-color: var(--color-primary-600);
-  }
-}
-
-.search-left-icon {
-  display: flex;
-  align-items: center;
-  padding-left: 0.65rem;
-  color: var(--color-grey-400);
-}
-
-.staging-search-input {
-  width: 210px;
-  height: 100%;
-  border: none;
-  outline: none;
-  padding: 0 0.5rem;
-  font-size: var(--font-size-b3);
-  color: var(--color-primary-800);
-  background: transparent;
-
-  &::placeholder {
-    color: var(--color-grey-400);
-  }
-}
-
-.search-clear-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: transparent;
-  padding: 0 0.45rem;
-  color: var(--color-grey-500);
-  cursor: pointer;
-
-  &:hover {
-    color: var(--color-primary-800);
-  }
-}
-
-.search-submit-btn {
-  height: 100%;
-  padding: 0 1rem;
-  border: none;
-  background-color: var(--color-primary-600);
-  color: var(--color-white-100);
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--color-primary-700);
-  }
-}
-
-.refresh-icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: var(--radius-control);
-  background-color: var(--color-primary-600);
-  color: var(--color-white-100);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-
-  &:hover:not(:disabled) {
-    background-color: var(--color-primary-700);
-  }
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-
-.is-spinning {
-  animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.staging-request-error {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: var(--radius-control);
-  background-color: var(--color-red-50);
-  border: 1px solid var(--color-red-200);
-  color: var(--color-red-700);
-  font-size: var(--font-size-b3);
-}
-
-/* Table Customization */
-.staging-table-wrapper {
-  :deep(.custom-table-row:has(.row-error-marker) td) {
-    background-color: #fef2f2;
-  }
-
-  :deep(.custom-table-row:has(.row-error-marker):hover td) {
-    background-color: #fee2e2;
-  }
-}
-
-.staging-cell-btn {
-  display: inline-flex;
-  align-items: center;
-  width: 100%;
-  min-height: 30px;
-  padding: 0.15rem 0.25rem;
-  border: none;
-  background: transparent;
-  color: var(--color-primary-800);
-  font-size: var(--font-size-b3);
-  text-align: left;
-  cursor: default;
-
-  &.is-editable {
-    cursor: pointer;
-    border-radius: 6px;
-
-    &:hover .cell-value:not(.error-pill-box) {
-      text-decoration: underline;
-      text-decoration-style: dotted;
-    }
-  }
-}
-
-.cell-value {
-  overflow-wrap: anywhere;
-
-  &.error-pill-box {
-    display: inline-block;
-    padding: 0.2rem 0.65rem;
-    border: 1px solid var(--color-red-400);
-    border-radius: 6px;
-    background-color: var(--color-white-100);
-    color: var(--color-red-600);
-    font-weight: var(--font-weight-medium);
-  }
-}
-
-.inline-editor {
-  min-width: 130px;
-}
-
-.inline-input {
-  width: 100%;
-  height: 32px;
-  padding: 0 0.55rem;
-  border: 1px solid var(--color-grey-300);
-  border-radius: 6px;
-  background-color: var(--color-white-100);
-  font-size: var(--font-size-b3);
-  color: var(--color-primary-800);
-  outline: none;
-
-  &:focus {
-    border-color: var(--color-blue-500);
-    box-shadow: 0 0 0 2px rgba(0, 149, 255, 0.12);
-  }
-
-  &.is-invalid {
-    border-color: var(--color-red-500);
-    color: var(--color-red-700);
-  }
-}
-
-.inline-checkbox {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--font-size-b3);
-  cursor: pointer;
-}
-
-/* Status Pill */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 6px;
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  white-space: nowrap;
-
-  .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: currentColor;
-  }
-
-  &.is-error {
-    background-color: var(--color-white-100);
-    border: 1px solid var(--color-red-300);
-    color: var(--color-red-600);
-  }
-
-  &.is-valid {
-    background-color: var(--color-green-50);
-    border: 1px solid var(--color-green-300);
-    color: var(--color-green-700);
-  }
-
-  &.is-neutral {
-    background-color: var(--color-grey-50);
-    border: 1px solid var(--color-grey-300);
-    color: var(--color-grey-600);
-  }
-}
-
-/* Validate Message & Action Cell */
-.validate-action-cell {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.inline-edit-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.validation-message-block {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  width: 100%;
-}
-
-.validation-icon {
-  color: var(--color-grey-600);
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-.validation-messages {
-  flex: 1;
-  min-width: 0;
-}
-
-.validation-message-line {
-  font-size: var(--font-size-c1);
-  line-height: 1.4;
-  color: var(--color-grey-700);
-  white-space: normal;
-}
-
-.row-edit-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--color-grey-200);
-  border-radius: 6px;
-  background-color: var(--color-white-100);
-  color: var(--color-primary-700);
-  cursor: pointer;
-  flex-shrink: 0;
-
-  &:hover {
-    border-color: var(--color-primary-500);
-    background-color: var(--color-grey-50);
-  }
-}
-
-.valid-message-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: var(--font-size-c1);
-  color: var(--color-green-700);
-  font-weight: var(--font-weight-medium);
-}
-
-/* Bottom Action Bar */
-.staging-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--color-grey-200);
-  flex-wrap: wrap;
-}
-
-.footer-hint {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-
-  strong {
-    color: var(--color-primary-800);
-  }
-}
-
-.footer-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-left: auto;
-}
-
-@media screen and (max-width: 1024px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media screen and (max-width: 640px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .staging-search-input {
-    width: 150px;
-  }
+.staging-table-wrapper :deep(tbody tr:has(.row-error-marker):hover td) {
+  background-color: color-mix(in srgb, var(--color-semantic-danger-soft) 70%, var(--color-semantic-danger-border) 30%);
 }
 </style>

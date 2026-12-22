@@ -1,16 +1,16 @@
 <template>
-  <div v-if="canAccess" class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div v-if="canAccess" :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control checkbox-control">
+      <div class="flex h-9 items-center">
         <input
           type="checkbox"
-          class="compact-checkbox-input"
-          :class="{ 'is-danger': errorMessage }"
+          class="h-4.5 w-4.5 cursor-pointer rounded border-border-strong accent-brand-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40 disabled:cursor-not-allowed disabled:opacity-60"
+          :class="{ 'ring-2 ring-semantic-danger/40': errorMessage }"
           :checked="modelValue"
           :disabled="disabled"
           @change="updateValue"
@@ -18,7 +18,10 @@
         />
       </div>
 
-      <p v-if="errorMessage" class="help is-danger">
+      <p
+        v-if="errorMessage"
+        class="mt-1 text-xs font-medium text-semantic-danger"
+      >
         {{ errorMessage }}
       </p>
     </div>
@@ -28,6 +31,7 @@
 <script setup lang="ts">
 import { computed, ref, inject, onMounted, onUnmounted } from 'vue';
 import { usePermission } from '@/composables/permission';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label: string;
@@ -46,6 +50,9 @@ const { hasPermission } = usePermission();
 const errorMessage = ref<string>('');
 
 const canAccess = computed(() => hasPermission(props.permission));
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -104,40 +111,3 @@ onUnmounted(() => {
 
 defineExpose({ validate });
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-  display: block;
-}
-
-.checkbox-control {
-  height: 32px;
-  display: flex;
-  align-items: center;
-}
-
-.compact-checkbox-input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  cursor: pointer;
-}
-
-.compact-checkbox-input:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.compact-checkbox-input.is-danger {
-  outline: 1px solid var(--color-red-500);
-  outline-offset: 1px;
-}
-</style>

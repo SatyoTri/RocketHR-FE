@@ -1,37 +1,40 @@
 <template>
-  <div class="paginated-checkbox-list">
-    <div class="option-search">
-      <i class="fas fa-search"></i>
+  <div class="w-full">
+    <div
+      class="mb-2 flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1.5 text-ink-subtle transition-colors focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-ring/20"
+    >
+      <i class="fas fa-search text-xs"></i>
       <input
         v-model="searchQuery"
         type="search"
+        class="w-full min-w-0 border-0 bg-transparent text-xs text-ink-primary placeholder:text-ink-subtle focus:outline-none"
         :placeholder="searchPlaceholder"
         @click.stop
       />
     </div>
 
     <div
-      class="options-list"
+      class="max-h-[220px] overflow-y-auto pl-5 pt-1"
       :aria-busy="loading"
       @scroll.passive="handleScroll"
     >
       <label
         v-for="(option, index) in visibleOptions"
         :key="`${String(option[valueKey])}-${index}`"
-        class="option-item"
+        class="option-item relative flex cursor-pointer items-center gap-3 py-1.5 pl-1 text-sm text-ink-secondary transition-colors hover:text-ink-primary"
       >
         <input
           type="checkbox"
-          class="custom-checkbox"
+          class="h-4.5 w-4.5 shrink-0 cursor-pointer rounded border-border-strong accent-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40"
           :checked="isSelected(option)"
           @change="toggleOption(option)"
         />
-        <span class="option-label">{{ getOptionLabel(option) }}</span>
+        <span class="break-words">{{ getOptionLabel(option) }}</span>
       </label>
 
       <div
         v-if="loading"
-        class="options-status"
+        class="flex items-center justify-center gap-2 py-2.5 text-center text-xs text-ink-muted"
         role="status"
         aria-live="polite"
       >
@@ -42,18 +45,27 @@
       </div>
       <div
         v-else-if="errorMessage"
-        class="options-status has-text-danger"
+        class="flex items-center justify-center gap-2 py-2.5 text-center text-xs text-semantic-danger"
         role="alert"
       >
         {{ errorMessage }}
-        <button type="button" class="retry-button" @click="retry">Retry</button>
+        <button
+          type="button"
+          class="cursor-pointer font-medium underline"
+          @click="retry"
+        >
+          Retry
+        </button>
       </div>
-      <div v-else-if="visibleOptions.length === 0" class="options-status">
+      <div
+        v-else-if="visibleOptions.length === 0"
+        class="py-2.5 text-center text-xs text-ink-muted"
+      >
         No data found
       </div>
       <div
         v-else-if="props.url && hasMore"
-        class="options-status load-more-hint"
+        class="flex items-center justify-center gap-2 py-2.5 text-center text-xs text-ink-muted"
       >
         <i class="fas fa-arrow-down" aria-hidden="true"></i>
         <span>
@@ -63,10 +75,10 @@
       </div>
       <div
         v-else-if="props.url && apiOptions.length > 0"
-        class="options-status"
+        class="flex items-center justify-center gap-1.5 py-2.5 text-center text-xs text-ink-subtle"
         role="status"
       >
-        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <i class="fas fa-check-circle text-brand-primary" aria-hidden="true"></i>
         <span>All options loaded</span>
       </div>
     </div>
@@ -300,139 +312,33 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.option-search {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  padding: 6px 8px;
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-control);
-  color: var(--color-grey-400);
-}
-
-.option-search input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  color: var(--color-grey-600);
-  font-size: var(--font-size-b3);
-}
-
-.options-list {
-  max-height: 220px;
-  overflow-y: auto;
-  padding-left: 20px; /* Tambahkan ruang untuk garis hierarki di sebelah kiri */
-  padding-top: 4px;
-}
-
-.option-item {
-  display: flex;
-  justify-content: flex-start; /* Ubah dari space-between ke flex-start */
-  align-items: center;
-  gap: 12px; /* Jarak antara checkbox dan teks */
-  padding: 8px 4px;
-  color: var(--color-grey-500);
-  font-size: var(--font-size-b2);
-  cursor: pointer;
-  position: relative; /* Penting untuk pseudo-element garis */
-}
-
-/* Garis L (melengkung) menuju ke checkbox */
+/* Hierarchy connector lines */
 .option-item::before {
   content: '';
   position: absolute;
   left: -16px;
-  top: -10px; /* Menyambung dengan elemen di atasnya */
+  top: -10px;
   bottom: 50%;
   width: 14px;
-  border-left: 1px solid var(--color-grey-300, #cbd5e1);
-  border-bottom: 1px solid var(--color-grey-300, #cbd5e1);
-  border-bottom-left-radius: 8px; /* Lengkungan garis seperti di gambar */
+  border-left: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+  border-bottom-left-radius: 6px;
 }
 
-/* Potong garis menonjol ke atas pada item pertama */
 .option-item:first-of-type::before {
   top: 0;
 }
 
-/* Garis lurus ke bawah untuk menyambung ke item berikutnya */
 .option-item::after {
   content: '';
   position: absolute;
   left: -16px;
   top: 50%;
   bottom: -10px;
-  border-left: 1px solid var(--color-grey-300, #cbd5e1);
+  border-left: 1px solid var(--color-border-strong);
 }
 
-/* Hilangkan garis yang menerus ke bawah untuk item terakhir */
 .option-item:last-of-type::after {
   display: none;
-}
-
-.option-label {
-  overflow-wrap: anywhere;
-}
-
-/* ... Class status lainnya tetap sama ... */
-.options-status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 4px;
-  color: var(--color-grey-400);
-  font-size: var(--font-size-c1);
-  text-align: center;
-}
-.load-more-hint {
-  color: var(--color-grey-500);
-}
-.retry-button {
-  margin-left: 6px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* Modifikasi pada Checkbox sesuai gambar */
-.custom-checkbox {
-  appearance: none;
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--color-grey-300, #cbd5e1);
-  border-radius: 6px; /* Lebih membulat (rounded) sesuai desain gambar */
-  outline: none;
-  cursor: pointer;
-  position: relative;
-  background-color: white;
-  transition: all 0.2s ease-in-out;
-  margin: 0;
-}
-
-.custom-checkbox:checked {
-  background-color: var(
-    --color-green-500,
-    #22c55e
-  ); /* Menggunakan warna hijau cerah */
-  border-color: var(--color-green-500, #22c55e);
-}
-
-/* Checkmark putih di tengah */
-.custom-checkbox:checked::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 6.5px;
-  width: 5px;
-  height: 10px;
-  border: solid white;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
 }
 </style>

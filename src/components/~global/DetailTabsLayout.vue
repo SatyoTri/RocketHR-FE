@@ -1,74 +1,75 @@
 <template>
-  <section>
-    <div class="level mb-5">
-      <div class="level-left">
+  <section class="w-full">
+    <div
+      class="mb-5 flex flex-wrap items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2">
         <BackButton :fallback-route="config.backRoute" />
 
-        <div>
-          <h1 class="title is-4 mb-1">
-            {{ pageTitle }}
-          </h1>
-        </div>
+        <h1 class="text-xl font-semibold tracking-tight text-ink-primary">
+          {{ pageTitle }}
+        </h1>
       </div>
 
-      <div class="level-right">
-        <div class="is-flex" style="gap: 5px">
-          <Button
-            color="secondary"
-            size="small"
-            icon-left="fas fa-plus"
-            v-if="canShow(actions.create)"
-            @click="actions.create?.execute()"
-          >
-            Create
-          </Button>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button
+          v-if="canShow(actions.create)"
+          color="primary"
+          size="small"
+          icon-left="fas fa-plus"
+          @click="actions.create?.execute()"
+        >
+          Create
+        </Button>
 
-          <Button
-            color="secondary"
-            size="small"
-            v-if="canShow(actions.edit)"
-            @click="actions.edit?.execute()"
-          >
-            {{ isEditMode ? 'Cancel' : 'Edit' }}
-          </Button>
-          <Button
-            v-if="canShow(actions.delete)"
-            color="secondary"
-            size="small"
-            @click="actions.delete?.execute()"
-          >
-            Delete
-          </Button>
-          <Button
-            v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
-            color="secondary"
-            size="small"
-            @click="actions.save?.execute()"
-          >
-            {{ isCreateMode ? 'Create' : 'Save' }}
-          </Button>
+        <Button
+          v-if="canShow(actions.edit)"
+          color="secondary"
+          size="small"
+          @click="actions.edit?.execute()"
+        >
+          {{ isEditMode ? 'Cancel' : 'Edit' }}
+        </Button>
 
-          <Button
-            v-if="canShow(actions.clone) && !isEditMode && !isCreateMode"
-            color="secondary"
-            size="small"
-            @click="actions.clone?.execute()"
-          >
-            Clone
-          </Button>
+        <Button
+          v-if="canShow(actions.delete)"
+          color="danger"
+          outlined
+          size="small"
+          @click="actions.delete?.execute()"
+        >
+          Delete
+        </Button>
 
-          <Button
-            v-for="action in visibleCustomActions"
-            :key="action.id"
-            :color="action.color ?? 'secondary'"
-            size="small"
-            :icon-left="action.iconLeft"
-            :loading="action.loading"
-            @click="action.execute()"
-          >
-            {{ action.label }}
-          </Button>
-        </div>
+        <Button
+          v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
+          color="primary"
+          size="small"
+          @click="actions.save?.execute()"
+        >
+          {{ isCreateMode ? 'Create' : 'Save' }}
+        </Button>
+
+        <Button
+          v-if="canShow(actions.clone) && !isEditMode && !isCreateMode"
+          color="secondary"
+          size="small"
+          @click="actions.clone?.execute()"
+        >
+          Clone
+        </Button>
+
+        <Button
+          v-for="action in visibleCustomActions"
+          :key="action.id"
+          :color="action.color ?? 'secondary'"
+          size="small"
+          :icon-left="action.iconLeft"
+          :loading="action.loading"
+          @click="action.execute()"
+        >
+          {{ action.label }}
+        </Button>
       </div>
     </div>
 

@@ -1,23 +1,38 @@
 <template>
-  <div v-if="canAccess" class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label v-if="label" class="label compact-label">
+  <div v-if="canAccess" :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label
+        v-if="label"
+        class="mb-1.5 block text-xs font-semibold text-ink-primary"
+      >
         {{ label }}
-        <span v-if="required" class="has-text-danger">*</span>
+        <span v-if="required" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control compact-toggle-control">
-        <label class="switch" :class="{ 'is-disabled': disabled }">
+      <div class="flex min-h-9 items-center gap-2.5">
+        <label
+          class="relative inline-flex shrink-0 items-center"
+          :class="disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'"
+        >
           <input
             type="checkbox"
+            class="peer sr-only"
             :checked="!!modelValue"
             :disabled="disabled"
             @change="onChange"
           />
-          <span class="slider round"></span>
+          <span
+            class="h-5 w-9 rounded-full bg-border-strong transition-colors duration-200 peer-checked:bg-brand-primary peer-focus-visible:ring-2 peer-focus-visible:ring-brand-ring/40 peer-focus-visible:ring-offset-1"
+          ></span>
+          <span
+            class="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-200 peer-checked:translate-x-4"
+          ></span>
         </label>
 
-        <span v-if="stateText" class="switch-text">
+        <span
+          v-if="stateText"
+          class="select-none text-sm font-medium text-ink-secondary"
+        >
           {{ stateText }}
         </span>
       </div>
@@ -28,6 +43,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { usePermission } from '@/composables/permission';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = withDefaults(
   defineProps<{
@@ -55,6 +71,9 @@ const emit = defineEmits<{
 const { hasPermission } = usePermission();
 
 const canAccess = computed(() => hasPermission(props.permission));
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const stateText = computed(() => {
   if (props.modelValue) {
@@ -69,97 +88,3 @@ function onChange(event: Event) {
   emit('change', target.checked);
 }
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-}
-
-.compact-toggle-control {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 32px;
-}
-
-/* Toggle Switch Base */
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 38px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-/* Slider Track */
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--color-grey-300);
-  transition: 0.2s ease-in-out;
-}
-
-.slider.round {
-  border-radius: 20px;
-}
-
-/* Slider Thumb */
-.slider:before {
-  position: absolute;
-  content: '';
-  height: 14px;
-  width: 14px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: 0.2s ease-in-out;
-  border-radius: 50%;
-}
-
-/* Active State */
-input:checked + .slider {
-  background-color: var(--color-blue-600);
-}
-
-input:checked + .slider:before {
-  transform: translateX(18px);
-}
-
-/* Focus State */
-input:focus + .slider {
-  box-shadow: 0 0 0 1px var(--color-blue-600);
-}
-
-/* Disabled State */
-.switch.is-disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.switch.is-disabled .slider {
-  cursor: not-allowed;
-}
-
-.switch-text {
-  font-size: var(--font-size-b3);
-  color: var(--color-grey-700);
-  user-select: none;
-}
-</style>

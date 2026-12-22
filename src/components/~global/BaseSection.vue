@@ -1,6 +1,8 @@
 <template>
   <div>
-    <h2 class="title is-5 has-text-link border-bottom pb-2 mb-5">
+    <h2
+      class="mb-5 border-b border-border pb-2.5 text-base font-semibold text-ink-primary"
+    >
       {{ title }}
     </h2>
 
@@ -13,9 +15,3 @@ defineProps<{
   title: string;
 }>();
 </script>
-
-<style scoped>
-.border-bottom {
-  border-bottom: 2px solid var(--color-grey-50);
-}
-</style>

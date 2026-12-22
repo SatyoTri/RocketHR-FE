@@ -1,5 +1,5 @@
 <template>
-  <form :id="id" @submit.prevent="handleSubmit" class="form">
+  <form :id="id" @submit.prevent="handleSubmit" class="w-full">
     <slot></slot>
   </form>
 </template>

@@ -1,86 +1,101 @@
 <template>
-  <div v-if="canAccess" class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div v-if="canAccess" :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="file-uploader-wrapper">
-        <!-- Tampilan Jika Ada File (Uploaded atau Selected) -->
-        <div v-if="file || filePath" class="file-card">
-          <div class="file-info">
-            <div class="file-icon">
+      <div>
+        <!-- Uploaded / Selected File Card -->
+        <div
+          v-if="file || filePath"
+          class="flex min-h-10 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-1.5"
+        >
+          <div class="flex min-w-0 items-center gap-2.5">
+            <div class="flex shrink-0 items-center text-base">
               <i :class="getFileIcon(fileName)"></i>
             </div>
-            <div class="file-details">
-              <span class="file-name" :title="fileName">{{ fileName }}</span>
-              <span class="file-source-tag">
+            <div class="flex min-w-0 flex-col">
+              <span
+                class="max-w-[260px] truncate text-sm font-medium text-ink-primary"
+                :title="fileName"
+              >
+                {{ fileName }}
+              </span>
+              <span class="text-[11px] leading-tight text-ink-muted">
                 {{ file ? 'Local File' : 'Uploaded File' }}
               </span>
             </div>
           </div>
 
-          <!-- Group Action Buttons -->
-          <div class="file-actions">
-            <!-- Preview Button -->
+          <div class="flex shrink-0 items-center gap-1">
             <button
               type="button"
-              class="button is-small is-light"
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary"
               title="Preview in new tab"
               @click="previewFile"
             >
-              <span class="icon"><i class="fas fa-eye"></i></span>
+              <i class="fas fa-eye text-xs"></i>
             </button>
 
-            <!-- Download Button -->
             <button
               type="button"
-              class="button is-small is-light"
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-50"
               title="Download File"
-              :class="{ 'is-loading': isDownloading }"
               :disabled="isDownloading"
               @click="downloadFile"
             >
-              <span class="icon"><i class="fas fa-download"></i></span>
+              <i
+                class="text-xs"
+                :class="
+                  isDownloading ? 'fas fa-spinner fa-spin' : 'fas fa-download'
+                "
+              ></i>
             </button>
 
-            <!-- Replace Button (Mode Edit Only) -->
             <button
               v-if="!disabled"
               type="button"
-              class="button is-small is-info is-light"
+              class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md border border-brand-border bg-brand-soft text-brand-primary transition-colors hover:bg-brand-border/40"
               title="Change File"
               @click="isUploadModalOpen = true"
             >
-              <span class="icon"><i class="fas fa-sync-alt"></i></span>
+              <i class="fas fa-sync-alt text-xs"></i>
             </button>
           </div>
         </div>
 
-        <!-- Tampilan Empty State (Jika Belum Ada File) -->
+        <!-- Empty State -->
         <div
           v-else
-          class="file-empty-card"
-          :class="{ 'is-disabled': disabled }"
+          class="flex min-h-10 items-center justify-between gap-2 rounded-md border px-3 py-1.5"
+          :class="
+            disabled
+              ? 'border-border bg-surface-subtle'
+              : 'border-dashed border-border-strong bg-canvas'
+          "
         >
-          <div class="empty-text">
-            <i class="fas fa-paperclip mr-2 text-grey"></i>
-            <span class="has-text-grey">No file uploaded</span>
+          <div class="flex items-center gap-2 text-xs text-ink-muted">
+            <i class="fas fa-paperclip text-ink-subtle"></i>
+            <span>No file uploaded</span>
           </div>
           <button
             v-if="!disabled"
             type="button"
-            class="button is-small is-primary is-outlined"
+            class="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-brand-primary bg-surface px-2.5 text-xs font-medium text-brand-primary transition-colors hover:bg-brand-soft"
             @click="isUploadModalOpen = true"
           >
-            <span class="icon"><i class="fas fa-upload"></i></span>
+            <i class="fas fa-upload text-[11px]"></i>
             <span>Upload File</span>
           </button>
         </div>
 
         <!-- Validation Error Message -->
-        <p v-if="errorMessage" class="help is-danger mt-1">
+        <p
+          v-if="errorMessage"
+          class="mt-1 text-xs font-medium text-semantic-danger"
+        >
           {{ errorMessage }}
         </p>
       </div>
@@ -105,6 +120,7 @@ import FileUploadModal from '@/components/~global/file-upload/FileUploadModal.vu
 import { usePermission } from '@/composables/permission';
 import { useNotify } from '@/composables/notify';
 import { api } from '@/boot/axios';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = withDefaults(
   defineProps<{
@@ -145,6 +161,9 @@ const isDownloading = ref(false);
 const errorMessage = ref('');
 
 const canAccess = computed(() => hasPermission(props.permission));
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const fileName = computed(() => {
   if (props.file) return props.file.name;
@@ -174,11 +193,11 @@ const handleFileChange = (newFile: File) => {
 // Deteksi Icon Berdasarkan Ekstensi File
 const getFileIcon = (name: string) => {
   const ext = name.split('.').pop()?.toLowerCase();
-  if (ext === 'pdf') return 'far fa-file-pdf has-text-danger';
+  if (ext === 'pdf') return 'far fa-file-pdf text-semantic-danger';
   if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext || '')) {
-    return 'far fa-file-image has-text-info';
+    return 'far fa-file-image text-semantic-info';
   }
-  return 'far fa-file-alt has-text-grey';
+  return 'far fa-file-alt text-ink-muted';
 };
 
 // Helper untuk mendeteksi MIME type dari ekstensi file
@@ -312,93 +331,3 @@ onUnmounted(() => {
 
 defineExpose({ validate });
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-}
-
-/* Card Container for Uploaded State */
-.file-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.4rem 0.65rem;
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-control);
-  min-height: 38px;
-}
-
-.file-info {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  overflow: hidden;
-}
-
-.file-icon {
-  font-size: var(--font-size-h5);
-  display: flex;
-  align-items: center;
-}
-
-.file-details {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.file-name {
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-grey-700);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 260px;
-}
-
-.file-source-tag {
-  font-size: var(--font-size-c3);
-  color: var(--color-grey-400);
-  line-height: 1;
-}
-
-.file-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-/* Card Container for Empty State */
-.file-empty-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.35rem 0.65rem;
-  background-color: var(--color-primary-50);
-  border: 1px dashed var(--color-grey-300);
-  border-radius: var(--radius-control);
-  min-height: 38px;
-}
-
-.file-empty-card.is-disabled {
-  background-color: var(--color-grey-50);
-  border-style: solid;
-  border-color: var(--color-grey-200);
-}
-
-.empty-text {
-  font-size: var(--font-size-b3);
-  display: flex;
-  align-items: center;
-}
-</style>

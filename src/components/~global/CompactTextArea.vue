@@ -1,23 +1,30 @@
 <template>
-  <div class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
+      <div>
         <textarea
-          class="textarea compact-textarea"
-          :class="{ 'is-danger': errorMessage }"
-          :value="modelValue"
+          class="min-h-[84px] w-full resize-y rounded-md border bg-surface px-3 py-2 text-sm text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted"
+          :class="
+            errorMessage
+              ? 'border-semantic-danger focus:border-semantic-danger focus:ring-2 focus:ring-semantic-danger/20'
+              : 'border-border hover:border-border-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-ring/20'
+          "
+          :value="modelValue ?? ''"
           :rows="rows"
           :disabled="disabled"
           @input="updateValue"
           @blur="validate"
         ></textarea>
 
-        <p v-if="errorMessage" class="help is-danger">
+        <p
+          v-if="errorMessage"
+          class="mt-1 text-xs font-medium text-semantic-danger"
+        >
           {{ errorMessage }}
         </p>
       </div>
@@ -27,6 +34,7 @@
 
 <script setup lang="ts">
 import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label: string;
@@ -44,6 +52,9 @@ const emit = defineEmits<{
 
 // --- 5. LOGIKA VALIDASI ---
 const errorMessage = ref<string>('');
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -103,40 +114,3 @@ function updateValue(event: Event) {
 
 defineExpose({ validate });
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: 0.25rem;
-}
-
-.compact-textarea {
-  min-height: 80px;
-  font-size: var(--font-size-b3);
-  padding: 0.5rem 0.65rem;
-  border-radius: var(--radius-control);
-  resize: vertical;
-}
-
-.compact-textarea:disabled {
-  background-color: var(--color-grey-50);
-  border-color: var(--color-grey-200); /* Warna border abu-abu */
-  cursor: not-allowed; /* Menampilkan kursor tidak diizinkan */
-  opacity: 1; /* Mencegah penanganan opacity default bawaan browser */
-}
-
-.compact-textarea:focus {
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 1px var(--color-border-focus);
-}
-
-.compact-textarea.is-danger {
-  border-color: var(--color-border-danger);
-}
-</style>

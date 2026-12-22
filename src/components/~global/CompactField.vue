@@ -1,15 +1,20 @@
 <template>
-  <div v-if="canAccess" class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">
+  <div v-if="canAccess" :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
+      <div>
         <input
-          class="input compact-input"
-          :class="{ 'is-danger': errorMessage }"
+          class="h-9 w-full rounded-md border bg-surface px-3 text-sm text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted"
+          :class="[
+            numericOnly ? 'tabular-nums' : '',
+            errorMessage
+              ? 'border-semantic-danger focus:border-semantic-danger focus:ring-2 focus:ring-semantic-danger/20'
+              : 'border-border hover:border-border-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-ring/20',
+          ]"
           :type="type || 'text'"
           :inputmode="numericOnly ? 'decimal' : undefined"
           :value="displayValue"
@@ -19,7 +24,10 @@
           @blur="handleBlur"
         />
 
-        <p v-if="errorMessage" class="help is-danger">
+        <p
+          v-if="errorMessage"
+          class="mt-1 text-xs font-medium text-semantic-danger"
+        >
           {{ errorMessage }}
         </p>
       </div>
@@ -30,6 +38,7 @@
 <script setup lang="ts">
 import { computed, ref, inject, onMounted, onUnmounted } from 'vue';
 import { usePermission } from '@/composables/permission';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label: string;
@@ -56,6 +65,9 @@ const isFocused = ref<boolean>(false);
 const rawInputValue = ref<string>('');
 
 const canAccess = computed(() => hasPermission(props.permission));
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -191,41 +203,3 @@ onUnmounted(() => {
 
 defineExpose({ validate });
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: 0.25rem;
-}
-
-.compact-input {
-  height: 32px;
-  min-height: 32px;
-  font-size: var(--font-size-b3);
-  padding: 0 0.65rem;
-  border-radius: var(--radius-control);
-}
-
-.compact-input:disabled {
-  background-color: var(--color-grey-50);
-  border-color: var(--color-grey-200);
-  cursor: not-allowed;
-  opacity: 1;
-  color: var(--color-text-disabled);
-}
-
-.compact-input:focus {
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 1px var(--color-border-focus);
-}
-
-.compact-input.is-danger {
-  border-color: var(--color-border-danger);
-}
-</style>

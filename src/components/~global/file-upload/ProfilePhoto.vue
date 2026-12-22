@@ -1,20 +1,26 @@
 <template>
-  <div class="profile-photo-container" :class="wrapperClass">
-    <!-- Wrapper khusus untuk gambar -->
-    <div class="image-wrapper">
+  <div
+    class="relative flex h-full w-full items-center justify-center"
+    :class="wrapperClass"
+  >
+    <div
+      class="relative flex h-full w-full items-end justify-center overflow-hidden rounded-xl"
+    >
       <img
         :src="currentSrc"
         :alt="alt"
-        class="profile-photo"
+        class="h-full w-full object-contain object-bottom"
         :class="imgClass"
         @error="handleError"
       />
 
-      <!-- Tombol Edit Image melayang di pojok kiri bawah -->
-      <button type="button" class="edit-image-btn" @click="$emit('edit-click')">
-        <!-- Icon Image / Picture -->
+      <button
+        type="button"
+        class="absolute bottom-3 left-3 z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-ink-primary/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-xs transition-all hover:bg-ink-primary/85 active:scale-95"
+        @click="$emit('edit-click')"
+      >
         <svg
-          class="btn-icon"
+          class="h-3.5 w-3.5"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="none"
@@ -69,72 +75,3 @@ const handleError = () => {
   }
 };
 </script>
-
-<style scoped>
-.profile-photo-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-wrapper {
-  position: relative; /* Penting agar tombol melayang relatif terhadap area gambar */
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  overflow: hidden;
-  border-radius: var(--radius-container);
-}
-
-.profile-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-}
-
-/* Styling Tombol Edit Image */
-.edit-image-btn {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background-color: rgba(
-    60,
-    60,
-    60,
-    0.65
-  ); /* Transparan gelap seperti di gambar */
-  backdrop-filter: blur(4px); /* Efek blur halus di belakang tombol */
-  color: var(--color-white-100);
-  border: none;
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
-  z-index: 10;
-}
-
-.edit-image-btn:hover {
-  background-color: rgba(40, 40, 40, 0.85);
-}
-
-.edit-image-btn:active {
-  transform: scale(0.97);
-}
-
-.btn-icon {
-  width: 14px;
-  height: 14px;
-  stroke: var(--color-white-100);
-}
-</style>

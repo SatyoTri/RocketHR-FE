@@ -1,15 +1,14 @@
 <template>
   <div
-    class="empty-state is-flex is-flex-direction-column is-align-items-center is-justify-content-center py-6"
+    class="flex min-h-[320px] w-full flex-col items-center justify-center px-6 py-12 text-center"
   >
-    <figure class="image mb-4 empty-state-img">
-      <!-- Sesuaikan path src dengan lokasi aset gambar Anda -->
-      <img :src="imageUrl" alt="No Data Available" />
+    <figure class="mb-5 w-64 max-w-full">
+      <img :src="imageUrl" alt="No Data Available" class="mx-auto h-auto w-full" />
     </figure>
-    <p class="is-size-5 has-text-weight-bold has-text-dark mb-2">
+    <p class="mb-1.5 text-base font-semibold text-ink-primary">
       {{ title }}
     </p>
-    <p class="is-size-6 has-text-grey">
+    <p class="max-w-md text-sm text-ink-muted">
       {{ description }}
     </p>
   </div>
@@ -17,6 +16,7 @@
 
 <script setup lang="ts">
 import defaultPicture from '@/assets/emptystate.svg';
+
 defineProps({
   title: {
     type: String,
@@ -28,19 +28,7 @@ defineProps({
   },
   imageUrl: {
     type: String,
-    default: defaultPicture, // Ubah sesuai path project Anda
+    default: defaultPicture,
   },
 });
 </script>
-
-<style scoped>
-.empty-state {
-  width: 100%;
-  min-height: 350px;
-}
-
-.empty-state-img {
-  width: 280px; /* Sesuaikan ukuran ilustrasi */
-  max-width: 100%;
-}
-</style>

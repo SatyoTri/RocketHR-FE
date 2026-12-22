@@ -1,150 +1,167 @@
 <template>
-  <div class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label v-if="label" class="label compact-label">
+  <div :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label
+        v-if="label"
+        class="mb-1.5 block text-xs font-semibold text-ink-primary"
+      >
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
+      <div ref="dropdownRef" class="relative w-full">
         <div
-          class="dropdown"
-          :class="{ 'is-active': isOpen }"
-          ref="dropdownRef"
-          style="width: 100%"
+          class="flex min-h-9 w-full select-none items-center justify-between rounded-md border bg-surface px-3 text-sm transition-colors duration-150"
+          :class="[
+            disabled
+              ? 'cursor-not-allowed border-border bg-surface-subtle text-ink-muted'
+              : 'cursor-pointer hover:border-border-strong',
+            errorMessage
+              ? 'border-semantic-danger ring-1 ring-semantic-danger/25'
+              : isOpen
+              ? 'border-brand-primary ring-2 ring-brand-ring/20'
+              : 'border-border',
+          ]"
+          @click="handleToggle"
         >
-          <div class="dropdown-trigger" style="width: 100%">
-            <div
-              class="input compact-input single-trigger"
-              :class="{
-                'is-disabled': disabled,
-                'is-focused': isOpen,
-                'is-danger': errorMessage,
-              }"
-              @click="handleToggle"
+          <span
+            class="flex-1 truncate pr-2"
+            :class="
+              !modelValue || !displayLabel || displayLabel === placeholder
+                ? 'text-ink-subtle'
+                : 'text-ink-primary'
+            "
+          >
+            <a
+              v-if="
+                disabled &&
+                redirectRouteName &&
+                modelValue !== null &&
+                modelValue !== undefined &&
+                modelValue !== ''
+              "
+              class="cursor-pointer font-medium text-brand-primary underline hover:text-brand-hover"
+              @click.stop="handleRedirect"
             >
-              <span
-                class="trigger-text"
-                :class="{
-                  'has-text-grey':
-                    !modelValue ||
-                    !displayLabel ||
-                    displayLabel === placeholder,
-                }"
+              {{ displayLabel }}
+            </a>
+
+            <span v-else>{{ displayLabel }}</span>
+          </span>
+
+          <div class="flex shrink-0 items-center gap-1.5">
+            <button
+              v-if="
+                modelValue !== null &&
+                modelValue !== undefined &&
+                modelValue !== '' &&
+                !disabled
+              "
+              type="button"
+              class="inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-ink-subtle transition-colors hover:bg-semantic-danger-soft hover:text-semantic-danger"
+              title="Clear selection"
+              @click.stop="clearSelection"
+            >
+              <i class="fas fa-times text-[11px]"></i>
+            </button>
+
+            <span
+              class="pointer-events-none inline-flex items-center text-ink-muted transition-transform duration-150"
+              :class="{ 'rotate-180': isOpen }"
+            >
+              <i class="fas fa-angle-down text-xs"></i>
+            </span>
+          </div>
+        </div>
+
+        <Teleport to="body">
+          <div
+            v-if="isOpen"
+            ref="menuRef"
+            class="fixed z-[1000] pt-1"
+            :style="menuStyle"
+          >
+            <div
+              class="overflow-hidden rounded-lg border border-border bg-surface shadow-popover"
+            >
+              <div
+                v-if="searchable"
+                class="sticky top-0 z-10 border-b border-border bg-surface p-2"
+              >
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-ink-subtle"
+                  >
+                    <i
+                      class="text-xs"
+                      :class="
+                        loading ? 'fas fa-circle-notch fa-spin' : 'fas fa-search'
+                      "
+                    ></i>
+                  </span>
+                  <input
+                    v-model="searchQuery"
+                    class="h-8 w-full rounded-md border border-border bg-canvas pl-8 pr-2.5 text-xs text-ink-primary placeholder:text-ink-subtle focus:border-brand-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                    type="text"
+                    placeholder="Search..."
+                    @click.stop
+                    @keydown.enter.prevent
+                  />
+                </div>
+              </div>
+
+              <div
+                class="overflow-y-auto overflow-x-hidden py-1"
+                :style="{ maxHeight: optionsMaxHeight }"
+                @scroll="handleScroll"
               >
                 <a
-                  v-if="
-                    disabled &&
-                    redirectRouteName &&
-                    modelValue !== null &&
-                    modelValue !== undefined &&
-                    modelValue !== ''
+                  v-for="option in mappedOptions"
+                  :key="option.value"
+                  href="#"
+                  class="flex items-center justify-between px-3 py-2 text-sm transition-colors"
+                  :class="
+                    option.value === modelValue
+                      ? 'bg-brand-soft font-medium text-brand-active'
+                      : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
                   "
-                  class="has-text-grey has-text-weight-medium is-underlined"
-                  @click.stop="handleRedirect"
+                  @click.prevent="selectOption(option)"
                 >
-                  {{ displayLabel }}
+                  <span class="truncate">{{ option.label }}</span>
+
+                  <span
+                    v-if="option.value === modelValue"
+                    class="ml-2 shrink-0 text-brand-primary"
+                  >
+                    <i class="fas fa-check text-xs"></i>
+                  </span>
                 </a>
 
-                <span v-else>
-                  {{ displayLabel }}
-                </span>
-              </span>
-
-              <div class="trigger-icons">
-                <span
-                  v-if="
-                    modelValue !== null &&
-                    modelValue !== undefined &&
-                    modelValue !== '' &&
-                    !disabled
-                  "
-                  class="icon is-small has-text-grey clear-icon"
-                  @click.stop="clearSelection"
-                  title="Clear selection"
+                <div
+                  v-if="loading"
+                  class="py-3 text-center text-xs text-ink-muted"
                 >
-                  <i class="fas fa-times"></i>
-                </span>
+                  <i class="fas fa-circle-notch fa-spin"></i>
+                </div>
 
-                <span class="icon is-small has-text-grey chevron-icon">
-                  <i class="fas fa-angle-down"></i>
-                </span>
+                <div
+                  v-if="!loading && mappedOptions.length === 0"
+                  class="px-3 py-3 text-center text-xs text-ink-muted"
+                >
+                  No data found
+                </div>
               </div>
             </div>
           </div>
-
-          <Teleport to="body">
-            <div
-              v-if="isOpen"
-              ref="menuRef"
-              class="dropdown-menu teleported-dropdown-menu"
-              :style="menuStyle"
-            >
-              <div class="dropdown-content compact-dropdown-content">
-                <div v-if="searchable" class="dropdown-item search-container">
-                  <div
-                    class="control has-icons-left"
-                    :class="{ 'is-loading': loading }"
-                  >
-                    <input
-                      v-model="searchQuery"
-                      class="input compact-input"
-                      type="text"
-                      placeholder="Search..."
-                      @click.stop
-                      @keydown.enter.prevent
-                    />
-
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-search"></i>
-                    </span>
-                  </div>
-                </div>
-
-                <hr v-if="searchable" class="dropdown-divider" />
-
-                <div
-                  class="options-scroll-container"
-                  :style="{ maxHeight: optionsMaxHeight }"
-                  @scroll="handleScroll"
-                >
-                  <a
-                    v-for="option in mappedOptions"
-                    :key="option.value"
-                    href="#"
-                    class="dropdown-item compact-dropdown-item"
-                    :class="{
-                      'has-background-light': option.value === modelValue,
-                    }"
-                    @click.prevent="selectOption(option)"
-                  >
-                    <span>{{ option.label }}</span>
-
-                    <span
-                      v-if="option.value === modelValue"
-                      class="icon is-small has-text-grey"
-                    >
-                      <i class="fas fa-check"></i>
-                    </span>
-                  </a>
-
-                  <div v-if="loading" class="dropdown-item has-text-centered">
-                    <i class="fas fa-circle-notch fa-spin"></i>
-                  </div>
-
-                  <div
-                    v-if="!loading && mappedOptions.length === 0"
-                    class="dropdown-item has-text-grey"
-                  >
-                    No data found
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Teleport>
-        </div>
+        </Teleport>
       </div>
-      <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
+
+      <p
+        v-if="errorMessage"
+        class="mt-1 text-xs font-medium text-semantic-danger"
+      >
+        {{ errorMessage }}
+      </p>
     </div>
   </div>
 </template>
@@ -163,6 +180,7 @@ import { useRouter } from 'vue-router';
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
 import { resolveDefaultDropdownLabel } from '@/utils/dropdownLabelFormatter';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label?: string;
@@ -186,6 +204,9 @@ const props = defineProps<{
 const emit = defineEmits(['update:modelValue', 'change']);
 
 const errorMessage = ref<string>('');
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 const router = useRouter();
 const dropdownRef = ref<HTMLElement | null>(null);
 
@@ -386,139 +407,3 @@ const clearSelection = async () => {
 
 defineExpose({ validate });
 </script>
-
-<style scoped>
-.teleported-dropdown-menu {
-  display: block;
-  z-index: 1000;
-  overflow: hidden;
-}
-
-.search-container {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background-color: var(--color-white-100);
-}
-
-.options-scroll-container {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  /* Disamakan dengan komponen pertama */
-  color: var(--color-text-heading);
-  margin-bottom: 0.25rem;
-}
-
-.compact-input {
-  min-height: 32px;
-  font-size: var(--font-size-b3);
-  padding: 0 0.65rem;
-  border-radius: var(--radius-control);
-}
-
-.single-trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  background: var(--color-white-100);
-  border: 1px solid var(--color-grey-200);
-}
-
-.single-trigger.is-disabled {
-  background-color: var(--color-grey-50);
-  border-color: var(--color-grey-200);
-  /* Disamakan dengan komponen pertama */
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Ditambahkan agar sama dengan .compact-input:focus komponen pertama */
-.single-trigger.is-focused {
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 1px var(--color-border-focus);
-}
-
-.trigger-text {
-  flex-grow: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.trigger-icons {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.clear-icon {
-  cursor: pointer;
-  border-radius: 50%;
-}
-
-.clear-icon:hover {
-  /* Opsional: bisa diganti ke var(--color-text-danger) jika ada */
-  color: var(--color-red-500) !important;
-}
-
-.single-trigger.is-danger {
-  /* Disamakan dengan komponen pertama */
-  border-color: var(--color-border-danger);
-}
-
-.compact-dropdown-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: var(--font-size-b3);
-  padding: 0.375rem 1rem;
-}
-
-.compact-dropdown-content,
-.dropdown-content {
-  background-color: var(--color-white-100) !important;
-  box-shadow: 0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1),
-    0 0px 0 1px rgba(10, 10, 10, 0.02);
-}
-
-/* Styling item option */
-.compact-dropdown-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: var(--font-size-b3);
-  padding: 0.375rem 1rem;
-  color: var(--color-grey-700) !important;
-  background-color: var(--color-white-100);
-}
-
-/* Efek saat item di-hover */
-.compact-dropdown-item:hover {
-  background-color: var(--color-grey-50) !important;
-  color: var(--color-grey-700) !important;
-}
-
-/* Item yang sedang terpilih */
-.compact-dropdown-item.has-background-light {
-  background-color: var(--color-blue-50) !important;
-  color: var(--color-blue-600) !important;
-}
-
-/* Mencegah teks "No data found" atau "Loading" ikut menghitam */
-.dropdown-item {
-  color: var(--color-grey-700);
-  background-color: var(--color-white-100);
-}
-</style>

@@ -1,0 +1,16 @@
+/* ==========================================================================
+ * RocketHR Main Stylesheet — Tailwind CSS v4 Entry
+ * Layer Order:
+ *   theme -> base (Preflight) -> legacy (Bulma, removed in Phase 5) ->
+ *   components -> utilities (Tailwind utilities always win cleanly)
+ * ========================================================================== */
+
+@layer theme, base, legacy, components, utilities;
+
+@import 'tailwindcss';
+@import 'bulma/css/bulma.css' layer(legacy);
+
+@import './tokens.css';
+@import './base.css';
+@import './third-party.css';
+@import './legacy-bridge.css';

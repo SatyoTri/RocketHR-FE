@@ -1,26 +1,17 @@
 <template>
   <div
-    class="error-state is-flex is-flex-direction-column is-align-items-center is-justify-content-center py-6"
+    class="flex min-h-[320px] w-full flex-col items-center justify-center px-6 py-12 text-center"
   >
-    <figure class="image mb-4 error-state-img">
-      <img :src="imageUrl" alt="Unable to Connect" />
+    <figure class="mb-5 w-72 max-w-full">
+      <img :src="imageUrl" alt="Unable to Connect" class="mx-auto h-auto w-full" />
     </figure>
-    <p class="is-size-5 has-text-weight-bold has-text-dark mb-2">
+    <p class="mb-1.5 text-base font-semibold text-ink-primary">
       {{ title }}
     </p>
-    <p class="is-size-6 has-text-grey has-text-centered error-description">
+    <p class="max-w-md text-sm leading-relaxed text-ink-muted">
       {{ description }}
     </p>
-
-    <!-- <slot name="action">
-      <button
-        v-if="showRetry"
-        class="button is-primary is-outlined mt-4"
-        @click="$emit('retry')"
-      >
-        Try Again
-      </button>
-    </slot> -->
+    <slot name="action" />
   </div>
 </template>
 
@@ -39,7 +30,7 @@ defineProps({
   },
   imageUrl: {
     type: String,
-    default: errorImage, // Sesuaikan dengan path project Anda
+    default: errorImage,
   },
   showRetry: {
     type: Boolean,
@@ -49,20 +40,3 @@ defineProps({
 
 defineEmits(['retry']);
 </script>
-
-<style scoped>
-.error-state {
-  width: 100%;
-  min-height: 350px;
-}
-
-.error-state-img {
-  width: 320px; /* Ukuran bisa disesuaikan agar proporsional */
-  max-width: 100%;
-}
-
-.error-description {
-  max-width: 400px; /* Membatasi lebar teks agar rapi seperti di gambar */
-  line-height: 1.5;
-}
-</style>

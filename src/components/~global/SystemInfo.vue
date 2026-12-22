@@ -1,20 +1,24 @@
 <template>
-  <div class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label class="label compact-label">{{ label }}</label>
+  <div :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
+        {{ label }}
+      </label>
 
-      <div class="control">
-        <div class="compact-input read-only-box">
-          <strong
-            v-if="name"
-            class="has-text-grey-dark employee-link"
-            @click="goToEmployee"
-          >
-            {{ name }}
-          </strong>
+      <div
+        class="flex h-9 items-center overflow-hidden rounded-md border border-border bg-canvas px-3 text-sm"
+      >
+        <strong
+          v-if="name"
+          class="cursor-pointer truncate font-medium text-ink-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-brand-primary hover:decoration-brand-primary"
+          @click="goToEmployee"
+        >
+          {{ name }}
+        </strong>
 
-          <span v-if="date" class="has-text-grey">, {{ formattedDate }}</span>
-        </div>
+        <span v-if="date" class="truncate tabular-nums text-ink-muted">
+          {{ name ? `, ${formattedDate}` : formattedDate }}
+        </span>
       </div>
     </div>
   </div>
@@ -23,6 +27,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label: string;
@@ -32,17 +37,13 @@ const props = defineProps<{
 }>();
 
 const router = useRouter();
-// const employeeStore = useEmployeeStore();
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
+
 const goToEmployee = async () => {
-  //todo
-  //   if (!props.name) return;
-  //   //   const employee = await employeeStore.getByNip(props.nip);
-  //   if (!employee?.id) return;
   router.push({
     name: 'employment-detail',
-    // params: {
-    //   id: employee.id,
-    // },
   });
 };
 
@@ -61,43 +62,3 @@ const formattedDate = computed(() => {
   return dateString.replace(/pukul/gi, '').replace(/\s+/g, ' ').trim();
 });
 </script>
-
-<style scoped>
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-}
-
-.compact-input {
-  height: 32px;
-  min-height: 32px;
-  font-size: var(--font-size-b3);
-  padding: 0 0.65rem;
-  border-radius: var(--radius-control);
-}
-
-.read-only-box {
-  background-color: var(--color-grey-50);
-  border: 1px solid var(--color-grey-100);
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.employee-link {
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.employee-link:hover {
-  color: var(--color-blue-600) !important;
-}
-</style>

@@ -1,73 +1,87 @@
 <template>
-  <div class="modal" :class="{ 'is-active': isOpen }">
-    <div class="modal-background" @click="closeModal"></div>
-    <div class="modal-content custom-modal-card">
-      <div class="box custom-box">
+  <Teleport to="body">
+    <div
+      v-if="isOpen"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/40 p-4 backdrop-blur-xs"
+      @click.self="closeModal"
+    >
+      <div
+        class="w-full max-w-[500px] rounded-xl border border-border bg-surface p-6 shadow-modal"
+      >
         <!-- Header -->
-        <div class="modal-header">
-          <div class="header-text">
-            <h3 class="title is-5 mb-1">Add New File</h3>
-            <p v-if="step === 'crop'" class="subtitle is-6 has-text-grey">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink-primary">Add New File</h3>
+            <p v-if="step === 'crop'" class="mt-0.5 text-xs text-ink-muted">
               Adjust the photo so it fits the profile frame.
             </p>
-            <p v-else class="subtitle is-6 has-text-grey">
+            <p v-else class="mt-0.5 text-xs text-ink-muted">
               Review the photo before applying it.
             </p>
           </div>
-          <button class="button is-white close-btn" @click="closeModal">
-            <span class="icon">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </span>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+            aria-label="Close modal"
+            @click="closeModal"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
           </button>
         </div>
 
-        <hr class="mt-4 mb-4" />
+        <hr class="my-4 border-border" />
 
         <!-- BODY 1: Crop Area -->
-        <div v-if="step === 'crop'" class="crop-area-wrapper">
+        <div
+          v-if="step === 'crop'"
+          class="relative flex h-[480px] w-full items-center justify-center overflow-hidden rounded-lg bg-border-strong"
+        >
           <div
             ref="cropContainerRef"
-            class="crop-container"
+            class="relative flex h-full w-full cursor-grab items-center justify-center active:cursor-grabbing"
             @mousedown="startDrag"
             @mousemove="onDrag"
             @mouseup="stopDrag"
             @mouseleave="stopDrag"
             @wheel.prevent="onZoom"
           >
-            <!-- Gambar yang bisa digeser dan di-zoom -->
             <img
               ref="imageRef"
               :src="imageUrl"
-              class="image-to-crop"
+              class="pointer-events-none h-full max-w-none origin-center"
               :style="{
                 transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
               }"
               @dragstart.prevent
             />
 
-            <!-- Frame Potongan (Cutout Mask) -->
             <div class="crop-mask"></div>
           </div>
         </div>
 
         <!-- BODY 2: Preview Area -->
-        <div v-else class="preview-area-wrapper">
-          <div class="preview-container">
+        <div
+          v-else
+          class="flex h-[480px] w-full items-center justify-center bg-surface"
+        >
+          <div
+            class="flex h-[420px] w-[320px] items-center justify-center overflow-hidden rounded-xl border border-border"
+          >
             <img
               :src="imageUrl"
-              class="image-preview"
+              class="h-full max-w-none origin-center"
               :style="{
                 transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
               }"
@@ -76,35 +90,51 @@
         </div>
 
         <!-- Footer -->
-        <div class="modal-footer mt-5">
-          <!-- Tombol State: Crop -->
+        <div class="mt-5 flex justify-end gap-2.5">
           <template v-if="step === 'crop'">
-            <button class="button outline-btn" @click="closeModal">
+            <button
+              type="button"
+              class="h-9 cursor-pointer rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+              @click="closeModal"
+            >
               Cancel
             </button>
-            <button class="button dark-btn" @click="goToPreview">
+            <button
+              type="button"
+              class="h-9 cursor-pointer rounded-md bg-brand-primary px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+              @click="goToPreview"
+            >
               Preview
             </button>
           </template>
 
-          <!-- Tombol State: Preview -->
           <template v-else>
-            <div class="buttons-group">
-              <button class="button outline-btn" @click="goBackToCrop">
-                Back
-              </button>
-              <button class="button outline-btn" @click="closeModal">
-                Cancel
-              </button>
-              <button class="button dark-btn" @click="applyPhoto">
-                Use This Photo
-              </button>
-            </div>
+            <button
+              type="button"
+              class="h-9 cursor-pointer rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+              @click="goBackToCrop"
+            >
+              Back
+            </button>
+            <button
+              type="button"
+              class="h-9 cursor-pointer rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+              @click="closeModal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="h-9 cursor-pointer rounded-md bg-brand-primary px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+              @click="applyPhoto"
+            >
+              Use This Photo
+            </button>
           </template>
         </div>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -290,69 +320,6 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.custom-modal-card {
-  width: 100%;
-  max-width: 500px;
-  border-radius: var(--radius-large);
-}
-
-.custom-box {
-  border-radius: var(--radius-large);
-  padding: 1.5rem;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.close-btn {
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-container);
-  width: 36px;
-  height: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ============================
-   STATE 1: CROP AREA 
-   ============================ */
-.crop-area-wrapper {
-  width: 100%;
-  height: 480px;
-  background-color: var(--color-grey-300);
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  border-radius: var(--radius-control);
-}
-
-.crop-container {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  cursor: grab;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.crop-container:active {
-  cursor: grabbing;
-}
-
-.image-to-crop {
-  max-width: none;
-  height: 100%;
-  transform-origin: center center;
-  pointer-events: none;
-}
-
 .crop-mask {
   position: absolute;
   top: 50%;
@@ -360,76 +327,9 @@ onBeforeUnmount(() => {
   transform: translate(-50%, -50%);
   width: 320px;
   height: 420px;
-  border-radius: var(--radius-large);
-  box-shadow: 0 0 0 9999px rgba(209, 213, 219, 0.85);
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 9999px rgb(15 23 42 / 0.55);
   pointer-events: none;
-  border: 2px solid transparent;
-}
-
-/* ============================
-   STATE 2: PREVIEW AREA 
-   ============================ */
-.preview-area-wrapper {
-  width: 100%;
-  height: 480px; /* Samakan tinggi dengan area crop */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: var(--color-white-100); /* Background putih bersih */
-}
-
-.preview-container {
-  width: 320px; /* Ukuran persis seperti crop mask */
-  height: 420px;
-  border-radius: var(--radius-large);
-  overflow: hidden; /* Potong gambar yang keluar dari frame */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-preview {
-  max-width: none;
-  height: 100%;
-  transform-origin: center center;
-}
-
-/* ============================
-   FOOTER BUTTONS 
-   ============================ */
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-}
-
-.buttons-group {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.outline-btn {
-  border-radius: var(--radius-container);
-  border: 1px solid var(--color-grey-600);
-  color: var(--color-grey-700);
-  font-weight: var(--font-weight-medium);
-  background-color: transparent;
-}
-
-.outline-btn:hover {
-  background-color: var(--color-grey-50);
-}
-
-.dark-btn {
-  border-radius: var(--radius-container);
-  background-color: var(--color-primary-500);
-  color: white;
-  border: none;
-  font-weight: var(--font-weight-medium);
-}
-
-.dark-btn:hover {
-  background-color: var(--color-grey-700);
-  color: white;
+  border: 2px solid rgb(255 255 255 / 0.85);
 }
 </style>

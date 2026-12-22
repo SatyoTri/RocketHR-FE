@@ -1,66 +1,74 @@
 <template>
-  <div class="box p-0 custom-table-wrapper">
-    <div class="table-container scrollable-table-container mb-0">
-      <table class="table is-fullwidth is-hoverable is-size-7 mb-0">
+  <div
+    class="overflow-hidden rounded-xl border border-border bg-surface shadow-card"
+  >
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left text-sm tabular-nums">
         <thead>
-          <tr>
-            <th v-if="selectable" class="checkbox-cell">
-              <label class="checkbox custom-checkbox">
-                <input
-                  type="checkbox"
-                  @change="toggleAll"
-                  :checked="isAllSelected"
-                />
-                <span class="checkmark"></span>
-              </label>
+          <tr class="border-b border-border bg-canvas">
+            <th v-if="selectable" class="w-12 px-4 py-3 text-center align-middle">
+              <input
+                type="checkbox"
+                class="h-4 w-4 cursor-pointer rounded border-border-strong accent-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40"
+                :checked="isAllSelected"
+                @change="toggleAll"
+              />
             </th>
 
             <th
               v-for="(col, index) in columns"
               :key="index"
-              class="text-s1"
-              :style="{
-                width: col.width,
-                cursor: col.sortable ? 'pointer' : 'default',
-              }"
+              class="whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink-muted select-none"
+              :class="col.sortable ? 'cursor-pointer hover:text-ink-primary' : ''"
+              :style="{ width: col.width }"
               @click="handleSort(col.key, col.sortable)"
             >
-              <div class="is-flex is-align-items-center">
-                {{ col.label }}
+              <div class="inline-flex items-center gap-1.5">
+                <span>{{ col.label }}</span>
 
-                <span v-if="col.sortable" class="icon is-small ml-1 sort-icon">
+                <span
+                  v-if="col.sortable"
+                  class="inline-flex items-center text-ink-subtle"
+                >
                   <svg
                     width="14"
                     height="14"
                     viewBox="0 0 24 24"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    class="iconoir-data-transfer-both"
                   >
                     <path
                       d="M7 20V4M7 4L4 7M7 4L10 7"
                       stroke="currentColor"
-                      stroke-width="1.5"
+                      :stroke-width="
+                        pagination.sortBy === col.key && !pagination.descending
+                          ? 2.2
+                          : 1.5
+                      "
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      :class="{
-                        'is-active-arrow':
-                          pagination.sortBy === col.key &&
-                          !pagination.descending,
-                      }"
+                      :class="
+                        pagination.sortBy === col.key && !pagination.descending
+                          ? 'text-brand-primary'
+                          : 'opacity-50'
+                      "
                     />
 
                     <path
                       d="M17 4V20M17 20L20 17M17 20L14 17"
                       stroke="currentColor"
-                      stroke-width="1.5"
+                      :stroke-width="
+                        pagination.sortBy === col.key && pagination.descending
+                          ? 2.2
+                          : 1.5
+                      "
                       stroke-linecap="round"
                       stroke-linejoin="round"
-                      :class="{
-                        'is-active-arrow':
-                          pagination.sortBy === col.key &&
-                          pagination.descending,
-                      }"
+                      :class="
+                        pagination.sortBy === col.key && pagination.descending
+                          ? 'text-brand-primary'
+                          : 'opacity-50'
+                      "
                     />
                   </svg>
                 </span>
@@ -69,14 +77,14 @@
 
             <th
               v-if="hasActions"
-              class="has-text-centered min-w-action text-s1"
+              class="min-w-[100px] whitespace-nowrap px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-ink-muted"
             >
               Action
             </th>
           </tr>
         </thead>
 
-        <tbody>
+        <tbody class="divide-y divide-border/70 bg-surface">
           <tr v-if="isError">
             <td :colspan="totalColumns" class="p-0">
               <ErrorState @retry="requestServerInteraction" :showRetry="true" />
@@ -86,9 +94,12 @@
           <tr v-else-if="loading">
             <td
               :colspan="totalColumns"
-              class="has-text-centered py-6 has-text-grey text-b1"
+              class="px-4 py-12 text-center text-sm text-ink-muted"
             >
-              Loading data...
+              <div class="inline-flex items-center gap-2">
+                <i class="fas fa-circle-notch fa-spin text-brand-primary"></i>
+                <span>Loading data...</span>
+              </div>
             </td>
           </tr>
 
@@ -105,27 +116,29 @@
             v-else
             v-for="(row, rowIndex) in data.content"
             :key="rowIndex"
-            class="custom-table-row"
+            class="transition-colors duration-100 hover:bg-canvas/80"
           >
             <!-- Checkbox Cell -->
-            <td v-if="selectable" class="checkbox-cell" @click.stop>
-              <label class="checkbox custom-checkbox">
-                <input
-                  type="checkbox"
-                  :value="row"
-                  v-model="selectedRows"
-                  @change="emitSelection"
-                />
-                <span class="checkmark"></span>
-              </label>
+            <td
+              v-if="selectable"
+              class="w-12 px-4 py-3 text-center align-middle"
+              @click.stop
+            >
+              <input
+                type="checkbox"
+                class="h-4 w-4 cursor-pointer rounded border-border-strong accent-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40"
+                :value="row"
+                v-model="selectedRows"
+                @change="emitSelection"
+              />
             </td>
 
             <!-- Dynamic Columns -->
             <td
               v-for="(col, colIndex) in columns"
               :key="colIndex"
-              class="text-b1"
-              :style="{ width: col.width || '327px' }"
+              class="px-4 py-3 align-middle text-sm text-ink-secondary"
+              :style="{ width: col.width }"
             >
               <slot
                 :name="`cell-${String(col.key)}`"
@@ -136,7 +149,7 @@
                 <span
                   v-if="col.truncate"
                   class="table-cell-truncate"
-                  :class="{ 'has-tooltip': col.showTooltip }"
+                  :class="{ 'cursor-help': col.showTooltip }"
                   :style="{
                     '--max-lines': col.maxLines || 2,
                     maxWidth: col.width || '327px',
@@ -154,7 +167,7 @@
                 <template v-else>
                   <a
                     v-if="col.redirect"
-                    class="is-underlined text-b1 has-text-black"
+                    class="cursor-pointer font-medium text-ink-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-brand-primary hover:decoration-brand-primary"
                     @click.stop="handleRedirect(col, row)"
                   >
                     {{ getCellValue(row, col) ?? '-' }}
@@ -162,7 +175,7 @@
 
                   <a
                     v-else-if="col.onClick"
-                    class="has-text-link has-text-weight-medium"
+                    class="cursor-pointer font-medium text-brand-primary transition-colors hover:text-brand-hover hover:underline"
                     @click.stop="col.onClick(row)"
                   >
                     {{ getCellValue(row, col) ?? '-' }}
@@ -176,11 +189,12 @@
             </td>
 
             <!-- Action Cell -->
-            <td v-if="hasActions" class="has-text-centered" @click.stop>
-              <div class="buttons is-centered mb-0">
+            <td v-if="hasActions" class="px-4 py-3 text-center align-middle" @click.stop>
+              <div class="inline-flex items-center justify-center gap-1.5">
                 <slot name="actions" :row="row">
                   <button
-                    class="button is-small is-outlined default-action-btn text-b2"
+                    type="button"
+                    class="inline-flex h-8 cursor-pointer items-center rounded-md border border-border-strong bg-surface px-2.5 text-xs font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
                   >
                     Edit
                   </button>
@@ -192,50 +206,58 @@
       </table>
     </div>
 
-    <!-- Custom Footer -->
+    <!-- Pagination Footer -->
     <div
-      class="table-footer footer-responsive is-flex is-justify-content-space-between is-align-items-center px-4 py-3"
+      class="flex flex-col items-center justify-between gap-3 border-t border-border bg-canvas px-4 py-3 md:flex-row"
     >
-      <div
-        class="is-flex is-align-items-center is-size-7 has-text-grey footer-left"
-      >
-        <div class="select is-small custom-dark-select mr-4 footer-select">
-          <select
-            :value="pagination.rowsPerPage"
-            @change="handleRowsPerPageChange"
+      <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-ink-muted">
+        <select
+          class="h-8 cursor-pointer rounded-md border border-border-strong bg-surface px-2.5 pr-7 text-xs font-medium text-ink-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+          :value="pagination.rowsPerPage"
+          @change="handleRowsPerPageChange"
+        >
+          <option
+            v-for="size in [5, 10, 25, 50, 100]"
+            :key="size"
+            :value="size"
           >
-            <option
-              v-for="size in [5, 10, 25, 50, 100]"
-              :key="size"
-              :value="size"
-            >
-              {{ size }} per Page
-            </option>
-          </select>
-        </div>
+            {{ size }} per page
+          </option>
+        </select>
 
-        <span class="footer-info text-center">
-          Showing {{ startItem }} - {{ endItem }} of {{ data.totalElements }}
+        <span class="tabular-nums">
+          Showing
+          <strong class="font-semibold text-ink-primary">{{ startItem }}</strong>
+          –
+          <strong class="font-semibold text-ink-primary">{{ endItem }}</strong>
+          of
+          <strong class="font-semibold text-ink-primary">{{ data.totalElements }}</strong>
         </span>
       </div>
 
-      <div class="is-flex is-align-items-center footer-right">
-        <span class="mr-3 is-size-7 has-text-grey footer-page-info">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <span class="text-xs tabular-nums text-ink-muted">
           Page {{ pagination.page }} of {{ totalPages }}
         </span>
 
-        <div class="buttons has-addons mb-0 custom-pagination">
+        <div
+          class="inline-flex overflow-hidden rounded-md border border-border bg-surface shadow-2xs"
+        >
           <button
-            class="button is-small"
+            type="button"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="pagination.page === 1 || loading"
+            aria-label="First page"
             @click="handlePageChange(1)"
           >
             <i class="fas fa-angles-left"></i>
           </button>
 
           <button
-            class="button is-small"
+            type="button"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="pagination.page === 1 || loading"
+            aria-label="Previous page"
             @click="handlePageChange(pagination.page - 1)"
           >
             <i class="fas fa-angle-left"></i>
@@ -244,8 +266,13 @@
           <template v-for="(item, idx) in paginationItems" :key="idx">
             <button
               v-if="typeof item === 'number'"
-              class="button is-small"
-              :class="{ 'is-active': pagination.page === item }"
+              type="button"
+              class="inline-flex h-8 min-w-8 cursor-pointer items-center justify-center border-r border-border px-2.5 text-xs tabular-nums transition-colors"
+              :class="
+                pagination.page === item
+                  ? 'bg-brand-primary font-semibold text-white'
+                  : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+              "
               @click="handlePageChange(item)"
             >
               {{ item }}
@@ -253,24 +280,27 @@
 
             <span
               v-else
-              class="button is-small pagination-ellipsis-btn"
-              disabled
+              class="inline-flex h-8 min-w-8 select-none items-center justify-center border-r border-border px-2 text-xs text-ink-subtle"
             >
-              ...
+              …
             </span>
           </template>
 
           <button
-            class="button is-small"
+            type="button"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="data.last || loading || pagination.page === totalPages"
+            aria-label="Next page"
             @click="handlePageChange(pagination.page + 1)"
           >
             <i class="fas fa-angle-right"></i>
           </button>
 
           <button
-            class="button is-small"
+            type="button"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="data.last || loading || pagination.page === totalPages"
+            aria-label="Last page"
             @click="handlePageChange(totalPages)"
           >
             <i class="fas fa-angles-right"></i>
@@ -486,112 +516,7 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
 </script>
 
 <style scoped>
-.custom-table-wrapper {
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-container);
-  overflow: hidden;
-  box-shadow: none;
-}
-
-.scrollable-table-container {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.table {
-  background-color: transparent;
-  table-layout: auto;
-}
-
-.min-w-action {
-  min-width: 100px;
-}
-
-.table thead th {
-  color: var(--color-text-sub-heading);
-  border-bottom: 1px solid var(--color-grey-200);
-  padding: 8px 10px;
-  background-color: var(--color-white-100);
-  height: 51.73px;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-
-.table tbody tr.custom-table-row {
-  height: 51.73px;
-}
-
-.table tbody td {
-  color: var(--color-primary-600);
-  vertical-align: middle;
-  padding: 7px 10px;
-  border-bottom: 1px solid var(--color-grey-100);
-  height: 51.73px;
-}
-
-.table tbody tr:nth-child(even) {
-  background-color: var(--color-grey-50);
-}
-
-.table tbody tr:nth-child(odd) {
-  background-color: var(--color-white-100);
-}
-
-.table tbody tr:hover {
-  background-color: var(--color-grey-100);
-}
-
-.checkbox-cell {
-  width: 68px;
-  min-width: 68px;
-  padding-left: 24px !important;
-  padding-right: 24px !important;
-  vertical-align: middle;
-}
-
-.custom-checkbox {
-  position: relative;
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-}
-
-.custom-checkbox input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.checkmark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 20px;
-  width: 20px;
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-grey-300);
-  border-radius: var(--radius-control);
-  cursor: pointer;
-}
-
-.custom-checkbox input:checked ~ .checkmark {
-  background-color: var(--color-grey-100);
-}
-
-.custom-checkbox input:checked ~ .checkmark:after {
-  content: '';
-  position: absolute;
-  display: block;
-  left: 6px;
-  top: 2px;
-  width: 6px;
-  height: 12px;
-  border: solid var(--color-grey-600);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-/* Text Truncation */
+/* Multi-line truncation using dynamic --max-lines variable */
 .table-cell-truncate {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -601,133 +526,5 @@ const getCellValue = (row: T, col: TableColumn<T>) => {
   white-space: normal;
   overflow-wrap: anywhere;
   line-height: 1.5;
-}
-
-.table-cell-truncate.has-tooltip {
-  cursor: help;
-}
-
-/* Iconoir Sort Icons */
-.sort-icon {
-  display: inline-flex;
-  align-items: center;
-}
-
-.iconoir-data-transfer-both path {
-  color: var(--color-grey-400);
-  opacity: 0.6;
-  transition: all 0.2s ease;
-}
-
-.iconoir-data-transfer-both path.is-active-arrow {
-  color: var(--color-primary-800);
-  opacity: 1;
-  stroke-width: 2;
-}
-
-.table thead th:hover .sort-icon path {
-  color: var(--color-grey-600);
-}
-
-/* Default Action Button */
-.default-action-btn {
-  border-radius: var(--radius-control);
-  border-color: var(--color-grey-300);
-  color: var(--color-grey-600);
-}
-
-/* Footer & Pagination */
-.table-footer {
-  background-color: var(--color-grey-50);
-  border-top: 1px solid var(--color-grey-200);
-}
-
-.custom-dark-select select {
-  background-color: var(--color-grey-600);
-  color: white;
-  border: none;
-  border-radius: var(--radius-control);
-  padding: 4px 30px 4px 12px;
-  font-size: var(--font-size-c1);
-}
-
-.custom-dark-select::after {
-  border-color: white !important;
-}
-
-.custom-pagination {
-  display: inline-flex;
-  border: 1px solid var(--color-grey-400);
-  border-radius: var(--radius-container);
-  overflow: hidden;
-  background-color: var(--color-grey-50);
-}
-
-.custom-pagination .button {
-  border: none;
-  border-right: 1px solid var(--color-grey-200);
-  border-radius: 0 !important;
-  background-color: transparent;
-  color: var(--color-grey-600);
-  height: 36px;
-  padding: 0 10px;
-  font-size: var(--font-size-b2);
-  box-shadow: none !important;
-}
-
-.custom-pagination .button:last-child {
-  border-right: none;
-}
-
-.custom-pagination .button:hover:not(:disabled) {
-  background-color: var(--color-grey-100);
-  color: var(--color-primary-900);
-}
-
-.custom-pagination .button.is-active {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary-800);
-  background-color: var(--color-grey-100);
-}
-
-.pagination-ellipsis-btn {
-  cursor: default !important;
-  background-color: transparent !important;
-  color: var(--color-grey-500) !important;
-  border-right: 1px solid var(--color-grey-200);
-}
-
-.custom-pagination .button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  background-color: transparent;
-}
-
-@media screen and (max-width: 768px) {
-  .footer-responsive {
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem !important;
-  }
-
-  .footer-left,
-  .footer-right {
-    flex-direction: column;
-    width: 100%;
-    gap: 0.75rem;
-  }
-
-  .footer-select {
-    margin-right: 0 !important;
-  }
-
-  .footer-page-info {
-    margin-right: 0 !important;
-  }
-
-  .custom-pagination {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
 }
 </style>

@@ -1,90 +1,125 @@
 <template>
-  <div class="modal" :class="{ 'is-active': isOpen }">
-    <div class="modal-background" @click="closeModal"></div>
-    <div class="modal-content custom-modal-card">
-      <div class="box custom-box">
+  <Teleport to="body">
+    <div
+      v-if="isOpen"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/40 p-4 backdrop-blur-xs"
+      @click.self="closeModal"
+    >
+      <div
+        class="w-full max-w-[500px] rounded-xl border border-border bg-surface p-6 shadow-modal"
+      >
         <!-- Header -->
-        <div class="modal-header">
-          <div class="header-text">
-            <h3 class="title is-5 mb-1">{{ title }}</h3>
-            <p class="subtitle is-6 has-text-grey">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink-primary">{{ title }}</h3>
+            <p class="mt-0.5 text-xs text-ink-muted">
               {{ selectedFile ? 'File Selected' : subtitle }}
             </p>
           </div>
-          <button class="button is-white close-btn" @click="closeModal">
-            <span class="icon">✕</span>
+          <button
+            type="button"
+            class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+            aria-label="Close modal"
+            @click="closeModal"
+          >
+            ✕
           </button>
         </div>
 
-        <hr class="mt-4 mb-4" />
+        <hr class="my-4 border-border" />
 
-        <!-- State 1: Dropzone (Belum ada file) -->
+        <!-- State 1: Dropzone -->
         <div
           v-if="!selectedFile"
-          class="dropzone-area"
-          :class="{ 'is-dragging': isDragging }"
+          class="cursor-pointer rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors duration-150"
+          :class="
+            isDragging
+              ? 'border-brand-primary bg-brand-soft'
+              : 'border-border-strong bg-canvas hover:border-brand-primary hover:bg-brand-soft/40'
+          "
           @dragover.prevent="isDragging = true"
           @dragleave.prevent="isDragging = false"
           @drop.prevent="handleDrop"
           @click="triggerFileInput"
         >
           <input
-            type="file"
             ref="fileInput"
-            class="is-hidden"
+            type="file"
+            class="hidden"
             :accept="accept"
             @change="handleFileSelect"
           />
 
-          <div class="dropzone-content">
-            <span class="upload-icon mb-2">↑</span>
-            <p class="has-text-weight-medium">
-              Drag & Drop or <span class="has-text-link">Choose file</span> to
-              upload
+          <div class="flex flex-col items-center">
+            <div
+              class="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand-primary"
+            >
+              <i class="fas fa-arrow-up text-sm"></i>
+            </div>
+            <p class="text-sm font-medium text-ink-primary">
+              Drag & Drop or
+              <span class="font-semibold text-brand-primary underline">
+                Choose file
+              </span>
+              to upload
             </p>
-            <p class="help-text mt-1">{{ hint }}</p>
-            <p v-if="fileError" class="help is-danger mt-2">
+            <p class="mt-1 text-xs text-ink-muted">{{ hint }}</p>
+            <p
+              v-if="fileError"
+              class="mt-2 text-xs font-medium text-semantic-danger"
+            >
               {{ fileError }}
             </p>
           </div>
         </div>
 
-        <!-- State 2: File Selected & Uploading Progress -->
-        <div v-else class="upload-progress-card">
-          <div class="file-icon-wrapper">
-            <!-- Icon File biru -->
+        <!-- State 2: File Selected & Progress -->
+        <div
+          v-else
+          class="flex items-start gap-3.5 rounded-xl border border-border bg-surface p-4"
+        >
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-primary"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              stroke="var(--color-blue-500)"
-              class="file-svg"
+              stroke="currentColor"
+              class="h-6 w-6"
             >
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="1.5"
+                stroke-width="1.6"
                 d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
               />
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                stroke-width="1.5"
+                stroke-width="1.6"
                 d="M10.5 11h.01M8 16l2.5-2.5a1.5 1.5 0 012.12 0l2.88 2.88"
               />
             </svg>
           </div>
 
-          <div class="file-details">
-            <div class="file-header">
-              <span class="file-name">{{ selectedFile.name }}</span>
-              <button class="remove-file-btn" @click="removeFile">
+          <div class="min-w-0 flex-1">
+            <div class="mb-1 flex items-center justify-between gap-2">
+              <span class="truncate text-sm font-medium text-ink-primary">
+                {{ selectedFile.name }}
+              </span>
+              <button
+                type="button"
+                class="shrink-0 cursor-pointer rounded p-1 text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+                aria-label="Remove file"
+                @click="removeFile"
+              >
                 <svg
-                  width="20"
-                  height="20"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-width="1.5"
+                  stroke-width="1.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
@@ -94,19 +129,21 @@
               </button>
             </div>
 
-            <div class="file-meta">
-              <div class="meta-left">
+            <div
+              class="mb-2 flex items-center justify-between text-xs tabular-nums text-ink-muted"
+            >
+              <div>
                 <span>{{ formattedFileSize }}</span>
-                <span v-if="uploadProgress < 100">
-                  &middot; {{ timeLeft }}</span
-                >
+                <span v-if="uploadProgress < 100"> &middot; {{ timeLeft }}</span>
               </div>
-              <span class="upload-percentage">{{ uploadProgress }}%</span>
+              <span class="font-semibold text-ink-primary">
+                {{ uploadProgress }}%
+              </span>
             </div>
 
-            <div class="progress-track">
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle">
               <div
-                class="progress-fill"
+                class="h-full rounded-full bg-brand-primary transition-all duration-200"
                 :style="{ width: uploadProgress + '%' }"
               ></div>
             </div>
@@ -114,10 +151,17 @@
         </div>
 
         <!-- Footer -->
-        <div class="modal-footer mt-5">
-          <button class="button cancel-btn" @click="closeModal">Cancel</button>
+        <div class="mt-5 flex justify-end gap-2.5">
           <button
-            class="button continue-btn"
+            type="button"
+            class="h-9 cursor-pointer rounded-md border border-border-strong bg-surface px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
+            @click="closeModal"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="h-9 cursor-pointer rounded-md bg-brand-primary px-4 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
             :disabled="!selectedFile || uploadProgress < 100"
             @click="submitFile"
           >
@@ -126,7 +170,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
@@ -267,188 +311,3 @@ const submitFile = () => {
   }
 };
 </script>
-
-<style scoped>
-.custom-modal-card {
-  width: 100%;
-  max-width: 500px;
-  border-radius: var(--radius-large);
-}
-
-.custom-box {
-  border-radius: var(--radius-large);
-  padding: 1.5rem;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.close-btn {
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-container);
-  width: 36px;
-  height: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* State 1: Dropzone Area */
-.dropzone-area {
-  border: 2px dashed var(--color-grey-300);
-  border-radius: var(--radius-large);
-  padding: 3rem 1.5rem;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: var(--color-grey-50);
-}
-
-.dropzone-area:hover,
-.dropzone-area.is-dragging {
-  border-color: var(--color-blue-600);
-  background-color: var(--color-blue-50);
-}
-
-.upload-icon {
-  font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-bold);
-  display: block;
-  color: var(--color-grey-600);
-}
-
-.help-text {
-  color: var(--color-grey-400);
-  font-size: var(--font-size-b2);
-}
-
-/* State 2: Upload Progress Card */
-/* State 2: Upload Progress Card */
-.upload-progress-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem;
-  border: 1px solid var(--color-grey-300);
-  border-radius: var(--radius-container);
-  background-color: var(--color-white-100);
-}
-
-.file-icon-wrapper {
-  flex-shrink: 0;
-  width: 44px;
-  height: 52px;
-}
-
-.file-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.file-details {
-  flex: 1;
-  min-width: 0; /* Penting agar text tidak overflow dari flex container */
-  display: flex;
-  flex-direction: column;
-}
-
-.file-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.file-name {
-  font-size: var(--font-size-b1);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-grey-800);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis; /* Menambahkan ... jika nama file kepanjangan */
-  padding-right: 1rem;
-}
-
-.remove-file-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--color-grey-600);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.remove-file-btn:hover {
-  color: var(--color-primary-800);
-}
-
-.file-meta {
-  display: flex;
-  justify-content: space-between; /* Mendorong persentase ke paling kanan */
-  align-items: center;
-  font-size: var(--font-size-b2);
-  color: var(--color-grey-400);
-  margin-bottom: 0.75rem; /* Jarak antara text meta dan progress bar */
-}
-
-.meta-left {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.upload-percentage {
-  font-weight: var(--font-weight-medium);
-}
-
-.progress-track {
-  width: 100%;
-  height: 6px;
-  background-color: var(--color-grey-200);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background-color: var(--color-green-400); /* Hijau progress bar */
-  border-radius: 999px;
-  transition: width 0.2s ease-in-out;
-}
-
-/* Footer Buttons */
-/* ... (Pertahankan CSS footer sebelumnya) ... */
-
-/* Footer Buttons */
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-}
-
-.cancel-btn {
-  border-radius: var(--radius-container);
-  border: 1px solid var(--color-grey-600);
-  font-weight: var(--font-weight-medium);
-}
-
-.continue-btn {
-  border-radius: var(--radius-container);
-  background-color: var(--color-primary-500);
-  color: white;
-  border: none;
-  font-weight: var(--font-weight-medium);
-  transition: all 0.2s ease;
-}
-
-.continue-btn[disabled] {
-  background-color: var(--color-grey-200);
-  color: var(--color-grey-400);
-  cursor: not-allowed;
-}
-</style>

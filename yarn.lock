@@ -2,516 +2,500 @@
 # yarn lockfile v1
 
 
-"@alloc/quick-lru@^5.2.0":
-  version "5.2.0"
-  resolved "https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.2.0.tgz"
-  integrity sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==
-
 "@babel/code-frame@^7.12.13":
-  version "7.25.7"
-  resolved "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.25.7.tgz"
-  integrity sha512-0xZJFNE5XMpENsgfHYTw8FbX4kv53mFLn2i3XPoq69LyhYSCBJtitaHx9QnsVTrsogI4Z3+HtEfZ2/GFPOtf5g==
+  version "7.29.20"
+  resolved "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.20.tgz"
+  integrity sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==
   dependencies:
-    "@babel/highlight" "^7.25.7"
-    picocolors "^1.0.0"
-
-"@babel/helper-string-parser@^7.25.7":
-  version "7.25.7"
-  resolved "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.25.7.tgz"
-  integrity sha512-CbkjYdsJNHFk8uqpEkpCvRs3YRp9tY6FmFY7wLMSYuGYkrdUi7r2lc4/wqsvlHoMznX3WJ9IP8giGPq68T/Y6g==
-
-"@babel/helper-validator-identifier@^7.25.7":
-  version "7.25.7"
-  resolved "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.25.7.tgz"
-  integrity sha512-AM6TzwYqGChO45oiuPqwL2t20/HdMC1rTPAesnBCgPCSF1x3oN9MVUwQV2iyz4xqWrctwK5RNC8LV22kaQCNYg==
-
-"@babel/highlight@^7.25.7":
-  version "7.25.7"
-  resolved "https://registry.npmjs.org/@babel/highlight/-/highlight-7.25.7.tgz"
-  integrity sha512-iYyACpW3iW8Fw+ZybQK+drQre+ns/tKpXbNESfrhNnPLIklLbXr7MYJ6gPEd0iETGLOK+SxMjVvKb/ffmk+FEw==
-  dependencies:
-    "@babel/helper-validator-identifier" "^7.25.7"
-    chalk "^2.4.2"
+    "@babel/helper-validator-identifier" "^7.29.20"
     js-tokens "^4.0.0"
-    picocolors "^1.0.0"
+    picocolors "^1.1.1"
 
-"@babel/parser@^7.25.3":
-  version "7.25.8"
-  resolved "https://registry.npmjs.org/@babel/parser/-/parser-7.25.8.tgz"
-  integrity sha512-HcttkxzdPucv3nNFmfOOMfFf64KgdJVqm1KaCm25dPGMLElo9nsLvXeJECQg8UzPuBGLyTSA0ZzqCtDSzKTEoQ==
-  dependencies:
-    "@babel/types" "^7.25.8"
+"@babel/helper-string-parser@^7.29.20":
+  version "7.29.20"
+  resolved "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.29.20.tgz"
+  integrity sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==
 
-"@babel/types@^7.25.8":
-  version "7.25.8"
-  resolved "https://registry.npmjs.org/@babel/types/-/types-7.25.8.tgz"
-  integrity sha512-JWtuCu8VQsMladxVz/P4HzHUGCAwpuqacmowgXFs5XjxIgKuNjnLokQzuVjlTvIzODaDmpjT3oxcC48vyk9EWg==
-  dependencies:
-    "@babel/helper-string-parser" "^7.25.7"
-    "@babel/helper-validator-identifier" "^7.25.7"
-    to-fast-properties "^2.0.0"
+"@babel/helper-validator-identifier@^7.29.20":
+  version "7.29.20"
+  resolved "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.20.tgz"
+  integrity sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==
 
-"@ckeditor/ckeditor5-adapter-ckfinder@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-adapter-ckfinder/-/ckeditor5-adapter-ckfinder-48.5.0.tgz"
-  integrity sha512-88OXfndKdAFSiJVNaQQhwRo5ym70vF6+ujycUmwZqqpFCSz9IRp++R5N1xndmc5e36X+8whhL6zG0r4wonJ3wg==
+"@babel/parser@^7.29.12":
+  version "7.29.20"
+  resolved "https://registry.npmjs.org/@babel/parser/-/parser-7.29.20.tgz"
+  integrity sha512-hp/uLQa2Si2A8J2gOh0q6rWHuJq3krhqPS9NiTUKj4VNZrnvNd+Dicy+Ot0uJTVKc63XLZnny0Rg9KdUZLvHKQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@babel/types" "^7.29.20"
 
-"@ckeditor/ckeditor5-alignment@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-alignment/-/ckeditor5-alignment-48.5.0.tgz"
-  integrity sha512-NQCPoMCj4EmkQLFIHRoT6EFU0YX195EmgUXeBaXkVYs/Vq3zceLyywHQ739x2xm2t98v3xrqOUoAkOPpo0q2pQ==
+"@babel/types@^7.29.20":
+  version "7.29.20"
+  resolved "https://registry.npmjs.org/@babel/types/-/types-7.29.20.tgz"
+  integrity sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@babel/helper-string-parser" "^7.29.20"
+    "@babel/helper-validator-identifier" "^7.29.20"
 
-"@ckeditor/ckeditor5-autoformat@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-autoformat/-/ckeditor5-autoformat-48.5.0.tgz"
-  integrity sha512-W8mEyRJ0HbaH7InH1GVopgT08mcll3LDFLJSWA5T4CWpNLy6JCBKyjr0X2GPJSTADJooNrNZFeiNwKKpp1XdFQ==
+"@ckeditor/ckeditor5-adapter-ckfinder@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-adapter-ckfinder/-/ckeditor5-adapter-ckfinder-49.3.0.tgz"
+  integrity sha512-g/yUfbLj4YBbpR6JVgvkVn0TPfA1hPkFB8trUHhC6q2z7e/8aJ2160rLUm6Psra76MisQkB63YVrqW4+0aa3pg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-heading" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-autosave@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-autosave/-/ckeditor5-autosave-48.5.0.tgz"
-  integrity sha512-guK+pprx4zb9R/6uCanKwMTqWVPgrWEtiqMJmVkqI27/6pBAGZOlySbADl/pCWgRiz4zq/FxkvWaSeHTBY/Qqg==
+"@ckeditor/ckeditor5-alignment@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-alignment/-/ckeditor5-alignment-49.3.0.tgz"
+  integrity sha512-teO4LkuxVqQh/kYANky57iVHsAhtqDJQz16zDLFGr/ecXTUh82GCGwAPm6Nl3qUhd+wzqWXGWLe+7aTguwpJRg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-basic-styles@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-basic-styles/-/ckeditor5-basic-styles-48.5.0.tgz"
-  integrity sha512-l1rod4O40fdIATGGVAqveo0DlG0JRflHzGaDeRnHPB1uO05y1V/Y/HetjIgkrL4x1aoZhJ0+3JO6x1EQZNyS7w==
+"@ckeditor/ckeditor5-autoformat@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-autoformat/-/ckeditor5-autoformat-49.3.0.tgz"
+  integrity sha512-HqeEgpKBNZ7Mk1X9OgFNEtOREUj7uMIge38Uo40QqeEDmohphY/PDFJ/e0IatHiPAKGEsnRkygylPyYAPt0z3Q==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-heading" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-block-quote@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-block-quote/-/ckeditor5-block-quote-48.5.0.tgz"
-  integrity sha512-9524oOQSgQXzAzk7PBk48HCpiSTICC94/55x4PjnSG7m96r0/5rkkwiPi3bk/Mir47p4oxtDrDFOsKmljNF/ig==
+"@ckeditor/ckeditor5-autosave@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-autosave/-/ckeditor5-autosave-49.3.0.tgz"
+  integrity sha512-9BNXPS4nlK7eUdgOAhpvQppss3+kFRFEADZnZI+SMzBj33OEl7VDQRkYKqomS6zFZ0UgpVsFh1rpFJBCrO0U6Q==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-bookmark@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-bookmark/-/ckeditor5-bookmark-48.5.0.tgz"
-  integrity sha512-KVNPpipR48APsU7hsByW4Y46ofxhu5HPefwf3Sazbo9uxQtI1od50NvGqgtjIJ/S7AKDndAWhb4cH1UB6mpwGQ==
+"@ckeditor/ckeditor5-basic-styles@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-basic-styles/-/ckeditor5-basic-styles-49.3.0.tgz"
+  integrity sha512-XvLTc6fzJCpsmUPqNJKX3b/E/AkIJskdbzTn+aESoVps/ZZsJBKZgQEpRG5xjWtZoEzeETSpZ6fuC1c0dk4vxQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-link" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-ckbox@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ckbox/-/ckeditor5-ckbox-48.5.0.tgz"
-  integrity sha512-IOzxirGHNWwIaP0hYdV4z7k3UcG/qZDhB0V6JkpxZszHhZfBn9U6WxZ++15Q4bMO4y0g7FNjxZXrQrEiQ2zUKA==
+"@ckeditor/ckeditor5-block-quote@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-block-quote/-/ckeditor5-block-quote-49.3.0.tgz"
+  integrity sha512-ZYVi6Cm5G/Iw/UE+s3Wm6RU0+zrEaKU5EdfIT5UxOerjvgQFEcNebIzi+jQ2BdR0XTYaIhsQyEHm6I8/KUYxqg==
   dependencies:
-    "@ckeditor/ckeditor5-cloud-services" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-link" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+
+"@ckeditor/ckeditor5-bookmark@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-bookmark/-/ckeditor5-bookmark-49.3.0.tgz"
+  integrity sha512-OKGVLOy8iY2W0Yk/cokqYQEGYIZU6sb6NXy6GXeiOPj0TjuJs1KB4NgKlGLAuirvnpqnSA2CdQG2jWOvurFHng==
+  dependencies:
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-link" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+
+"@ckeditor/ckeditor5-ckbox@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ckbox/-/ckeditor5-ckbox-49.3.0.tgz"
+  integrity sha512-GAeqSj7SLW2pc8qvcTegbE1kmc/qRfWx8zh+ZDphViKomr/EXnm+R+9YmfEBbXDhFmpROb2oTBT8ExQk+Bak3Q==
+  dependencies:
+    "@ckeditor/ckeditor5-cloud-services" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-link" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
     blurhash "2.0.5"
-    es-toolkit "1.45.1"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-ckfinder@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ckfinder/-/ckeditor5-ckfinder-48.5.0.tgz"
-  integrity sha512-C6f9Fv3Hei6Ebtq3/q/7E37lsQSgJr9klZdjJIBxWBkCSdZnAAgkbqEp/aDYK0jkT02DQW3IDdNphbeEQ/wi4g==
+"@ckeditor/ckeditor5-ckfinder@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ckfinder/-/ckeditor5-ckfinder-49.3.0.tgz"
+  integrity sha512-FnJxqnOuSovmtc22ZqvDxFCjpQ6XuqOz9FjbmLltdUdY7Rq0ndZS1rHgyweKL9iMpZjBKu2Zo7/5X+/XGqfYTw==
   dependencies:
-    "@ckeditor/ckeditor5-adapter-ckfinder" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-link" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-adapter-ckfinder" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-link" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-clipboard@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-clipboard/-/ckeditor5-clipboard-48.5.0.tgz"
-  integrity sha512-L24lSnM6AnS+kEg3RAsaKpwz0A6micDK/xYn0nahTMa4zqTqEeUQ0nS5tU7zpx8NSDjIjht9JtzrWarPWTGAzg==
+"@ckeditor/ckeditor5-clipboard@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-clipboard/-/ckeditor5-clipboard-49.3.0.tgz"
+  integrity sha512-Oh/mA/2xg6p1T4dbiVcejiohnV8ULW5m7jiEmypo8wX+FcnBTVGh+wBUozmhAzg+JbYW4BpJU46aiDDiXPg9Lg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-cloud-services@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-cloud-services/-/ckeditor5-cloud-services-48.5.0.tgz"
-  integrity sha512-8aO3orFozKIEW/+hJax5kNa13T5mVl0JcyQ1+8g+H1Q4k7+mN5Q03yl+uURsTzUVZpRldMhK8bToP093t3xxgg==
+"@ckeditor/ckeditor5-cloud-services@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-cloud-services/-/ckeditor5-cloud-services-49.3.0.tgz"
+  integrity sha512-eyLoyY6TF9NNXKO32u2BVFbO7wSdhjIT/1RGNxyOPzveeIYPLczoNUd/h6/s/9Y7bG5TrU1WhXSvD57wx9MuGg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-code-block@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-code-block/-/ckeditor5-code-block-48.5.0.tgz"
-  integrity sha512-ZfwluGtUBJdbB6dZb+NbVQF0qgxB7w875PkK/LKEkMENkDUu1TAxEyj6Pq4WuslfKQNRNcpfU58ZxD6EtBstfw==
+"@ckeditor/ckeditor5-code-block@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-code-block/-/ckeditor5-code-block-49.3.0.tgz"
+  integrity sha512-JsbnhzWnIriER/zP+JMEIwJmqR21kHIrIR64z5cq8/c+nrTrCr6f4REiqbECnpAlMxpu+KhScg4b/VDpgAXLeg==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-core@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-core/-/ckeditor5-core-48.5.0.tgz"
-  integrity sha512-fUjr284omwGoIlgRU2j94psUEgDmnZCLBc5/qQbaiDw6HPZp8h8VbqEM5gDJqTroKxu83CigW2rx2IMa5V/q5A==
+"@ckeditor/ckeditor5-core@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-core/-/ckeditor5-core-49.3.0.tgz"
+  integrity sha512-DG8LVvYGv+jNrlrEq0JcCH235zuJ1hpEcDEXAYFPfr6OY+jvKHPeJjaYz7fwymBS5biSnb1QwXzbf9C725lSXw==
   dependencies:
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-watchdog" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-easy-image@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-easy-image/-/ckeditor5-easy-image-48.5.0.tgz"
-  integrity sha512-7ptQMj2b+GnSYJmwRa+nrLkDAFHwqAmuebjGIDV4PoDy5++o8m4DMnlEpsAPXrw4d4irbiJUVauZDjT0ivPvDQ==
+"@ckeditor/ckeditor5-easy-image@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-easy-image/-/ckeditor5-easy-image-49.3.0.tgz"
+  integrity sha512-ESMqGJzOaJCOMDXa7QbO71GuVLvAgTQ3VyEj/Kdant45IuZ4lU/UrbIVupfxZI0yzE6+Lfw8pgFweY5I9iEyiA==
   dependencies:
-    "@ckeditor/ckeditor5-cloud-services" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-cloud-services" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-editor-balloon@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-balloon/-/ckeditor5-editor-balloon-48.5.0.tgz"
-  integrity sha512-Ry5N/Jq7J/++Hu3y9lyfhramVtBisMEJDqCmDl/eF0ikKVilq0tyPPie02qcIoVIFrf/spXlPAv4pWh19TjzSA==
+"@ckeditor/ckeditor5-editor-balloon@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-balloon/-/ckeditor5-editor-balloon-49.3.0.tgz"
+  integrity sha512-IcE4xEe2YnIcCW666w/5xDzE3LvexM0pk8vYGaHph+HcqSoBQ9XsVtKZ5NmrvWmK+l5WikMv/W+AIDPWEml7Mg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-editor-classic@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-classic/-/ckeditor5-editor-classic-48.5.0.tgz"
-  integrity sha512-+Mj7wUCqY3zWxkUiRwFS0JqgbjZhZGCuu2eCgpEau/+prQuzq+hYMRv2feNzWIBrOZCy1Ql8en+ye8iKDSuoEA==
+"@ckeditor/ckeditor5-editor-classic@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-classic/-/ckeditor5-editor-classic-49.3.0.tgz"
+  integrity sha512-VsxVrMr6+XDbKV16Lh/nkkr/VY/gEabMbbOEkakYc+JnOdTyMRJwfxqb8ffJwaRpGTqjcotv5dWYssfiX7asBA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-editor-decoupled@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-decoupled/-/ckeditor5-editor-decoupled-48.5.0.tgz"
-  integrity sha512-P/TQ9MqmA+NjfAAkZ6kYEVXZnxeUInrWSVZmsyCIcWdKTtJYuoT9XB5Vv96b59qWXgAy0vRWK/zC0uNPd/6qcQ==
+"@ckeditor/ckeditor5-editor-decoupled@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-decoupled/-/ckeditor5-editor-decoupled-49.3.0.tgz"
+  integrity sha512-sOtbeZUyWvAI5t11rAjDT6hjFmleleeuNnCa7+R/9pRy8ieieP6FuLJ9Lbctm0BmBinoiULmGfDuM27p+FEJiQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-editor-inline@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-inline/-/ckeditor5-editor-inline-48.5.0.tgz"
-  integrity sha512-qAbE49XsvwPUxxpXSIgRD1OPwoykrEiWHNXjryV055iwGbe32gwGecIwLtLM7YkuMAsgZ/W5NLx3BmGmHvdScw==
+"@ckeditor/ckeditor5-editor-inline@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-inline/-/ckeditor5-editor-inline-49.3.0.tgz"
+  integrity sha512-zILiDywQqeZFoGCRUpOK6aoaR+mTqccyaLgrfMZ0SdgIZ0rN3hYn/1sFzW/g4RKNfXU8S4L0Mbjljv81F1gzXA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-editor-multi-root@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-multi-root/-/ckeditor5-editor-multi-root-48.5.0.tgz"
-  integrity sha512-kTGf6nzL+jGVx6tcnAalj9Xj8E+rNXGGwDsJDOh5U3ulER8ms8n5w7RUiF//M1+UzRfJSIR6ZiZYH3gtHeQSPw==
+"@ckeditor/ckeditor5-editor-multi-root@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-editor-multi-root/-/ckeditor5-editor-multi-root-49.3.0.tgz"
+  integrity sha512-j9Ncw1fyEF999vPZAWEvfiyykZDgENHdgYEr/5IAo2QUM1BG4osf9gUUDY7Ay1mpTw89vUre/eQWQDwRDKq3gA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-emoji@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-emoji/-/ckeditor5-emoji-48.5.0.tgz"
-  integrity sha512-vq/9mBeTUjEvNHNJW2AqT/CLQEUThOdFgChjh1G76mFYEDLhMHfj6MyL2rWU/4WTdQxxP3tndq1N+J7/7utlzg==
+"@ckeditor/ckeditor5-emoji@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-emoji/-/ckeditor5-emoji-49.3.0.tgz"
+  integrity sha512-1l8Trz/rgePqU4ldFHX3H5j8wsS51bkxQO7ykU5rLGk/pP36u5yk6Zz8aB1cItfAJ1Y9afvFAQg1Ym7JOtE7bw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-mention" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-mention" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
     fuzzysort "3.1.0"
 
-"@ckeditor/ckeditor5-engine@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-engine/-/ckeditor5-engine-48.5.0.tgz"
-  integrity sha512-wTsSHsPhGwQJct8QJHOwe6W+jFNMF/QL8lQOPu0VVNPTklxrd0huPxU5k7WTKkjVAgHVzCMX+MvZn4eyCvmYEw==
+"@ckeditor/ckeditor5-engine@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-engine/-/ckeditor5-engine-49.3.0.tgz"
+  integrity sha512-b8rrZCpu+kJwYIDWUXcI5BQpoZHFfX0VPAwA3BMXp80MmG9JQivmCm6tB7yPYEvmefYdvxFsMmy8dj6SyondyQ==
   dependencies:
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-enter@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-enter/-/ckeditor5-enter-48.5.0.tgz"
-  integrity sha512-46qJl26/DfgVdec+8LKoTALqmtrUoKPa7RiP7mZuhNM3XVWcshIIqaSLI6gSsAEwNf2Gxvw0C7qGBq2BYtTXTQ==
+"@ckeditor/ckeditor5-enter@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-enter/-/ckeditor5-enter-49.3.0.tgz"
+  integrity sha512-ekgfTS+cMU1ASY8n+1xmItJtenamx4Hmh2ZVNN8SATVCUC22p8GmB6eEQ+niC7JXoX6/6hrGfqqtifFUeVYTMQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-essentials@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-essentials/-/ckeditor5-essentials-48.5.0.tgz"
-  integrity sha512-7hLk4Al2AAoDBlk+vkOR7icReXcGrG50esSI9CPKKeR+aPBoCX+3ny9xYivDAoHs32jf6DhvlYqPcMWYYl53EA==
+"@ckeditor/ckeditor5-essentials@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-essentials/-/ckeditor5-essentials-49.3.0.tgz"
+  integrity sha512-s0udeFI1xkR2erWxjWV5ZTfst3+z9QbA+3tM20hJE01PyZA9HMB6OiaPQoQnJ3OHhxdIkKOMzkgyL0xE9BGlxA==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-select-all" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-undo" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-select-all" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-undo" "49.3.0"
 
-"@ckeditor/ckeditor5-find-and-replace@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-find-and-replace/-/ckeditor5-find-and-replace-48.5.0.tgz"
-  integrity sha512-y0FkNWLtDPiplE5nQk0l498tMxRrZpwOFEUu2usQoGA/pdm6JRYOeVpx6f9AFwCCmoRU/8PQxTk0KE5HNBCCXA==
+"@ckeditor/ckeditor5-find-and-replace@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-find-and-replace/-/ckeditor5-find-and-replace-49.3.0.tgz"
+  integrity sha512-vfX9lY1p5+KTipgf+VIR9akTicefCEWVy9tkTCTIltyRgSyD1TodpafBMYNz/hvMb58gza//seczbyhan9qjYQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-font@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-font/-/ckeditor5-font-48.5.0.tgz"
-  integrity sha512-L8mXE5qKNKGexOZ+NjCtYORTbCn3HI3xvpUkaLQHs3CY2uNfQkq6vuFgNUT8nSXzU5tiCKkt9833caCRZwFMsw==
+"@ckeditor/ckeditor5-font@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-font/-/ckeditor5-font-49.3.0.tgz"
+  integrity sha512-gx1HVD4ozjlCUjWhWeMx9Vy8Em+/iYZxjVycx2zvNvfvnU/+PzvHI+SkWcXxn02AnVs+wKpMF2uwu5Bb76kUVQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-fullscreen@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-fullscreen/-/ckeditor5-fullscreen-48.5.0.tgz"
-  integrity sha512-d8fvz8tW5FKYHCd73UxC2vjcz79U+aTe8292pmjyZRLFuX7nZg012CMy5J2rBz0YYv2GSj6EBtMeArezWNICMg==
+"@ckeditor/ckeditor5-fullscreen@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-fullscreen/-/ckeditor5-fullscreen-49.3.0.tgz"
+  integrity sha512-JhswhVRdoraH4H8HnbLmyAW6Fx5Kn38Rspq15AQ20Q1SdEH15QS043xjrz7jmLpixZe+cVv4TRUaEOynofFxOw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-editor-classic" "48.5.0"
-    "@ckeditor/ckeditor5-editor-decoupled" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-editor-classic" "49.3.0"
+    "@ckeditor/ckeditor5-editor-decoupled" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-heading@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-heading/-/ckeditor5-heading-48.5.0.tgz"
-  integrity sha512-M49LQvWkaCCdA0y2eB7L+P15f0ZYVDcqBJZfD6crdCu85izu5DUWryKdqedPM0qfPAwmatT6lLoFT9ST3wgddQ==
+"@ckeditor/ckeditor5-heading@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-heading/-/ckeditor5-heading-49.3.0.tgz"
+  integrity sha512-LBgyBkch8G/jMkXD29UAJGo20Tmphr5xUpsqpthD0kfVWNaxv/x0JVi4uZonuz58SWHhZKLsP8CqFeu1j7l5LQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-paragraph" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-paragraph" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-highlight@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-highlight/-/ckeditor5-highlight-48.5.0.tgz"
-  integrity sha512-t4HAfnOrTKuRV1K9no52TfAsx0MZkTdXchq6nUOoB90GgPTYWGZ86Fxl1MFm2pkUTzpUzzzJqCxCOcU81uXtGg==
+"@ckeditor/ckeditor5-highlight@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-highlight/-/ckeditor5-highlight-49.3.0.tgz"
+  integrity sha512-VuopASYxza58NFQlpPaSDGpnoN1dL5zZUZZTavnJMYSw74vhfLgqjA4QxA60tVXoCIE8ymco2EM8rwwoXsRWgA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-horizontal-line@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-horizontal-line/-/ckeditor5-horizontal-line-48.5.0.tgz"
-  integrity sha512-tMwo/D438B2qClYma4GkSFxmUeQ0RkEFiAw2hEzQlvKcVCHY0///He+Rn2Hnoxeg1UbtUFF6P9D7ZJRgAzdvUg==
+"@ckeditor/ckeditor5-horizontal-line@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-horizontal-line/-/ckeditor5-horizontal-line-49.3.0.tgz"
+  integrity sha512-x60juAmkOfRfbakeYCz7iLY5DcBHkdmrH5cw7faM/PvBTeQkg/MXeEh2uAqP2LpUbMhe26dKlphVt/td4aJrgA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
 
-"@ckeditor/ckeditor5-html-embed@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-html-embed/-/ckeditor5-html-embed-48.5.0.tgz"
-  integrity sha512-ABDNvsGHf9U3M4aXovxcjMmElOzWrJDwIfzaAm5MDa/FVnkmnCH1ccXDk9s5pd//meuduuJ0U6dCpDC2gTap3w==
+"@ckeditor/ckeditor5-html-embed@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-html-embed/-/ckeditor5-html-embed-49.3.0.tgz"
+  integrity sha512-9qf1S+7Ws6w0uY/5NwB0yFEdXIQaGQfOIRoG8zZopnPp5fF6Z537f80VIJGAuICydPC2yiVxIW/BVMPI40LUsg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
 
-"@ckeditor/ckeditor5-html-support@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-html-support/-/ckeditor5-html-support-48.5.0.tgz"
-  integrity sha512-gChY8BV28287H2+gGABkU9aPjQkFQ+6meR32QucUiWwOLwM7C8f1l5CvEQdfBbruwk+ykzlsQ7eaI+nvnMhvJw==
+"@ckeditor/ckeditor5-html-support@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-html-support/-/ckeditor5-html-support-49.3.0.tgz"
+  integrity sha512-lK9/UkBfxQAxbmnkUU2kD+Ci9FLg/0L9u/X3Nd7nZ8uk/UW9wHEVkIU1W/rNdSlQI8v3zA3nxY20/0if2k/WwQ==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-heading" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-list" "48.5.0"
-    "@ckeditor/ckeditor5-remove-format" "48.5.0"
-    "@ckeditor/ckeditor5-table" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-heading" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-list" "49.3.0"
+    "@ckeditor/ckeditor5-remove-format" "49.3.0"
+    "@ckeditor/ckeditor5-table" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-icons@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-icons/-/ckeditor5-icons-48.5.0.tgz"
-  integrity sha512-7IREd6IXXj3qNEbMAthUxAFIdf6i5MBi0BbyUN8gJV4u/vdF8dIxJf0LouxfH+9ZFG36gqH9okEsOvJvbDQSrQ==
+"@ckeditor/ckeditor5-icons@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-icons/-/ckeditor5-icons-49.3.0.tgz"
+  integrity sha512-iPHNgMTbEmC9Fhzp82BX9kvrz8ZH8ipF6NKYu+LenaFei9Hr/gAhOePh7xpX3bZvL3s/hyoIheT+1XZL9OVSvw==
 
-"@ckeditor/ckeditor5-image@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-image/-/ckeditor5-image-48.5.0.tgz"
-  integrity sha512-5rLxdIa23ByR0zxdcBLrentrNmDMupFcssEZTDvio6du186ln6T0RVCDjnik271t+VVhlA+WnlRV+483kq+RXw==
+"@ckeditor/ckeditor5-image@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-image/-/ckeditor5-image-49.3.0.tgz"
+  integrity sha512-hp2vp5XSp/BjgamZaI8WfPrQucR5PMBhS8RNfelPiPgu2ysGfrnsYoRSBmAAqZrA41TDq7cNlkJPveQYOzlL3w==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-undo" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-undo" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-indent@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-indent/-/ckeditor5-indent-48.5.0.tgz"
-  integrity sha512-jHraPae6dBjnoONfJcYTrHAxFY5j3MZEpPExyhjfHPkIuaHt8eDktEs7YUT3Cqf5CzyOM/1HbGsYXcI6PJ9X6g==
+"@ckeditor/ckeditor5-indent@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-indent/-/ckeditor5-indent-49.3.0.tgz"
+  integrity sha512-Bkasl6tul8m6M5EccWRPkkxsBXbtR1Hv69h9RJX2tkcxxJqJ9iOyKLSwminPnYygSfbslQV/EIC2esD1SQ8Jhg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-heading" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-list" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-heading" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-list" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
 "@ckeditor/ckeditor5-integrations-common@^2.4.0":
   version "2.4.1"
   resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-integrations-common/-/ckeditor5-integrations-common-2.4.1.tgz"
   integrity sha512-DKBMAoKuNWebCFQurX748FP/D8QzfQs7cW5BCJVYRjz0bgbhV33Wj15zKVtByaNLLLOy/fKcYPGHv06KVc4k/Q==
 
-"@ckeditor/ckeditor5-language@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-language/-/ckeditor5-language-48.5.0.tgz"
-  integrity sha512-IDsXyQwd/wNvJ0nE8OnumJma1j7Dpr2fUDl03TuOLTzS0UdsgHM0690radgphlPvdtGXMJ4MPXJ6U5cPgy4X9g==
+"@ckeditor/ckeditor5-language@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-language/-/ckeditor5-language-49.3.0.tgz"
+  integrity sha512-aCfp0fJDZPeVT0CJIKyLW7xPKle/aWsnogrGwQYYiWOHUbJqU3R+Nd8TCFgN0c1zdTxY5yms0+wKQE9Zd0mmiQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-link@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-link/-/ckeditor5-link-48.5.0.tgz"
-  integrity sha512-WDaBrWujCGxdnxWwUf2wqmAqme9cmt9weicAaAP1xvi7Ht+jSBumNBFUEJnhSiORraM1ZD6HBSTHzEFobduhGA==
+"@ckeditor/ckeditor5-link@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-link/-/ckeditor5-link-49.3.0.tgz"
+  integrity sha512-TOiyyqNnv9rN6IvQHAg1eS4Z/baK40I2CBSIckgpibYOLEnSk5sL8883YozG3Y1KArZliU3vZ2uOy9kuurXzWQ==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-list@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-list/-/ckeditor5-list-48.5.0.tgz"
-  integrity sha512-rJq0u4u+jxQvIEB4W/zOoMqsgZRoKqylRFn+Y1xMPBdHV3m/3RY8y9YjpjeS6Ju1pyiZeowvNVBZOSjhK4Ps0w==
+"@ckeditor/ckeditor5-list@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-list/-/ckeditor5-list-49.3.0.tgz"
+  integrity sha512-KWH8i5wLHbd1GX3j11NiVgvNzFxc5scxwZ5bpeRjlNrB5ynICPzXLs+386rMoGzyuGkL9Q+W7hCSce4ioj9s+A==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-font" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-font" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-markdown-gfm@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-markdown-gfm/-/ckeditor5-markdown-gfm-48.5.0.tgz"
-  integrity sha512-Lp+XzwSD5Sn8F/+ckkvZzYeXcZicJNQL4LvCindL739ATCk5/TQRybSG8xKks5YwBBY81S1FuXBhqZLJGjDylw==
+"@ckeditor/ckeditor5-markdown-gfm@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-markdown-gfm/-/ckeditor5-markdown-gfm-49.3.0.tgz"
+  integrity sha512-oJHq++wCXz36MATylIJ8n1h1gbMcgKtVuIhEDujao/7a6H49K02LfoUq5Ft2AwqiVkWm1ZOWBcI4x/UuO3E1kQ==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
     hast-util-from-dom "5.0.1"
     hast-util-to-html "9.0.5"
     hastscript "9.0.1"
-    rehype-dom-parse "5.0.2"
     rehype-dom-stringify "4.0.2"
     rehype-remark "10.0.1"
     remark-breaks "4.0.0"
@@ -522,226 +506,226 @@
     unified "11.0.5"
     unist-util-visit "5.0.0"
 
-"@ckeditor/ckeditor5-media-embed@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-media-embed/-/ckeditor5-media-embed-48.5.0.tgz"
-  integrity sha512-RS8utQMZ39s5dIzqrGRs8No47sZkMIxzhoHFxvmO4iU/+X5x3SCynUOr3Qu/IKAnrqUslLsFoROOXeRTyIj7xw==
+"@ckeditor/ckeditor5-media-embed@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-media-embed/-/ckeditor5-media-embed-49.3.0.tgz"
+  integrity sha512-DFuUbKBnzKfFWY6LnLyuGJTPkWmjzxgbzmPJXm/qZNFhBtu1xbma5NPibIawyyKlloWeaLiecfzt2XwPjQlakQ==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-undo" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-undo" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
 
-"@ckeditor/ckeditor5-mention@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-mention/-/ckeditor5-mention-48.5.0.tgz"
-  integrity sha512-74t+Os7MQ5l1QEXFPYFS9fdHyFoNlsnjrnuFctNCzBMZXTkrjoojakxXdpgdEi2ZkaNhSe8ul9hi4nWLbm3DWw==
+"@ckeditor/ckeditor5-mention@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-mention/-/ckeditor5-mention-49.3.0.tgz"
+  integrity sha512-3g9HTkhhhs9L/l2dP1MJe1LN6TDUbggJisO+KQgjpSwaBqotAd0lBnfsCN/UepnP2k83KelxfmXmqtzAw7U8zg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-minimap@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-minimap/-/ckeditor5-minimap-48.5.0.tgz"
-  integrity sha512-5kVZsLzodRHEnBSqd1E5ImM72veL6sSaGU/hfOPSfqCY+Tvtsa/YsyNK/+ZF/YguJr+cfGS3y62zG0PgbITaog==
+"@ckeditor/ckeditor5-minimap@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-minimap/-/ckeditor5-minimap-49.3.0.tgz"
+  integrity sha512-4jsiPOLfIq1L/DdXHBdTwANwMXSjsjaKK7+6bOiOXmYLhp8Dqa5YPjsl8SwXv2M0uGcXrsXwXcregw4lh2QapQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-page-break@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-page-break/-/ckeditor5-page-break-48.5.0.tgz"
-  integrity sha512-4HcQrpzlRN0UhdGB8o+Wd05vFPXSTDO5/nm9qBXWDQnvmlOvTvn+NloQmZ2041BkGOZV4Y+H8VTC3OMYNd7RYg==
+"@ckeditor/ckeditor5-page-break@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-page-break/-/ckeditor5-page-break-49.3.0.tgz"
+  integrity sha512-SjllAbSd75Cm6tqN2qWyOPNJtcIn/6PrpjUZK27PPsA2snUv4mSxwhrNBotsjwZoOzdh2W04/zjZVrZEvTi4cQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
 
-"@ckeditor/ckeditor5-paragraph@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-paragraph/-/ckeditor5-paragraph-48.5.0.tgz"
-  integrity sha512-yE+b/gNQakqwC0Jo3ofEKAvg8AfIs0REcnSOUt837TidIqGPmRAWRDG9OaThAIX1pLw0o4NSiDAYdXGZiMHcqA==
+"@ckeditor/ckeditor5-paragraph@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-paragraph/-/ckeditor5-paragraph-49.3.0.tgz"
+  integrity sha512-IxF/gRaYglNboTJQXTZvVA2erFC5oafRH/WRHjYFwa0fDJmxc6+zMPSEa44TwhY0r1lrudA3mZWZ2xbV8iCWAg==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-paste-from-office@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-paste-from-office/-/ckeditor5-paste-from-office-48.5.0.tgz"
-  integrity sha512-MSG2rENKuH1U1UHom7rYjqibIgSpwVWGcuR3KgitjElwdWtSXkBy1YYAu68ZCTN6Cn/E+Iou9YEVCY7VMWkR0g==
+"@ckeditor/ckeditor5-paste-from-office@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-paste-from-office/-/ckeditor5-paste-from-office-49.3.0.tgz"
+  integrity sha512-pTCj1Y9qEQmEgU0PrD8pbiPeA9fmWx2PIxV3ghMpkwt/qIn5IQb7mf7full3G38N6BjladLAq8bqfa8OOrkEfw==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-remove-format@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-remove-format/-/ckeditor5-remove-format-48.5.0.tgz"
-  integrity sha512-1bA4OOTBi/baEb8cAkACYdYh9G4Df0IudAEGTfMHsx1eXTFpndN7DbzsC+XFjQCkok4lmmg7Sj1l1YTwnBIhVA==
+"@ckeditor/ckeditor5-remove-format@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-remove-format/-/ckeditor5-remove-format-49.3.0.tgz"
+  integrity sha512-7OAYlozYqj7DdaXeT1MM2PH5ojDINYgEiD1q5S/HzWqrtUEU2vsth0gUfeketKQGowHXp9n8KB01RY5+gaV2Aw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-restricted-editing@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-restricted-editing/-/ckeditor5-restricted-editing-48.5.0.tgz"
-  integrity sha512-EdCDAZKVq0+FcUJXPv1bpC8zVeScRqdUV+DRjJovnI/ujYwD3ngfgFidRbON85jq5n0v1nBfSUSVCamr5fVxYQ==
+"@ckeditor/ckeditor5-restricted-editing@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-restricted-editing/-/ckeditor5-restricted-editing-49.3.0.tgz"
+  integrity sha512-VuneZnBxzFhY1UghmSVNIUF7lspz6CMHjtL8dCu8JfNSZJ7JQVYqBtVaKKRrVax4NdK8wfDGpyEAyH4gtJpJCQ==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-select-all@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-select-all/-/ckeditor5-select-all-48.5.0.tgz"
-  integrity sha512-KQiAgTX2D66eQTqmX8IiCJTkYfKXRuB0GMsArTGfIIap6u22HgGuF5aMOdw1AQLB6d1pRCt4E+5iFUNyB0BYbQ==
+"@ckeditor/ckeditor5-select-all@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-select-all/-/ckeditor5-select-all-49.3.0.tgz"
+  integrity sha512-E4zALxw1j0W3h5Yl/4kGqfuDP3FPeKMcTyYPnBUwrGPJ/ODEv/CKlpcXRjej7CbkPwzdnYaagWzPZfaVDOdCKw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-show-blocks@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-show-blocks/-/ckeditor5-show-blocks-48.5.0.tgz"
-  integrity sha512-+lHJLkQoFY1hBHJI+qiccqsKXM317oSXkpXmLEp4yvTTQ3ZSQQbLFcaqV9BSzG3E8arzR0trxK1ZIBaIO1KN/A==
+"@ckeditor/ckeditor5-show-blocks@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-show-blocks/-/ckeditor5-show-blocks-49.3.0.tgz"
+  integrity sha512-NXHD4U9Po/JQXSyz+jb5odiMH2u4rt+WDZrLbeEnuXzug3xWodCk/Rt1HngxMltTFKtMPI+vVUgtVJ5lYpZGyw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-source-editing@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-source-editing/-/ckeditor5-source-editing-48.5.0.tgz"
-  integrity sha512-1aUV6s37zfgi7cOwd/O/KpTkdY4sgkxG+QUM/6XGpBAZAbzXtJX6HAHUsUIxUrv/FnFZAeJSG479qyPoKZjG/w==
+"@ckeditor/ckeditor5-source-editing@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-source-editing/-/ckeditor5-source-editing-49.3.0.tgz"
+  integrity sha512-P97sQ8qbu+ctlZOwvsIjAVY4j44LZFuElHhj1eVZY2A/yjK7JochgHZDoYgmuvm5TMCofHL1DeXE24FjCbESeA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-special-characters@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-special-characters/-/ckeditor5-special-characters-48.5.0.tgz"
-  integrity sha512-4D06qAyCQDvyp2bq38JtRJqDzqb+dTsVV5nmjYoBQG0rbL/yYGzSf8WDDI7cULIR375qMxkLoT1oqcT/9Gn2oQ==
+"@ckeditor/ckeditor5-special-characters@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-special-characters/-/ckeditor5-special-characters-49.3.0.tgz"
+  integrity sha512-EGYhGsAWrtaiUYimOP/OBT6q/Fwvj7FqlNfKf+5fa/CLQyPfMcE83LirdcrspDWyhjc4BscA7uGaUn3itN6iSw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-style@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-style/-/ckeditor5-style-48.5.0.tgz"
-  integrity sha512-H02WjaSEdUympGICVtRSbTzN75ch0oe0GTIXztVOA7q2E+BU990KhUaTqwDCw+enolkB4HfFPewzqiYUPhxjuQ==
+"@ckeditor/ckeditor5-style@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-style/-/ckeditor5-style-49.3.0.tgz"
+  integrity sha512-MPps5qw5EO239581Z22H2mBinaMsSQRfgLtaefn+bS6NGLqfqz2/rlLKI35vHz8vvQwH86YVTQCCQmF7xy55tQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-html-support" "48.5.0"
-    "@ckeditor/ckeditor5-list" "48.5.0"
-    "@ckeditor/ckeditor5-table" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-html-support" "49.3.0"
+    "@ckeditor/ckeditor5-list" "49.3.0"
+    "@ckeditor/ckeditor5-table" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-table@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-table/-/ckeditor5-table-48.5.0.tgz"
-  integrity sha512-tvzAO7NGkEJ6EsinAXFK/CryFMSZOUMjH8uE0+OHdSApCWUSKS1EHdWrOXdhY8DD9sH359RfA/dzg7OLiaLubg==
+"@ckeditor/ckeditor5-table@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-table/-/ckeditor5-table-49.3.0.tgz"
+  integrity sha512-ckZeDpFq1FFWRcuU0JqBV8JM1AmTNs8kYbJ4YieRlHmNWv45+MC7b8d1WlobOuoXeaI3lHS3b77zKGp5w/KkwA==
   dependencies:
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-typing@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-typing/-/ckeditor5-typing-48.5.0.tgz"
-  integrity sha512-6DaDZyj7Wrvree65ZqqwkRslY502hVkjVmJXstO88yZSEBlChmgx5jlDZV3LXpl1DYf78bzJOWkso9pkkSOBrw==
+"@ckeditor/ckeditor5-typing@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-typing/-/ckeditor5-typing-49.3.0.tgz"
+  integrity sha512-kh8cQ6ejpfH1ForDR2zdLDmsCR3QUkC3MGMKexHh0F9i2qARU/XjogNqRZjc0IVpZsMmg+NkxLX5An5RWB3rPA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-ui@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ui/-/ckeditor5-ui-48.5.0.tgz"
-  integrity sha512-3x0zh2LzQQstR7ER2IYZ8GAzcQt0qkI1MdeYCpw0PwVytBX6qoW7uSAgNi6bWUhe3m0c/b/zS7dsrEXw5SEPgw==
+"@ckeditor/ckeditor5-ui@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-ui/-/ckeditor5-ui-49.3.0.tgz"
+  integrity sha512-xSVue7k7mi5WkE1ZhdYEeWi5MP5/aaZ/Ze1WzZZ41f2t5tQTNKQUcuvjqFcTReDd2TcUnmphN+LuBmSn6UYKCQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-editor-multi-root" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-editor-multi-root" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
     "@types/color-convert" "2.0.4"
     color-convert "3.1.0"
     color-parse "2.0.2"
-    es-toolkit "1.45.1"
+    es-toolkit "1.52.0"
     vanilla-colorful "0.7.2"
 
-"@ckeditor/ckeditor5-undo@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-undo/-/ckeditor5-undo-48.5.0.tgz"
-  integrity sha512-tgA+v3uio2VMI3OB5TodPFwhk4Ip1D9gpWylhCaSUE/utoIuQp66Z7JI1UN7BTtGOloUx7CgX6piV98lCKKJ9A==
+"@ckeditor/ckeditor5-undo@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-undo/-/ckeditor5-undo-49.3.0.tgz"
+  integrity sha512-44gze621CHTM5Z7gE11iFr5y413c7HszxR+bc4Rgx/kllgsuskdoxUaeU9p3pBd7AB0tnIyNM6kFFpA/I6wYhw==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-upload@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-upload/-/ckeditor5-upload-48.5.0.tgz"
-  integrity sha512-6Eq7CUroIevXHykJsq/mXVSv8w+M6tUxQ3TV7YAM2Uwj+bcvlR7YsDAw9SM8ffGLMGEwKLJcUB5DWsqE8juo5w==
+"@ckeditor/ckeditor5-upload@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-upload/-/ckeditor5-upload-49.3.0.tgz"
+  integrity sha512-nlQDUcc0wZPoX6f/xMQQ348i1Lym5McU7mgFgC1LyhMWXUmkxMpSGPWcKTW99CVuBrM9HbIt61ZCKh9QIWeYxA==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
 
-"@ckeditor/ckeditor5-utils@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-utils/-/ckeditor5-utils-48.5.0.tgz"
-  integrity sha512-B2YBUwEfVNcdfRufG9SfSw+xbZ1e0iSr38IE466erxMZV0CaFNkSxP7x2l8r+SANC39v5iBwLh8V71RHL2aSbQ==
+"@ckeditor/ckeditor5-utils@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-utils/-/ckeditor5-utils-49.3.0.tgz"
+  integrity sha512-R5ZsmUzF4i5fj0oKlT34WV/EjS5ost1sJei83o1GMLTiUxsSVDoxUtZvFwo4/qAfrELNlL8KL5sNZIs2yXz2YQ==
   dependencies:
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    es-toolkit "1.52.0"
 
 "@ckeditor/ckeditor5-vue@^8.2.0":
   version "8.2.0"
@@ -751,62 +735,47 @@
     "@ckeditor/ckeditor5-integrations-common" "^2.4.0"
     lodash-es "^4.18.1"
 
-"@ckeditor/ckeditor5-watchdog@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-watchdog/-/ckeditor5-watchdog-48.5.0.tgz"
-  integrity sha512-BcPvZ5I5EZcd9Hw9bB7D6mz92LlU4NwDAhS1qjz6+wlBrT02CkzQmAmucykrRODmWTOa505HxzOQzsz8bdnYFQ==
+"@ckeditor/ckeditor5-widget@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-widget/-/ckeditor5-widget-49.3.0.tgz"
+  integrity sha512-xILTztL0hiIGdTFR6tKggB1Ivn3/YGkfh7kzyZEwX6z9dvGugiUMsL1xn1ktlTAO3sTVlNP634NOYknNqQDurQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
-"@ckeditor/ckeditor5-widget@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-widget/-/ckeditor5-widget-48.5.0.tgz"
-  integrity sha512-H7SE2xZNrJg53LqodC2L+QmZYIj+b2rfE7CLhPVHs6pGQnRx+uFwgHesWqw1KrUW+GXeXBKS1Z8+TQgxJy5KZA==
+"@ckeditor/ckeditor5-word-count@49.3.0":
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-word-count/-/ckeditor5-word-count-49.3.0.tgz"
+  integrity sha512-XVuaSGLspMhaCvpFKg8cVdvPxW7+NEDikFV7K2WtZDGy08WJ6TjVD9cgrCqjyVAH65+11KPR3yiGGCTQyXufpQ==
   dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
-
-"@ckeditor/ckeditor5-word-count@48.5.0":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/@ckeditor/ckeditor5-word-count/-/ckeditor5-word-count-48.5.0.tgz"
-  integrity sha512-y5IbxM49JpW67SVf3Ax4ZliTdgd8O3N+C1Z7nfSOkVFO9Cug2fs1b7wdNGAXsll2hm8lZsLqpgLewvXB5X+QJg==
-  dependencies:
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    es-toolkit "1.45.1"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    es-toolkit "1.52.0"
 
 "@date-fns/tz@^1.5.0":
   version "1.5.0"
   resolved "https://registry.npmjs.org/@date-fns/tz/-/tz-1.5.0.tgz"
   integrity sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==
 
-"@esbuild/win32-x64@0.19.12":
-  version "0.19.12"
-  resolved "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.19.12.tgz"
-  integrity sha512-T1QyPSDCyMXaO3pzBkF96E8xMkiRYbUEZADd29SyPGabqxMViNoii+NcK7eWJAEoU6RZyEm5lVSIjTmcdoB9HA==
-
 "@eslint-community/eslint-utils@^4.2.0", "@eslint-community/eslint-utils@^4.4.0":
-  version "4.4.0"
-  resolved "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.4.0.tgz"
-  integrity sha512-1/sA4dwrzBAyeUoQ6oxahHKmrZvsnLCg4RfxW3ZFGGmQkSNQPFNLV9CUEFQP1x9EYXHTo5p6xdhZM1Ne9p/AfA==
+  version "4.10.1"
+  resolved "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.10.1.tgz"
+  integrity sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==
   dependencies:
-    eslint-visitor-keys "^3.3.0"
+    eslint-visitor-keys "^3.4.3"
 
 "@eslint-community/regexpp@^4.10.0", "@eslint-community/regexpp@^4.6.1":
-  version "4.11.1"
-  resolved "https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.11.1.tgz"
-  integrity sha512-m4DVN9ZqskZoLU5GlWZadwDnYo3vAEydiUayB9widCl9ffWx2IvPnp6n3on5rJmziJSw9Bv+Z3ChDVdMwXCY8Q==
+  version "4.12.4"
+  resolved "https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.4.tgz"
+  integrity sha512-1qH3WeISXHFS8P3QI0lntHlMrlfTh1OarxlRbPNDEkSCqoyXC3apBE7MDyRKOL8HpuW48aQtff30wvEFww/4ww==
 
 "@eslint/eslintrc@^2.1.4":
   version "2.1.4"
@@ -835,7 +804,7 @@
   dependencies:
     "@floating-ui/utils" "^0.2.12"
 
-"@floating-ui/dom@^1.7.6":
+"@floating-ui/dom@^1.8.0":
   version "1.8.0"
   resolved "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz"
   integrity sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==
@@ -843,24 +812,23 @@
     "@floating-ui/core" "^1.8.0"
     "@floating-ui/utils" "^0.2.12"
 
-"@floating-ui/utils@^0.2.11", "@floating-ui/utils@^0.2.12":
+"@floating-ui/utils@^0.2.12":
   version "0.2.12"
   resolved "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz"
   integrity sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==
 
-"@floating-ui/vue@^1.1.11":
-  version "1.1.11"
-  resolved "https://registry.npmjs.org/@floating-ui/vue/-/vue-1.1.11.tgz"
-  integrity sha512-HzHKCNVxnGS35r9fCHBc3+uCnjw9IWIlCPL683cGgM9Kgj2BiAl8x1mS7vtvP6F9S/e/q4O6MApwSHj8hNLGfw==
+"@floating-ui/vue@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.npmjs.org/@floating-ui/vue/-/vue-2.0.1.tgz"
+  integrity sha512-043dyEKD9TDSfz080YH2vobubgg+NIo/9Fw4RAl7sEMpD8Am1DNrrSTl/GpMBjyGHoD/FbJY2QLawY+HSQsEIA==
   dependencies:
-    "@floating-ui/dom" "^1.7.6"
-    "@floating-ui/utils" "^0.2.11"
-    vue-demi ">=0.13.0"
+    "@floating-ui/dom" "^1.8.0"
+    "@floating-ui/utils" "^0.2.12"
 
 "@fortawesome/fontawesome-free@^7.3.0":
-  version "7.3.0"
-  resolved "https://registry.npmjs.org/@fortawesome/fontawesome-free/-/fontawesome-free-7.3.0.tgz"
-  integrity sha512-Yw4Qa43P6e4Xwh0TwEUkHQNRJInWaqIBo73VJmns3j2AIlZPAvUcR4yGIxCPqPRCgyJ5KIVIalF/I1GxhZ/Kgw==
+  version "7.3.1"
+  resolved "https://registry.npmjs.org/@fortawesome/fontawesome-free/-/fontawesome-free-7.3.1.tgz"
+  integrity sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==
 
 "@humanwhocodes/config-array@^0.13.0":
   version "0.13.0"
@@ -882,71 +850,61 @@
   integrity sha512-93zYdMES/c1D69yZiKDBj0V24vqNzB/koF26KPaagAfd3P/4gUlh3Dys5ogAK+Exi9QyzlD8x/08Zt7wIKcDcA==
 
 "@iconoir/vue@^7.12.1":
-  version "7.12.1"
-  resolved "https://registry.npmjs.org/@iconoir/vue/-/vue-7.12.1.tgz"
-  integrity sha512-M8HO9kiDSX42oHexrRjLLFMJPflcQ9ELVjHp3LlqXsOypV8L+xa1rgmm8oh4Ebir4EID7h4VFU+fPUrip4PRyw==
+  version "7.12.2"
+  resolved "https://registry.npmjs.org/@iconoir/vue/-/vue-7.12.2.tgz"
+  integrity sha512-gCZ8pu7ePpXwTpOx/J2A8yZ3TCiGDZuS5AwgJYiJeqvvpB1wkLdVGCynURsOGy3Hl7QeA1CXgxiutSla1kzxWA==
 
-"@intlify/core-base@9.14.1":
-  version "9.14.1"
-  resolved "https://registry.npmjs.org/@intlify/core-base/-/core-base-9.14.1.tgz"
-  integrity sha512-rG5/hlNW6Qfve41go37szEf0mVLcfhYuOu83JcY0jZKasnwsrcZYYWDzebCcuO5I/6Sy1JFWo9p+nvkQS1Dy+w==
+"@intlify/core-base@9.14.5":
+  version "9.14.5"
+  resolved "https://registry.npmjs.org/@intlify/core-base/-/core-base-9.14.5.tgz"
+  integrity sha512-5ah5FqZG4pOoHjkvs8mjtv+gPKYU0zCISaYNjBNNqYiaITxW8ZtVih3GS/oTOqN8d9/mDLyrjD46GBApNxmlsA==
   dependencies:
-    "@intlify/message-compiler" "9.14.1"
-    "@intlify/shared" "9.14.1"
+    "@intlify/message-compiler" "9.14.5"
+    "@intlify/shared" "9.14.5"
 
-"@intlify/message-compiler@9.14.1":
-  version "9.14.1"
-  resolved "https://registry.npmjs.org/@intlify/message-compiler/-/message-compiler-9.14.1.tgz"
-  integrity sha512-MY8hwukJBnXvGAncVKlHsqKDQ5ZcQx4peqEmI8wBUTXn4pezrtTGYXNoz81cLyEEHB+L/zlKWVBSh5TiX4gYoQ==
+"@intlify/message-compiler@9.14.5":
+  version "9.14.5"
+  resolved "https://registry.npmjs.org/@intlify/message-compiler/-/message-compiler-9.14.5.tgz"
+  integrity sha512-IHzgEu61/YIpQV5Pc3aRWScDcnFKWvQA9kigcINcCBXN8mbW+vk9SK+lDxA6STzKQsVJxUPg9ACC52pKKo3SVQ==
   dependencies:
-    "@intlify/shared" "9.14.1"
+    "@intlify/shared" "9.14.5"
     source-map-js "^1.0.2"
 
-"@intlify/shared@9.14.1":
-  version "9.14.1"
-  resolved "https://registry.npmjs.org/@intlify/shared/-/shared-9.14.1.tgz"
-  integrity sha512-XjHu6PEQup9MnP1x0W9y0nXXfq9jFftAYSfV11hryjtH4XqXP8HrzMvXI+ZVifF+jZLszaTzIhvukllplxTQTg==
+"@intlify/shared@9.14.5":
+  version "9.14.5"
+  resolved "https://registry.npmjs.org/@intlify/shared/-/shared-9.14.5.tgz"
+  integrity sha512-9gB+E53BYuAEMhbCAxVgG38EZrk59sxBtv3jSizNL2hEWlgjBjAw1AwpLHtNaeda12pe6W20OGEa0TwuMSRbyQ==
 
-"@isaacs/cliui@^8.0.2":
-  version "8.0.2"
-  resolved "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz"
-  integrity sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==
+"@jridgewell/gen-mapping@^0.3.5":
+  version "0.3.13"
+  resolved "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz"
+  integrity sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==
   dependencies:
-    string-width "^5.1.2"
-    string-width-cjs "npm:string-width@^4.2.0"
-    strip-ansi "^7.0.1"
-    strip-ansi-cjs "npm:strip-ansi@^6.0.1"
-    wrap-ansi "^8.1.0"
-    wrap-ansi-cjs "npm:wrap-ansi@^7.0.0"
+    "@jridgewell/sourcemap-codec" "^1.5.0"
+    "@jridgewell/trace-mapping" "^0.3.24"
 
-"@jridgewell/gen-mapping@^0.3.2":
-  version "0.3.5"
-  resolved "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.5.tgz"
-  integrity sha512-IzL8ZoEDIBRWEzlCcRhOaCupYyN5gdIK+Q6fbFdPDg6HqX6jpkItn7DFIpW9LQzXG6Df9sA7+OKnq0qlz/GaQg==
+"@jridgewell/remapping@^2.3.5":
+  version "2.3.5"
+  resolved "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz"
+  integrity sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ==
   dependencies:
-    "@jridgewell/set-array" "^1.2.1"
-    "@jridgewell/sourcemap-codec" "^1.4.10"
+    "@jridgewell/gen-mapping" "^0.3.5"
     "@jridgewell/trace-mapping" "^0.3.24"
 
 "@jridgewell/resolve-uri@^3.1.0":
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz"
-  integrity sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==
+  version "3.1.3"
+  resolved "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.3.tgz"
+  integrity sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==
 
-"@jridgewell/set-array@^1.2.1":
-  version "1.2.1"
-  resolved "https://registry.npmjs.org/@jridgewell/set-array/-/set-array-1.2.1.tgz"
-  integrity sha512-R8gLRTZeyp03ymzP/6Lil/28tGeGEzhx1q2k703KGWRAI1VdvPIXdG70VJc2pAMw3NA6JKL5hhFu1sJX0Mnn/A==
-
-"@jridgewell/sourcemap-codec@^1.4.10", "@jridgewell/sourcemap-codec@^1.4.14", "@jridgewell/sourcemap-codec@^1.5.0":
-  version "1.5.0"
-  resolved "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.0.tgz"
-  integrity sha512-gv3ZRaISU3fjPAgNsriBRqGWQL6quFx04YMPW/zD8XMLsU32mhCCbfbO6KZFLjvYpCZ8zyDEgqsgf+PwPaM7GQ==
+"@jridgewell/sourcemap-codec@^1.4.14", "@jridgewell/sourcemap-codec@^1.5.0", "@jridgewell/sourcemap-codec@^1.5.5", "@jridgewell/sourcemap-codec@^1.6.0":
+  version "1.6.0"
+  resolved "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz"
+  integrity sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==
 
 "@jridgewell/trace-mapping@^0.3.24":
-  version "0.3.25"
-  resolved "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.25.tgz"
-  integrity sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ==
+  version "0.3.31"
+  resolved "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz"
+  integrity sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==
   dependencies:
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
@@ -972,49 +930,93 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@parcel/watcher-win32-x64@2.5.6":
-  version "2.5.6"
-  resolved "https://registry.npmjs.org/@parcel/watcher-win32-x64/-/watcher-win32-x64-2.5.6.tgz"
-  integrity sha512-hbQlYcCq5dlAX9Qx+kFb0FHue6vbjlf0FrNzSKdYK2APUf7tGfGxQCk2ihEREmbR6ZMc0MVAD5RIX/41gpUzTw==
+"@oxc-project/types@=0.162.0":
+  version "0.162.0"
+  resolved "https://registry.npmjs.org/@oxc-project/types/-/types-0.162.0.tgz"
+  integrity sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==
+
+"@parcel/watcher-win32-x64@2.6.0":
+  version "2.6.0"
+  resolved "https://registry.npmjs.org/@parcel/watcher-win32-x64/-/watcher-win32-x64-2.6.0.tgz"
+  integrity sha512-cA+/pXV2YkfxlIcXOQ5fSWqAzzPyD78/x5qbK/I0vUkrlYHA8TIz+MXjAbGouguKVSI4bOmkTSJ1/poVSsgt+A==
 
 "@parcel/watcher@^2.4.1":
-  version "2.5.6"
-  resolved "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.5.6.tgz"
-  integrity sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ==
+  version "2.6.0"
+  resolved "https://registry.npmjs.org/@parcel/watcher/-/watcher-2.6.0.tgz"
+  integrity sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==
   dependencies:
     detect-libc "^2.0.3"
     is-glob "^4.0.3"
     node-addon-api "^7.0.0"
-    picomatch "^4.0.3"
+    picomatch "^4.0.4"
   optionalDependencies:
-    "@parcel/watcher-android-arm64" "2.5.6"
-    "@parcel/watcher-darwin-arm64" "2.5.6"
-    "@parcel/watcher-darwin-x64" "2.5.6"
-    "@parcel/watcher-freebsd-x64" "2.5.6"
-    "@parcel/watcher-linux-arm-glibc" "2.5.6"
-    "@parcel/watcher-linux-arm-musl" "2.5.6"
-    "@parcel/watcher-linux-arm64-glibc" "2.5.6"
-    "@parcel/watcher-linux-arm64-musl" "2.5.6"
-    "@parcel/watcher-linux-x64-glibc" "2.5.6"
-    "@parcel/watcher-linux-x64-musl" "2.5.6"
-    "@parcel/watcher-win32-arm64" "2.5.6"
-    "@parcel/watcher-win32-ia32" "2.5.6"
-    "@parcel/watcher-win32-x64" "2.5.6"
+    "@parcel/watcher-android-arm64" "2.6.0"
+    "@parcel/watcher-darwin-arm64" "2.6.0"
+    "@parcel/watcher-darwin-x64" "2.6.0"
+    "@parcel/watcher-freebsd-x64" "2.6.0"
+    "@parcel/watcher-linux-arm-glibc" "2.6.0"
+    "@parcel/watcher-linux-arm-musl" "2.6.0"
+    "@parcel/watcher-linux-arm64-glibc" "2.6.0"
+    "@parcel/watcher-linux-arm64-musl" "2.6.0"
+    "@parcel/watcher-linux-x64-glibc" "2.6.0"
+    "@parcel/watcher-linux-x64-musl" "2.6.0"
+    "@parcel/watcher-win32-arm64" "2.6.0"
+    "@parcel/watcher-win32-x64" "2.6.0"
 
-"@pkgjs/parseargs@^0.11.0":
-  version "0.11.0"
-  resolved "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz"
-  integrity sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==
+"@rolldown/binding-win32-x64-msvc@1.5.0":
+  version "1.5.0"
+  resolved "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.0.tgz"
+  integrity sha512-K4ETC5HlCFoQDsjSMSvOivUhOMT77y6AAj97kdFDfvNwZGhmtR2AUwib6ZaNtARMOTegEMfqLk7tjolf71F/Uw==
 
-"@rollup/rollup-win32-x64-gnu@4.62.2":
-  version "4.62.2"
-  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.62.2.tgz"
-  integrity sha512-T6xr6ucWSFto+VGajA8YH26LdpHRuP4YLHEKAtCWvJDOlnmWcDZVCI2Jmjr+IFHDlt2zRaTAKE4tfjTaWLgJBg==
+"@rolldown/pluginutils@^1.0.0", "@rolldown/pluginutils@^1.1.1":
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz"
+  integrity sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==
 
-"@rollup/rollup-win32-x64-msvc@4.62.2":
-  version "4.62.2"
-  resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.62.2.tgz"
-  integrity sha512-BfzEnDJOt9T8M989/lA37EcJgat01wLRnoi5dQf3QzOH7jzpqTAzdDbVfRljVr5r+jzKqpbHeyOfAaXxAd0PAA==
+"@tailwindcss/node@4.3.5":
+  version "4.3.5"
+  resolved "https://registry.npmjs.org/@tailwindcss/node/-/node-4.3.5.tgz"
+  integrity sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==
+  dependencies:
+    "@jridgewell/remapping" "^2.3.5"
+    enhanced-resolve "^5.24.5"
+    jiti "^2.7.0"
+    lightningcss "1.33.0"
+    magic-string "^1.1.0"
+    source-map-js "^1.2.1"
+    tailwindcss "4.3.5"
+
+"@tailwindcss/oxide-win32-x64-msvc@4.3.5":
+  version "4.3.5"
+  resolved "https://registry.npmjs.org/@tailwindcss/oxide-win32-x64-msvc/-/oxide-win32-x64-msvc-4.3.5.tgz"
+  integrity sha512-XiKFfIy1RWe7qK4WqByxNW7Oz1/nkOy8o/BWhHminyV1PmpUd8Eedj5v2A8h2kpqeVlz6xRnwk9Fr/ZXNLcZfg==
+
+"@tailwindcss/oxide@4.3.5":
+  version "4.3.5"
+  resolved "https://registry.npmjs.org/@tailwindcss/oxide/-/oxide-4.3.5.tgz"
+  integrity sha512-PynqGLZsZvwM9tqD/CUxkOIfyd6K5elZ2MooauzJryP/UqXYgi3yYbtt3N0Xe+MHV/eFKPFQCEfIKAqlAS1CBg==
+  optionalDependencies:
+    "@tailwindcss/oxide-android-arm64" "4.3.5"
+    "@tailwindcss/oxide-darwin-arm64" "4.3.5"
+    "@tailwindcss/oxide-darwin-x64" "4.3.5"
+    "@tailwindcss/oxide-freebsd-x64" "4.3.5"
+    "@tailwindcss/oxide-linux-arm-gnueabihf" "4.3.5"
+    "@tailwindcss/oxide-linux-arm64-gnu" "4.3.5"
+    "@tailwindcss/oxide-linux-arm64-musl" "4.3.5"
+    "@tailwindcss/oxide-linux-x64-gnu" "4.3.5"
+    "@tailwindcss/oxide-linux-x64-musl" "4.3.5"
+    "@tailwindcss/oxide-wasm32-wasi" "4.3.5"
+    "@tailwindcss/oxide-win32-arm64-msvc" "4.3.5"
+    "@tailwindcss/oxide-win32-x64-msvc" "4.3.5"
+
+"@tailwindcss/vite@^4.3.5":
+  version "4.3.5"
+  resolved "https://registry.npmjs.org/@tailwindcss/vite/-/vite-4.3.5.tgz"
+  integrity sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ==
+  dependencies:
+    "@tailwindcss/node" "4.3.5"
+    "@tailwindcss/oxide" "4.3.5"
+    tailwindcss "4.3.5"
 
 "@types/color-convert@2.0.4":
   version "2.0.4"
@@ -1035,11 +1037,6 @@
   dependencies:
     "@types/ms" "*"
 
-"@types/estree@1.0.9":
-  version "1.0.9"
-  resolved "https://registry.npmjs.org/@types/estree/-/estree-1.0.9.tgz"
-  integrity sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==
-
 "@types/hast@^3.0.0":
   version "3.0.5"
   resolved "https://registry.npmjs.org/@types/hast/-/hast-3.0.5.tgz"
@@ -1059,12 +1056,12 @@
   resolved "https://registry.npmjs.org/@types/ms/-/ms-2.1.0.tgz"
   integrity sha512-GsCCIZDE/p3i96vtEqx+7dBUGXrc7zeSK3wwPHIaRThS+9OhWIXRqzs4d6k1SVU8g91DrNRWxWUGhp5KXQb2VA==
 
-"@types/node@^18.0.0 || >=20.0.0", "@types/node@^20.14.8":
-  version "20.16.13"
-  resolved "https://registry.npmjs.org/@types/node/-/node-20.16.13.tgz"
-  integrity sha512-GjQ7im10B0labo8ZGXDGROUl9k0BNyDgzfGpb4g/cl+4yYDWVKcozANF4FGr4/p0O/rAkQClM6Wiwkije++1Tg==
+"@types/node@^20.14.8", "@types/node@^20.19.0 || >=22.12.0":
+  version "20.19.43"
+  resolved "https://registry.npmjs.org/@types/node/-/node-20.19.43.tgz"
+  integrity sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==
   dependencies:
-    undici-types "~6.19.2"
+    undici-types "~6.21.0"
 
 "@types/sortablejs@^1.15.8":
   version "1.15.9"
@@ -1076,10 +1073,10 @@
   resolved "https://registry.npmjs.org/@types/unist/-/unist-3.0.3.tgz"
   integrity sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==
 
-"@types/web-bluetooth@^0.0.21":
-  version "0.0.21"
-  resolved "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.21.tgz"
-  integrity sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==
+"@types/web-bluetooth@^0.0.22":
+  version "0.0.22"
+  resolved "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.22.tgz"
+  integrity sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw==
 
 "@typescript-eslint/eslint-plugin@^7.16.0":
   version "7.18.0"
@@ -1163,77 +1160,90 @@
     eslint-visitor-keys "^3.4.3"
 
 "@ungap/structured-clone@^1.0.0", "@ungap/structured-clone@^1.2.0":
-  version "1.2.0"
-  resolved "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.2.0.tgz"
-  integrity sha512-zuVdFrMJiuCDQUMCzQaD6KL28MjnqqN8XnAqiEq9PNm/hCPTSGfrXCOfwj1ow4LFb/tNymJPwsNbVePc1xFqrQ==
+  version "1.4.0"
+  resolved "https://registry.npmjs.org/@ungap/structured-clone/-/structured-clone-1.4.0.tgz"
+  integrity sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==
 
-"@vitejs/plugin-vue@^5.0.0":
-  version "5.0.0"
-  resolved "https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-5.0.0.tgz"
-  integrity sha512-7x5e8X4J1Wi4NxudGjJBd2OFerAi/0nzF80ojCzvfj347WVr0YSn82C8BSsgwSHzlk9Kw5xnZfj0/7RLnNwP5w==
-
-"@volar/language-core@~2.4.1", "@volar/language-core@2.4.6":
-  version "2.4.6"
-  resolved "https://registry.npmjs.org/@volar/language-core/-/language-core-2.4.6.tgz"
-  integrity sha512-FxUfxaB8sCqvY46YjyAAV6c3mMIq/NWQMVvJ+uS4yxr1KzOvyg61gAuOnNvgCvO4TZ7HcLExBEsWcDu4+K4E8A==
+"@vitejs/plugin-vue@^6.1.1":
+  version "6.1.1"
+  resolved "https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-6.1.1.tgz"
+  integrity sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==
   dependencies:
-    "@volar/source-map" "2.4.6"
+    "@rolldown/pluginutils" "^1.1.1"
 
-"@volar/source-map@2.4.6":
-  version "2.4.6"
-  resolved "https://registry.npmjs.org/@volar/source-map/-/source-map-2.4.6.tgz"
-  integrity sha512-Nsh7UW2ruK+uURIPzjJgF0YRGP5CX9nQHypA2OMqdM2FKy7rh+uv3XgPnWPw30JADbKvZ5HuBzG4gSbVDYVtiw==
-
-"@volar/typescript@~2.4.1":
-  version "2.4.6"
-  resolved "https://registry.npmjs.org/@volar/typescript/-/typescript-2.4.6.tgz"
-  integrity sha512-NMIrA7y5OOqddL9VtngPWYmdQU03htNKFtAYidbYfWA0TOhyGVd9tfcP4TsLWQ+RBWDZCbBqsr8xzU0ZOxYTCQ==
+"@volar/language-core@~2.4.8", "@volar/language-core@2.4.33":
+  version "2.4.33"
+  resolved "https://registry.npmjs.org/@volar/language-core/-/language-core-2.4.33.tgz"
+  integrity sha512-L9ca3VBXO/2kmch+W9DZScEPbtRgHMG1bI+ok9an6bRrV3faaLZMO6pv+H65VHkO2DGWXeRMu+06kl6TYrm7DA==
   dependencies:
-    "@volar/language-core" "2.4.6"
+    "@volar/source-map" "2.4.33"
+
+"@volar/language-service@2.4.33":
+  version "2.4.33"
+  resolved "https://registry.npmjs.org/@volar/language-service/-/language-service-2.4.33.tgz"
+  integrity sha512-efPlcF4VtcrPtj7XhhnNSF0eXfdowo2Kw/vLMD9Hn71dQzaWi/hNsLQ9vChZyMV7dK74jnL2jU9vtD/vkDslBw==
+  dependencies:
+    "@volar/language-core" "2.4.33"
+    vscode-languageserver-protocol "^3.17.5"
+    vscode-languageserver-textdocument "^1.0.11"
+    vscode-uri "^3.0.8"
+
+"@volar/source-map@2.4.33":
+  version "2.4.33"
+  resolved "https://registry.npmjs.org/@volar/source-map/-/source-map-2.4.33.tgz"
+  integrity sha512-wyixlrG2LrwZ3SdQSMn5MZV4++j5BjD7Q0gxaHW1I3XBjXfMN5Dvs7vQvaJJu5n6+xFi0ruGyZK5sprlcYzCsw==
+
+"@volar/typescript@~2.4.8":
+  version "2.4.33"
+  resolved "https://registry.npmjs.org/@volar/typescript/-/typescript-2.4.33.tgz"
+  integrity sha512-SIcmP2yg3JHT5E+D1CfXVbC1yZM0l+Hg+KJKPg11Otlh8rjVwZbB3jqCY38l9hA/HacFkdt/6txLGfnewC+dNw==
+  dependencies:
+    "@volar/language-core" "2.4.33"
+    "@volar/language-service" "2.4.33"
     path-browserify "^1.0.1"
     vscode-uri "^3.0.8"
 
-"@vue/compiler-core@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.12.tgz"
-  integrity sha512-ISyBTRMmMYagUxhcpyEH0hpXRd/KqDU4ymofPgl2XAkY9ZhQ+h0ovEZJIiPop13UmR/54oA2cgMDjgroRelaEw==
+"@vue/compiler-core@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.47.tgz"
+  integrity sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA==
   dependencies:
-    "@babel/parser" "^7.25.3"
-    "@vue/shared" "3.5.12"
-    entities "^4.5.0"
+    "@babel/parser" "^7.29.12"
+    "@vue/shared" "3.5.47"
+    entities "^7.0.1"
     estree-walker "^2.0.2"
-    source-map-js "^1.2.0"
+    source-map-js "^1.3.0"
 
-"@vue/compiler-dom@^3.4.0", "@vue/compiler-dom@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.12.tgz"
-  integrity sha512-9G6PbJ03uwxLHKQ3P42cMTi85lDRvGLB2rSGOiQqtXELat6uI4n8cNz9yjfVHRPIu+MsK6TE418Giruvgptckg==
+"@vue/compiler-dom@^3.5.0", "@vue/compiler-dom@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.47.tgz"
+  integrity sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA==
   dependencies:
-    "@vue/compiler-core" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@vue/compiler-core" "3.5.47"
+    "@vue/shared" "3.5.47"
 
-"@vue/compiler-sfc@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/compiler-sfc/-/compiler-sfc-3.5.12.tgz"
-  integrity sha512-2k973OGo2JuAa5+ZlekuQJtitI5CgLMOwgl94BzMCsKZCX/xiqzJYzapl4opFogKHqwJk34vfsaKpfEhd1k5nw==
+"@vue/compiler-sfc@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/compiler-sfc/-/compiler-sfc-3.5.47.tgz"
+  integrity sha512-T2DRi7JtfgcHcrs8Anx3nR04DXmNvyQ63H6zAWCgKSybqZJFlH+U1A6tMwapFrxJLZC7fklLDP8C9BxIuLnHLQ==
   dependencies:
-    "@babel/parser" "^7.25.3"
-    "@vue/compiler-core" "3.5.12"
-    "@vue/compiler-dom" "3.5.12"
-    "@vue/compiler-ssr" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@babel/parser" "^7.29.12"
+    "@vue/compiler-core" "3.5.47"
+    "@vue/compiler-dom" "3.5.47"
+    "@vue/compiler-ssr" "3.5.47"
+    "@vue/shared" "3.5.47"
     estree-walker "^2.0.2"
-    magic-string "^0.30.11"
-    postcss "^8.4.47"
-    source-map-js "^1.2.0"
+    magic-string "^0.30.21"
+    postcss "^8.5.32"
+    source-map-js "^1.3.0"
 
-"@vue/compiler-ssr@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/compiler-ssr/-/compiler-ssr-3.5.12.tgz"
-  integrity sha512-eLwc7v6bfGBSM7wZOGPmRavSWzNFF6+PdRhE+VFJhNCgHiF8AM7ccoqcv5kBXA2eWUfigD7byekvf/JsOfKvPA==
+"@vue/compiler-ssr@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/compiler-ssr/-/compiler-ssr-3.5.47.tgz"
+  integrity sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w==
   dependencies:
-    "@vue/compiler-dom" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@vue/compiler-dom" "3.5.47"
+    "@vue/shared" "3.5.47"
 
 "@vue/compiler-vue2@^2.7.16":
   version "2.7.16"
@@ -1248,86 +1258,87 @@
   resolved "https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-6.6.4.tgz"
   integrity sha512-sGhTPMuXqZ1rVOk32RylztWkfXTRhuS7vgAKv0zjqk8gbsHkJ7xfFf+jbySxt7tWObEJwyKaHMikV/WGDiQm8g==
 
-"@vue/language-core@2.1.6":
-  version "2.1.6"
-  resolved "https://registry.npmjs.org/@vue/language-core/-/language-core-2.1.6.tgz"
-  integrity sha512-MW569cSky9R/ooKMh6xa2g1D0AtRKbL56k83dzus/bx//RDJk24RHWkMzbAlXjMdDNyxAaagKPRquBIxkxlCkg==
+"@vue/language-core@2.1.10":
+  version "2.1.10"
+  resolved "https://registry.npmjs.org/@vue/language-core/-/language-core-2.1.10.tgz"
+  integrity sha512-DAI289d0K3AB5TUG3xDp9OuQ71CnrujQwJrQnfuZDwo6eGNf0UoRlPuaVNO+Zrn65PC3j0oB2i7mNmVPggeGeQ==
   dependencies:
-    "@volar/language-core" "~2.4.1"
-    "@vue/compiler-dom" "^3.4.0"
+    "@volar/language-core" "~2.4.8"
+    "@vue/compiler-dom" "^3.5.0"
     "@vue/compiler-vue2" "^2.7.16"
-    "@vue/shared" "^3.4.0"
-    computeds "^0.0.1"
+    "@vue/shared" "^3.5.0"
+    alien-signals "^0.2.0"
     minimatch "^9.0.3"
     muggle-string "^0.4.1"
     path-browserify "^1.0.1"
 
-"@vue/reactivity@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.12.tgz"
-  integrity sha512-UzaN3Da7xnJXdz4Okb/BGbAaomRHc3RdoWqTzlvd9+WBR5m3J39J1fGcHes7U3za0ruYn/iYy/a1euhMEHvTAg==
+"@vue/reactivity@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.47.tgz"
+  integrity sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==
   dependencies:
-    "@vue/shared" "3.5.12"
+    "@vue/shared" "3.5.47"
 
-"@vue/runtime-core@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.12.tgz"
-  integrity sha512-hrMUYV6tpocr3TL3Ad8DqxOdpDe4zuQY4HPY3X/VRh+L2myQO8MFXPAMarIOSGNu0bFAjh1yBkMPXZBqCk62Uw==
+"@vue/runtime-core@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.47.tgz"
+  integrity sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw==
   dependencies:
-    "@vue/reactivity" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@vue/reactivity" "3.5.47"
+    "@vue/shared" "3.5.47"
 
-"@vue/runtime-dom@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.12.tgz"
-  integrity sha512-q8VFxR9A2MRfBr6/55Q3umyoN7ya836FzRXajPB6/Vvuv0zOPL+qltd9rIMzG/DbRLAIlREmnLsplEF/kotXKA==
+"@vue/runtime-dom@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.47.tgz"
+  integrity sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw==
   dependencies:
-    "@vue/reactivity" "3.5.12"
-    "@vue/runtime-core" "3.5.12"
-    "@vue/shared" "3.5.12"
-    csstype "^3.1.3"
+    "@vue/reactivity" "3.5.47"
+    "@vue/runtime-core" "3.5.47"
+    "@vue/shared" "3.5.47"
+    csstype "^3.2.4"
 
-"@vue/server-renderer@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.12.tgz"
-  integrity sha512-I3QoeDDeEPZm8yR28JtY+rk880Oqmj43hreIBVTicisFTx/Dl7JpG72g/X7YF8hnQD3IFhkky5i2bPonwrTVPg==
+"@vue/server-renderer@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.47.tgz"
+  integrity sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==
   dependencies:
-    "@vue/compiler-ssr" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@vue/compiler-ssr" "3.5.47"
+    "@vue/runtime-dom" "3.5.47"
+    "@vue/shared" "3.5.47"
 
-"@vue/shared@^3.4.0", "@vue/shared@3.5.12":
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/@vue/shared/-/shared-3.5.12.tgz"
-  integrity sha512-L2RPSAwUFbgZH20etwrXyVyCBu9OxRSi8T/38QsvnkJyvq2LufW2lDCOzm7t/U9C1mkhJGWYfCuFBCmIuNivrg==
+"@vue/shared@^3.5.0", "@vue/shared@3.5.47":
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/@vue/shared/-/shared-3.5.47.tgz"
+  integrity sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==
 
 "@vuepic/vue-datepicker@^14.0.0":
-  version "14.0.0"
-  resolved "https://registry.npmjs.org/@vuepic/vue-datepicker/-/vue-datepicker-14.0.0.tgz"
-  integrity sha512-zDl1U2MRk+udu0gYA3pdY2f0O+ckqUPiKgWmp7qQV3D7CRgDKYvUXFpnt+rgMQ+uLydtlRqzy4eS6nvtVjNS4A==
+  version "14.1.0"
+  resolved "https://registry.npmjs.org/@vuepic/vue-datepicker/-/vue-datepicker-14.1.0.tgz"
+  integrity sha512-7IdBAQAEi4/J1sE27+y3/78jq/uBSVkaf9hDca1ZzsTsx3YXej4UPDuFUT03+M5Ql6Gg7iM+ZurOtx6Avd6yiQ==
   dependencies:
     "@date-fns/tz" "^1.5.0"
-    "@floating-ui/vue" "^1.1.11"
-    "@vueuse/core" "^14.3.0"
+    "@floating-ui/vue" "^2.0.1"
+    "@vueuse/core" "^15.1.0"
     date-fns "^4.4.0"
 
-"@vueuse/core@^14.3.0":
-  version "14.4.0"
-  resolved "https://registry.npmjs.org/@vueuse/core/-/core-14.4.0.tgz"
-  integrity sha512-X4WHz1HlCzCBoYXesUkifzzWBAcZgXG8Fi5iNPQg/epdzOB3gu8Fawj3hvuwYR1nGcXGnvxwYYcUC/71++svtQ==
+"@vueuse/core@^15.1.0":
+  version "15.1.0"
+  resolved "https://registry.npmjs.org/@vueuse/core/-/core-15.1.0.tgz"
+  integrity sha512-OuZ5ecLw/sikX0HFjlJM/p/PkfL0567Ntfov9G0jYlw92QqZpPVikZOoB1Mpe4unZ+7E/QQ+uFpEgAjj2FYRbw==
   dependencies:
-    "@types/web-bluetooth" "^0.0.21"
-    "@vueuse/metadata" "14.4.0"
-    "@vueuse/shared" "14.4.0"
+    "@types/web-bluetooth" "^0.0.22"
+    "@vueuse/metadata" "15.1.0"
+    "@vueuse/shared" "15.1.0"
 
-"@vueuse/metadata@14.4.0":
-  version "14.4.0"
-  resolved "https://registry.npmjs.org/@vueuse/metadata/-/metadata-14.4.0.tgz"
-  integrity sha512-swx/255R6JyHZFJhx845iz5CRWDZdCfvkZOpACWc5+c5WHcG24mv8gUT1WIdFQaHt6dq79rvILd9QnCWiyVm9g==
+"@vueuse/metadata@15.1.0":
+  version "15.1.0"
+  resolved "https://registry.npmjs.org/@vueuse/metadata/-/metadata-15.1.0.tgz"
+  integrity sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==
 
-"@vueuse/shared@14.4.0":
-  version "14.4.0"
-  resolved "https://registry.npmjs.org/@vueuse/shared/-/shared-14.4.0.tgz"
-  integrity sha512-JRgY90Sz8DDtPMsaDflvPMp9xYk69JZAmbuDvAquUVXKr2gEjqtzGNTTthLfckH0BzBqvnu31gb4a8TGLRe79g==
+"@vueuse/shared@15.1.0":
+  version "15.1.0"
+  resolved "https://registry.npmjs.org/@vueuse/shared/-/shared-15.1.0.tgz"
+  integrity sha512-JAbQLO+vOULt8MPR4oRbvstBuztTTMIX4LOfCGeBvp9JSgj5OppZDing3gKDrmlyUQvYYFSPIX4dxkfJgdsxWQ==
 
 acorn-jsx@^5.3.2:
   version "5.3.2"
@@ -1335,19 +1346,31 @@ acorn-jsx@^5.3.2:
   integrity sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==
 
 "acorn@^6.0.0 || ^7.0.0 || ^8.0.0", acorn@^8.9.0:
-  version "8.13.0"
-  resolved "https://registry.npmjs.org/acorn/-/acorn-8.13.0.tgz"
-  integrity sha512-8zSiw54Oxrdym50NlZ9sUusyO1Z1ZchgRLWRaK6c86XJFClyCgFKetdowBg5bKxyp/u+CDBJG4Mpp0m3HLZl9w==
+  version "8.19.2"
+  resolved "https://registry.npmjs.org/acorn/-/acorn-8.19.2.tgz"
+  integrity sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==
+
+agent-base@6:
+  version "6.0.2"
+  resolved "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz"
+  integrity sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==
+  dependencies:
+    debug "4"
 
 ajv@^6.12.4:
-  version "6.12.6"
-  resolved "https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz"
-  integrity sha512-j3fVLgvTo527anyYyJOGTYJbG+vnnQYvE0m5mmkc1TK+nxAppkCLMIL0aZ4dblVCNoGShhm+kzE4ZUykBoMg4g==
+  version "6.15.0"
+  resolved "https://registry.npmjs.org/ajv/-/ajv-6.15.0.tgz"
+  integrity sha512-fgFx7Hfoq60ytK2c7DhnF8jIvzYgOMxfugjLOSMHjLIPgenqa7S7oaagATUq99mV6IYvN2tRmC0wnTYX6iPbMw==
   dependencies:
     fast-deep-equal "^3.1.1"
     fast-json-stable-stringify "^2.0.0"
     json-schema-traverse "^0.4.1"
     uri-js "^4.2.2"
+
+alien-signals@^0.2.0:
+  version "0.2.2"
+  resolved "https://registry.npmjs.org/alien-signals/-/alien-signals-0.2.2.tgz"
+  integrity sha512-cZIRkbERILsBOXTQmMrxc9hgpxglstn69zm+F1ARf4aPAzdAFYd6sBq87ErO0Fj3DV94tglcyHG5kQz9nDC/8A==
 
 ansi-escapes@^4.3.0:
   version "4.3.2"
@@ -1361,34 +1384,12 @@ ansi-regex@^5.0.1:
   resolved "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz"
   integrity sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==
 
-ansi-regex@^6.0.1:
-  version "6.1.0"
-  resolved "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.1.0.tgz"
-  integrity sha512-7HSX4QQb4CspciLpVFwyRe79O3xsIZDDLER21kERQ71oaPodF8jL725AgJMFAYbooIqolJoRLuM81SpeUkpkvA==
-
-ansi-styles@^3.2.1:
-  version "3.2.1"
-  resolved "https://registry.npmjs.org/ansi-styles/-/ansi-styles-3.2.1.tgz"
-  integrity sha512-VT0ZI6kZRdTh8YyJw3SMbYm/u+NqfsAxEpWO0Pf9sq8/e94WxxOpPKx9FR1FlyCtOVDNOQ+8ntlqFxiRc+r5qA==
-  dependencies:
-    color-convert "^1.9.0"
-
-ansi-styles@^4.0.0, ansi-styles@^4.1.0:
+ansi-styles@^4.1.0:
   version "4.3.0"
   resolved "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz"
   integrity sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==
   dependencies:
     color-convert "^2.0.1"
-
-ansi-styles@^6.1.0:
-  version "6.2.1"
-  resolved "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.1.tgz"
-  integrity sha512-bN798gFfQX+viw3R7yrGWRqnrN2oRkEkUjjl4JNn4E8GxxbjtG3FbrEIIY3l8/hrwUwIeCZvi4QuOTP4MErVug==
-
-any-promise@^1.0.0:
-  version "1.3.0"
-  resolved "https://registry.npmjs.org/any-promise/-/any-promise-1.3.0.tgz"
-  integrity sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==
 
 anymatch@~3.1.2:
   version "3.1.3"
@@ -1397,11 +1398,6 @@ anymatch@~3.1.2:
   dependencies:
     normalize-path "^3.0.0"
     picomatch "^2.0.4"
-
-arg@^5.0.2:
-  version "5.0.2"
-  resolved "https://registry.npmjs.org/arg/-/arg-5.0.2.tgz"
-  integrity sha512-PYjyFOLKQ9y57JvQ6QLo8dAgNqswh8M1RMJYdQduT6xbWSgK36P/Z/v+p888pM69jMMfS8Xd8F6I1kQ/I9HUGg==
 
 argparse@^2.0.1:
   version "2.0.1"
@@ -1418,26 +1414,14 @@ asynckit@^0.4.0:
   resolved "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz"
   integrity sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==
 
-autoprefixer@^10.4.2:
-  version "10.4.20"
-  resolved "https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.4.20.tgz"
-  integrity sha512-XY25y5xSv/wEoqzDyXXME4AFfkZI0P23z6Fs3YgymDnKJkCGOnkL0iTxCa85UTqaSgfcqyf3UA6+c7wUvx/16g==
-  dependencies:
-    browserslist "^4.23.3"
-    caniuse-lite "^1.0.30001646"
-    fraction.js "^4.3.7"
-    normalize-range "^0.1.2"
-    picocolors "^1.0.1"
-    postcss-value-parser "^4.2.0"
-
 axios@^1.2.1:
-  version "1.7.7"
-  resolved "https://registry.npmjs.org/axios/-/axios-1.7.7.tgz"
-  integrity sha512-S4kL7XrjgBmvdGut0sN3yJxqYzrDOnivkBiN0OFs6hLiUam3UPvswUo0kqGyhqUZGEOytHyumEdXsAkgCOUf3Q==
+  version "1.22.0"
+  resolved "https://registry.npmjs.org/axios/-/axios-1.22.0.tgz"
+  integrity sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==
   dependencies:
-    follow-redirects "^1.15.6"
-    form-data "^4.0.0"
-    proxy-from-env "^1.1.0"
+    follow-redirects "^1.16.2"
+    form-data "^4.0.6"
+    https-proxy-agent "^5.0.1"
 
 bail@^2.0.0:
   version "2.0.2"
@@ -1465,17 +1449,17 @@ boolbase@^1.0.0:
   integrity sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==
 
 brace-expansion@^1.1.7:
-  version "1.1.11"
-  resolved "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.11.tgz"
-  integrity sha512-iCuPHDFgrHX7H2vEI/5xpz07zSHB00TpugqhmYtVmMO6518mCuRMoOYFldEBl0g187ufozdaHgWKcYFb61qGiA==
+  version "1.1.22"
+  resolved "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz"
+  integrity sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==
   dependencies:
     balanced-match "^1.0.0"
     concat-map "0.0.1"
 
-brace-expansion@^2.0.1:
-  version "2.0.1"
-  resolved "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz"
-  integrity sha512-XnAIvQ8eM+kC6aULx6wuQiwVsnzsi9d3WxzV3FpWTGA19F621kwdbsAcFKXgKUHZWsy+mY6iL1sHTxWEFCytDA==
+brace-expansion@^2.0.2:
+  version "2.1.8"
+  resolved "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz"
+  integrity sha512-BnlDzDYQoplTsZSvPi86CNzmbcb07X8ufR8fk1zivaiEJlXJkiq1MQyDCVmlWcsWbj6aWXqHnrwwevbrm/Saig==
   dependencies:
     balanced-match "^1.0.0"
 
@@ -1486,49 +1470,28 @@ braces@^3.0.3, braces@~3.0.2:
   dependencies:
     fill-range "^7.1.1"
 
-browserslist@^4.23.3, "browserslist@>= 4.21.0":
-  version "4.24.0"
-  resolved "https://registry.npmjs.org/browserslist/-/browserslist-4.24.0.tgz"
-  integrity sha512-Rmb62sR1Zpjql25eSanFGEhAxcFwfA1K0GuQcLoaJBAcENegrQut3hYdhXFF1obQfiDyqIW/cLM5HSJ/9k884A==
-  dependencies:
-    caniuse-lite "^1.0.30001663"
-    electron-to-chromium "^1.5.28"
-    node-releases "^2.0.18"
-    update-browserslist-db "^1.1.0"
-
 bulma@^1.0.4:
   version "1.0.4"
   resolved "https://registry.npmjs.org/bulma/-/bulma-1.0.4.tgz"
   integrity sha512-Ffb6YGXDiZYX3cqvSbHWqQ8+LkX6tVoTcZuVB3lm93sbAVXlO0D6QlOTMnV6g18gILpAXqkG2z9hf9z4hCjz2g==
+
+call-bind-apply-helpers@^1.0.1, call-bind-apply-helpers@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz"
+  integrity sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==
+  dependencies:
+    es-errors "^1.3.0"
+    function-bind "^1.1.2"
 
 callsites@^3.0.0:
   version "3.1.0"
   resolved "https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz"
   integrity sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==
 
-camelcase-css@^2.0.1:
-  version "2.0.1"
-  resolved "https://registry.npmjs.org/camelcase-css/-/camelcase-css-2.0.1.tgz"
-  integrity sha512-QOSvevhslijgYwRx6Rv7zKdMF8lbRmx+uQGx2+vDc+KI/eBnsy9kit5aj23AgGu3pa4t9AgwbnXWqS+iOY+2aA==
-
-caniuse-lite@^1.0.30001646, caniuse-lite@^1.0.30001663:
-  version "1.0.30001669"
-  resolved "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001669.tgz"
-  integrity sha512-DlWzFDJqstqtIVx1zeSpIMLjunf5SmwOw0N2Ck/QSQdS8PLS4+9HrLaYei4w8BIAL7IB/UEDu889d8vhCTPA0w==
-
 ccount@^2.0.0:
   version "2.0.1"
   resolved "https://registry.npmjs.org/ccount/-/ccount-2.0.1.tgz"
   integrity sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==
-
-chalk@^2.4.2:
-  version "2.4.2"
-  resolved "https://registry.npmjs.org/chalk/-/chalk-2.4.2.tgz"
-  integrity sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==
-  dependencies:
-    ansi-styles "^3.2.1"
-    escape-string-regexp "^1.0.5"
-    supports-color "^5.3.0"
 
 chalk@^4.0.0, chalk@^4.1.1:
   version "4.1.2"
@@ -1568,21 +1531,6 @@ chokidar@^3.5.1:
   optionalDependencies:
     fsevents "~2.3.2"
 
-chokidar@^3.5.3:
-  version "3.6.0"
-  resolved "https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz"
-  integrity sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==
-  dependencies:
-    anymatch "~3.1.2"
-    braces "~3.0.2"
-    glob-parent "~5.1.2"
-    is-binary-path "~2.1.0"
-    is-glob "~4.0.1"
-    normalize-path "~3.0.0"
-    readdirp "~3.6.0"
-  optionalDependencies:
-    fsevents "~2.3.2"
-
 chokidar@^5.0.0:
   version "5.0.0"
   resolved "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz"
@@ -1591,77 +1539,74 @@ chokidar@^5.0.0:
     readdirp "^5.0.0"
 
 "ckeditor5@>=42.0.0 || ^0.0.0-nightly", "ckeditor5@>=42.0.0 || ^0.0.0-nightly || ^0.0.0-internal":
-  version "48.5.0"
-  resolved "https://registry.npmjs.org/ckeditor5/-/ckeditor5-48.5.0.tgz"
-  integrity sha512-3J1Jq2rpUEnI2l0iPMz78PB1wfY+JTJR0ZiJ4Oko3OvILayeOeoA9F7V5VzePKXGKjc6Nc+hSRHuCneT4l3jlw==
+  version "49.3.0"
+  resolved "https://registry.npmjs.org/ckeditor5/-/ckeditor5-49.3.0.tgz"
+  integrity sha512-i4Scmirwhv0o/4MWoe1aJ21o8+SKas7dWeEWrYNGnaHUCqvpdaxLCeBomqk52wZ22Jz3joSPKWHF/5DhJpH3ug==
   dependencies:
-    "@ckeditor/ckeditor5-adapter-ckfinder" "48.5.0"
-    "@ckeditor/ckeditor5-alignment" "48.5.0"
-    "@ckeditor/ckeditor5-autoformat" "48.5.0"
-    "@ckeditor/ckeditor5-autosave" "48.5.0"
-    "@ckeditor/ckeditor5-basic-styles" "48.5.0"
-    "@ckeditor/ckeditor5-block-quote" "48.5.0"
-    "@ckeditor/ckeditor5-bookmark" "48.5.0"
-    "@ckeditor/ckeditor5-ckbox" "48.5.0"
-    "@ckeditor/ckeditor5-ckfinder" "48.5.0"
-    "@ckeditor/ckeditor5-clipboard" "48.5.0"
-    "@ckeditor/ckeditor5-cloud-services" "48.5.0"
-    "@ckeditor/ckeditor5-code-block" "48.5.0"
-    "@ckeditor/ckeditor5-core" "48.5.0"
-    "@ckeditor/ckeditor5-easy-image" "48.5.0"
-    "@ckeditor/ckeditor5-editor-balloon" "48.5.0"
-    "@ckeditor/ckeditor5-editor-classic" "48.5.0"
-    "@ckeditor/ckeditor5-editor-decoupled" "48.5.0"
-    "@ckeditor/ckeditor5-editor-inline" "48.5.0"
-    "@ckeditor/ckeditor5-editor-multi-root" "48.5.0"
-    "@ckeditor/ckeditor5-emoji" "48.5.0"
-    "@ckeditor/ckeditor5-engine" "48.5.0"
-    "@ckeditor/ckeditor5-enter" "48.5.0"
-    "@ckeditor/ckeditor5-essentials" "48.5.0"
-    "@ckeditor/ckeditor5-find-and-replace" "48.5.0"
-    "@ckeditor/ckeditor5-font" "48.5.0"
-    "@ckeditor/ckeditor5-fullscreen" "48.5.0"
-    "@ckeditor/ckeditor5-heading" "48.5.0"
-    "@ckeditor/ckeditor5-highlight" "48.5.0"
-    "@ckeditor/ckeditor5-horizontal-line" "48.5.0"
-    "@ckeditor/ckeditor5-html-embed" "48.5.0"
-    "@ckeditor/ckeditor5-html-support" "48.5.0"
-    "@ckeditor/ckeditor5-icons" "48.5.0"
-    "@ckeditor/ckeditor5-image" "48.5.0"
-    "@ckeditor/ckeditor5-indent" "48.5.0"
-    "@ckeditor/ckeditor5-language" "48.5.0"
-    "@ckeditor/ckeditor5-link" "48.5.0"
-    "@ckeditor/ckeditor5-list" "48.5.0"
-    "@ckeditor/ckeditor5-markdown-gfm" "48.5.0"
-    "@ckeditor/ckeditor5-media-embed" "48.5.0"
-    "@ckeditor/ckeditor5-mention" "48.5.0"
-    "@ckeditor/ckeditor5-minimap" "48.5.0"
-    "@ckeditor/ckeditor5-page-break" "48.5.0"
-    "@ckeditor/ckeditor5-paragraph" "48.5.0"
-    "@ckeditor/ckeditor5-paste-from-office" "48.5.0"
-    "@ckeditor/ckeditor5-remove-format" "48.5.0"
-    "@ckeditor/ckeditor5-restricted-editing" "48.5.0"
-    "@ckeditor/ckeditor5-select-all" "48.5.0"
-    "@ckeditor/ckeditor5-show-blocks" "48.5.0"
-    "@ckeditor/ckeditor5-source-editing" "48.5.0"
-    "@ckeditor/ckeditor5-special-characters" "48.5.0"
-    "@ckeditor/ckeditor5-style" "48.5.0"
-    "@ckeditor/ckeditor5-table" "48.5.0"
-    "@ckeditor/ckeditor5-typing" "48.5.0"
-    "@ckeditor/ckeditor5-ui" "48.5.0"
-    "@ckeditor/ckeditor5-undo" "48.5.0"
-    "@ckeditor/ckeditor5-upload" "48.5.0"
-    "@ckeditor/ckeditor5-utils" "48.5.0"
-    "@ckeditor/ckeditor5-watchdog" "48.5.0"
-    "@ckeditor/ckeditor5-widget" "48.5.0"
-    "@ckeditor/ckeditor5-word-count" "48.5.0"
+    "@ckeditor/ckeditor5-adapter-ckfinder" "49.3.0"
+    "@ckeditor/ckeditor5-alignment" "49.3.0"
+    "@ckeditor/ckeditor5-autoformat" "49.3.0"
+    "@ckeditor/ckeditor5-autosave" "49.3.0"
+    "@ckeditor/ckeditor5-basic-styles" "49.3.0"
+    "@ckeditor/ckeditor5-block-quote" "49.3.0"
+    "@ckeditor/ckeditor5-bookmark" "49.3.0"
+    "@ckeditor/ckeditor5-ckbox" "49.3.0"
+    "@ckeditor/ckeditor5-ckfinder" "49.3.0"
+    "@ckeditor/ckeditor5-clipboard" "49.3.0"
+    "@ckeditor/ckeditor5-cloud-services" "49.3.0"
+    "@ckeditor/ckeditor5-code-block" "49.3.0"
+    "@ckeditor/ckeditor5-core" "49.3.0"
+    "@ckeditor/ckeditor5-easy-image" "49.3.0"
+    "@ckeditor/ckeditor5-editor-balloon" "49.3.0"
+    "@ckeditor/ckeditor5-editor-classic" "49.3.0"
+    "@ckeditor/ckeditor5-editor-decoupled" "49.3.0"
+    "@ckeditor/ckeditor5-editor-inline" "49.3.0"
+    "@ckeditor/ckeditor5-editor-multi-root" "49.3.0"
+    "@ckeditor/ckeditor5-emoji" "49.3.0"
+    "@ckeditor/ckeditor5-engine" "49.3.0"
+    "@ckeditor/ckeditor5-enter" "49.3.0"
+    "@ckeditor/ckeditor5-essentials" "49.3.0"
+    "@ckeditor/ckeditor5-find-and-replace" "49.3.0"
+    "@ckeditor/ckeditor5-font" "49.3.0"
+    "@ckeditor/ckeditor5-fullscreen" "49.3.0"
+    "@ckeditor/ckeditor5-heading" "49.3.0"
+    "@ckeditor/ckeditor5-highlight" "49.3.0"
+    "@ckeditor/ckeditor5-horizontal-line" "49.3.0"
+    "@ckeditor/ckeditor5-html-embed" "49.3.0"
+    "@ckeditor/ckeditor5-html-support" "49.3.0"
+    "@ckeditor/ckeditor5-icons" "49.3.0"
+    "@ckeditor/ckeditor5-image" "49.3.0"
+    "@ckeditor/ckeditor5-indent" "49.3.0"
+    "@ckeditor/ckeditor5-language" "49.3.0"
+    "@ckeditor/ckeditor5-link" "49.3.0"
+    "@ckeditor/ckeditor5-list" "49.3.0"
+    "@ckeditor/ckeditor5-markdown-gfm" "49.3.0"
+    "@ckeditor/ckeditor5-media-embed" "49.3.0"
+    "@ckeditor/ckeditor5-mention" "49.3.0"
+    "@ckeditor/ckeditor5-minimap" "49.3.0"
+    "@ckeditor/ckeditor5-page-break" "49.3.0"
+    "@ckeditor/ckeditor5-paragraph" "49.3.0"
+    "@ckeditor/ckeditor5-paste-from-office" "49.3.0"
+    "@ckeditor/ckeditor5-remove-format" "49.3.0"
+    "@ckeditor/ckeditor5-restricted-editing" "49.3.0"
+    "@ckeditor/ckeditor5-select-all" "49.3.0"
+    "@ckeditor/ckeditor5-show-blocks" "49.3.0"
+    "@ckeditor/ckeditor5-source-editing" "49.3.0"
+    "@ckeditor/ckeditor5-special-characters" "49.3.0"
+    "@ckeditor/ckeditor5-style" "49.3.0"
+    "@ckeditor/ckeditor5-table" "49.3.0"
+    "@ckeditor/ckeditor5-typing" "49.3.0"
+    "@ckeditor/ckeditor5-ui" "49.3.0"
+    "@ckeditor/ckeditor5-undo" "49.3.0"
+    "@ckeditor/ckeditor5-upload" "49.3.0"
+    "@ckeditor/ckeditor5-utils" "49.3.0"
+    "@ckeditor/ckeditor5-widget" "49.3.0"
+    "@ckeditor/ckeditor5-word-count" "49.3.0"
 
-color-convert@^1.9.0:
-  version "1.9.3"
-  resolved "https://registry.npmjs.org/color-convert/-/color-convert-1.9.3.tgz"
-  integrity sha512-QfAUtd+vFdAtFQcC8CCyYt1fYWxSqAiK2cSD6zDB8N3cpsEBAvRxp9zOGg6G/SHHJYAT88/az/IuDGALsNVbGg==
-  dependencies:
-    color-name "1.1.3"
+collapse-white-space@^2.0.0:
+  version "2.1.0"
+  resolved "https://registry.npmjs.org/collapse-white-space/-/collapse-white-space-2.1.0.tgz"
+  integrity sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw==
 
 color-convert@^2.0.1:
   version "2.0.1"
@@ -1687,11 +1632,6 @@ color-name@~1.1.4:
   resolved "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz"
   integrity sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==
 
-color-name@1.1.3:
-  version "1.1.3"
-  resolved "https://registry.npmjs.org/color-name/-/color-name-1.1.3.tgz"
-  integrity sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw==
-
 color-parse@2.0.2:
   version "2.0.2"
   resolved "https://registry.npmjs.org/color-parse/-/color-parse-2.0.2.tgz"
@@ -1711,44 +1651,29 @@ comma-separated-tokens@^2.0.0:
   resolved "https://registry.npmjs.org/comma-separated-tokens/-/comma-separated-tokens-2.0.3.tgz"
   integrity sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==
 
-commander@^4.0.0:
-  version "4.1.1"
-  resolved "https://registry.npmjs.org/commander/-/commander-4.1.1.tgz"
-  integrity sha512-NOKm8xhkzAjzFx8B2v5OAHT+u5pRQc2UCa2Vq9jYL/31o2wi9mxBA7LIFs3sV5VSC49z6pEhfbMULvShKj26WA==
-
 commander@^8.0.0:
   version "8.3.0"
   resolved "https://registry.npmjs.org/commander/-/commander-8.3.0.tgz"
   integrity sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww==
-
-computeds@^0.0.1:
-  version "0.0.1"
-  resolved "https://registry.npmjs.org/computeds/-/computeds-0.0.1.tgz"
-  integrity sha512-7CEBgcMjVmitjYo5q8JTJVra6X5mQ20uTThdK+0kR7UEaDrAWEQcRiBtWJzga4eRpP6afNwwLsX2SET2JhVB1Q==
 
 concat-map@0.0.1:
   version "0.0.1"
   resolved "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz"
   integrity sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==
 
-cross-spawn@^7.0.0, cross-spawn@^7.0.2:
-  version "7.0.3"
-  resolved "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.3.tgz"
-  integrity sha512-iRDPJKUPVEND7dHPO8rkbOnPpyDygcDFtWjpeWNCgy8WP2rXcxXL8TskReQl6OrB2G7+UJrags1q15Fudc7G6w==
+cross-spawn@^7.0.2:
+  version "7.1.2"
+  resolved "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
   dependencies:
     path-key "^3.1.0"
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-cssesc@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz"
-  integrity sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==
-
-csstype@^3.1.3:
-  version "3.1.3"
-  resolved "https://registry.npmjs.org/csstype/-/csstype-3.1.3.tgz"
-  integrity sha512-M1uQkMl8rQK/szD0LNhtqxIPLpimGm8sOBwU7lLnCpSbTyY3yeU1Vc7l4KT5zT4s/yOxHH5O7tIuuLOCnLADRw==
+csstype@^3.2.4:
+  version "3.2.4"
+  resolved "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz"
+  integrity sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==
 
 date-fns@^4.4.0:
   version "4.4.0"
@@ -1760,10 +1685,10 @@ de-indent@^1.0.2:
   resolved "https://registry.npmjs.org/de-indent/-/de-indent-1.0.2.tgz"
   integrity sha512-e/1zu3xH5MQryN2zdVaF0OrdNLUbvWxzMbi+iNA6Bky7l1RoP8a2fIbRocyHclXt/arDrrR6lL3TqFD9pMQTsg==
 
-debug@^4.0.0, debug@^4.3.1, debug@^4.3.2, debug@^4.3.4:
-  version "4.3.7"
-  resolved "https://registry.npmjs.org/debug/-/debug-4.3.7.tgz"
-  integrity sha512-Er2nc/H7RrMXZBFCEim6TCmMk02Z8vLC2Rbi1KEBggpo0fS6l0S1nnapwmIi3yW/+GOJap1Krg4w0Hg80oCqgQ==
+debug@^4.0.0, debug@^4.3.1, debug@^4.3.2, debug@^4.3.4, debug@4:
+  version "4.4.3"
+  resolved "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz"
+  integrity sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==
   dependencies:
     ms "^2.1.3"
 
@@ -1801,22 +1726,12 @@ devlop@^1.0.0, devlop@^1.1.0:
   dependencies:
     dequal "^2.0.0"
 
-didyoumean@^1.2.2:
-  version "1.2.2"
-  resolved "https://registry.npmjs.org/didyoumean/-/didyoumean-1.2.2.tgz"
-  integrity sha512-gxtyfqMg7GKyhQmb056K7M3xszy/myH8w+B4RT+QXBQsvAOdc3XymqDDPHx1BgPgsdAA5SIifona89YtRATDzw==
-
 dir-glob@^3.0.1:
   version "3.0.1"
   resolved "https://registry.npmjs.org/dir-glob/-/dir-glob-3.0.1.tgz"
   integrity sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==
   dependencies:
     path-type "^4.0.0"
-
-dlv@^1.1.3:
-  version "1.1.3"
-  resolved "https://registry.npmjs.org/dlv/-/dlv-1.1.3.tgz"
-  integrity sha512-+HlytyjlPKnIG8XuRG8WvmBP8xs8P71y+SKKS6ZXWoEgLuePxtDoUEiH7WkdePWrQ5JBpE6aoVqfZfJUQkjXwA==
 
 doctrine@^3.0.0:
   version "3.0.0"
@@ -1826,78 +1741,63 @@ doctrine@^3.0.0:
     esutils "^2.0.2"
 
 dotenv@^16.4.5:
-  version "16.4.5"
-  resolved "https://registry.npmjs.org/dotenv/-/dotenv-16.4.5.tgz"
-  integrity sha512-ZmdL2rui+eB2YwhsWzjInR8LldtZHGDoQ1ugH85ppHKwpUHL7j7rN0Ti9NCnGiQbhaZ11FpR+7ao1dNsmduNUg==
+  version "16.6.1"
+  resolved "https://registry.npmjs.org/dotenv/-/dotenv-16.6.1.tgz"
+  integrity sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==
 
-eastasianwidth@^0.2.0:
-  version "0.2.0"
-  resolved "https://registry.npmjs.org/eastasianwidth/-/eastasianwidth-0.2.0.tgz"
-  integrity sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==
+dunder-proto@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz"
+  integrity sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==
+  dependencies:
+    call-bind-apply-helpers "^1.0.1"
+    es-errors "^1.3.0"
+    gopd "^1.2.0"
 
-electron-to-chromium@^1.5.28:
-  version "1.5.41"
-  resolved "https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.41.tgz"
-  integrity sha512-dfdv/2xNjX0P8Vzme4cfzHqnPm5xsZXwsolTYr0eyW18IUmNyG08vL+fttvinTfhKfIKdRoqkDIC9e9iWQCNYQ==
+enhanced-resolve@^5.24.5:
+  version "5.27.3"
+  resolved "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.27.3.tgz"
+  integrity sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==
+  dependencies:
+    graceful-fs "^4.2.4"
+    tapable "^2.3.3"
 
-emoji-regex@^8.0.0:
-  version "8.0.0"
-  resolved "https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz"
-  integrity sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==
+entities@^7.0.1:
+  version "7.0.1"
+  resolved "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz"
+  integrity sha512-TWrgLOFUQTH994YUyl1yT4uyavY5nNB5muff+RtWaqNVCAK408b5ZnnbNAUEWLTCpum9w6arT70i1XdQ4UeOPA==
 
-emoji-regex@^9.2.2:
-  version "9.2.2"
-  resolved "https://registry.npmjs.org/emoji-regex/-/emoji-regex-9.2.2.tgz"
-  integrity sha512-L18DaJsXSUk2+42pv8mLs5jJT2hqFkFE4j21wOmgbUqsZ2hL72NsUU785g9RXgo3s0ZNgVl42TiHp3ZtOv/Vyg==
+es-define-property@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz"
+  integrity sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==
 
-entities@^4.5.0:
-  version "4.5.0"
-  resolved "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz"
-  integrity sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==
+es-errors@^1.3.0:
+  version "1.3.0"
+  resolved "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz"
+  integrity sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==
 
-es-toolkit@1.45.1:
-  version "1.45.1"
-  resolved "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.45.1.tgz"
-  integrity sha512-/jhoOj/Fx+A+IIyDNOvO3TItGmlMKhtX8ISAHKE90c4b/k1tqaqEZ+uUqfpU8DMnW5cgNJv606zS55jGvza0Xw==
+es-object-atoms@^1.0.0, es-object-atoms@^1.1.1:
+  version "1.1.2"
+  resolved "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz"
+  integrity sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==
+  dependencies:
+    es-errors "^1.3.0"
 
-esbuild@^0.19.3:
-  version "0.19.12"
-  resolved "https://registry.npmjs.org/esbuild/-/esbuild-0.19.12.tgz"
-  integrity sha512-aARqgq8roFBj054KvQr5f1sFu0D65G+miZRCuJyJ0G13Zwx7vRar5Zhn2tkQNzIXcBrNVsv/8stehpj+GAjgbg==
-  optionalDependencies:
-    "@esbuild/aix-ppc64" "0.19.12"
-    "@esbuild/android-arm" "0.19.12"
-    "@esbuild/android-arm64" "0.19.12"
-    "@esbuild/android-x64" "0.19.12"
-    "@esbuild/darwin-arm64" "0.19.12"
-    "@esbuild/darwin-x64" "0.19.12"
-    "@esbuild/freebsd-arm64" "0.19.12"
-    "@esbuild/freebsd-x64" "0.19.12"
-    "@esbuild/linux-arm" "0.19.12"
-    "@esbuild/linux-arm64" "0.19.12"
-    "@esbuild/linux-ia32" "0.19.12"
-    "@esbuild/linux-loong64" "0.19.12"
-    "@esbuild/linux-mips64el" "0.19.12"
-    "@esbuild/linux-ppc64" "0.19.12"
-    "@esbuild/linux-riscv64" "0.19.12"
-    "@esbuild/linux-s390x" "0.19.12"
-    "@esbuild/linux-x64" "0.19.12"
-    "@esbuild/netbsd-x64" "0.19.12"
-    "@esbuild/openbsd-x64" "0.19.12"
-    "@esbuild/sunos-x64" "0.19.12"
-    "@esbuild/win32-arm64" "0.19.12"
-    "@esbuild/win32-ia32" "0.19.12"
-    "@esbuild/win32-x64" "0.19.12"
+es-set-tostringtag@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz"
+  integrity sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==
+  dependencies:
+    es-errors "^1.3.0"
+    get-intrinsic "^1.2.6"
+    has-tostringtag "^1.0.2"
+    hasown "^2.0.2"
 
-escalade@^3.2.0:
-  version "3.2.0"
-  resolved "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz"
-  integrity sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==
-
-escape-string-regexp@^1.0.5:
-  version "1.0.5"
-  resolved "https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-1.0.5.tgz"
-  integrity sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg==
+es-toolkit@1.52.0:
+  version "1.52.0"
+  resolved "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.52.0.tgz"
+  integrity sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==
 
 escape-string-regexp@^4.0.0:
   version "4.0.0"
@@ -1910,14 +1810,14 @@ escape-string-regexp@^5.0.0:
   integrity sha512-/veY75JbMK4j1yjvuUxuVsiS/hr/4iHs9FTT6cgTexxdE0Ly/glccBAkloH/DofkjRbZU3bnoj38mOmhkZ0lHw==
 
 eslint-config-prettier@^8.1.0:
-  version "8.10.0"
-  resolved "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-8.10.0.tgz"
-  integrity sha512-SM8AMJdeQqRYT9O9zguiruQZaN7+z+E4eAP9oiLNGKMtomwaB1E9dcgUD6ZAn/eQAb52USbvezbiljfZUhbJcg==
+  version "8.10.2"
+  resolved "https://registry.npmjs.org/eslint-config-prettier/-/eslint-config-prettier-8.10.2.tgz"
+  integrity sha512-/IGJ6+Dka158JnP5n5YFMOszjDWrXggGz1LaK/guZq9vZTmniaKlHcsscvkAhn9y4U+BU3JuUdYvtAMcv30y4A==
 
 eslint-plugin-vue@^9.0.0:
-  version "9.29.1"
-  resolved "https://registry.npmjs.org/eslint-plugin-vue/-/eslint-plugin-vue-9.29.1.tgz"
-  integrity sha512-MH/MbVae4HV/tM8gKAVWMPJbYgW04CK7SuzYRrlNERpxbO0P3+Zdsa2oAcFBW6xNu7W6lIkGOsFAMCRTYmrlWQ==
+  version "9.33.0"
+  resolved "https://registry.npmjs.org/eslint-plugin-vue/-/eslint-plugin-vue-9.33.0.tgz"
+  integrity sha512-174lJKuNsuDIlLpjeXc5E2Tss8P44uIimAfGD0b90k0NoirJqpG7stLuU9Vp/9ioTOrQdWVREc4mRd1BD+CvGw==
   dependencies:
     "@eslint-community/eslint-utils" "^4.4.0"
     globals "^13.24.0"
@@ -1995,9 +1895,9 @@ espree@^9.3.1, espree@^9.6.0, espree@^9.6.1:
     eslint-visitor-keys "^3.4.1"
 
 esquery@^1.4.0, esquery@^1.4.2:
-  version "1.6.0"
-  resolved "https://registry.npmjs.org/esquery/-/esquery-1.6.0.tgz"
-  integrity sha512-ca9pw9fomFcKPvFLXhBKUK90ZvGibiGOvRJNbjljY7s7uq/5YO4BOzcYtJqExdx99rF6aAcnRxHmcUHcz6sQsg==
+  version "1.7.0"
+  resolved "https://registry.npmjs.org/esquery/-/esquery-1.7.0.tgz"
+  integrity sha512-Ap6G0WQwcU/LHsvLwON1fAQX9Zp0A2Y6Y/cJBl9r/JbW90Zyg4/zbG6zzKa2OTALELarYHmKu0GhpM5EO+7T0g==
   dependencies:
     estraverse "^5.1.0"
 
@@ -2033,16 +1933,16 @@ fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3:
   resolved "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
   integrity sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==
 
-fast-glob@^3.2.7, fast-glob@^3.2.9, fast-glob@^3.3.0:
-  version "3.3.2"
-  resolved "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.2.tgz"
-  integrity sha512-oX2ruAFQwf/Orj8m737Y5adxDQO0LAB7/S5MnxCdTNDd4p6BsyIVsv9JQsATbTSq8KHRpLwIHbVlUNatxd+1Ow==
+fast-glob@^3.2.7, fast-glob@^3.2.9:
+  version "3.3.3"
+  resolved "https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz"
+  integrity sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==
   dependencies:
     "@nodelib/fs.stat" "^2.0.2"
     "@nodelib/fs.walk" "^1.2.3"
     glob-parent "^5.1.2"
     merge2 "^1.3.0"
-    micromatch "^4.0.4"
+    micromatch "^4.0.8"
 
 fast-json-stable-stringify@^2.0.0:
   version "2.1.0"
@@ -2055,11 +1955,16 @@ fast-levenshtein@^2.0.6:
   integrity sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==
 
 fastq@^1.6.0:
-  version "1.17.1"
-  resolved "https://registry.npmjs.org/fastq/-/fastq-1.17.1.tgz"
-  integrity sha512-sRVD3lWVIXWg6By68ZN7vho9a1pQcN/WBFaAAsDDFzlJjvoGx0P8z7V1t72grFJfJhu3YPZBuu25f7Kaw2jN1w==
+  version "1.20.5"
+  resolved "https://registry.npmjs.org/fastq/-/fastq-1.20.5.tgz"
+  integrity sha512-+dv5giXJKX0KDuv811PTv40wzmuwvan6gane0VJdtiThfHRFUzPIKp+Q9e1kT/oanUDCgj7ppIp8X2E2JWt8KQ==
   dependencies:
     reusify "^1.0.4"
+
+fdir@^6.5.0:
+  version "6.5.0"
+  resolved "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz"
+  integrity sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==
 
 file-entry-cache@^6.0.1:
   version "6.0.1"
@@ -2093,41 +1998,30 @@ flat-cache@^3.0.4:
     rimraf "^3.0.2"
 
 flatted@^3.2.9:
-  version "3.3.1"
-  resolved "https://registry.npmjs.org/flatted/-/flatted-3.3.1.tgz"
-  integrity sha512-X8cqMLLie7KsNUDSdzeN8FYK9rEt4Dt67OsG/DNGnYTSDBG4uFAJFBnUeiV+zCVAvwFy56IjM9sH51jVaEhNxw==
+  version "3.6.1"
+  resolved "https://registry.npmjs.org/flatted/-/flatted-3.6.1.tgz"
+  integrity sha512-y+dSAAo8rcx1/R6Z3XbZkNN2bou7nx+EhemVqSpklBZdLCxJbtCG4WnuGXrDanpFht8umbN0+4BLlf8wtDoLhg==
 
-follow-redirects@^1.15.6:
-  version "1.15.9"
-  resolved "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.9.tgz"
-  integrity sha512-gew4GsXizNgdoRyqmyfMHyAmXsZDk6mHkSxZFCzW9gwlbtOW44CDtYavM+y+72qD/Vq2l550kMF52DT8fOLJqQ==
+follow-redirects@^1.16.2:
+  version "1.16.3"
+  resolved "https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.16.3.tgz"
+  integrity sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==
 
-foreground-child@^3.1.0:
-  version "3.3.0"
-  resolved "https://registry.npmjs.org/foreground-child/-/foreground-child-3.3.0.tgz"
-  integrity sha512-Ld2g8rrAyMYFXBhEqMz8ZAHBi4J4uS1i/CxGMDnjyFWddMXLVcDp051DZfu+t7+ab7Wv6SMqpWmyFIj5UbfFvg==
-  dependencies:
-    cross-spawn "^7.0.0"
-    signal-exit "^4.0.1"
-
-form-data@^4.0.0:
-  version "4.0.1"
-  resolved "https://registry.npmjs.org/form-data/-/form-data-4.0.1.tgz"
-  integrity sha512-tzN8e4TX8+kkxGPK8D5u0FNmjPUjw3lwC9lSLxxoB/+GtsJG91CO8bSWy73APlgAZzZbXEYZJuxjkHH2w+Ezhw==
+form-data@^4.0.6:
+  version "4.0.7"
+  resolved "https://registry.npmjs.org/form-data/-/form-data-4.0.7.tgz"
+  integrity sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==
   dependencies:
     asynckit "^0.4.0"
     combined-stream "^1.0.8"
-    mime-types "^2.1.12"
-
-fraction.js@^4.3.7:
-  version "4.3.7"
-  resolved "https://registry.npmjs.org/fraction.js/-/fraction.js-4.3.7.tgz"
-  integrity sha512-ZsDfxO51wGAXREY55a7la9LScWpwv9RxIrYABrlvOFBlH/ShPnrtsXeuUIfXKKOVicNxQ+o8JTbJvjS4M89yew==
+    es-set-tostringtag "^2.1.0"
+    hasown "^2.0.4"
+    mime-types "^2.1.35"
 
 fs-extra@^11.1.0:
-  version "11.2.0"
-  resolved "https://registry.npmjs.org/fs-extra/-/fs-extra-11.2.0.tgz"
-  integrity sha512-PmDi3uwK5nFuXh7XDTlVnS17xJS7vW36is2+w3xcv8SVxiB4NyATf4ctkVY5bkSjX0Y4nbvZCq1/EjtEyr9ktw==
+  version "11.4.1"
+  resolved "https://registry.npmjs.org/fs-extra/-/fs-extra-11.4.1.tgz"
+  integrity sha512-KYAb4c9BJQI6QqGKthV68OHe0badztdXJWKo0WtBA9IuCFPTKvE5ZdUBglP833aMjhaSPNO4A5j/EkzZtGlKjA==
   dependencies:
     graceful-fs "^4.2.0"
     jsonfile "^6.0.1"
@@ -2147,6 +2041,30 @@ fuzzysort@3.1.0:
   version "3.1.0"
   resolved "https://registry.npmjs.org/fuzzysort/-/fuzzysort-3.1.0.tgz"
   integrity sha512-sR9BNCjBg6LNgwvxlBd0sBABvQitkLzoVY9MYYROQVX/FvfJ4Mai9LsGhDgd8qYdds0bY77VzYd5iuB+v5rwQQ==
+
+get-intrinsic@^1.2.6:
+  version "1.3.0"
+  resolved "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz"
+  integrity sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==
+  dependencies:
+    call-bind-apply-helpers "^1.0.2"
+    es-define-property "^1.0.1"
+    es-errors "^1.3.0"
+    es-object-atoms "^1.1.1"
+    function-bind "^1.1.2"
+    get-proto "^1.0.1"
+    gopd "^1.2.0"
+    has-symbols "^1.1.0"
+    hasown "^2.0.2"
+    math-intrinsics "^1.1.0"
+
+get-proto@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz"
+  integrity sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==
+  dependencies:
+    dunder-proto "^1.0.1"
+    es-object-atoms "^1.0.0"
 
 glob-parent@^5.1.2:
   version "5.1.2"
@@ -2168,18 +2086,6 @@ glob-parent@~5.1.2:
   integrity sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==
   dependencies:
     is-glob "^4.0.1"
-
-glob@^10.3.10:
-  version "10.4.5"
-  resolved "https://registry.npmjs.org/glob/-/glob-10.4.5.tgz"
-  integrity sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==
-  dependencies:
-    foreground-child "^3.1.0"
-    jackspeak "^3.1.2"
-    minimatch "^9.0.4"
-    minipass "^7.1.2"
-    package-json-from-dist "^1.0.0"
-    path-scurry "^1.11.1"
 
 glob@^7.1.3:
   version "7.2.3"
@@ -2212,30 +2118,42 @@ globby@^11.1.0:
     merge2 "^1.4.1"
     slash "^3.0.0"
 
-graceful-fs@^4.1.6, graceful-fs@^4.2.0:
-  version "4.2.11"
-  resolved "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz"
-  integrity sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==
+gopd@^1.2.0:
+  version "1.2.0"
+  resolved "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz"
+  integrity sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==
+
+graceful-fs@^4.1.6, graceful-fs@^4.2.0, graceful-fs@^4.2.4:
+  version "4.2.12"
+  resolved "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz"
+  integrity sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==
 
 graphemer@^1.4.0:
   version "1.4.0"
   resolved "https://registry.npmjs.org/graphemer/-/graphemer-1.4.0.tgz"
   integrity sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==
 
-has-flag@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/has-flag/-/has-flag-3.0.0.tgz"
-  integrity sha512-sKJf1+ceQBr4SMkvQnBDNDtf4TXpVhVGateu0t918bl30FnbE2m4vNLX+VWe/dpjlb+HugGYzW7uQXH98HPEYw==
-
 has-flag@^4.0.0:
   version "4.0.0"
   resolved "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz"
   integrity sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==
 
-hasown@^2.0.2:
-  version "2.0.2"
-  resolved "https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz"
-  integrity sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==
+has-symbols@^1.0.3, has-symbols@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz"
+  integrity sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==
+
+has-tostringtag@^1.0.2:
+  version "1.0.2"
+  resolved "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz"
+  integrity sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==
+  dependencies:
+    has-symbols "^1.0.3"
+
+hasown@^2.0.2, hasown@^2.0.4:
+  version "2.0.4"
+  resolved "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz"
+  integrity sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==
   dependencies:
     function-bind "^1.1.2"
 
@@ -2247,7 +2165,7 @@ hast-util-embedded@^3.0.0:
     "@types/hast" "^3.0.0"
     hast-util-is-element "^3.0.0"
 
-hast-util-from-dom@^5.0.0, hast-util-from-dom@5.0.1:
+hast-util-from-dom@5.0.1:
   version "5.0.1"
   resolved "https://registry.npmjs.org/hast-util-from-dom/-/hast-util-from-dom-5.0.1.tgz"
   integrity sha512-N+LqofjR2zuzTjCPzyDUdSshy4Ma6li7p/c3pA78uTwzFgENbgbUrm2ugwsOdcjI1muO+o6Dgzp9p8WHtn/39Q==
@@ -2307,11 +2225,12 @@ hast-util-phrasing@^3.0.0:
     hast-util-is-element "^3.0.0"
 
 hast-util-to-dom@^4.0.0:
-  version "4.0.1"
-  resolved "https://registry.npmjs.org/hast-util-to-dom/-/hast-util-to-dom-4.0.1.tgz"
-  integrity sha512-z1VE7sZ8uFzS2baF3LEflX1IPw2gSzrdo3QFEsyoi23MkCVY3FoE9x6nLgOgjwJu8VNWgo+07iaxtONhDzKrUQ==
+  version "4.1.0"
+  resolved "https://registry.npmjs.org/hast-util-to-dom/-/hast-util-to-dom-4.1.0.tgz"
+  integrity sha512-CdW/EUSp2Ab5AhM3nh3qpAOfsmizmtYuhXQV9dgIy/DX8OS0Jp5oPV3uetlk64MFUePwYXh8Y7N7FewLY35w2w==
   dependencies:
     "@types/hast" "^3.0.0"
+    mdast-util-to-hast "^13.0.0"
     property-information "^7.0.0"
     web-namespaces "^2.0.0"
 
@@ -2333,13 +2252,14 @@ hast-util-to-html@^9.0.0, hast-util-to-html@9.0.5:
     zwitch "^2.0.4"
 
 hast-util-to-mdast@^10.0.0:
-  version "10.1.2"
-  resolved "https://registry.npmjs.org/hast-util-to-mdast/-/hast-util-to-mdast-10.1.2.tgz"
-  integrity sha512-FiCRI7NmOvM4y+f5w32jPRzcxDIz+PUqDwEqn1A+1q2cdp3B8Gx7aVrXORdOKjMNDQsD1ogOr896+0jJHW1EFQ==
+  version "10.1.4"
+  resolved "https://registry.npmjs.org/hast-util-to-mdast/-/hast-util-to-mdast-10.1.4.tgz"
+  integrity sha512-BxnPC9vneFW17gQtB5YFV30rglJNtQ6KvcNOIUHBYn4E5OvyIm2jWzKQqcERezHq1TZh4RYCOiZgXjeU6qT4nw==
   dependencies:
     "@types/hast" "^3.0.0"
     "@types/mdast" "^4.0.0"
     "@ungap/structured-clone" "^1.0.0"
+    collapse-white-space "^2.0.0"
     hast-util-phrasing "^3.0.0"
     hast-util-to-html "^9.0.0"
     hast-util-to-text "^4.0.0"
@@ -2350,17 +2270,14 @@ hast-util-to-mdast@^10.0.0:
     rehype-minify-whitespace "^6.0.0"
     trim-trailing-lines "^2.0.0"
     unist-util-position "^5.0.0"
-    unist-util-visit "^5.0.0"
+    unist-util-visit "^5.2.0"
 
 hast-util-to-text@^4.0.0:
-  version "4.0.2"
-  resolved "https://registry.npmjs.org/hast-util-to-text/-/hast-util-to-text-4.0.2.tgz"
-  integrity sha512-KK6y/BN8lbaq654j7JgBydev7wuNMcID54lkRav1P0CaE1e47P72AWWPiGKXTJU271ooYzcvTAn/Zt0REnvc7A==
+  version "4.0.5"
+  resolved "https://registry.npmjs.org/hast-util-to-text/-/hast-util-to-text-4.0.5.tgz"
+  integrity sha512-zQdBtSMatDIbQeO3FuKwl6O+FAol/HtTa8lT4HYd1+w+t+yYqcySxpj9k7+VBNnXBuHiD/ctVUJgyEgIZB2a9Q==
   dependencies:
     "@types/hast" "^3.0.0"
-    "@types/unist" "^3.0.0"
-    hast-util-is-element "^3.0.0"
-    unist-util-find-after "^5.0.0"
 
 hast-util-whitespace@^3.0.0:
   version "3.0.0"
@@ -2390,20 +2307,28 @@ html-void-elements@^3.0.0:
   resolved "https://registry.npmjs.org/html-void-elements/-/html-void-elements-3.0.0.tgz"
   integrity sha512-bEqo66MRXsUGxWHV5IP0PUiAWwoEjba4VCzg0LjFJBpchPaTfyfCKTG6bc5F8ucKec3q5y6qOdGyYTSBEvhCrg==
 
+https-proxy-agent@^5.0.1:
+  version "5.0.1"
+  resolved "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz"
+  integrity sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==
+  dependencies:
+    agent-base "6"
+    debug "4"
+
 ignore@^5.2.0, ignore@^5.3.1:
   version "5.3.2"
   resolved "https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz"
   integrity sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==
 
 immutable@^5.1.5:
-  version "5.1.9"
-  resolved "https://registry.npmjs.org/immutable/-/immutable-5.1.9.tgz"
-  integrity sha512-m8nVez3rwrgmWxtLMt1ZYXB2Lv7OKYn/disyxAlSDYAlKSlFoPPfIAmAM/M5xqL4m4C/wAPw7S2/CNaUii1Hxg==
+  version "5.2.1"
+  resolved "https://registry.npmjs.org/immutable/-/immutable-5.2.1.tgz"
+  integrity sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==
 
 import-fresh@^3.2.1:
-  version "3.3.0"
-  resolved "https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.0.tgz"
-  integrity sha512-veYYhQa+D1QBKznvhUHxb8faxlrwUnxseDAbAp457E0wLNio2bOSKnjYDhMj+YiAq61xrMGhQk9iXVk5FzgQMw==
+  version "3.3.1"
+  resolved "https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz"
+  integrity sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==
   dependencies:
     parent-module "^1.0.0"
     resolve-from "^4.0.0"
@@ -2433,22 +2358,10 @@ is-binary-path@~2.1.0:
   dependencies:
     binary-extensions "^2.0.0"
 
-is-core-module@^2.13.0:
-  version "2.15.1"
-  resolved "https://registry.npmjs.org/is-core-module/-/is-core-module-2.15.1.tgz"
-  integrity sha512-z0vtXSwucUJtANQWldhbtbt7BnL0vxiFjIdDLAatwhDYty2bad6s+rijD6Ri4YuYJubLzIJLUidCh09e1djEVQ==
-  dependencies:
-    hasown "^2.0.2"
-
 is-extglob@^2.1.1:
   version "2.1.1"
   resolved "https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz"
   integrity sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==
-
-is-fullwidth-code-point@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz"
-  integrity sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg==
 
 is-glob@^4.0.0, is-glob@^4.0.1, is-glob@^4.0.3, is-glob@~4.0.1:
   version "4.0.3"
@@ -2477,19 +2390,10 @@ isexe@^2.0.0:
   resolved "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz"
   integrity sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==
 
-jackspeak@^3.1.2:
-  version "3.4.3"
-  resolved "https://registry.npmjs.org/jackspeak/-/jackspeak-3.4.3.tgz"
-  integrity sha512-OGlZQpz2yfahA/Rd1Y8Cd9SIEsqvXkLVoSw/cgwhnhFMDbsQFeZYoJJ7bIZBS9BcamUW96asq/npPWugM+RQBw==
-  dependencies:
-    "@isaacs/cliui" "^8.0.2"
-  optionalDependencies:
-    "@pkgjs/parseargs" "^0.11.0"
-
-jiti@^1.21.0:
-  version "1.21.6"
-  resolved "https://registry.npmjs.org/jiti/-/jiti-1.21.6.tgz"
-  integrity sha512-2yTgeWTWzMWkHu6Jp9NKgePDaYHbntiwvYuuJLbbN9vl7DC9DvXKOB2BC3ZZ92D3cvV/aflH0osDfwpHepQ53w==
+jiti@^2.7.0, jiti@>=1.21.0:
+  version "2.7.0"
+  resolved "https://registry.npmjs.org/jiti/-/jiti-2.7.0.tgz"
+  integrity sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==
 
 js-tokens@^4.0.0:
   version "4.0.0"
@@ -2497,9 +2401,9 @@ js-tokens@^4.0.0:
   integrity sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==
 
 js-yaml@^4.1.0:
-  version "4.1.0"
-  resolved "https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.0.tgz"
-  integrity sha512-wpxZs9NoxZaJESJGIZTyDEaYpl0FKSA+FB9aJiyemKhMwkxQg63h4T1KJgUGHpTqPDNRcmmYLugrRjJlBtWvRA==
+  version "4.3.3"
+  resolved "https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.3.tgz"
+  integrity sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==
   dependencies:
     argparse "^2.0.1"
 
@@ -2519,9 +2423,9 @@ json-stable-stringify-without-jsonify@^1.0.1:
   integrity sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==
 
 jsonfile@^6.0.1:
-  version "6.1.0"
-  resolved "https://registry.npmjs.org/jsonfile/-/jsonfile-6.1.0.tgz"
-  integrity sha512-5dgndWOriYSm5cnYaJNhalLNDKOqFwyDB/rr1E9ZsGciGvKPs8R2xYGCacuf3z6K1YKDz182fd+fY3cn3pMqXQ==
+  version "6.2.1"
+  resolved "https://registry.npmjs.org/jsonfile/-/jsonfile-6.2.1.tgz"
+  integrity sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==
   dependencies:
     universalify "^2.0.0"
   optionalDependencies:
@@ -2542,20 +2446,29 @@ levn@^0.4.1:
     prelude-ls "^1.2.1"
     type-check "~0.4.0"
 
-lilconfig@^2.1.0:
-  version "2.1.0"
-  resolved "https://registry.npmjs.org/lilconfig/-/lilconfig-2.1.0.tgz"
-  integrity sha512-utWOt/GHzuUxnLKxB6dk81RoOeoNeHgbrXiuGk4yyF5qlRz+iIVWu56E2fqGHFrXz0QNUhLB/8nKqvRH66JKGQ==
+lightningcss-win32-x64-msvc@1.33.0:
+  version "1.33.0"
+  resolved "https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.33.0.tgz"
+  integrity sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA==
 
-lilconfig@^3.0.0:
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/lilconfig/-/lilconfig-3.1.2.tgz"
-  integrity sha512-eop+wDAvpItUys0FWkHIKeC9ybYrTGbU41U5K7+bttZZeohvnY7M9dZ5kB21GNWiFT2q1OoPTvncPCgSOVO5ow==
-
-lines-and-columns@^1.1.6:
-  version "1.2.4"
-  resolved "https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz"
-  integrity sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==
+lightningcss@^1.33.0, lightningcss@1.33.0:
+  version "1.33.0"
+  resolved "https://registry.npmjs.org/lightningcss/-/lightningcss-1.33.0.tgz"
+  integrity sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==
+  dependencies:
+    detect-libc "^2.0.3"
+  optionalDependencies:
+    lightningcss-android-arm64 "1.33.0"
+    lightningcss-darwin-arm64 "1.33.0"
+    lightningcss-darwin-x64 "1.33.0"
+    lightningcss-freebsd-x64 "1.33.0"
+    lightningcss-linux-arm-gnueabihf "1.33.0"
+    lightningcss-linux-arm64-gnu "1.33.0"
+    lightningcss-linux-arm64-musl "1.33.0"
+    lightningcss-linux-x64-gnu "1.33.0"
+    lightningcss-linux-x64-musl "1.33.0"
+    lightningcss-win32-arm64-msvc "1.33.0"
+    lightningcss-win32-x64-msvc "1.33.0"
 
 locate-path@^6.0.0:
   version "6.0.0"
@@ -2575,46 +2488,53 @@ lodash.merge@^4.6.2:
   integrity sha512-0KpjqXRVvrYyCsX1swR/XTK0va6VQkQM6MNo7PqW77ByjAhoARA8EfrP1N4+KlKj8YS0ZUCtRT/YUuhyYDujIQ==
 
 lodash@^4.17.21:
-  version "4.17.21"
-  resolved "https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz"
-  integrity sha512-v2kDEe57lecTulaDIuNTPy3Ry4gLGJ6Z1O3vE1krgXZNrsQ+LFTGHVxVjcXPs17LhbZVGedAJv8XZ1tvj5FvSg==
+  version "4.18.1"
+  resolved "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz"
+  integrity sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==
 
 longest-streak@^3.0.0:
   version "3.1.0"
   resolved "https://registry.npmjs.org/longest-streak/-/longest-streak-3.1.0.tgz"
   integrity sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==
 
-lru-cache@^10.2.0:
-  version "10.4.3"
-  resolved "https://registry.npmjs.org/lru-cache/-/lru-cache-10.4.3.tgz"
-  integrity sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==
-
-magic-string@^0.30.11:
-  version "0.30.12"
-  resolved "https://registry.npmjs.org/magic-string/-/magic-string-0.30.12.tgz"
-  integrity sha512-Ea8I3sQMVXr8JhN4z+H/d8zwo+tYDgHE9+5G4Wnrwhs0gaK9fXTKx0Tw5Xwsd/bCPTTZNRAdpyzvoeORe9LYpw==
+magic-string@^0.30.21:
+  version "0.30.21"
+  resolved "https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz"
+  integrity sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==
   dependencies:
-    "@jridgewell/sourcemap-codec" "^1.5.0"
+    "@jridgewell/sourcemap-codec" "^1.5.5"
+
+magic-string@^1.1.0:
+  version "1.5.2"
+  resolved "https://registry.npmjs.org/magic-string/-/magic-string-1.5.2.tgz"
+  integrity sha512-2qRBu+k3e4ZLm5+37y3SCuyZTKnb0wu+yl31AHzCOS18Ys4KU4KRhcVb07LEGwiU7biGuHR1Bc6bWlovOUByaA==
+  dependencies:
+    "@jridgewell/sourcemap-codec" "^1.6.0"
 
 markdown-table@^3.0.0:
-  version "3.0.4"
-  resolved "https://registry.npmjs.org/markdown-table/-/markdown-table-3.0.4.tgz"
-  integrity sha512-wiYz4+JrLyb/DqW2hkFJxP7Vd7JuTDm77fvbM8VfEQdmSMqcImWeeRbHwZjBjIFki/VaMK2BhFi7oUUZeM5bqw==
+  version "3.1.0"
+  resolved "https://registry.npmjs.org/markdown-table/-/markdown-table-3.1.0.tgz"
+  integrity sha512-xpeSCdM+B+6P3ncfgaB7FoDbtJ30xAe6Z18TGT7AgXJsHqCElCICZovQqdRMm7kHgpTyYv36EupqewoFFSB8vw==
+
+math-intrinsics@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz"
+  integrity sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==
 
 mdast-util-find-and-replace@^3.0.0:
-  version "3.0.2"
-  resolved "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.2.tgz"
-  integrity sha512-Tmd1Vg/m3Xz43afeNxDIhWRtFZgM2VLyaf4vSTYwudTyeuTneoL3qtWMA5jeLyz/O1vDJmmV4QuScFCA2tBPwg==
+  version "3.0.5"
+  resolved "https://registry.npmjs.org/mdast-util-find-and-replace/-/mdast-util-find-and-replace-3.0.5.tgz"
+  integrity sha512-of3wZLEBWpK8mSYy8wmKnwyxfUKjhCkXxGLz45DVBqfcahTP37LscCK+0oAZh+ReZ5OunPDkB2zdGMIxrojLhw==
   dependencies:
     "@types/mdast" "^4.0.0"
     escape-string-regexp "^5.0.0"
     unist-util-is "^6.0.0"
-    unist-util-visit-parents "^6.0.0"
+    unist-util-visit-parents "^6.1.0"
 
 mdast-util-from-markdown@^2.0.0:
-  version "2.0.3"
-  resolved "https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.0.3.tgz"
-  integrity sha512-W4mAWTvSlKvf8L6J+VN9yLSqQ9AOAAvHuoDAmPkz4dHf553m5gVj2ejadHJhoJmcmxEnOv6Pa8XJhpxE93kb8Q==
+  version "2.1.0"
+  resolved "https://registry.npmjs.org/mdast-util-from-markdown/-/mdast-util-from-markdown-2.1.0.tgz"
+  integrity sha512-KRLgmPaP2H1ul2bpoJkOS+9pAcDAAj9Nu1mqLnh8NLeJG5tlvj42TH80PIGBpROWlRXLk0lDrWNuZCFy/tsB4A==
   dependencies:
     "@types/mdast" "^4.0.0"
     "@types/unist" "^3.0.0"
@@ -2630,9 +2550,9 @@ mdast-util-from-markdown@^2.0.0:
     unist-util-stringify-position "^4.0.0"
 
 mdast-util-gfm-autolink-literal@^2.0.0:
-  version "2.0.1"
-  resolved "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.0.1.tgz"
-  integrity sha512-5HVP2MKaP6L+G6YaxPNjuL0BPrq9orG3TsrZ9YXbA3vDw/ACI4MEsnoDpn6ZNm7GnZgtAcONJyPhOP8tNJQavQ==
+  version "2.1.2"
+  resolved "https://registry.npmjs.org/mdast-util-gfm-autolink-literal/-/mdast-util-gfm-autolink-literal-2.1.2.tgz"
+  integrity sha512-rAlbZBGZfv2YRr6lSFGHTN305KkNawOYRRlbldFyPHnTlHJZwlGdzVwyIDvr3fxbhRbmJOSZc06c8H5Fgfu8Ng==
   dependencies:
     "@types/mdast" "^4.0.0"
     ccount "^2.0.0"
@@ -2652,29 +2572,31 @@ mdast-util-gfm-footnote@^2.0.0:
     micromark-util-normalize-identifier "^2.0.0"
 
 mdast-util-gfm-strikethrough@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.0.tgz"
-  integrity sha512-mKKb915TF+OC5ptj5bJ7WFRPdYtuHv0yTRxK2tJvi+BDqbkiG7h7u/9SI89nRAYcmap2xHQL9D+QG/6wSrTtXg==
+  version "2.0.1"
+  resolved "https://registry.npmjs.org/mdast-util-gfm-strikethrough/-/mdast-util-gfm-strikethrough-2.0.1.tgz"
+  integrity sha512-OuJHqvr455pwu2OaOrir7dbzqs4jlWKOtlu9L6GjcIjjQwNyw02VntQsr/Ek6/A13vgnXfUhBekWRUP1OkNivw==
   dependencies:
     "@types/mdast" "^4.0.0"
     mdast-util-from-markdown "^2.0.0"
     mdast-util-to-markdown "^2.0.0"
 
 mdast-util-gfm-table@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.0.tgz"
-  integrity sha512-78UEvebzz/rJIxLvE7ZtDd/vIQ0RHv+3Mh5DR96p7cS7HsBhYIICDBCu8csTNWNO6tBWfqXPWekRuj2FNOGOZg==
+  version "2.0.1"
+  resolved "https://registry.npmjs.org/mdast-util-gfm-table/-/mdast-util-gfm-table-2.0.1.tgz"
+  integrity sha512-fiIjPrAy4kz68/eFbPHhsiWDGHhqUSVoU1XsfLM5DsEPXw7MxgiVVyulUggFRckVWeT1KXQXkg5vm3kv4oMSOA==
   dependencies:
     "@types/mdast" "^4.0.0"
     devlop "^1.0.0"
     markdown-table "^3.0.0"
     mdast-util-from-markdown "^2.0.0"
     mdast-util-to-markdown "^2.0.0"
+    mdast-util-to-string "^4.0.0"
+    unist-util-visit "^5.0.0"
 
 mdast-util-gfm-task-list-item@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.0.tgz"
-  integrity sha512-IrtvNvjxC1o06taBAVJznEnkiHxLFTzgonUdy8hzFVeDun0uTjxxrRGVaNFqkU1wJR3RBPEfsxmU6jDWPofrTQ==
+  version "2.0.1"
+  resolved "https://registry.npmjs.org/mdast-util-gfm-task-list-item/-/mdast-util-gfm-task-list-item-2.0.1.tgz"
+  integrity sha512-jXVO1hvB2hs82g1esi7I9nIJDqiijbQLIyH2jDUb5s7jIAZMr/79h0VHSq7XHKTqpLARRm+DDNjduB7S9+6XZA==
   dependencies:
     "@types/mdast" "^4.0.0"
     devlop "^1.0.0"
@@ -2711,9 +2633,9 @@ mdast-util-phrasing@^4.0.0:
     unist-util-is "^6.0.0"
 
 mdast-util-to-hast@^13.0.0:
-  version "13.2.1"
-  resolved "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.1.tgz"
-  integrity sha512-cctsq2wp5vTsLIcaymblUriiTcZd0CwWtCbLvrOzYCDZoWyMNV8sZ7krj09FSnsiJi3WVsHLM4k6Dq/yaPyCXA==
+  version "13.2.2"
+  resolved "https://registry.npmjs.org/mdast-util-to-hast/-/mdast-util-to-hast-13.2.2.tgz"
+  integrity sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==
   dependencies:
     "@types/hast" "^3.0.0"
     "@types/mdast" "^4.0.0"
@@ -2726,17 +2648,19 @@ mdast-util-to-hast@^13.0.0:
     vfile "^6.0.0"
 
 mdast-util-to-markdown@^2.0.0:
-  version "2.1.2"
-  resolved "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.1.2.tgz"
-  integrity sha512-xj68wMTvGXVOKonmog6LwyJKrYXZPvlwabaryTjLh9LuvovB/KAH+kvi8Gjj+7rJjsFi23nkUxRQv1KqSroMqA==
+  version "2.2.6"
+  resolved "https://registry.npmjs.org/mdast-util-to-markdown/-/mdast-util-to-markdown-2.2.6.tgz"
+  integrity sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA==
   dependencies:
     "@types/mdast" "^4.0.0"
     "@types/unist" "^3.0.0"
     longest-streak "^3.0.0"
     mdast-util-phrasing "^4.0.0"
     mdast-util-to-string "^4.0.0"
+    micromark-util-character "^2.0.0"
     micromark-util-classify-character "^2.0.0"
     micromark-util-decode-string "^2.0.0"
+    micromark-util-html-tag-name "^2.0.0"
     unist-util-visit "^5.0.0"
     zwitch "^2.0.0"
 
@@ -2753,26 +2677,27 @@ merge2@^1.3.0, merge2@^1.4.1:
   integrity sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==
 
 micromark-core-commonmark@^2.0.0:
-  version "2.0.3"
-  resolved "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.3.tgz"
-  integrity sha512-RDBrHEMSxVFLg6xvnXmb1Ayr2WzLAWjeSATAoxwKYJV94TeNavgoIdA0a9ytzDSVzBy2YKFK+emCPOEibLeCrg==
+  version "2.0.4"
+  resolved "https://registry.npmjs.org/micromark-core-commonmark/-/micromark-core-commonmark-2.0.4.tgz"
+  integrity sha512-wxEeE8v8XVvOrxn1TZj74qYhAtTQsSqufHVS3uNVyT1MupXxhyaHk8/9xDNPh9BmL77QNDgWTkZ3RsYHB2ry7w==
   dependencies:
     decode-named-character-reference "^1.0.0"
     devlop "^1.0.0"
     micromark-factory-destination "^2.0.0"
     micromark-factory-label "^2.0.0"
-    micromark-factory-space "^2.0.0"
+    micromark-factory-space "^2.1.0"
     micromark-factory-title "^2.0.0"
     micromark-factory-whitespace "^2.0.0"
     micromark-util-character "^2.0.0"
     micromark-util-chunked "^2.0.0"
     micromark-util-classify-character "^2.0.0"
+    micromark-util-edit-map "^1.0.0"
     micromark-util-html-tag-name "^2.0.0"
     micromark-util-normalize-identifier "^2.0.0"
     micromark-util-resolve-all "^2.0.0"
     micromark-util-subtokenize "^2.0.0"
     micromark-util-symbol "^2.0.0"
-    micromark-util-types "^2.0.0"
+    micromark-util-types "^2.0.3"
 
 micromark-extension-gfm-autolink-literal@^2.0.0:
   version "2.1.0"
@@ -2811,9 +2736,9 @@ micromark-extension-gfm-strikethrough@^2.0.0:
     micromark-util-types "^2.0.0"
 
 micromark-extension-gfm-table@^2.0.0:
-  version "2.1.1"
-  resolved "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.1.tgz"
-  integrity sha512-t2OU/dXXioARrC6yWfJ4hqB7rct14e8f7m0cbI5hUmDyyIlwv5vEtooptH8INkbLzOatzKuVbQmAYcbWoyz6Dg==
+  version "2.1.2"
+  resolved "https://registry.npmjs.org/micromark-extension-gfm-table/-/micromark-extension-gfm-table-2.1.2.tgz"
+  integrity sha512-pRzm4kDTu0MjlmBkxmS9yYhw60nncfcEwu9NNdPFSQEFXS95ZKyIIyTSHu/o3ReBUrLKYEq+7YaXCRn/bPB4MA==
   dependencies:
     devlop "^1.0.0"
     micromark-factory-space "^2.0.0"
@@ -2872,10 +2797,10 @@ micromark-factory-label@^2.0.0:
     micromark-util-symbol "^2.0.0"
     micromark-util-types "^2.0.0"
 
-micromark-factory-space@^2.0.0:
-  version "2.0.1"
-  resolved "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.0.1.tgz"
-  integrity sha512-zRkxjtBxxLd2Sc0d+fbnEunsTj46SWXgXciZmHq0kDYGnck/ZSGj9/wULTV95uoeYiK5hRXP2mJ98Uo4cq/LQg==
+micromark-factory-space@^2.0.0, micromark-factory-space@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.npmjs.org/micromark-factory-space/-/micromark-factory-space-2.1.0.tgz"
+  integrity sha512-fS8hnLIjnjvdQIj39Geug8wWsR0HrYZ43KShKxNfwT7t2LOHo/LbWZEzEaSOjwtjdCsjoE6syHhonEzW0zv0+Q==
   dependencies:
     micromark-util-character "^2.0.0"
     micromark-util-types "^2.0.0"
@@ -2949,6 +2874,13 @@ micromark-util-decode-string@^2.0.0:
     micromark-util-decode-numeric-character-reference "^2.0.0"
     micromark-util-symbol "^2.0.0"
 
+micromark-util-edit-map@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.npmjs.org/micromark-util-edit-map/-/micromark-util-edit-map-1.0.0.tgz"
+  integrity sha512-Pa2ljlsEL6sVwFaYeyrOLSYbQt73JvGbPOYFq+9AElXiSnfI5Q4465RRZ1sHv7lDjDOnGRDDaqPXqClqWK/q1Q==
+  dependencies:
+    micromark-util-types "^2.0.0"
+
 micromark-util-encode@^2.0.0:
   version "2.0.1"
   resolved "https://registry.npmjs.org/micromark-util-encode/-/micromark-util-encode-2.0.1.tgz"
@@ -2997,15 +2929,15 @@ micromark-util-symbol@^2.0.0:
   resolved "https://registry.npmjs.org/micromark-util-symbol/-/micromark-util-symbol-2.0.1.tgz"
   integrity sha512-vs5t8Apaud9N28kgCrRUdEed4UJ+wWNvicHLPxCa9ENlYuAY31M0ETy5y1vA33YoNPDFTghEbnh6efaE8h4x0Q==
 
-micromark-util-types@^2.0.0:
-  version "2.0.2"
-  resolved "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.2.tgz"
-  integrity sha512-Yw0ECSpJoViF1qTU4DC6NwtC4aWGt1EkzaQB8KPPyCRR8z9TWeV0HbEFGTO+ZY1wB22zmxnJqhPyTpOVCpeHTA==
+micromark-util-types@^2.0.0, micromark-util-types@^2.0.3:
+  version "2.0.3"
+  resolved "https://registry.npmjs.org/micromark-util-types/-/micromark-util-types-2.0.3.tgz"
+  integrity sha512-oxB2Ik03hI0gv+VNn9tnh1t1YEe9MDPptViAEgfdf3YQHsn0pzGTgCdlSCJXcwhqm8phaEuM7zeEu3QQzVBrPg==
 
 micromark@^4.0.0:
-  version "4.0.2"
-  resolved "https://registry.npmjs.org/micromark/-/micromark-4.0.2.tgz"
-  integrity sha512-zpe98Q6kvavpCr1NPVSCMebCKfD7CA2NqZ+rykeNhONIJBpc1tFKt9hucLGwha3jNTNI8lHpctWJWoimVF4PfA==
+  version "4.0.3"
+  resolved "https://registry.npmjs.org/micromark/-/micromark-4.0.3.tgz"
+  integrity sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw==
   dependencies:
     "@types/debug" "^4.0.0"
     debug "^4.0.0"
@@ -3017,6 +2949,7 @@ micromark@^4.0.0:
     micromark-util-chunked "^2.0.0"
     micromark-util-combine-extensions "^2.0.0"
     micromark-util-decode-numeric-character-reference "^2.0.0"
+    micromark-util-edit-map "^1.0.0"
     micromark-util-encode "^2.0.0"
     micromark-util-normalize-identifier "^2.0.0"
     micromark-util-resolve-all "^2.0.0"
@@ -3025,7 +2958,7 @@ micromark@^4.0.0:
     micromark-util-symbol "^2.0.0"
     micromark-util-types "^2.0.0"
 
-micromatch@^4.0.4, micromatch@^4.0.5:
+micromatch@^4.0.8:
   version "4.0.8"
   resolved "https://registry.npmjs.org/micromatch/-/micromatch-4.0.8.tgz"
   integrity sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==
@@ -3038,7 +2971,7 @@ mime-db@1.52.0:
   resolved "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz"
   integrity sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==
 
-mime-types@^2.1.12:
+mime-types@^2.1.35:
   version "2.1.35"
   resolved "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz"
   integrity sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==
@@ -3046,44 +2979,39 @@ mime-types@^2.1.12:
     mime-db "1.52.0"
 
 minimatch@^3.0.4:
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz"
-  integrity sha512-J7p63hRiAjw1NDEww1W7i37+ByIrOWO5XQQAzZ3VOcL0PNybwpfmV/N05zFAzwQ9USyEcX6t3UO+K5aqBQOIHw==
+  version "3.1.5"
+  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
+  integrity sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==
   dependencies:
     brace-expansion "^1.1.7"
 
 minimatch@^3.0.5:
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz"
-  integrity sha512-J7p63hRiAjw1NDEww1W7i37+ByIrOWO5XQQAzZ3VOcL0PNybwpfmV/N05zFAzwQ9USyEcX6t3UO+K5aqBQOIHw==
+  version "3.1.5"
+  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
+  integrity sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==
   dependencies:
     brace-expansion "^1.1.7"
 
 minimatch@^3.1.1:
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz"
-  integrity sha512-J7p63hRiAjw1NDEww1W7i37+ByIrOWO5XQQAzZ3VOcL0PNybwpfmV/N05zFAzwQ9USyEcX6t3UO+K5aqBQOIHw==
+  version "3.1.5"
+  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
+  integrity sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==
   dependencies:
     brace-expansion "^1.1.7"
 
 minimatch@^3.1.2:
-  version "3.1.2"
-  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz"
-  integrity sha512-J7p63hRiAjw1NDEww1W7i37+ByIrOWO5XQQAzZ3VOcL0PNybwpfmV/N05zFAzwQ9USyEcX6t3UO+K5aqBQOIHw==
+  version "3.1.5"
+  resolved "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz"
+  integrity sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==
   dependencies:
     brace-expansion "^1.1.7"
 
 minimatch@^9.0.3, minimatch@^9.0.4:
-  version "9.0.5"
-  resolved "https://registry.npmjs.org/minimatch/-/minimatch-9.0.5.tgz"
-  integrity sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow==
+  version "9.0.9"
+  resolved "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz"
+  integrity sha512-OBwBN9AL4dqmETlpS2zasx+vTeWclWzkblfZk7KTA5j3jeOONz/tRCnZomUyvNg83wL5Zv9Ss6HMJXAgL8R2Yg==
   dependencies:
-    brace-expansion "^2.0.1"
-
-"minipass@^5.0.0 || ^6.0.2 || ^7.0.0", minipass@^7.1.2:
-  version "7.1.2"
-  resolved "https://registry.npmjs.org/minipass/-/minipass-7.1.2.tgz"
-  integrity sha512-qOOzS1cBTWYF4BH8fVePDBOO9iptMnGUEZwNc/cMWnTV2nVLZ7VoNWEPHkYczZA0pdoA7dl6e7FL659nX9S2aw==
+    brace-expansion "^2.0.2"
 
 ms@^2.1.3:
   version "2.1.3"
@@ -3095,19 +3023,15 @@ muggle-string@^0.4.1:
   resolved "https://registry.npmjs.org/muggle-string/-/muggle-string-0.4.1.tgz"
   integrity sha512-VNTrAak/KhO2i8dqqnqnAHOa3cYBwXEZe9h+D5h/1ZqFSTEFHdM65lR7RoIqq3tBBYavsOXV84NoHXZ0AkPyqQ==
 
-mz@^2.7.0:
-  version "2.7.0"
-  resolved "https://registry.npmjs.org/mz/-/mz-2.7.0.tgz"
-  integrity sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==
-  dependencies:
-    any-promise "^1.0.0"
-    object-assign "^4.0.1"
-    thenify-all "^1.0.0"
+nanoid@^3.3.20:
+  version "3.3.20"
+  resolved "https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz"
+  integrity sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==
 
-nanoid@^3.3.7:
-  version "3.3.7"
-  resolved "https://registry.npmjs.org/nanoid/-/nanoid-3.3.7.tgz"
-  integrity sha512-eSRppjcPIatRIMC1U6UngP8XFcz8MQWGQdt1MTBQ7NaAmvXDfvNxbvWV3x2y6CdEUciCSsDHDQZbhYaB8QEo2g==
+napi-windows-process-start-time@^0.1.0:
+  version "0.1.0"
+  resolved "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz"
+  integrity sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==
 
 natural-compare@^1.4.0:
   version "1.4.0"
@@ -3119,20 +3043,10 @@ node-addon-api@^7.0.0:
   resolved "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz"
   integrity sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==
 
-node-releases@^2.0.18:
-  version "2.0.18"
-  resolved "https://registry.npmjs.org/node-releases/-/node-releases-2.0.18.tgz"
-  integrity sha512-d9VeXT4SJ7ZeOqGX6R5EM022wpL+eWPooLI+5UpWn2jCT1aosUQEhQP214x33Wkwx3JQMvIm+tIoVOdodFS40g==
-
 normalize-path@^3.0.0, normalize-path@~3.0.0:
   version "3.0.0"
   resolved "https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz"
   integrity sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==
-
-normalize-range@^0.1.2:
-  version "0.1.2"
-  resolved "https://registry.npmjs.org/normalize-range/-/normalize-range-0.1.2.tgz"
-  integrity sha512-bdok/XvKII3nUpklnV6P2hxtMNrCboOjAcyBuQnWEhO665FwrSNRxU+AqpsyvO6LgGYPspN+lu5CLtw4jPRKNA==
 
 npm-run-path@^4.0.1:
   version "4.0.1"
@@ -3147,16 +3061,6 @@ nth-check@^2.1.1:
   integrity sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==
   dependencies:
     boolbase "^1.0.0"
-
-object-assign@^4.0.1:
-  version "4.1.1"
-  resolved "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz"
-  integrity sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==
-
-object-hash@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.npmjs.org/object-hash/-/object-hash-3.0.0.tgz"
-  integrity sha512-RSn9F68PjH9HqtltsSnqYC1XXoWe9Bju5+213R98cNGttag9q9yAOTzdbsqvIa7aNm5WffBZFpWYr2aWrklWAw==
 
 once@^1.3.0:
   version "1.4.0"
@@ -3191,11 +3095,6 @@ p-locate@^5.0.0:
   dependencies:
     p-limit "^3.0.2"
 
-package-json-from-dist@^1.0.0:
-  version "1.0.1"
-  resolved "https://registry.npmjs.org/package-json-from-dist/-/package-json-from-dist-1.0.1.tgz"
-  integrity sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==
-
 parent-module@^1.0.0:
   version "1.0.1"
   resolved "https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz"
@@ -3223,109 +3122,54 @@ path-key@^3.0.0, path-key@^3.1.0:
   resolved "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz"
   integrity sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==
 
-path-parse@^1.0.7:
-  version "1.0.7"
-  resolved "https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz"
-  integrity sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==
-
-path-scurry@^1.11.1:
-  version "1.11.1"
-  resolved "https://registry.npmjs.org/path-scurry/-/path-scurry-1.11.1.tgz"
-  integrity sha512-Xa4Nw17FS9ApQFJ9umLiJS4orGjm7ZzwUrwamcGQuHSzDyth9boKDaycYdDcZDuqYATXw4HFXgaqWTctW/v1HA==
-  dependencies:
-    lru-cache "^10.2.0"
-    minipass "^5.0.0 || ^6.0.2 || ^7.0.0"
-
 path-type@^4.0.0:
   version "4.0.0"
   resolved "https://registry.npmjs.org/path-type/-/path-type-4.0.0.tgz"
   integrity sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==
 
-picocolors@^1.0.0, picocolors@^1.0.1, picocolors@^1.1.0:
+picocolors@^1.1.1:
   version "1.1.1"
   resolved "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz"
   integrity sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==
 
 picomatch@^2.0.4, picomatch@^2.2.1, picomatch@^2.3.1:
-  version "2.3.1"
-  resolved "https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz"
-  integrity sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==
+  version "2.3.2"
+  resolved "https://registry.npmjs.org/picomatch/-/picomatch-2.3.2.tgz"
+  integrity sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==
 
-picomatch@^4.0.3:
-  version "4.0.5"
-  resolved "https://registry.npmjs.org/picomatch/-/picomatch-4.0.5.tgz"
-  integrity sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==
+"picomatch@^3 || ^4", picomatch@^4.0.4:
+  version "4.0.7"
+  resolved "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz"
+  integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
 
-pify@^2.3.0:
-  version "2.3.0"
-  resolved "https://registry.npmjs.org/pify/-/pify-2.3.0.tgz"
-  integrity sha512-udgsAY+fTnvv7kI7aaxbqwWNb0AHiB0qBO89PZKPkoTmGOgdbrHDKD+0B2X4uTfJ/FT1R09r9gTsjUjNJotuog==
+picomatch@^4.0.7:
+  version "4.0.7"
+  resolved "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz"
+  integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
 
 pinia@^2.0.11:
-  version "2.2.4"
-  resolved "https://registry.npmjs.org/pinia/-/pinia-2.2.4.tgz"
-  integrity sha512-K7ZhpMY9iJ9ShTC0cR2+PnxdQRuwVIsXDO/WIEV/RnMC/vmSoKDTKW/exNQYPI+4ij10UjXqdNiEHwn47McANQ==
+  version "2.3.1"
+  resolved "https://registry.npmjs.org/pinia/-/pinia-2.3.1.tgz"
+  integrity sha512-khUlZSwt9xXCaTbbxFYBKDc/bWAGWJjOgvxETwkTN7KRm66EeT1ZdZj6i2ceh9sP2Pzqsbc704r2yngBrxBVug==
   dependencies:
     "@vue/devtools-api" "^6.6.3"
     vue-demi "^0.14.10"
 
-pirates@^4.0.1:
-  version "4.0.6"
-  resolved "https://registry.npmjs.org/pirates/-/pirates-4.0.6.tgz"
-  integrity sha512-saLsH7WeYYPiD25LDuLRRY/i+6HaPYr6G1OUlN39otzkSTxKnubR9RTxS3/Kk50s1g2JTgFwWQDQyplC5/SHZg==
-
-postcss-import@^15.1.0:
-  version "15.1.0"
-  resolved "https://registry.npmjs.org/postcss-import/-/postcss-import-15.1.0.tgz"
-  integrity sha512-hpr+J05B2FVYUAXHeK1YyI267J/dDDhMU6B6civm8hSY1jYJnBXxzKDKDswzJmtLHryrjhnDjqqp/49t8FALew==
+postcss-selector-parser@^6.0.15:
+  version "6.1.6"
+  resolved "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.6.tgz"
+  integrity sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==
   dependencies:
-    postcss-value-parser "^4.0.0"
-    read-cache "^1.0.0"
-    resolve "^1.1.7"
-
-postcss-js@^4.0.1:
-  version "4.0.1"
-  resolved "https://registry.npmjs.org/postcss-js/-/postcss-js-4.0.1.tgz"
-  integrity sha512-dDLF8pEO191hJMtlHFPRa8xsizHaM82MLfNkUHdUtVEV3tgTp5oj+8qbEqYM57SLfc74KSbw//4SeJma2LRVIw==
-  dependencies:
-    camelcase-css "^2.0.1"
-
-postcss-load-config@^4.0.1:
-  version "4.0.2"
-  resolved "https://registry.npmjs.org/postcss-load-config/-/postcss-load-config-4.0.2.tgz"
-  integrity sha512-bSVhyJGL00wMVoPUzAVAnbEoWyqRxkjv64tUl427SKnPrENtq6hJwUojroMz2VB+Q1edmi4IfrAPpami5VVgMQ==
-  dependencies:
-    lilconfig "^3.0.0"
-    yaml "^2.3.4"
-
-postcss-nested@^6.0.1:
-  version "6.2.0"
-  resolved "https://registry.npmjs.org/postcss-nested/-/postcss-nested-6.2.0.tgz"
-  integrity sha512-HQbt28KulC5AJzG+cZtj9kvKB93CFCdLvog1WFLf1D+xmMvPGlBstkpTEZfK5+AN9hfJocyBFCNiqyS48bpgzQ==
-  dependencies:
-    postcss-selector-parser "^6.1.1"
-
-postcss-selector-parser@^6.0.11, postcss-selector-parser@^6.0.15, postcss-selector-parser@^6.1.1:
-  version "6.1.2"
-  resolved "https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.2.tgz"
-  integrity sha512-Q8qQfPiZ+THO/3ZrOrO0cJJKfpYCagtMUkXbnEfmgUjwXg6z/WBeOyS9APBBPCTSiDV+s4SwQGu8yFsiMRIudg==
-  dependencies:
-    cssesc "^3.0.0"
     util-deprecate "^1.0.2"
 
-postcss-value-parser@^4.0.0, postcss-value-parser@^4.2.0:
-  version "4.2.0"
-  resolved "https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz"
-  integrity sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==
-
-postcss@^8.0.0, postcss@^8.1.0, postcss@^8.2.14, postcss@^8.4.21, postcss@^8.4.23, postcss@^8.4.31, postcss@^8.4.47, postcss@>=8.0.9:
-  version "8.4.47"
-  resolved "https://registry.npmjs.org/postcss/-/postcss-8.4.47.tgz"
-  integrity sha512-56rxCq7G/XfB4EkXq9Egn5GCqugWvDFjafDOThIdMBsI15iqPqR5r15TfSr1YPYeEI19YeaXMCbY6u88Y76GLQ==
+postcss@^8.5.32, postcss@^8.5.35:
+  version "8.5.35"
+  resolved "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz"
+  integrity sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==
   dependencies:
-    nanoid "^3.3.7"
-    picocolors "^1.1.0"
-    source-map-js "^1.2.1"
+    nanoid "^3.3.20"
+    picocolors "^1.1.1"
+    source-map-js "^1.3.0"
 
 prelude-ls@^1.2.1:
   version "1.2.1"
@@ -3342,11 +3186,6 @@ property-information@^7.0.0:
   resolved "https://registry.npmjs.org/property-information/-/property-information-7.2.0.tgz"
   integrity sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==
 
-proxy-from-env@^1.1.0:
-  version "1.1.0"
-  resolved "https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz"
-  integrity sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg==
-
 punycode@^2.1.0:
   version "2.3.1"
   resolved "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz"
@@ -3357,17 +3196,10 @@ queue-microtask@^1.2.2:
   resolved "https://registry.npmjs.org/queue-microtask/-/queue-microtask-1.2.3.tgz"
   integrity sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==
 
-read-cache@^1.0.0:
-  version "1.0.0"
-  resolved "https://registry.npmjs.org/read-cache/-/read-cache-1.0.0.tgz"
-  integrity sha512-Owdv/Ft7IjOgm/i0xvNDZ1LrRANRfew4b2prF3OWMQLxLfu3bS8FVhCsrSCMK4lR56Y9ya+AThoTpDCTxCmpRA==
-  dependencies:
-    pify "^2.3.0"
-
 readdirp@^5.0.0:
-  version "5.0.0"
-  resolved "https://registry.npmjs.org/readdirp/-/readdirp-5.0.0.tgz"
-  integrity sha512-9u/XQ1pvrQtYyMpZe7DXKv2p5CNvyVwzUB6uhLAnQwHMSgKMBR62lc7AHljaeteeHXn11XTAaLLUVZYVZyuRBQ==
+  version "5.1.1"
+  resolved "https://registry.npmjs.org/readdirp/-/readdirp-5.1.1.tgz"
+  integrity sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==
 
 readdirp@~3.6.0:
   version "3.6.0"
@@ -3375,15 +3207,6 @@ readdirp@~3.6.0:
   integrity sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==
   dependencies:
     picomatch "^2.2.1"
-
-rehype-dom-parse@5.0.2:
-  version "5.0.2"
-  resolved "https://registry.npmjs.org/rehype-dom-parse/-/rehype-dom-parse-5.0.2.tgz"
-  integrity sha512-8CqP11KaqvtWsMqVEC2yM3cZWZsDNqqpr8nPvogjraLuh45stabgcpXadCAxu1n6JaUNJ/Xr3GIqXP7okbNqLg==
-  dependencies:
-    "@types/hast" "^3.0.0"
-    hast-util-from-dom "^5.0.0"
-    unified "^11.0.0"
 
 rehype-dom-stringify@4.0.2:
   version "4.0.2"
@@ -3469,19 +3292,10 @@ resolve-from@^4.0.0:
   resolved "https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz"
   integrity sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g==
 
-resolve@^1.1.7, resolve@^1.22.2:
-  version "1.22.8"
-  resolved "https://registry.npmjs.org/resolve/-/resolve-1.22.8.tgz"
-  integrity sha512-oKWePCxqpd6FlLvGV1VU0x7bkPmmCNolxzjMf4NczoDnQcIWrAF+cPtZn5i6n+RfD2d9i0tzpKnG6Yk168yIyw==
-  dependencies:
-    is-core-module "^2.13.0"
-    path-parse "^1.0.7"
-    supports-preserve-symlinks-flag "^1.0.0"
-
 reusify@^1.0.4:
-  version "1.0.4"
-  resolved "https://registry.npmjs.org/reusify/-/reusify-1.0.4.tgz"
-  integrity sha512-U9nH88a3fc/ekCF1l0/UP1IosiuIjyTh7hBvXVMHYgVcfGvt897Xguj2UOLDeI5BG2m7/uwyaLVT6fbtCwTyzw==
+  version "1.1.0"
+  resolved "https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz"
+  integrity sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==
 
 rimraf@^3.0.2:
   version "3.0.2"
@@ -3490,39 +3304,30 @@ rimraf@^3.0.2:
   dependencies:
     glob "^7.1.3"
 
-rollup@^4.2.0:
-  version "4.62.2"
-  resolved "https://registry.npmjs.org/rollup/-/rollup-4.62.2.tgz"
-  integrity sha512-RFnrW4lhXA3s3eqHDZvN654g8OTjzRfqpIRJYczCGB6HzphckVAi/Qh4tbPUbRuDi7s1Llv8g/NspLkttY3gTA==
+rolldown@~1.5.0:
+  version "1.5.0"
+  resolved "https://registry.npmjs.org/rolldown/-/rolldown-1.5.0.tgz"
+  integrity sha512-ez64VGV/ITbPaqBH6naHc571LGSRDXsEneQjnN1UrA/9JUjQloQCw6M4HVgfUsfI7pcTwwrOmfoIna9zdzBAPw==
   dependencies:
-    "@types/estree" "1.0.9"
+    "@oxc-project/types" "=0.162.0"
+    "@rolldown/pluginutils" "^1.0.0"
   optionalDependencies:
-    "@rollup/rollup-android-arm-eabi" "4.62.2"
-    "@rollup/rollup-android-arm64" "4.62.2"
-    "@rollup/rollup-darwin-arm64" "4.62.2"
-    "@rollup/rollup-darwin-x64" "4.62.2"
-    "@rollup/rollup-freebsd-arm64" "4.62.2"
-    "@rollup/rollup-freebsd-x64" "4.62.2"
-    "@rollup/rollup-linux-arm-gnueabihf" "4.62.2"
-    "@rollup/rollup-linux-arm-musleabihf" "4.62.2"
-    "@rollup/rollup-linux-arm64-gnu" "4.62.2"
-    "@rollup/rollup-linux-arm64-musl" "4.62.2"
-    "@rollup/rollup-linux-loong64-gnu" "4.62.2"
-    "@rollup/rollup-linux-loong64-musl" "4.62.2"
-    "@rollup/rollup-linux-ppc64-gnu" "4.62.2"
-    "@rollup/rollup-linux-ppc64-musl" "4.62.2"
-    "@rollup/rollup-linux-riscv64-gnu" "4.62.2"
-    "@rollup/rollup-linux-riscv64-musl" "4.62.2"
-    "@rollup/rollup-linux-s390x-gnu" "4.62.2"
-    "@rollup/rollup-linux-x64-gnu" "4.62.2"
-    "@rollup/rollup-linux-x64-musl" "4.62.2"
-    "@rollup/rollup-openbsd-x64" "4.62.2"
-    "@rollup/rollup-openharmony-arm64" "4.62.2"
-    "@rollup/rollup-win32-arm64-msvc" "4.62.2"
-    "@rollup/rollup-win32-ia32-msvc" "4.62.2"
-    "@rollup/rollup-win32-x64-gnu" "4.62.2"
-    "@rollup/rollup-win32-x64-msvc" "4.62.2"
-    fsevents "~2.3.2"
+    "@rolldown/binding-android-arm-eabi" "1.5.0"
+    "@rolldown/binding-android-arm64" "1.5.0"
+    "@rolldown/binding-darwin-arm64" "1.5.0"
+    "@rolldown/binding-darwin-x64" "1.5.0"
+    "@rolldown/binding-freebsd-x64" "1.5.0"
+    "@rolldown/binding-linux-arm-gnueabihf" "1.5.0"
+    "@rolldown/binding-linux-arm64-gnu" "1.5.0"
+    "@rolldown/binding-linux-arm64-musl" "1.5.0"
+    "@rolldown/binding-linux-ppc64-gnu" "1.5.0"
+    "@rolldown/binding-linux-s390x-gnu" "1.5.0"
+    "@rolldown/binding-linux-x64-gnu" "1.5.0"
+    "@rolldown/binding-linux-x64-musl" "1.5.0"
+    "@rolldown/binding-openharmony-arm64" "1.5.0"
+    "@rolldown/binding-wasm32-wasi" "1.5.0"
+    "@rolldown/binding-win32-arm64-msvc" "1.5.0"
+    "@rolldown/binding-win32-x64-msvc" "1.5.0"
 
 run-parallel@^1.1.9:
   version "1.2.0"
@@ -3531,10 +3336,10 @@ run-parallel@^1.1.9:
   dependencies:
     queue-microtask "^1.2.2"
 
-sass@*, sass@^1.101.0:
-  version "1.101.0"
-  resolved "https://registry.npmjs.org/sass/-/sass-1.101.0.tgz"
-  integrity sha512-OL3GoQyoUdDt843DpVmDO6y2k1sc5IhUDSpu8XucEI+35neq5QivZ1iuegnpraEVTJXlQGK1gl27zKcTLEPbQw==
+sass@^1.101.0, sass@^1.70.0:
+  version "1.109.0"
+  resolved "https://registry.npmjs.org/sass/-/sass-1.109.0.tgz"
+  integrity sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==
   dependencies:
     chokidar "^5.0.0"
     immutable "^5.1.5"
@@ -3543,9 +3348,9 @@ sass@*, sass@^1.101.0:
     "@parcel/watcher" "^2.4.1"
 
 semver@^7.3.4, semver@^7.3.6, semver@^7.5.4, semver@^7.6.0, semver@^7.6.3:
-  version "7.6.3"
-  resolved "https://registry.npmjs.org/semver/-/semver-7.6.3.tgz"
-  integrity sha512-oVekP1cKtI+CTDvHWYFUcMtsK/00wmAEfyqKfNdARm8u1wNVhSgaX7A8d4UuIlUI5e84iEwOhs7ZPYRmzU9U6A==
+  version "7.8.6"
+  resolved "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
+  integrity sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
 
 shebang-command@^2.0.0:
   version "2.0.0"
@@ -3559,11 +3364,6 @@ shebang-regex@^3.0.0:
   resolved "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz"
   integrity sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==
 
-signal-exit@^4.0.1:
-  version "4.1.0"
-  resolved "https://registry.npmjs.org/signal-exit/-/signal-exit-4.1.0.tgz"
-  integrity sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==
-
 slash@^3.0.0:
   version "3.0.0"
   resolved "https://registry.npmjs.org/slash/-/slash-3.0.0.tgz"
@@ -3574,57 +3374,23 @@ sortablejs@1.10.2:
   resolved "https://registry.npmjs.org/sortablejs/-/sortablejs-1.10.2.tgz"
   integrity sha512-YkPGufevysvfwn5rfdlGyrGjt7/CRHwvRPogD/lC+TnvcN29jDpCifKP+rBqf+LRldfXSTh+0CGLcSg0VIxq3A==
 
-source-map-js@^1.0.2, source-map-js@^1.2.0, source-map-js@^1.2.1, "source-map-js@>=0.6.2 <2.0.0":
-  version "1.2.1"
-  resolved "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz"
-  integrity sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==
+source-map-js@^1.0.2, source-map-js@^1.2.1, source-map-js@^1.3.0, "source-map-js@>=0.6.2 <2.0.0":
+  version "1.3.0"
+  resolved "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz"
+  integrity sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==
 
 space-separated-tokens@^2.0.0:
   version "2.0.2"
   resolved "https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz"
   integrity sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==
 
-"string-width-cjs@npm:string-width@^4.2.0":
-  version "4.2.3"
-  resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
-  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-  dependencies:
-    emoji-regex "^8.0.0"
-    is-fullwidth-code-point "^3.0.0"
-    strip-ansi "^6.0.1"
-
-string-width@^4.1.0:
-  version "4.2.3"
-  resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
-  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-  dependencies:
-    emoji-regex "^8.0.0"
-    is-fullwidth-code-point "^3.0.0"
-    strip-ansi "^6.0.1"
-
-string-width@^5.0.1, string-width@^5.1.2:
-  version "5.1.2"
-  resolved "https://registry.npmjs.org/string-width/-/string-width-5.1.2.tgz"
-  integrity sha512-HnLOCR3vjcY8beoNLtcjZ5/nxn2afmME6lhrDrebokqMap+XbeW8n9TXpPDOqdGK5qcI3oT0GKTW6wC7EMiVqA==
-  dependencies:
-    eastasianwidth "^0.2.0"
-    emoji-regex "^9.2.2"
-    strip-ansi "^7.0.1"
-
 stringify-entities@^4.0.0:
-  version "4.0.4"
-  resolved "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.4.tgz"
-  integrity sha512-IwfBptatlO+QCJUo19AqvrPNqlVMpW9YEL2LIVY+Rpv2qsjCGxaDLNRgeGsQWJhfItebuJhsGSLjaBbNSQ+ieg==
+  version "4.0.5"
+  resolved "https://registry.npmjs.org/stringify-entities/-/stringify-entities-4.0.5.tgz"
+  integrity sha512-jNuI2fNNw5ecxrWmgm90R3iH0Kc/94AQwoQWoSUYphWzvmUA2pjFG34H56Z7Z3FkvH3FpYwwewKAa97oQnPFhw==
   dependencies:
     character-entities-html4 "^2.0.0"
     character-entities-legacy "^3.0.0"
-
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
-  version "6.0.1"
-  resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
-  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
-  dependencies:
-    ansi-regex "^5.0.1"
 
 strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
@@ -3633,37 +3399,10 @@ strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   dependencies:
     ansi-regex "^5.0.1"
 
-strip-ansi@^7.0.1:
-  version "7.1.0"
-  resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-7.1.0.tgz"
-  integrity sha512-iq6eVVI64nQQTRYq2KtEg2d2uU7LElhTJwsH4YzIHZshxlgZms/wIc4VoDQTlG/IvVIrBKG06CrZnp0qv7hkcQ==
-  dependencies:
-    ansi-regex "^6.0.1"
-
 strip-json-comments@^3.1.1:
   version "3.1.1"
   resolved "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz"
   integrity sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==
-
-sucrase@^3.32.0:
-  version "3.35.0"
-  resolved "https://registry.npmjs.org/sucrase/-/sucrase-3.35.0.tgz"
-  integrity sha512-8EbVDiu9iN/nESwxeSxDKe0dunta1GOlHufmSSXxMD2z2/tMZpDMpvXQGsc+ajGo8y2uYUmixaSRUc/QPoQ0GA==
-  dependencies:
-    "@jridgewell/gen-mapping" "^0.3.2"
-    commander "^4.0.0"
-    glob "^10.3.10"
-    lines-and-columns "^1.1.6"
-    mz "^2.7.0"
-    pirates "^4.0.1"
-    ts-interface-checker "^0.1.9"
-
-supports-color@^5.3.0:
-  version "5.5.0"
-  resolved "https://registry.npmjs.org/supports-color/-/supports-color-5.5.0.tgz"
-  integrity sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==
-  dependencies:
-    has-flag "^3.0.0"
 
 supports-color@^7.1.0:
   version "7.2.0"
@@ -3672,67 +3411,33 @@ supports-color@^7.1.0:
   dependencies:
     has-flag "^4.0.0"
 
-supports-preserve-symlinks-flag@^1.0.0:
-  version "1.0.0"
-  resolved "https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz"
-  integrity sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==
+tailwindcss@^4.3.5, tailwindcss@4.3.5:
+  version "4.3.5"
+  resolved "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.3.5.tgz"
+  integrity sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==
 
-tailwindcss@^3.4.14:
-  version "3.4.14"
-  resolved "https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.14.tgz"
-  integrity sha512-IcSvOcTRcUtQQ7ILQL5quRDg7Xs93PdJEk1ZLbhhvJc7uj/OAhYOnruEiwnGgBvUtaUAJ8/mhSw1o8L2jCiENA==
-  dependencies:
-    "@alloc/quick-lru" "^5.2.0"
-    arg "^5.0.2"
-    chokidar "^3.5.3"
-    didyoumean "^1.2.2"
-    dlv "^1.1.3"
-    fast-glob "^3.3.0"
-    glob-parent "^6.0.2"
-    is-glob "^4.0.3"
-    jiti "^1.21.0"
-    lilconfig "^2.1.0"
-    micromatch "^4.0.5"
-    normalize-path "^3.0.0"
-    object-hash "^3.0.0"
-    picocolors "^1.0.0"
-    postcss "^8.4.23"
-    postcss-import "^15.1.0"
-    postcss-js "^4.0.1"
-    postcss-load-config "^4.0.1"
-    postcss-nested "^6.0.1"
-    postcss-selector-parser "^6.0.11"
-    resolve "^1.22.2"
-    sucrase "^3.32.0"
+tapable@^2.3.3:
+  version "2.3.6"
+  resolved "https://registry.npmjs.org/tapable/-/tapable-2.3.6.tgz"
+  integrity sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==
 
 text-table@^0.2.0:
   version "0.2.0"
   resolved "https://registry.npmjs.org/text-table/-/text-table-0.2.0.tgz"
   integrity sha512-N+8UisAXDGk8PFXP4HAzVR9nbfmVJ3zYLAWiTIoqC5v5isinhr+r5uaO8+7r3BMfuNIufIsA7RdpVgacC2cSpw==
 
-thenify-all@^1.0.0:
-  version "1.6.0"
-  resolved "https://registry.npmjs.org/thenify-all/-/thenify-all-1.6.0.tgz"
-  integrity sha512-RNxQH/qI8/t3thXJDwcstUO4zeqo64+Uy/+sNVRBx4Xn2OX+OZ9oP+iJnNFqplFra2ZUVeKCSa2oVWi3T4uVmA==
-  dependencies:
-    thenify ">= 3.1.0 < 4"
-
-"thenify@>= 3.1.0 < 4":
-  version "3.3.1"
-  resolved "https://registry.npmjs.org/thenify/-/thenify-3.3.1.tgz"
-  integrity sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==
-  dependencies:
-    any-promise "^1.0.0"
-
 tiny-invariant@^1.1.0:
   version "1.3.3"
   resolved "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz"
   integrity sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==
 
-to-fast-properties@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.npmjs.org/to-fast-properties/-/to-fast-properties-2.0.0.tgz"
-  integrity sha512-/OaKK0xYrs3DmxRYqL/yDc+FxFUVYhDlXMhRmv3z915w2HF1tnN1omB354j8VUGO/hbRzyD6Y3sA7v7GS/ceog==
+tinyglobby@^0.2.17:
+  version "0.2.17"
+  resolved "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.17.tgz"
+  integrity sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==
+  dependencies:
+    fdir "^6.5.0"
+    picomatch "^4.0.4"
 
 to-regex-range@^5.0.1:
   version "5.0.1"
@@ -3757,14 +3462,9 @@ trough@^2.0.0:
   integrity sha512-tmMpK00BjZiUyVyvrBK7knerNgmgvcV/KLVyuma/SC+TQN167GrMRciANTz09+k3zW8L8t60jWO1GpfkZdjTaw==
 
 ts-api-utils@^1.3.0:
-  version "1.3.0"
-  resolved "https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-1.3.0.tgz"
-  integrity sha512-UQMIo7pb8WRomKR1/+MFVLTroIvDVtMX3K6OUir8ynLyzB8Jeriont2bTAtmNPa1ekAgN7YPDyf6V+ygrdU+eQ==
-
-ts-interface-checker@^0.1.9:
-  version "0.1.13"
-  resolved "https://registry.npmjs.org/ts-interface-checker/-/ts-interface-checker-0.1.13.tgz"
-  integrity sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==
+  version "1.4.3"
+  resolved "https://registry.npmjs.org/ts-api-utils/-/ts-api-utils-1.4.3.tgz"
+  integrity sha512-i3eMG77UTMD0hZhgRS562pv83RC6ukSAC2GMNWc+9dieh/+jDM5u5YG+NHX6VNDRHQcHwmsTHctP9LhbC3WxVw==
 
 type-check@^0.4.0, type-check@~0.4.0:
   version "0.4.0"
@@ -3783,15 +3483,15 @@ type-fest@^0.21.3:
   resolved "https://registry.npmjs.org/type-fest/-/type-fest-0.21.3.tgz"
   integrity sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w==
 
-typescript@*, typescript@>=4.2.0, typescript@>=4.4.4, typescript@>=5.0.0, typescript@~5.5.4:
+typescript@*, typescript@<7, typescript@>=4.2.0, typescript@>=4.4.4, typescript@>=5.0.0, typescript@~5.5.4:
   version "5.5.4"
   resolved "https://registry.npmjs.org/typescript/-/typescript-5.5.4.tgz"
   integrity sha512-Mtq29sKDAEYP7aljRgtPOpTvOfbwRWlS6dPRzwjdE+C0R4brX/GUyhHSecbHMFLNBLcJIPt9nl9yG5TZ1weH+Q==
 
-undici-types@~6.19.2:
-  version "6.19.8"
-  resolved "https://registry.npmjs.org/undici-types/-/undici-types-6.19.8.tgz"
-  integrity sha512-ve2KP6f/JnbPBFyobGHuerC9g1FYGn/F8n1LWTwNxCEzd6IfqTwUQcNXgEtmmQ6DlRrC1hrSrBnCZPokRrDHjw==
+undici-types@~6.21.0:
+  version "6.21.0"
+  resolved "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz"
+  integrity sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==
 
 unified@^11.0.0, unified@11.0.5:
   version "11.0.5"
@@ -3805,14 +3505,6 @@ unified@^11.0.0, unified@11.0.5:
     is-plain-obj "^4.0.0"
     trough "^2.0.0"
     vfile "^6.0.0"
-
-unist-util-find-after@^5.0.0:
-  version "5.0.0"
-  resolved "https://registry.npmjs.org/unist-util-find-after/-/unist-util-find-after-5.0.0.tgz"
-  integrity sha512-amQa0Ep2m6hE2g72AugUItjbuM8X8cGQnFoHk0pGfrFeT9GZhzN5SW8nRsiGKK7Aif4CrACPENkA6P/Lw6fHGQ==
-  dependencies:
-    "@types/unist" "^3.0.0"
-    unist-util-is "^6.0.0"
 
 unist-util-is@^6.0.0:
   version "6.0.1"
@@ -3835,10 +3527,10 @@ unist-util-stringify-position@^4.0.0:
   dependencies:
     "@types/unist" "^3.0.0"
 
-unist-util-visit-parents@^6.0.0:
-  version "6.0.2"
-  resolved "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.0.2.tgz"
-  integrity sha512-goh1s1TBrqSqukSc8wrjwWhL0hiJxgA8m4kFxGlQ+8FYQ3C/m11FcTs4YYem7V664AhHVvgoQLk890Ssdsr2IQ==
+unist-util-visit-parents@^6.0.0, unist-util-visit-parents@^6.1.0:
+  version "6.1.0"
+  resolved "https://registry.npmjs.org/unist-util-visit-parents/-/unist-util-visit-parents-6.1.0.tgz"
+  integrity sha512-vKXxz6O38sKDj1mtx/k2cWvkkFBuYGx6uGrlzBkVeWCRF/F8sdI0j3Wbkz/5rVNRRuVc8UrgRdbCxNhmYXgP3w==
   dependencies:
     "@types/unist" "^3.0.0"
     unist-util-is "^6.0.0"
@@ -3852,18 +3544,19 @@ unist-util-visit@^5.0.0, unist-util-visit@5.0.0:
     unist-util-is "^6.0.0"
     unist-util-visit-parents "^6.0.0"
 
+unist-util-visit@^5.2.0:
+  version "5.2.0"
+  resolved "https://registry.npmjs.org/unist-util-visit/-/unist-util-visit-5.2.0.tgz"
+  integrity sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==
+  dependencies:
+    "@types/unist" "^3.0.0"
+    unist-util-is "^6.0.0"
+    unist-util-visit-parents "^6.1.0"
+
 universalify@^2.0.0:
   version "2.0.1"
   resolved "https://registry.npmjs.org/universalify/-/universalify-2.0.1.tgz"
   integrity sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==
-
-update-browserslist-db@^1.1.0:
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.1.1.tgz"
-  integrity sha512-R8UzCaa9Az+38REPiJ1tXlImTJXlVfgHZsglwBD/k6nj76ctsH1E3q4doGrukiLQd3sGQYu56r5+lo5r94l29A==
-  dependencies:
-    escalade "^3.2.0"
-    picocolors "^1.1.0"
 
 uri-js@^4.2.2:
   version "4.4.1"
@@ -3883,9 +3576,9 @@ vanilla-colorful@0.7.2:
   integrity sha512-z2YZusTFC6KnLERx1cgoIRX2CjPRP0W75N+3CC6gbvdX5Ch47rZkEMGO2Xnf+IEmi3RiFLxS18gayMA27iU7Kg==
 
 vfile-message@^4.0.0:
-  version "4.0.3"
-  resolved "https://registry.npmjs.org/vfile-message/-/vfile-message-4.0.3.tgz"
-  integrity sha512-QTHzsGd1EhbZs4AsQ20JX1rC3cOlt/IWJruk893DfLRr57lcnOeMaWG4K0JrRta4mIJZKth2Au3mM3u03/JWKw==
+  version "4.0.4"
+  resolved "https://registry.npmjs.org/vfile-message/-/vfile-message-4.0.4.tgz"
+  integrity sha512-66ycRswIkNmHH9PHku7ADtv5RVwgIrOcuv3J8Svz6h4qgGRrKVa+9/neuKyJZUXyOpYwLTvS+whZ4R2urHHgQg==
   dependencies:
     "@types/unist" "^3.0.0"
     unist-util-stringify-position "^4.0.0"
@@ -3918,16 +3611,24 @@ vite-plugin-checker@^0.8.0:
     vscode-languageserver-textdocument "^1.0.1"
     vscode-uri "^3.0.2"
 
-vite@^5.0.0, vite@>=2.0.0:
-  version "5.0.0"
-  resolved "https://registry.npmjs.org/vite/-/vite-5.0.0.tgz"
-  integrity sha512-ESJVM59mdyGpsiNAeHQOR/0fqNoOyWPYesFto8FFZugfmhdHx8Fzd8sF3Q/xkVhZsyOxHfdM7ieiVAorI9RjFw==
+"vite@^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0", "vite@^5.2.0 || ^6 || ^7 || ^8", vite@^8.4.4, vite@>=2.0.0:
+  version "8.4.4"
+  resolved "https://registry.npmjs.org/vite/-/vite-8.4.4.tgz"
+  integrity sha512-UTXAyqEBRcwJNo562rfFirbxBDHRJg7RbYGBdSDsBp+UyZQqc3aOX39Mi0ga4gPT8T0/9w8lMTaDC/RTaJO+RQ==
   dependencies:
-    esbuild "^0.19.3"
-    postcss "^8.4.31"
-    rollup "^4.2.0"
+    lightningcss "^1.33.0"
+    picomatch "^4.0.7"
+    postcss "^8.5.35"
+    rolldown "~1.5.0"
+    tinyglobby "^0.2.17"
   optionalDependencies:
     fsevents "~2.3.3"
+    napi-windows-process-start-time "^0.1.0"
+
+vscode-jsonrpc@10.0.2:
+  version "10.0.2"
+  resolved "https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-10.0.2.tgz"
+  integrity sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==
 
 vscode-jsonrpc@6.0.0:
   version "6.0.0"
@@ -3943,6 +3644,14 @@ vscode-languageclient@^7.0.0:
     semver "^7.3.4"
     vscode-languageserver-protocol "3.16.0"
 
+vscode-languageserver-protocol@^3.17.5:
+  version "3.18.7"
+  resolved "https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.18.7.tgz"
+  integrity sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g==
+  dependencies:
+    vscode-jsonrpc "10.0.2"
+    vscode-languageserver-types "3.18.6"
+
 vscode-languageserver-protocol@3.16.0:
   version "3.16.0"
   resolved "https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.16.0.tgz"
@@ -3951,15 +3660,20 @@ vscode-languageserver-protocol@3.16.0:
     vscode-jsonrpc "6.0.0"
     vscode-languageserver-types "3.16.0"
 
-vscode-languageserver-textdocument@^1.0.1:
-  version "1.0.12"
-  resolved "https://registry.npmjs.org/vscode-languageserver-textdocument/-/vscode-languageserver-textdocument-1.0.12.tgz"
-  integrity sha512-cxWNPesCnQCcMPeenjKKsOCKQZ/L6Tv19DTRIGuLWe32lyzWhihGVJ/rcckZXJxfdKCFvRLS3fpBIsV/ZGX4zA==
+vscode-languageserver-textdocument@^1.0.1, vscode-languageserver-textdocument@^1.0.11:
+  version "1.0.16"
+  resolved "https://registry.npmjs.org/vscode-languageserver-textdocument/-/vscode-languageserver-textdocument-1.0.16.tgz"
+  integrity sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg==
 
 vscode-languageserver-types@3.16.0:
   version "3.16.0"
   resolved "https://registry.npmjs.org/vscode-languageserver-types/-/vscode-languageserver-types-3.16.0.tgz"
   integrity sha512-k8luDIWJWyenLc5ToFQQMaSrqCHiLwyKPHKPQZ5zz21vM+vIVUSvsRpcbiECH4WR88K2XZqc4ScRcZ7nk/jbeA==
+
+vscode-languageserver-types@3.18.6:
+  version "3.18.6"
+  resolved "https://registry.npmjs.org/vscode-languageserver-types/-/vscode-languageserver-types-3.18.6.tgz"
+  integrity sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA==
 
 vscode-languageserver@^7.0.0:
   version "7.0.0"
@@ -3969,16 +3683,11 @@ vscode-languageserver@^7.0.0:
     vscode-languageserver-protocol "3.16.0"
 
 vscode-uri@^3.0.2, vscode-uri@^3.0.8:
-  version "3.0.8"
-  resolved "https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.0.8.tgz"
-  integrity sha512-AyFQ0EVmsOZOlAnxoFOGOq1SQDWAB7C6aqMGS23svWAllfOaxbuFvcT8D1i8z3Gyn8fraVeZNNmN6e9bxxXkKw==
+  version "3.2.0"
+  resolved "https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.2.0.tgz"
+  integrity sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg==
 
 vue-demi@^0.14.10:
-  version "0.14.10"
-  resolved "https://registry.npmjs.org/vue-demi/-/vue-demi-0.14.10.tgz"
-  integrity sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==
-
-vue-demi@>=0.13.0:
   version "0.14.10"
   resolved "https://registry.npmjs.org/vue-demi/-/vue-demi-0.14.10.tgz"
   integrity sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg==
@@ -4004,40 +3713,40 @@ vue-eslint-parser@^9.4.3:
     semver "^7.3.6"
 
 vue-i18n@^9.2.2:
-  version "9.14.1"
-  resolved "https://registry.npmjs.org/vue-i18n/-/vue-i18n-9.14.1.tgz"
-  integrity sha512-xjxV0LYc1xQ8TbAVfIyZiOSS8qoU1R0YwV7V5I8I6Fd64+zvsTsdPgtylPsie3Vdt9wekeYhr+smKDeaK6RBuA==
+  version "9.14.5"
+  resolved "https://registry.npmjs.org/vue-i18n/-/vue-i18n-9.14.5.tgz"
+  integrity sha512-0jQ9Em3ymWngyiIkj0+c/k7WgaPO+TNzjKSNq9BvBQaKJECqn9cd9fL4tkDhB5G1QBskGl9YxxbDAhgbFtpe2g==
   dependencies:
-    "@intlify/core-base" "9.14.1"
-    "@intlify/shared" "9.14.1"
+    "@intlify/core-base" "9.14.5"
+    "@intlify/shared" "9.14.5"
     "@vue/devtools-api" "^6.5.0"
 
 vue-router@^4.0.12:
-  version "4.4.5"
-  resolved "https://registry.npmjs.org/vue-router/-/vue-router-4.4.5.tgz"
-  integrity sha512-4fKZygS8cH1yCyuabAXGUAsyi1b2/o/OKgu/RUb+znIYOxPRxdkytJEx+0wGcpBE1pX6vUgh5jwWOKRGvuA/7Q==
+  version "4.6.5"
+  resolved "https://registry.npmjs.org/vue-router/-/vue-router-4.6.5.tgz"
+  integrity sha512-HBoGqixpB2ej1kI17NotdOatUdKIsi3yfOQ5vhwAhcoHk90+JtwtIy7MEeOqdPi1+npmQVMEu5F+Hvw+3TU48w==
   dependencies:
     "@vue/devtools-api" "^6.6.4"
 
 vue-tsc@^2.0.29, vue-tsc@~2.1.6:
-  version "2.1.6"
-  resolved "https://registry.npmjs.org/vue-tsc/-/vue-tsc-2.1.6.tgz"
-  integrity sha512-f98dyZp5FOukcYmbFpuSCJ4Z0vHSOSmxGttZJCsFeX0M4w/Rsq0s4uKXjcSRsZqsRgQa6z7SfuO+y0HVICE57Q==
+  version "2.1.10"
+  resolved "https://registry.npmjs.org/vue-tsc/-/vue-tsc-2.1.10.tgz"
+  integrity sha512-RBNSfaaRHcN5uqVqJSZh++Gy/YUzryuv9u1aFWhsammDJXNtUiJMNoJ747lZcQ68wUQFx6E73y4FY3D8E7FGMA==
   dependencies:
-    "@volar/typescript" "~2.4.1"
-    "@vue/language-core" "2.1.6"
+    "@volar/typescript" "~2.4.8"
+    "@vue/language-core" "2.1.10"
     semver "^7.5.4"
 
-"vue@^2.6.14 || ^3.3.0", vue@^3.0.0, "vue@^3.0.0-0 || ^2.6.0", vue@^3.2.0, vue@^3.2.25, vue@^3.4.0, vue@^3.4.18, vue@^3.5.0, vue@>=3.5.0, vue@3, vue@3.5.12:
-  version "3.5.12"
-  resolved "https://registry.npmjs.org/vue/-/vue-3.5.12.tgz"
-  integrity sha512-CLVZtXtn2ItBIi/zHZ0Sg1Xkb7+PU32bJJ8Bmy7ts3jxXTcbfsEfBivFYYWz1Hur+lalqGAh65Coin0r+HRUfg==
+"vue@^2.7.0 || ^3.5.11", vue@^3.0.0, "vue@^3.0.0-0 || ^2.6.0", "vue@^3.2.25 || ^3.6.0-rc.15", vue@^3.4.0, vue@^3.4.18, vue@^3.5.0, vue@>=3.3.0, vue@>=3.5.0, vue@3:
+  version "3.5.47"
+  resolved "https://registry.npmjs.org/vue/-/vue-3.5.47.tgz"
+  integrity sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==
   dependencies:
-    "@vue/compiler-dom" "3.5.12"
-    "@vue/compiler-sfc" "3.5.12"
-    "@vue/runtime-dom" "3.5.12"
-    "@vue/server-renderer" "3.5.12"
-    "@vue/shared" "3.5.12"
+    "@vue/compiler-dom" "3.5.47"
+    "@vue/compiler-sfc" "3.5.47"
+    "@vue/runtime-dom" "3.5.47"
+    "@vue/server-renderer" "3.5.47"
+    "@vue/shared" "3.5.47"
 
 vuedraggable@^2.24.3:
   version "2.24.3"
@@ -4063,24 +3772,6 @@ word-wrap@^1.2.5:
   resolved "https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz"
   integrity sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
-  version "7.0.0"
-  resolved "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz"
-  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
-  dependencies:
-    ansi-styles "^4.0.0"
-    string-width "^4.1.0"
-    strip-ansi "^6.0.0"
-
-wrap-ansi@^8.1.0:
-  version "8.1.0"
-  resolved "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-8.1.0.tgz"
-  integrity sha512-si7QWI6zUMq56bESFvagtmzMdGOtoxfR+Sez11Mobfc7tm+VkUckk9bW2UeffTGVUbOksxmSw0AA2gs8g71NCQ==
-  dependencies:
-    ansi-styles "^6.1.0"
-    string-width "^5.0.1"
-    strip-ansi "^7.0.1"
-
 wrappy@1:
   version "1.0.2"
   resolved "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz"
@@ -4090,11 +3781,6 @@ xml-name-validator@^4.0.0:
   version "4.0.0"
   resolved "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-4.0.0.tgz"
   integrity sha512-ICP2e+jsHvAj2E2lIHxa5tjXRlKDJo4IdvPvCXbXQGdzSfmSpNVyIKMvoZHjDY9DP0zV17iI85o90vRFXNccRw==
-
-yaml@^2.3.4:
-  version "2.6.0"
-  resolved "https://registry.npmjs.org/yaml/-/yaml-2.6.0.tgz"
-  integrity sha512-a6ae//JvKDEra2kdi1qzCyrJW/WZCgFi8ydDV+eXExl95t+5R+ijnqHJbz9tmMh8FUjx3iv2fCQ4dclAQlO2UQ==
 
 yocto-queue@^0.1.0:
   version "0.1.0"

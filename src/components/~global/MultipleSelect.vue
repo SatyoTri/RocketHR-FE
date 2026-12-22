@@ -1,160 +1,169 @@
 <template>
-  <div class="column" :class="columnClass">
-    <div class="field compact-field">
-      <label v-if="label" class="label compact-label">
+  <div :class="resolvedColumnClass">
+    <div class="mb-1.5">
+      <label
+        v-if="label"
+        class="mb-1.5 block text-xs font-semibold text-ink-primary"
+      >
         {{ label }}
-        <span v-if="isRequiredIndicator" class="has-text-danger">*</span>
+        <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
-      <div class="control">
+      <div ref="dropdownRef" class="relative w-full">
         <div
-          class="dropdown"
-          :class="{ 'is-active': isOpen }"
-          style="width: 100%"
+          class="relative flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border bg-surface py-1 pl-2.5 pr-8 text-sm transition-colors duration-150"
+          :class="[
+            disabled
+              ? 'cursor-not-allowed border-border bg-surface-subtle text-ink-muted'
+              : 'cursor-pointer hover:border-border-strong',
+            errorMessage
+              ? 'border-semantic-danger ring-1 ring-semantic-danger/25'
+              : isOpen
+              ? 'border-brand-primary ring-2 ring-brand-ring/20'
+              : 'border-border',
+          ]"
+          @click="handleToggle"
         >
-          <div class="dropdown-trigger" ref="dropdownRef" style="width: 100%">
-            <div
-              class="input compact-input multi-trigger"
-              :class="{
-                'is-disabled': disabled,
-                'is-focused': isOpen,
-                'is-danger': errorMessage,
-              }"
-              @click="handleToggle"
+          <span
+            v-if="!modelValue || modelValue.length === 0"
+            class="text-sm text-ink-subtle"
+          >
+            {{ placeholder ?? 'Select...' }}
+          </span>
+
+          <span
+            v-for="val in modelValue"
+            :key="val"
+            class="inline-flex items-center gap-1 rounded-full border border-brand-border bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand-active"
+          >
+            <span class="max-w-[180px] truncate">{{ getLabel(val) }}</span>
+            <button
+              v-if="!disabled"
+              type="button"
+              class="inline-flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-full text-brand-primary transition-colors hover:bg-brand-border/60 hover:text-brand-active"
+              aria-label="Remove item"
+              @click.stop="removeOption(val)"
             >
-              <span
-                v-if="!modelValue || modelValue.length === 0"
-                class="has-text-grey"
-              >
-                {{ placeholder ?? 'Select...' }}
-              </span>
+              <i class="fas fa-times text-[9px]"></i>
+            </button>
+          </span>
 
-              <span
-                v-for="val in modelValue"
-                :key="val"
-                class="tag is-light compact-tag"
-              >
-                {{ getLabel(val) }}
+          <span
+            class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted transition-transform duration-150"
+            :class="{ 'rotate-180': isOpen }"
+          >
+            <i class="fas fa-angle-down text-xs"></i>
+          </span>
+        </div>
 
-                <button
-                  v-if="!disabled"
-                  class="delete is-small"
-                  @click.stop="removeOption(val)"
-                ></button>
-              </span>
-
-              <span class="icon is-small has-text-grey chevron-icon">
-                <i class="fas fa-angle-down"></i>
-              </span>
-            </div>
-          </div>
-
-          <Teleport to="body">
+        <Teleport to="body">
+          <div
+            v-if="isOpen"
+            ref="menuRef"
+            class="fixed z-[1000] pt-1"
+            :style="menuStyle"
+          >
             <div
-              v-if="isOpen"
-              ref="menuRef"
-              class="dropdown-menu teleported-dropdown-menu"
-              :style="menuStyle"
+              class="overflow-hidden rounded-lg border border-border bg-surface shadow-popover"
             >
-              <div class="dropdown-content compact-dropdown-content">
-                <div v-if="searchable" class="dropdown-item search-container">
-                  <div
-                    class="control has-icons-left"
-                    :class="{ 'is-loading': loading }"
+              <div
+                v-if="searchable"
+                class="sticky top-0 z-10 border-b border-border bg-surface p-2"
+              >
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute inset-y-0 left-2.5 flex items-center text-ink-subtle"
                   >
-                    <input
-                      v-model="searchQuery"
-                      class="input compact-input"
-                      type="text"
-                      placeholder="Search..."
-                      @click.stop
-                      @keydown.enter.prevent
-                    />
-
-                    <span class="icon is-small is-left">
-                      <i class="fas fa-search"></i>
-                    </span>
-                  </div>
+                    <i
+                      class="text-xs"
+                      :class="
+                        loading ? 'fas fa-circle-notch fa-spin' : 'fas fa-search'
+                      "
+                    ></i>
+                  </span>
+                  <input
+                    v-model="searchQuery"
+                    class="h-8 w-full rounded-md border border-border bg-canvas pl-8 pr-2.5 text-xs text-ink-primary placeholder:text-ink-subtle focus:border-brand-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                    type="text"
+                    placeholder="Search..."
+                    @click.stop
+                    @keydown.enter.prevent
+                  />
                 </div>
+              </div>
 
-                <hr
-                  v-if="searchable"
-                  class="dropdown-divider"
-                  style="margin: 0.2rem 0"
-                />
+              <div
+                v-if="mappedOptions.length > 0"
+                class="flex items-center gap-4 border-b border-border bg-canvas/60 px-3 py-1.5 text-xs font-semibold"
+              >
+                <a
+                  href="#"
+                  class="text-brand-primary hover:text-brand-hover hover:underline"
+                  @click.stop.prevent="selectAll"
+                >
+                  Select All
+                </a>
+                <a
+                  href="#"
+                  class="text-semantic-danger hover:text-semantic-danger-hover hover:underline"
+                  @click.stop.prevent="clearAll"
+                >
+                  Clear All
+                </a>
+              </div>
+
+              <div
+                class="overflow-y-auto overflow-x-hidden py-1"
+                :style="{ maxHeight: optionsMaxHeight }"
+                @scroll="handleScroll"
+              >
+                <a
+                  v-for="option in mappedOptions"
+                  :key="option.value"
+                  href="#"
+                  class="flex items-center justify-between px-3 py-2 text-sm transition-colors"
+                  :class="
+                    isSelected(option.value)
+                      ? 'bg-brand-soft font-medium text-brand-active'
+                      : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+                  "
+                  @click.stop.prevent="toggleOption(option)"
+                >
+                  <span class="truncate">{{ option.label }}</span>
+
+                  <span
+                    v-if="isSelected(option.value)"
+                    class="ml-2 shrink-0 text-brand-primary"
+                  >
+                    <i class="fas fa-check text-xs"></i>
+                  </span>
+                </a>
 
                 <div
-                  v-if="mappedOptions.length > 0"
-                  class="dropdown-item action-buttons"
+                  v-if="loading && options.length > 0"
+                  class="py-3 text-center text-xs text-ink-muted"
                 >
-                  <a
-                    href="#"
-                    @click.stop.prevent="selectAll"
-                    class="has-text-info"
-                    >Select All</a
-                  >
-                  <a
-                    href="#"
-                    @click.stop.prevent="clearAll"
-                    class="has-text-danger"
-                    >Clear All</a
-                  >
+                  <i class="fas fa-circle-notch fa-spin"></i>
                 </div>
-                <hr
-                  v-if="mappedOptions.length > 0"
-                  class="dropdown-divider"
-                  style="margin: 0.2rem 0"
-                />
 
                 <div
-                  class="options-scroll-container"
-                  :style="{ maxHeight: optionsMaxHeight }"
-                  @scroll="handleScroll"
+                  v-if="!loading && options.length === 0"
+                  class="px-3 py-3 text-center text-xs text-ink-muted"
                 >
-                  <a
-                    v-for="option in mappedOptions"
-                    :key="option.value"
-                    href="#"
-                    class="dropdown-item compact-dropdown-item"
-                    :class="{
-                      'has-background-light': isSelected(option.value),
-                    }"
-                    @click.stop.prevent="toggleOption(option)"
-                  >
-                    <span>
-                      {{ option.label }}
-                    </span>
-
-                    <span
-                      v-if="isSelected(option.value)"
-                      class="icon is-small has-text-grey"
-                    >
-                      <i class="fas fa-check"></i>
-                    </span>
-                  </a>
-
-                  <div
-                    v-if="loading && options.length > 0"
-                    class="dropdown-item has-text-centered"
-                  >
-                    <span class="icon is-small has-text-grey">
-                      <i class="fas fa-circle-notch fa-spin"></i>
-                    </span>
-                  </div>
-
-                  <div
-                    v-if="!loading && options.length === 0"
-                    class="dropdown-item has-text-grey text-b3"
-                  >
-                    No data found
-                  </div>
+                  No data found
                 </div>
               </div>
             </div>
-          </Teleport>
-        </div>
+          </div>
+        </Teleport>
       </div>
-      <p v-if="errorMessage" class="help is-danger">{{ errorMessage }}</p>
+
+      <p
+        v-if="errorMessage"
+        class="mt-1 text-xs font-medium text-semantic-danger"
+      >
+        {{ errorMessage }}
+      </p>
     </div>
   </div>
 </template>
@@ -172,6 +181,7 @@ import {
 import { usePaginatedSelect } from '@/composables/usePaginatedSelect';
 import { useDropdownMenuPosition } from '@/composables/useDropdownMenuPosition';
 import { resolveDefaultDropdownLabel } from '@/utils/dropdownLabelFormatter';
+import { resolveFieldColumnClass } from '@/utils/gridColumn';
 
 const props = defineProps<{
   label?: string;
@@ -191,6 +201,9 @@ const props = defineProps<{
 const emit = defineEmits(['update:modelValue', 'change']);
 
 const errorMessage = ref<string>('');
+const resolvedColumnClass = computed(() =>
+  resolveFieldColumnClass(props.columnClass)
+);
 
 const isRequiredIndicator = computed(() => {
   if (!props.rules || props.rules.length === 0) return false;
@@ -416,114 +429,3 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside);
 });
 </script>
-
-<style scoped>
-.teleported-dropdown-menu {
-  display: block;
-  z-index: 1000;
-  overflow: hidden;
-}
-
-.search-container {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background-color: var(--color-white-100);
-}
-
-.options-scroll-container {
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.compact-field {
-  margin-bottom: 0.4rem;
-}
-
-.compact-label {
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-primary-900);
-  margin-bottom: 0.25rem;
-}
-
-.compact-input {
-  min-height: 32px;
-  font-size: var(--font-size-b3);
-  padding: 0 0.65rem;
-  border-radius: var(--radius-control);
-}
-
-.compact-input:focus,
-.compact-input.is-focused {
-  border-color: var(--color-blue-600);
-  box-shadow: 0 0 0 1px var(--color-blue-600);
-  outline: none;
-}
-
-.multi-trigger {
-  height: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding-top: 3px;
-  padding-bottom: 3px;
-  padding-right: 28px;
-  cursor: pointer;
-  position: relative;
-  background: var(--color-white-100);
-  border: 1px solid var(--color-grey-200);
-}
-
-.multi-trigger.is-disabled {
-  background: var(--color-grey-50);
-  border-color: var(--color-grey-50);
-  color: var(--color-grey-500);
-  cursor: not-allowed;
-}
-
-.multi-trigger.is-danger {
-  border-color: var(--color-red-500);
-}
-
-.compact-tag {
-  font-size: var(--font-size-c1);
-  height: 20px;
-}
-
-.chevron-icon {
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--color-grey-400);
-}
-
-.compact-dropdown-content {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-.compact-dropdown-item {
-  font-size: var(--font-size-b3);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.375rem 1rem;
-}
-
-.action-buttons {
-  display: flex;
-  justify-content: flex-start;
-  gap: 1rem;
-  padding: 0.25rem 1rem;
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-}
-
-.action-buttons a:hover {
-  text-decoration: underline;
-}
-</style>

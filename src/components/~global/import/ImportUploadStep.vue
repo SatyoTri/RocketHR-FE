@@ -1,27 +1,35 @@
 <template>
-  <div class="import-upload-step">
-    <div class="upload-grid">
+  <div class="mx-auto mt-2 mb-8 w-full max-w-[960px]">
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_1.15fr]">
       <!-- Left Card: Module Description & Staging Info -->
-      <div class="import-card info-card">
-        <h2 class="card-heading">{{ infoTitle }}</h2>
-        <p class="card-description">
+      <div
+        class="rounded-xl border border-border bg-surface p-6 shadow-card"
+      >
+        <h2 class="mb-2 text-base font-semibold text-ink-primary">
+          {{ infoTitle }}
+        </h2>
+        <p class="mb-5 text-sm leading-relaxed text-ink-secondary">
           {{ infoDescription }}
         </p>
 
         <slot name="info-extra" />
 
-        <div class="staging-callout">
-          <span class="callout-icon" aria-hidden="true">
+        <div
+          class="flex items-start gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft p-4"
+        >
+          <span class="mt-0.5 shrink-0 text-semantic-warning" aria-hidden="true">
             <ShieldCheck :width="20" :height="20" />
           </span>
-          <div class="callout-content">
-            <p class="callout-title">{{ stagingNoticeTitle }}</p>
-            <p class="callout-text">
+          <div class="flex flex-col gap-1">
+            <p class="text-sm font-semibold text-semantic-warning-ink">
+              {{ stagingNoticeTitle }}
+            </p>
+            <p class="text-xs leading-relaxed text-semantic-warning-ink/90">
               <slot name="staging-notice">
                 File yang kamu unggah
-                <strong>tidak langsung masuk ke database</strong>. Kamu dapat
-                melihat ringkasan, memfilter baris error, dan memperbaikinya
-                langsung di layar sebelum konfirmasi akhir.
+                <strong class="font-semibold">tidak langsung masuk ke database</strong>.
+                Kamu dapat melihat ringkasan, memfilter baris error, dan
+                memperbaikinya langsung di layar sebelum konfirmasi akhir.
               </slot>
             </p>
           </div>
@@ -29,23 +37,33 @@
       </div>
 
       <!-- Right Card: File Upload Dropzone -->
-      <div class="import-card upload-card">
-        <div class="upload-card-header">
+      <div
+        class="flex flex-col rounded-xl border border-border bg-surface shadow-card"
+      >
+        <div
+          class="flex items-start justify-between gap-4 border-b border-border px-6 py-5"
+        >
           <div>
-            <h2 class="card-heading mb-1">{{ uploadTitle }}</h2>
-            <p class="card-subtext">{{ computedUploadSubtitle }}</p>
+            <h2 class="mb-1 text-base font-semibold text-ink-primary">
+              {{ uploadTitle }}
+            </h2>
+            <p class="text-xs text-ink-muted">{{ computedUploadSubtitle }}</p>
           </div>
 
           <div
             v-if="enableModeSelection"
-            class="mode-switcher"
+            class="inline-flex shrink-0 rounded-md border border-border bg-surface-subtle p-0.5"
             role="group"
             aria-label="Mode Import"
           >
             <button
               type="button"
-              class="mode-pill"
-              :class="{ 'is-active': mode === 'INSERT' }"
+              class="cursor-pointer rounded px-2.5 py-1 text-xs transition-all disabled:cursor-not-allowed disabled:opacity-60"
+              :class="
+                mode === 'INSERT'
+                  ? 'bg-surface font-semibold text-brand-primary shadow-2xs'
+                  : 'font-medium text-ink-muted hover:text-ink-primary'
+              "
               :disabled="uploading"
               @click="$emit('update:mode', 'INSERT')"
             >
@@ -53,8 +71,12 @@
             </button>
             <button
               type="button"
-              class="mode-pill"
-              :class="{ 'is-active': mode === 'UPDATE' }"
+              class="cursor-pointer rounded px-2.5 py-1 text-xs transition-all disabled:cursor-not-allowed disabled:opacity-60"
+              :class="
+                mode === 'UPDATE'
+                  ? 'bg-surface font-semibold text-brand-primary shadow-2xs'
+                  : 'font-medium text-ink-muted hover:text-ink-primary'
+              "
               :disabled="uploading"
               @click="$emit('update:mode', 'UPDATE')"
             >
@@ -63,14 +85,17 @@
           </div>
         </div>
 
-        <div class="upload-card-body">
+        <div class="px-6 py-5">
           <div
-            class="dropzone"
-            :class="{
-              'is-dragging': isDragging,
-              'has-file': Boolean(selectedFile),
-              'is-uploading': uploading,
-            }"
+            class="flex min-h-[205px] flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-7 text-center transition-colors duration-150"
+            :class="[
+              uploading ? 'cursor-wait opacity-75' : '',
+              selectedFile
+                ? 'cursor-default border-solid border-border bg-canvas'
+                : isDragging
+                ? 'cursor-pointer border-brand-primary bg-brand-soft'
+                : 'cursor-pointer border-border-strong bg-surface hover:border-brand-primary hover:bg-brand-soft/40',
+            ]"
             role="button"
             tabindex="0"
             @click="openFilePicker"
@@ -84,20 +109,22 @@
             <input
               ref="fileInputRef"
               type="file"
-              class="is-hidden"
+              class="hidden"
               :accept="acceptAttribute"
               :disabled="uploading"
               @change="handleInputChange"
             />
 
             <template v-if="!selectedFile">
-              <div class="dropzone-icon">
-                <Upload :width="26" :height="26" />
+              <div
+                class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand-primary"
+              >
+                <Upload :width="24" :height="24" />
               </div>
-              <p class="dropzone-title">
+              <p class="mb-1.5 text-sm font-semibold text-ink-primary">
                 Klik untuk memilih file atau seret &amp; lepas file disini
               </p>
-              <p class="dropzone-helper">
+              <p class="max-w-[360px] text-xs leading-relaxed text-ink-muted">
                 Pastikan header kolom sesuai dengan file template yang sudah
                 kamu download. Sistem akan memeriksa validitas setiap baris
                 secara otomatis.
@@ -105,22 +132,30 @@
             </template>
 
             <template v-else>
-              <div class="selected-file-preview" @click.stop>
-                <div class="file-icon-badge">
-                  <Page :width="24" :height="24" />
+              <div
+                class="flex w-full items-center gap-3 rounded-lg border border-border bg-surface p-3.5 text-left"
+                @click.stop
+              >
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-primary"
+                >
+                  <Page :width="22" :height="22" />
                 </div>
-                <div class="file-meta">
-                  <p class="file-name" :title="selectedFile.name">
+                <div class="min-w-0 flex-1">
+                  <p
+                    class="truncate text-sm font-semibold text-ink-primary"
+                    :title="selectedFile.name"
+                  >
                     {{ selectedFile.name }}
                   </p>
-                  <p class="file-size">
+                  <p class="mt-0.5 text-xs tabular-nums text-ink-muted">
                     {{ formatFileSize(selectedFile.size) }}
                     <span v-if="enableModeSelection"> · Mode {{ mode }}</span>
                   </p>
                 </div>
                 <button
                   type="button"
-                  class="file-remove-btn"
+                  class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-semantic-danger-soft hover:text-semantic-danger disabled:cursor-not-allowed disabled:opacity-50"
                   title="Hapus file terpilih"
                   :disabled="uploading"
                   @click="clearFile"
@@ -130,7 +165,7 @@
               </div>
               <button
                 type="button"
-                class="change-file-link"
+                class="mt-3 cursor-pointer text-xs font-semibold text-brand-primary transition-colors hover:text-brand-hover hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                 :disabled="uploading"
                 @click.stop="openFilePicker"
               >
@@ -139,13 +174,16 @@
             </template>
           </div>
 
-          <p v-if="displayError" class="upload-error-banner">
-            <WarningCircle :width="16" :height="16" />
+          <p
+            v-if="displayError"
+            class="mt-3 flex items-center gap-2 rounded-md border border-semantic-danger-border bg-semantic-danger-soft px-3 py-2 text-xs font-medium text-semantic-danger-ink"
+          >
+            <WarningCircle :width="16" :height="16" class="shrink-0" />
             <span>{{ displayError }}</span>
           </p>
         </div>
 
-        <div class="upload-card-footer">
+        <div class="flex items-center justify-end gap-2.5 px-6 pb-5">
           <Button
             color="secondary"
             size="small"
@@ -300,296 +338,3 @@ defineExpose({
   clearFile,
 });
 </script>
-
-<style scoped lang="scss">
-.import-upload-step {
-  width: 100%;
-  max-width: 960px;
-  margin: 0.5rem auto 2rem;
-}
-
-.upload-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 1.75rem;
-  align-items: start;
-}
-
-.import-card {
-  background-color: var(--color-white-100);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--radius-large);
-  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.06);
-}
-
-.info-card {
-  padding: 1.75rem;
-}
-
-.card-heading {
-  font-size: var(--font-size-h5);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: 0.65rem;
-}
-
-.card-description {
-  font-size: var(--font-size-b3);
-  line-height: 1.6;
-  color: var(--color-grey-600);
-  margin-bottom: 1.5rem;
-}
-
-.card-subtext {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-}
-
-.staging-callout {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 1rem 1.1rem;
-  border-radius: 10px;
-  border: 1px solid var(--color-yellow-400);
-  background-color: var(--color-yellow-50);
-}
-
-.callout-icon {
-  color: var(--color-yellow-600);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.callout-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.callout-title {
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-yellow-700);
-}
-
-.callout-text {
-  font-size: var(--font-size-c1);
-  line-height: 1.55;
-  color: var(--color-yellow-800);
-
-  strong {
-    color: var(--color-yellow-900);
-    font-weight: var(--font-weight-semibold);
-  }
-}
-
-.upload-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.upload-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 1.75rem 1.1rem;
-  border-bottom: 1px solid var(--color-grey-200);
-}
-
-.mode-switcher {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: var(--radius-control);
-  background-color: var(--color-grey-100);
-  border: 1px solid var(--color-grey-200);
-  flex-shrink: 0;
-}
-
-.mode-pill {
-  border: none;
-  background: transparent;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-grey-600);
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &.is-active {
-    background-color: var(--color-white-100);
-    color: var(--color-primary-800);
-    font-weight: var(--font-weight-semibold);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  }
-
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-}
-
-.upload-card-body {
-  padding: 1.5rem 1.75rem 1.25rem;
-}
-
-.dropzone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 205px;
-  padding: 1.75rem 1.5rem;
-  border: 1.5px dashed var(--color-grey-300);
-  border-radius: 10px;
-  background-color: var(--color-white-100);
-  text-align: center;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-
-  &:hover,
-  &.is-dragging {
-    border-color: var(--color-green-600);
-    background-color: var(--color-green-50);
-  }
-
-  &.has-file {
-    border-style: solid;
-    border-color: var(--color-grey-200);
-    background-color: var(--color-grey-50);
-    cursor: default;
-  }
-
-  &.is-uploading {
-    cursor: wait;
-    opacity: 0.75;
-  }
-}
-
-.dropzone-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary-700);
-  margin-bottom: 0.85rem;
-}
-
-.dropzone-title {
-  font-size: var(--font-size-b3);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  margin-bottom: 0.45rem;
-}
-
-.dropzone-helper {
-  font-size: var(--font-size-c1);
-  line-height: 1.5;
-  color: var(--color-grey-500);
-  max-width: 360px;
-}
-
-.selected-file-preview {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  width: 100%;
-  padding: 0.9rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--color-grey-200);
-  background-color: var(--color-white-100);
-  text-align: left;
-}
-
-.file-icon-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background-color: var(--color-green-50);
-  color: var(--color-green-700);
-  flex-shrink: 0;
-}
-
-.file-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.file-name {
-  font-size: var(--font-size-b2);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-heading);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.file-size {
-  font-size: var(--font-size-c1);
-  color: var(--color-grey-500);
-  margin-top: 0.1rem;
-}
-
-.file-remove-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--color-grey-500);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background-color: var(--color-red-50);
-    color: var(--color-red-600);
-  }
-}
-
-.change-file-link {
-  margin-top: 0.85rem;
-  border: none;
-  background: transparent;
-  font-size: var(--font-size-c1);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-blue-600);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    text-decoration: underline;
-  }
-}
-
-.upload-error-banner {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.85rem;
-  padding: 0.6rem 0.85rem;
-  border-radius: var(--radius-control);
-  background-color: var(--color-red-50);
-  border: 1px solid var(--color-red-200);
-  color: var(--color-red-700);
-  font-size: var(--font-size-c1);
-}
-
-.upload-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  padding: 0 1.75rem 1.5rem;
-}
-
-@media screen and (max-width: 900px) {
-  .upload-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
