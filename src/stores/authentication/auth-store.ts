@@ -79,7 +79,9 @@ export const useAuthStore = defineStore('auth', {
         remove: (name: string) => {
           const secureFlag =
             window.location.protocol === 'https:' ? '; Secure' : '';
-          document.cookie = `${encodeURIComponent(name)}=; Max-Age=0; path=/; SameSite=Lax${secureFlag}`;
+          document.cookie = `${encodeURIComponent(
+            name
+          )}=; Max-Age=0; path=/; SameSite=Lax${secureFlag}`;
         },
       };
     },
@@ -143,9 +145,9 @@ export const useAuthStore = defineStore('auth', {
 
     async signOut() {
       const userStore = useUserStore();
-      const notificationStore = useNotificationStore();
+      // const notificationStore = useNotificationStore();
 
-      notificationStore.disconnectSSE();
+      // notificationStore.disconnectSSE();
 
       // Reset session
       this.isSessionInitialized = false;
@@ -268,13 +270,13 @@ export const useAuthStore = defineStore('auth', {
       }
 
       const userStore = useUserStore();
-      const notificationStoree = useNotificationStore();
+      // const notificationStoree = useNotificationStore();
 
       try {
         // Load profile
         await userStore.loadMyProfile();
 
-        await notificationStoree.loadNotifications();
+        // await notificationStoree.loadNotifications();
 
         // Always ensure permissions are loaded
         if (!userStore.permissionsLoaded) {
