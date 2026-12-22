@@ -3,6 +3,11 @@ import { PermissionDto, UserDto } from './user';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
 import { useAppStore } from '../app/app-store';
+import { useAuthStore } from '../authentication/auth-store';
+
+function toPermissionAlias(code: string): string {
+  return code.includes(':') ? code.replace(/:/g, '.') : code.replace(/\./g, ':');
+}
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -20,7 +25,24 @@ export const useUserStore = defineStore('user', {
     hasPermission: (state) => {
       return (permission?: string) => {
         if (!permission) return true;
-        return state.permissions.includes(permission);
+        const authStore = useAuthStore();
+        if (authStore.isSuperAdmin) return true;
+        if (state.permissions.includes(permission)) return true;
+        const alias = toPermissionAlias(permission);
+        if (state.permissions.includes(alias)) return true;
+
+        // 4-Layer RBAC bridge: security:rbac:manage grants tenant role & user-role management
+        if (
+          (permission.startsWith('settings.role-list.') ||
+            permission.startsWith('settings.user-role-list.') ||
+            permission.startsWith('settings:role-list:') ||
+            permission.startsWith('settings:user-role-list:')) &&
+          (state.permissions.includes('security:rbac:manage') ||
+            state.permissions.includes('security.rbac.manage'))
+        ) {
+          return true;
+        }
+        return false;
       };
     },
   },

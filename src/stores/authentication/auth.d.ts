@@ -1,5 +1,6 @@
 export interface SignInRequestDto {
   username: string;
+  email?: string;
   password: string;
 }
 
@@ -15,11 +16,31 @@ export interface SignUpRequestDto {
   phoneNumber: string;
 }
 
-export interface KeycloakTokenResponse {
-  access_token: string;
-  expires_in?: number;
-  refresh_token: string;
-  token_type?: string;
-  scope?: string;
-  refresh_expires_in: number;
+export interface AuthCompanySummary {
+  id: string;
+  code: string;
+  name: string;
+  logoUrl?: string | null;
+  status: string;
+  maxEmployees: number;
+}
+
+export interface AuthMeUser {
+  id: string;
+  username: string;
+  email?: string | null;
+  employeeId?: string | null;
+  photoProfile?: string | null;
+  superAdmin: boolean;
+  roles: string[];
+  permissions: string[];
+  company?: AuthCompanySummary | null;
+}
+
+export interface CustomAuthTokenResponse {
+  accessToken: string;
+  refreshToken: string;
+  tokenType: string;
+  expiresIn: number;
+  user?: AuthMeUser | null;
 }

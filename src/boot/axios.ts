@@ -39,10 +39,18 @@ export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
   const authStore = useAuthStore(pinia);
   const appStore = useAppStore(pinia);
 
-  const publicEndpoints = ['/api/auth', '/api/public'];
+  const publicEndpoints = [
+    '/api/auth/login',
+    '/api/auth/refresh',
+    '/api/auth/logout',
+    '/api/auth/forgot-password',
+    '/api/auth/reset-password',
+    '/api/public',
+  ];
 
   const isPublicEndpoint = (url?: string) => {
     if (!url) return false;
+    if (url === '/api/auth') return true;
 
     return publicEndpoints.some(
       (endpoint) =>
@@ -52,19 +60,11 @@ export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
     );
   };
 
-  const isKeycloakEndpoint = (url?: string) => {
-    const keycloakUrl = import.meta.env.VITE_KEYCLOAK_LOGIN_URL;
-
-    return !!keycloakUrl && !!url && url.includes(keycloakUrl);
-  };
-
   // REQUEST INTERCEPTOR
   api.interceptors.request.use(
     async (config: InternalAxiosRequestConfig) => {
       const skipAuthorization =
-        config.skipAuthRefresh ||
-        isPublicEndpoint(config.url) ||
-        isKeycloakEndpoint(config.url);
+        config.skipAuthRefresh || isPublicEndpoint(config.url);
 
       if (!skipAuthorization) {
         const token = await authStore.ensureValidAccessToken();
@@ -94,11 +94,10 @@ export default function setupAxios(app?: App, router?: Router, pinia?: Pinia) {
         return Promise.reject(error.response?.data ?? error);
       }
 
-      // Do not refresh public endpoints or the Keycloak endpoint
+      // Do not refresh public auth endpoints
       if (
         originalRequest.skipAuthRefresh ||
-        isPublicEndpoint(originalRequest.url) ||
-        isKeycloakEndpoint(originalRequest.url)
+        isPublicEndpoint(originalRequest.url)
       ) {
         return Promise.reject(error.response?.data ?? error);
       }

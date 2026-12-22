@@ -12,6 +12,9 @@ export default function registerAuthRouterGuard(router: any) {
     const isPublic = to.meta?.public as boolean | undefined;
     const appType = to.meta?.appType as AppType | undefined;
     const requiredPermission = to.meta?.permission as string | undefined;
+    const requiresSuperAdmin = to.meta?.requiresSuperAdmin as
+      | boolean
+      | undefined;
 
     if (appType) {
       appStore.setAppType(appType);
@@ -45,7 +48,16 @@ export default function registerAuthRouterGuard(router: any) {
       return;
     }
 
-    if (requiredPermission && !userStore.hasPermission(requiredPermission)) {
+    if (requiresSuperAdmin && !authStore.isSuperAdmin) {
+      next({ name: 'forbidden' });
+      return;
+    }
+
+    if (
+      requiredPermission &&
+      !authStore.isSuperAdmin &&
+      !userStore.hasPermission(requiredPermission)
+    ) {
       next({ name: 'forbidden' });
       return;
     }

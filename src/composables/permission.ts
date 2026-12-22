@@ -1,6 +1,9 @@
 import { computed } from 'vue';
 import { useUserStore } from '@/stores/user/user-store';
 
+export const SENSITIVE_PII_PERMISSION = 'employee:pii:read_sensitive';
+export const SENSITIVE_SALARY_PERMISSION = 'payroll:salary:read_sensitive';
+
 export function usePermission() {
   const userStore = useUserStore();
 
@@ -8,8 +11,6 @@ export function usePermission() {
     if (!permission) return true;
     return userStore.hasPermission(permission);
   };
-
-  const isLoadingPermission = computed(() => userStore.loadingPermission);
 
   const canAccess = (permission?: string) =>
     computed(() => hasPermission(permission));
@@ -22,11 +23,21 @@ export function usePermission() {
     return permissions.some((p) => userStore.hasPermission(p));
   };
 
+  const canViewSensitivePii = computed(() =>
+    hasPermission(SENSITIVE_PII_PERMISSION)
+  );
+
+  const canViewSensitiveSalary = computed(() =>
+    hasPermission(SENSITIVE_SALARY_PERMISSION)
+  );
+
   return {
     hasPermission,
     canAccess,
     hasAllPermissions,
     hasAnyPermission,
+    canViewSensitivePii,
+    canViewSensitiveSalary,
     isLoadingPermission: computed(
       () => userStore.loadingPermission || !userStore.permissionsLoaded
     ),

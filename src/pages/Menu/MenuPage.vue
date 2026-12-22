@@ -17,6 +17,26 @@
         </div>
       </div>
 
+      <!-- Super Admin Quick Banner -->
+      <div
+        v-if="authStore.isSuperAdmin"
+        class="notification is-info is-light is-flex is-justify-content-space-between is-align-items-center mb-4"
+      >
+        <div>
+          <p class="has-text-weight-bold mb-1">Mode Platform Super Admin</p>
+          <p class="is-size-7 mb-0">
+            Kelola seluruh perusahaan tenant, paket langganan, kuota karyawan,
+            dan onboarding perusahaan baru.
+          </p>
+        </div>
+        <button
+          class="button is-info is-small has-text-weight-semibold ml-3"
+          @click="goTo('/superadmin/companies')"
+        >
+          Buka Manajemen Tenant
+        </button>
+      </div>
+
       <!-- Modules Section -->
       <section class="modules-section mt-4">
         <!-- Menu Header -->
@@ -82,8 +102,10 @@ import { getAccessibleModules } from '@/config/modules';
 import PortalAnnouncements from './PortalAnnouncements.vue';
 import PortalGreetingBanner from './PortalGreetingBanner.vue';
 import Button from '@/components/~global/Button.vue';
+import { useAuthStore } from '@/stores/authentication/auth-store';
 
 const router = useRouter();
+const authStore = useAuthStore();
 
 const modules = computed(() => getAccessibleModules());
 

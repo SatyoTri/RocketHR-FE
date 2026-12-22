@@ -13,6 +13,13 @@ const privateRoute: RouteRecordRaw[] = [
         component: () => import('@/pages/Menu/MenuPage.vue'),
         meta: { ...adminPrivateMeta },
       },
+      {
+        name: 'superadmin-companies',
+        path: '/superadmin/companies',
+        component: () =>
+          import('@/pages/superadmin/SuperAdminCompaniesPage.vue'),
+        meta: { ...adminPrivateMeta, requiresSuperAdmin: true },
+      },
       // {
       //   name: 'profile',
       //   path: 'profile',

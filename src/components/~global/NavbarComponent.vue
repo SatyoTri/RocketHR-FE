@@ -18,6 +18,26 @@
 
       <!-- User Menu & Dropdown -->
       <div class="navbar-end is-flex is-align-items-center">
+        <router-link
+          v-if="authStore.isSuperAdmin"
+          to="/superadmin/companies"
+          class="tag is-info is-light has-text-weight-semibold mr-3 is-hidden-mobile"
+        >
+          <span class="icon is-small mr-1">
+            <i class="fas fa-shield-alt"></i>
+          </span>
+          <span>Super Admin</span>
+        </router-link>
+        <span
+          v-else-if="authStore.currentCompany"
+          class="tag is-light has-text-weight-semibold mr-3 is-hidden-mobile"
+        >
+          <span class="icon is-small mr-1">
+            <i class="fas fa-building"></i>
+          </span>
+          <span>{{ authStore.currentCompany.name }}</span>
+        </span>
+
         <div
           class="user-dropdown dropdown is-right"
           :class="{ 'is-active': dropdownActive }"
@@ -74,6 +94,18 @@
                 </p>
               </div>
               <hr class="dropdown-divider is-hidden-tablet my-1" />
+
+              <!-- Menu Super Admin -->
+              <a
+                v-if="authStore.isSuperAdmin"
+                class="dropdown-item popover-item is-flex is-align-items-center has-text-info has-text-weight-semibold is-size-7"
+                @click.prevent="router.push('/superadmin/companies')"
+              >
+                <span class="icon is-small mr-2">
+                  <i class="fas fa-building"></i>
+                </span>
+                <span>Manajemen Tenant</span>
+              </a>
 
               <!-- Menu Detail Profile -->
               <a

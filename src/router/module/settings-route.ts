@@ -7,7 +7,6 @@ const settingsRoutes: RouteRecordRaw[] = [
     path: '/settings',
     component: ModuleLayout,
     meta: {
-      ...adminPermissionMeta('settings.role-list.view'),
       ...adminPrivateMeta,
       moduleKey: 'settings',
     },
@@ -91,6 +90,17 @@ const settingsRoutes: RouteRecordRaw[] = [
         component: () => import('@/pages/user-role/UserRoleFormPage.vue'),
         meta: {
           ...adminPermissionMeta('settings.user-role-list.view'),
+          ...adminPrivateMeta,
+          moduleKey: 'settings',
+        },
+      },
+      {
+        name: 'data-scope-management',
+        path: 'data-scope',
+        component: () =>
+          import('@/pages/setting/data-scope/DataScopePage.vue'),
+        meta: {
+          ...adminPermissionMeta('security:data-scope:read'),
           ...adminPrivateMeta,
           moduleKey: 'settings',
         },

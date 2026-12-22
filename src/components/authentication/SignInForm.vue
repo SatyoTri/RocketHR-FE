@@ -6,7 +6,7 @@
           class="input custom-input"
           type="text"
           v-model="username"
-          placeholder="Username"
+          placeholder="Email atau Username"
           required
         />
       </div>
@@ -30,9 +30,19 @@
       </div>
     </div>
 
-    <p class="help has-text-grey mb-5 is-size-7 ml-1">
-      Perhatikan huruf besar, angka, dan simbolnya ya!
-    </p>
+    <div
+      class="is-flex is-justify-content-space-between is-align-items-center mb-5"
+    >
+      <p class="help has-text-grey is-size-7 ml-1 mb-0">
+        Perhatikan huruf besar, angka, dan simbolnya ya!
+      </p>
+      <router-link
+        to="/forgot-password"
+        class="is-size-7 has-text-info has-text-weight-semibold"
+      >
+        Lupa Password?
+      </router-link>
+    </div>
 
     <div
       v-if="errorMessage"
@@ -91,10 +101,16 @@ const handleSignIn = async () => {
       username: username.value,
       password: password.value,
     });
-    router.push('/');
+    if (authStore.isSuperAdmin) {
+      router.push('/superadmin/companies');
+    } else {
+      router.push('/');
+    }
   } catch (error: any) {
     errorMessage.value =
-      error?.error_description ?? 'Invalid username or password';
+      error?.message ||
+      error?.error_description ||
+      'Invalid username or password';
   } finally {
     loading.value = false;
   }

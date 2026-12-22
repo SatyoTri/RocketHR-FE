@@ -4,7 +4,8 @@ import { defineStore } from 'pinia';
 import {
   SignInRequestDto,
   SignInResponseDto,
-  KeycloakTokenResponse,
+  CustomAuthTokenResponse,
+  AuthMeUser,
 } from './auth';
 import { DefaultResponse } from '@/types/response';
 import { useUserStore } from '../user/user-store';
@@ -38,6 +39,7 @@ export const useAuthStore = defineStore('auth', {
     comingSoonDialog: 0,
     refreshToken: '',
     isSessionInitialized: false,
+    currentUser: null as AuthMeUser | null,
   }),
 
   getters: {
@@ -45,6 +47,9 @@ export const useAuthStore = defineStore('auth', {
     getToken: (state) => state.token,
     isAuthenticated: (state) => state.authenticated,
     getRefreshToken: (state) => state.refreshToken,
+    getCurrentUser: (state) => state.currentUser,
+    isSuperAdmin: (state) => state.currentUser?.superAdmin === true,
+    currentCompany: (state) => state.currentUser?.company ?? null,
   },
 
   actions: {
@@ -145,14 +150,25 @@ export const useAuthStore = defineStore('auth', {
 
     async signOut() {
       const userStore = useUserStore();
-      // const notificationStore = useNotificationStore();
+      const refreshToken = this.getRefreshTokenFromCookie();
 
-      // notificationStore.disconnectSSE();
+      if (refreshToken) {
+        try {
+          await api.post(
+            '/api/auth/logout',
+            { refreshToken },
+            { skipAuthRefresh: true }
+          );
+        } catch {
+          // Best-effort token revocation; proceed with local session cleanup
+        }
+      }
 
       // Reset session
       this.isSessionInitialized = false;
       this.refreshToken = '';
       this.expiredAt = new Date();
+      this.currentUser = null;
 
       // Reset user state
       userStore.permissions = [];
@@ -192,38 +208,25 @@ export const useAuthStore = defineStore('auth', {
           throw new Error('Refresh token is missing');
         }
 
-        const body = new URLSearchParams();
-
-        body.append('grant_type', 'refresh_token');
-        body.append('client_id', import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '');
-        body.append('refresh_token', refreshToken);
-
-        const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET;
-
-        if (clientSecret) {
-          body.append('client_secret', clientSecret);
-        }
-
-        const response = await api.post<KeycloakTokenResponse>(
-          import.meta.env.VITE_KEYCLOAK_LOGIN_URL || '',
-          body,
-          {
-            skipAuthRefresh: true,
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded',
-            },
-          }
+        const response = await api.post<
+          any,
+          DefaultResponse<CustomAuthTokenResponse>
+        >(
+          '/api/auth/refresh',
+          { refreshToken },
+          { skipAuthRefresh: true }
         );
 
-        if (!response?.access_token) {
+        const tokenData = response?.data;
+        if (!tokenData?.accessToken) {
           throw new Error('Failed to retrieve refreshed access token');
         }
 
-        this.token = response.access_token;
-        this.refreshToken = response.refresh_token || refreshToken;
+        this.token = tokenData.accessToken;
+        this.refreshToken = tokenData.refreshToken || refreshToken;
 
         this.expiredAt = new Date(
-          Date.now() + (response.expires_in ?? 300) * 1000
+          Date.now() + (tokenData.expiresIn ?? 900) * 1000
         );
 
         this.setToken(this.token);
@@ -259,6 +262,33 @@ export const useAuthStore = defineStore('auth', {
       this.comingSoonDialog += 1;
     },
 
+    async loadAuthMe(): Promise<AuthMeUser | null> {
+      const response = await api.get<any, DefaultResponse<AuthMeUser>>(
+        '/api/auth/me'
+      );
+      this.currentUser = response?.data ?? null;
+      return this.currentUser;
+    },
+
+    async forgotPassword(email: string): Promise<DefaultResponse<null>> {
+      return api.post<any, DefaultResponse<null>>(
+        '/api/auth/forgot-password',
+        { email },
+        { skipAuthRefresh: true }
+      );
+    },
+
+    async resetPassword(
+      token: string,
+      newPassword: string
+    ): Promise<DefaultResponse<null>> {
+      return api.post<any, DefaultResponse<null>>(
+        '/api/auth/reset-password',
+        { token, newPassword },
+        { skipAuthRefresh: true }
+      );
+    },
+
     async initializeSession() {
       if (!this.authenticationTokenFromCookie()) {
         this.isSessionInitialized = false;
@@ -270,17 +300,31 @@ export const useAuthStore = defineStore('auth', {
       }
 
       const userStore = useUserStore();
-      // const notificationStoree = useNotificationStore();
 
       try {
-        // Load profile
-        await userStore.loadMyProfile();
+        const authMe = await this.loadAuthMe();
 
-        // await notificationStoree.loadNotifications();
+        if (authMe?.superAdmin) {
+          userStore.permissions = authMe.permissions ?? [];
+          userStore.permissionsLoaded = true;
+          this.isSessionInitialized = true;
+          return;
+        }
 
-        // Always ensure permissions are loaded
+        // Load tenant user profile & permissions
+        try {
+          await userStore.loadMyProfile();
+        } catch (profileErr) {
+          console.warn('Unable to load /hcadmin/me profile:', profileErr);
+        }
+
         if (!userStore.permissionsLoaded) {
-          await userStore.loadMyPermission();
+          if (authMe?.permissions && authMe.permissions.length > 0) {
+            userStore.permissions = authMe.permissions;
+            userStore.permissionsLoaded = true;
+          } else {
+            await userStore.loadMyPermission();
+          }
         }
 
         this.isSessionInitialized = true;
@@ -304,57 +348,35 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async signIn(params: SignInRequestDto) {
-      try {
-        await api.post('/api/auth', {
-          username: params.username,
-        });
-      } catch {
-        throw new Error('invalid username dan password');
-      }
-      const keycloakLoginUrl = import.meta.env.VITE_KEYCLOAK_LOGIN_URL;
-
-      if (!keycloakLoginUrl) {
-        throw new Error('VITE_KEYCLOAK_LOGIN_URL is not defined');
-      }
-
-      const clientId = import.meta.env.VITE_KEYCLOAK_CLIENT_ID || '';
-
-      const clientSecret = import.meta.env.VITE_KEYCLOAK_CLIENT_SECRET || '';
-
-      const scope = import.meta.env.VITE_KEYCLOAK_SCOPE || '';
-
-      const body = new URLSearchParams();
-
-      body.append('grant_type', 'password');
-      body.append('client_id', clientId);
-      body.append('username', params.username);
-      body.append('password', params.password);
-
-      if (scope) {
-        body.append('scope', scope);
-      }
-
-      if (clientSecret) {
-        body.append('client_secret', clientSecret);
-      }
-
-      const response = await api.post<KeycloakTokenResponse>(
-        keycloakLoginUrl,
-        body,
+      const response = await api.post<
+        any,
+        DefaultResponse<CustomAuthTokenResponse>
+      >(
+        '/api/auth/login',
         {
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-          },
-        }
+          username: params.username,
+          email: params.email,
+          password: params.password,
+        },
+        { skipAuthRefresh: true }
       );
 
+      const tokenData = response?.data;
+      if (!tokenData?.accessToken) {
+        throw new Error(response?.message || 'invalid username dan password');
+      }
+
+      if (tokenData.user) {
+        this.currentUser = tokenData.user;
+      }
+
       const dto: DefaultResponse<SignInResponseDto> = {
-        code: '200',
-        message: 'Login success',
+        code: response.code || '200',
+        message: response.message || 'Login success',
         data: {
-          token: response.access_token,
-          refreshToken: response.refresh_token,
-          expiredAt: new Date(Date.now() + (response.expires_in ?? 300) * 1000),
+          token: tokenData.accessToken,
+          refreshToken: tokenData.refreshToken,
+          expiredAt: new Date(Date.now() + (tokenData.expiresIn ?? 900) * 1000),
         },
         errors: [],
         timestamp: new Date().toISOString(),

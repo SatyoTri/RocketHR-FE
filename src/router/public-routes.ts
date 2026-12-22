@@ -15,6 +15,19 @@ const publicRoutes: RouteRecordRaw[] = [
         component: () => import('@/pages/authentication/SignInPage.vue'),
         meta: { ...adminPublicMeta },
       },
+      {
+        name: 'forgot-password',
+        path: 'forgot-password',
+        component: () =>
+          import('@/pages/authentication/ForgotPasswordPage.vue'),
+        meta: { ...adminPublicMeta },
+      },
+      {
+        name: 'reset-password',
+        path: 'reset-password',
+        component: () => import('@/pages/authentication/ResetPasswordPage.vue'),
+        meta: { ...adminPublicMeta },
+      },
     ],
   },
   {

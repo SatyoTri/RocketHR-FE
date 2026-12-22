@@ -15,7 +15,6 @@ export const settingsModule: ModuleConfig = {
   description: 'Role Based Access Control',
   icon: Settings,
   basePath: '/settings',
-  // permission: 'settings.role-list.view',
 
   sidebar: [
     {
@@ -29,6 +28,12 @@ export const settingsModule: ModuleConfig = {
       icon: UserScan,
       to: '/settings/user-role',
       permission: 'settings.user-role-list.view',
+    },
+    {
+      label: 'Data Scope (RLS)',
+      icon: ControlSlider,
+      to: '/settings/data-scope',
+      permission: 'security:data-scope:read',
     },
     {
       label: 'Letter Number Sequence',
