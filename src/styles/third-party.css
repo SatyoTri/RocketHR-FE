@@ -90,7 +90,7 @@
     --ck-color-base-border: var(--color-border);
     --ck-color-focus-border: var(--color-brand-primary);
     --ck-focus-ring: 1px solid var(--color-brand-primary);
-    --ck-focus-outer-shadow: 0 0 0 3px rgb(16 185 129 / 0.15);
+    --ck-focus-outer-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ring) 18%, transparent);
     --ck-color-toolbar-background: var(--color-canvas);
     --ck-color-toolbar-border: var(--color-border);
   }

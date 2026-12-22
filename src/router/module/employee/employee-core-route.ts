@@ -5,7 +5,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-dashboard',
     path: 'dashboard',
-    component: () => import('@/pages/employee/DashboardPage.vue'),
+    component: () => import('@/pages/Employee/DashboardPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view'),
       moduleKey: 'employee',
@@ -14,7 +14,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-list',
     path: 'list',
-    component: () => import('@/pages/employee/ListPage.vue'),
+    component: () => import('@/pages/Employee/ListPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view'),
       moduleKey: 'employee',
@@ -25,7 +25,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     path: 'applicants/not-generated',
     component: () =>
       import(
-        '@/pages/employee/generate-employee/ApplicantNotGeneratedPage.vue'
+        '@/pages/Employee/generate-employee/ApplicantNotGeneratedPage.vue'
       ),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view'),
@@ -36,7 +36,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     name: 'applicant-detail',
     path: 'applicants/:id',
     component: () =>
-      import('@/pages/employee/generate-employee/ApplicantDetailFormPage.vue'),
+      import('@/pages/Employee/generate-employee/ApplicantDetailFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.employee-list.view', 'detail'),
       moduleKey: 'employee',
@@ -46,7 +46,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-create',
     path: 'create',
-    component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
+    component: () => import('@/pages/Employee/EmployeeCreateFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.employee-list.create', 'detail'),
       moduleKey: 'employee',

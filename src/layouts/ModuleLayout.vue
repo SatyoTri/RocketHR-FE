@@ -27,9 +27,12 @@
 
         <main class="module-content">
           <div v-if="userStore.loadingPermission" class="permission-loading">
-            <span class="icon is-large">
-              <i class="fas fa-spinner fa-spin fa-2x"></i>
-            </span>
+            <div class="flex flex-col items-center gap-3">
+              <i class="fas fa-circle-notch fa-spin text-2xl text-brand-primary"></i>
+              <span class="text-xs font-medium text-ink-muted">
+                Loading workspace...
+              </span>
+            </div>
           </div>
 
           <router-view v-else />
@@ -37,6 +40,7 @@
       </div>
     </div>
 
+    <!-- Command-Palette Style Global Search Modal -->
     <Transition name="fade">
       <div
         v-if="isSearchOpen"
@@ -45,23 +49,24 @@
       >
         <div class="search-modal-card">
           <div class="search-input-wrapper">
-            <Search class="search-icon" width="20" height="20" />
+            <Search class="search-icon" width="18" height="18" />
             <input
               ref="searchInputRef"
               v-model="searchInput"
               type="text"
-              placeholder="Search..."
+              placeholder="Search employees, positions, payroll, or settings..."
               class="search-input"
               @keyup.enter="executeSearch"
               @keyup.esc="closeSearchModal"
             />
+            <kbd class="search-hint">ESC</kbd>
           </div>
           <button
             class="close-btn"
             @click="closeSearchModal"
             title="Close Search"
           >
-            <Xmark width="20" height="20" />
+            <Xmark width="18" height="18" />
           </button>
         </div>
       </div>
@@ -118,7 +123,6 @@ const filterMenyByPermission = (items: ModuleMenuItem[]): ModuleMenuItem[] => {
     });
 };
 
-// Script setup
 const viewTypeClass = computed(() => {
   const type = route.meta.viewType as string | undefined;
   return type ? `view-${type}` : 'view-default';
@@ -163,13 +167,11 @@ const toggleSidebar = (val?: boolean) => {
   }
 };
 
-/* Search State & Navigation Logic */
 const isSearchOpen = ref(false);
 const searchInput = ref('');
 const searchInputRef = ref<HTMLInputElement | null>(null);
 
 const openSearchModal = () => {
-  // Samakan nilai input awal dengan query parameter jika sedang berada di halaman pencarian
   if (route.query.q) {
     searchInput.value = route.query.q as string;
   }
@@ -183,13 +185,12 @@ const closeSearchModal = () => {
   isSearchOpen.value = false;
 };
 
-// Mengarahkan langsung ke halaman Global Search Result dengan query parameter ?q=
 const executeSearch = () => {
   const query = searchInput.value.trim();
   if (query) {
     closeSearchModal();
     router.push({
-      name: 'global-search', // Ganti dengan path atau name route halaman Search Result Anda (misal: '/search' atau '/global-search')
+      name: 'global-search',
       query: { q: query },
     });
   }
@@ -204,47 +205,9 @@ const executeSearch = () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background-color: var(--color-canvas);
 }
 
-.content-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border-top-left-radius: 12px;
-  transition: background-color 0.25s ease-in-out;
-}
-
-.module-content {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 5px 30px;
-}
-
-.content-wrapper.view-detail {
-  background-color: #ffffff;
-}
-
-.content-wrapper.view-detail :deep(.navbar-module),
-.content-wrapper.view-detail :deep(nav) {
-  background-color: #ffffff;
-}
-
-.content-wrapper.view-table {
-  background-color: #f8fafc;
-}
-
-.content-wrapper.view-table :deep(.navbar-module),
-.content-wrapper.view-table :deep(nav) {
-  background-color: #f8fafc;
-}
-
-.content-wrapper.view-default {
-  background-color: #f9f9f9;
-}
 .module-body {
   display: flex;
   flex: 1;
@@ -258,7 +221,12 @@ const executeSearch = () => {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border-top-left-radius: 12px;
+  background-color: var(--color-canvas);
+  transition: background-color 0.2s ease;
+}
+
+.content-wrapper.view-detail {
+  background-color: var(--color-surface);
 }
 
 .module-content {
@@ -266,7 +234,37 @@ const executeSearch = () => {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: 5px 30px;
+  padding: 24px 30px 36px;
+}
+
+/* Unified Workspace Toolbar & Header Styling across all module list pages */
+.module-content :deep(> section > .level),
+.module-content :deep(> div > section > .level) {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px !important;
+  gap: 12px;
+}
+
+.module-content :deep(> section > div:first-child h5.title),
+.module-content :deep(> section > div:first-child h1.title),
+.module-content :deep(> section > h5.title) {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--color-ink-primary);
+}
+
+.module-content :deep(.level-right) {
+  gap: 8px;
+}
+
+.module-content :deep(.level-right .level-item) {
+  margin-right: 0 !important;
 }
 
 .report-builder-layout .module-content {
@@ -274,61 +272,59 @@ const executeSearch = () => {
   overflow: hidden;
 }
 
-.report-builder-layout .module-body {
-  min-height: 0;
-  overflow: hidden;
-}
-
 .permission-loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 200px;
-  color: #aaa;
+  height: 240px;
 }
 
-/* Floating Search Popup Overlay */
+/* Command Palette Search Overlay */
 .search-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(2px);
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 80px;
+  padding-top: 96px;
 }
 
 .search-modal-card {
-  width: 90%;
-  max-width: 650px;
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 16px 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 92%;
+  max-width: 620px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-modal);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
 }
 
 .search-input-wrapper {
   display: flex;
   align-items: center;
   flex: 1;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  padding: 6px 12px;
-  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--color-canvas);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--color-brand-primary);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ring) 16%, transparent);
 }
 
 .search-icon {
-  color: #6b7280;
-  margin-right: 8px;
+  color: var(--color-brand-primary);
+  margin-right: 10px;
   flex-shrink: 0;
 }
 
@@ -336,33 +332,43 @@ const executeSearch = () => {
   width: 100%;
   border: none;
   outline: none;
-  font-size: 0.95rem;
-  color: #1f2937;
+  font-size: 0.9rem;
+  color: var(--color-ink-primary);
   background: transparent;
+}
+
+.search-hint {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-left: 8px;
 }
 
 .close-btn {
   background: transparent;
   border: none;
-  color: #6b7280;
+  color: var(--color-ink-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  border-radius: 50%;
-  transition: background-color 0.2s, color 0.2s;
+  padding: 8px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .close-btn:hover {
-  background-color: #f3f4f6;
-  color: #111827;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-ink-primary);
 }
 
-/* Modal Transition */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2s ease;
+  transition: opacity 0.18s ease;
 }
 
 .fade-enter-from,

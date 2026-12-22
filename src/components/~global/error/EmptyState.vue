@@ -1,21 +1,24 @@
 <template>
   <div
-    class="flex min-h-[320px] w-full flex-col items-center justify-center px-6 py-12 text-center"
+    class="flex min-h-[300px] w-full flex-col items-center justify-center px-6 py-14 text-center"
   >
-    <figure class="mb-5 w-64 max-w-full">
-      <img :src="imageUrl" alt="No Data Available" class="mx-auto h-auto w-full" />
-    </figure>
-    <p class="mb-1.5 text-base font-semibold text-ink-primary">
+    <div class="empty-emblem mb-5 flex items-center justify-center">
+      <div class="empty-emblem-inner flex items-center justify-center">
+        <Folder width="26" height="26" class="text-brand-primary" />
+      </div>
+    </div>
+
+    <p class="font-display mb-1.5 text-base font-bold text-ink-primary">
       {{ title }}
     </p>
-    <p class="max-w-md text-sm text-ink-muted">
+    <p class="max-w-sm text-xs leading-relaxed text-ink-muted">
       {{ description }}
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import defaultPicture from '@/assets/emptystate.svg';
+import { Folder } from '@iconoir/vue';
 
 defineProps({
   title: {
@@ -24,11 +27,36 @@ defineProps({
   },
   description: {
     type: String,
-    default: 'No data is available to display at the moment.',
+    default:
+      'There are no records matching your current view. Try adjusting your filters or create a new entry.',
   },
   imageUrl: {
     type: String,
-    default: defaultPicture,
+    default: '',
   },
 });
 </script>
+
+<style scoped>
+.empty-emblem {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    var(--color-brand-soft) 0%,
+    rgba(238, 242, 255, 0.35) 100%
+  );
+  border: 1px solid var(--color-brand-border);
+  box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.22);
+}
+
+.empty-emblem-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+</style>

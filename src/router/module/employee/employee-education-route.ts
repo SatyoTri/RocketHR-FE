@@ -6,7 +6,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
     name: 'employee-education',
     path: 'education',
     component: () =>
-      import('@/pages/employee/education/EducationTablePage.vue'),
+      import('@/pages/Employee/education/EducationTablePage.vue'),
     meta: {
       ...adminPermissionMeta('employee.education.view'),
       moduleKey: 'employee',
@@ -15,7 +15,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-education-create',
     path: 'education/create',
-    component: () => import('@/pages/employee/education/EducationFormPage.vue'),
+    component: () => import('@/pages/Employee/education/EducationFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.education.create', 'detail'),
       moduleKey: 'employee',
@@ -25,7 +25,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-education-detail',
     path: 'education/:id',
-    component: () => import('@/pages/employee/education/EducationFormPage.vue'),
+    component: () => import('@/pages/Employee/education/EducationFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.education.view', 'detail'),
       moduleKey: 'employee',
@@ -35,7 +35,7 @@ export const employeeEducationRoutes: RouteRecordRaw[] = [
   {
     name: 'employee-education-edit',
     path: 'education/:id/edit',
-    component: () => import('@/pages/employee/education/EducationFormPage.vue'),
+    component: () => import('@/pages/Employee/education/EducationFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.education.edit', 'detail'),
       moduleKey: 'employee',

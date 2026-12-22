@@ -1,29 +1,59 @@
 ﻿<template>
   <section>
-    <div class="mb-4">
-      <h5 class="title text-h3 mb-0">Personal List</h5>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h5 class="title text-h3 mb-0.5">Personal List</h5>
+        <p class="text-xs text-ink-muted">
+          Kelola direktori profil karyawan, informasi kontak, dan data personal.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <Button
+          color="danger"
+          outlined
+          size="small"
+          :icon-left-component="Trash"
+          permission="employee.employee-list.delete"
+          @click="triggerBulkDelete"
+        >
+          Delete
+        </Button>
+        <Button
+          color="primary"
+          size="small"
+          :icon-left-component="Plus"
+          permission="employee.employee-list.create"
+          @click="goCreate"
+        >
+          Add Employee
+        </Button>
+      </div>
     </div>
 
     <div class="level mb-4">
       <div class="level-left">
         <div class="level-item">
-          <span class="is-size-7 has-text-grey">
-            {{ filterSummary }} &bull;
-            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+          <span class="inline-flex items-center gap-2 text-xs text-ink-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+            <span>
+              {{ filterSummary }} &bull;
+              <RelativeTimeFormat :timestamp="lastRefreshedAt" />
+            </span>
           </span>
         </div>
       </div>
 
       <div class="level-right">
-        <div class="level-item">
+        <div class="level-item w-64">
           <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
         </div>
 
         <div class="level-item filter-button-wrapper">
           <Button
+            color="secondary"
+            size="small"
             :icon-left-component="Filter"
             @click="isFilterOpen = true"
-            class="is-small"
           >
             Filter
           </Button>
@@ -38,31 +68,12 @@
 
         <div class="level-item">
           <Button
+            color="secondary"
             size="small"
             :icon-left-component="Refresh"
+            title="Refresh"
             @click="triggerTableSearch"
           />
-        </div>
-
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            permission="employee.employee-list.create"
-            @click="goCreate"
-          >
-            Add
-          </Button>
-        </div>
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            permission="employee.employee-list.delete"
-            @click="triggerBulkDelete"
-          >
-            Delete
-          </Button>
         </div>
       </div>
     </div>
@@ -86,7 +97,7 @@ import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
 import type { Employee } from '@/components/employee/Employee';
 import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
-import { Filter, Refresh } from '@iconoir/vue';
+import { Filter, Plus, Refresh, Trash } from '@iconoir/vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-create' });

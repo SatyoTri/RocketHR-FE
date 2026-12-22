@@ -1,29 +1,30 @@
 <template>
-  <div class="login-wrapper p-5">
-    <div class="login-content">
-      <div class="has-text-centered mb-5">
-        <img
-          src="../../assets/mtf-logo 1.png"
-          alt="Logo"
-          class="mb-5"
-          style="max-height: 50px"
-        />
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="mb-7">
+        <div class="mb-4 inline-flex items-center gap-2.5 lg:hidden">
+          <div class="mobile-brand-mark flex items-center justify-center">
+            <i class="fas fa-rocket text-sm text-white"></i>
+          </div>
+          <span class="font-display text-lg font-extrabold text-ink-primary">
+            Rocket<span class="text-brand-primary">HR</span>
+          </span>
+        </div>
 
-        <h2 class="title is-4 has-text-weight-bold mb-2">
-          Yeay, selamat datang kembali!
+        <h2 class="font-display text-2xl font-bold tracking-tight text-ink-primary">
+          Selamat datang kembali
         </h2>
-        <p class="has-text-grey is-size-6 subtitle-text">
-          Semoga lancar ya kerjaannya! Yuk, login dulu pakai<br />
-          kredensial yang kamu punya.
+        <p class="mt-1.5 text-sm text-ink-muted">
+          Masuk menggunakan akun RocketHR Anda untuk melanjutkan.
         </p>
       </div>
 
       <SignInForm />
     </div>
 
-    <div class="copyright-text has-text-centered">
-      &copy; 2026 Human Capital Information System. All Rights Reserved.
-    </div>
+    <p class="mt-8 text-center text-xs text-ink-subtle">
+      &copy; 2026 RocketHR · Human Capital Information System. All Rights Reserved.
+    </p>
   </div>
 </template>
 
@@ -34,54 +35,25 @@ import SignInForm from '@/components/authentication/SignInForm.vue';
 <style scoped>
 .login-wrapper {
   width: 100%;
-  height: 100%;
+  max-width: 430px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  position: relative;
 }
 
-.login-content {
+.login-card {
   width: 100%;
-  max-width: 400px; /* Membatasi lebar agar mirip desain */
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-card);
 }
 
-.subtitle-text {
-  line-height: 1.5;
-  font-size: 0.9rem;
-}
-
-.copyright-text {
-  position: absolute;
-  bottom: 2rem;
-  font-size: 0.7rem;
-  color: #a0a0a0;
-  width: 100%;
-}
-
-@media screen and (max-width: 768px) {
-  .login-wrapper {
-    min-height: 100vh;
-    padding: 24px !important;
-    justify-content: center;
-  }
-
-  .login-content {
-    width: 100%;
-    max-width: 400px;
-  }
-
-  .subtitle-text {
-    font-size: 0.85rem;
-    line-height: 1.6;
-  }
-
-  .copyright-text {
-    position: static;
-    margin-top: 32px;
-    padding: 0 8px 8px;
-    font-size: 0.65rem;
-  }
+.mobile-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
 }
 </style>

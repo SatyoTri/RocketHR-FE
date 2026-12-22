@@ -1,32 +1,36 @@
 <template>
-  <li class="mb-2">
+  <li>
     <div v-if="hasChildren">
       <button
         type="button"
-        class="w-100 menu-item-link transition-all is-flex is-align-items-center is-justify-content-space-between"
-        :class="{ 'is-expanded': isExpanded, 'is-active': hasActiveChild }"
+        class="menu-item-link flex w-full items-center justify-between"
+        :class="{
+          'is-expanded': isExpanded,
+          'is-parent-active': hasActiveChild,
+          'justify-center px-2': !isSidebarOpen,
+        }"
         :title="item.label"
         @click="toggle"
       >
-        <div class="is-flex is-align-items-center">
-          <span v-if="item.icon" class="icon item-icon">
-            <component :is="item.icon" :width="20" :height="20" />
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span v-if="item.icon" class="item-icon shrink-0">
+            <component :is="item.icon" :width="18" :height="18" />
           </span>
-          <span v-if="isSidebarOpen" class="ml-3 nav-item-label text-b2">
+          <span v-if="isSidebarOpen" class="nav-item-label truncate">
             {{ item.label }}
           </span>
         </div>
 
         <span
           v-if="isSidebarOpen"
-          class="icon is-small arrow-icon"
+          class="arrow-icon shrink-0"
           :class="{ 'is-open': isExpanded }"
         >
-          <NavArrowDown width="16" height="16" />
+          <NavArrowDown width="15" height="15" />
         </span>
       </button>
 
-      <ul v-show="isExpanded && isSidebarOpen" class="pl-3 sub-menu mt-1">
+      <ul v-show="isExpanded && isSidebarOpen" class="sub-menu mt-1 space-y-0.5">
         <SidebarTree
           v-for="child in item.children"
           :key="child?.to || child?.label"
@@ -39,15 +43,16 @@
     <RouterLink
       v-else
       :to="item.to || '#'"
-      class="menu-item-link transition-all is-flex is-align-items-center"
+      class="menu-item-link flex items-center gap-2.5"
+      :class="{ 'justify-center px-2': !isSidebarOpen }"
       active-class="is-active"
       exact-active-class="is-active"
       :title="item.label"
     >
-      <span v-if="item.icon" class="icon item-icon">
-        <component :is="item.icon" :width="20" :height="20" />
+      <span v-if="item.icon" class="item-icon shrink-0">
+        <component :is="item.icon" :width="18" :height="18" />
       </span>
-      <span v-if="isSidebarOpen" class="ml-3 nav-item-label text-b2">
+      <span v-if="isSidebarOpen" class="nav-item-label truncate">
         {{ item.label }}
       </span>
     </RouterLink>
@@ -107,43 +112,50 @@ const toggle = () => {
 </script>
 
 <style scoped>
-.w-100 {
-  width: 100%;
-  background: none;
-  border: none;
+.menu-item-link {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background-color: transparent;
+  color: #94a3b8;
+  font-size: 0.835rem;
+  font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   text-align: left;
-}
-
-.menu-item-link {
-  border-radius: 10px;
-  padding: 10px 14px;
-  background-color: transparent;
-  color: var(--color-text-disabled);
-  text-decoration: none;
-  width: 100%;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .item-icon {
   color: inherit;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .menu-item-link:hover {
-  background-color: var(--color-grey-50);
-  color: var(--color-grey-600);
+  background-color: rgba(148, 163, 184, 0.1);
+  color: #f8fafc;
+}
+
+.menu-item-link.is-parent-active {
+  color: #e0e7ff;
+  background-color: rgba(99, 102, 241, 0.12);
 }
 
 .menu-item-link.is-active {
-  background-color: var(--color-grey-100);
-  border: 1px solid var(--color-grey-200);
-  color: var(--color-text-disabled);
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.65);
 }
 
 .arrow-icon {
+  display: inline-flex;
+  align-items: center;
   color: inherit;
+  transition: transform 0.2s ease;
 }
 
 .arrow-icon.is-open {
@@ -152,6 +164,8 @@ const toggle = () => {
 
 .sub-menu {
   list-style: none;
-  margin-top: 4px;
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(148, 163, 184, 0.18);
 }
 </style>

@@ -1,11 +1,11 @@
 <template>
   <div
-    class="overflow-hidden rounded-xl border border-border bg-surface shadow-card"
+    class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
   >
     <div class="overflow-x-auto">
       <table class="w-full border-collapse text-left text-sm tabular-nums">
         <thead>
-          <tr class="border-b border-border bg-canvas">
+          <tr class="border-b border-border bg-surface-subtle/70">
             <th v-if="selectable" class="w-12 px-4 py-3 text-center align-middle">
               <input
                 type="checkbox"
@@ -208,7 +208,7 @@
 
     <!-- Pagination Footer -->
     <div
-      class="flex flex-col items-center justify-between gap-3 border-t border-border bg-canvas px-4 py-3 md:flex-row"
+      class="flex flex-col items-center justify-between gap-3 border-t border-border bg-surface-subtle/50 px-5 py-3.5 md:flex-row"
     >
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-ink-muted">
         <select

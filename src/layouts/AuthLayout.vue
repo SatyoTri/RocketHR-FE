@@ -1,30 +1,65 @@
 <template>
   <section class="auth-layout">
-    <!-- LEFT -->
-    <div class="left-wrapper is-hidden-mobile">
+    <!-- LEFT HERO PANEL -->
+    <div class="left-wrapper hidden lg:block">
       <div class="left-panel">
-        <img :src="bgImage" alt="HCEazy Admin" class="background-image" />
-
-        <div class="left-overlay"></div>
+        <div class="mesh-glow glow-1"></div>
+        <div class="mesh-glow glow-2"></div>
+        <div class="grid-pattern"></div>
 
         <div class="left-content">
-          <div></div>
-
-          <div class="left-footer">
-            <div>
-              <h1 class="brand-title">
-                <span class="has-text-weight-bold">HCEazy</span>
-                <span class="has-text-weight-light">Admin</span>
-              </h1>
-
-              <p class="brand-subtitle">Human Capital Information System</p>
+          <!-- Top Brand Badge -->
+          <div class="flex items-center gap-3">
+            <div class="hero-brand-mark flex items-center justify-center">
+              <i class="fas fa-rocket text-lg text-white"></i>
             </div>
+            <div>
+              <span class="hero-brand-name">RocketHR</span>
+              <span class="hero-badge ml-2">Enterprise SaaS</span>
+            </div>
+          </div>
+
+          <!-- Center Editorial Value Proposition -->
+          <div class="my-auto max-w-md py-8">
+            <p class="hero-eyebrow mb-3">Human Capital Operating System</p>
+            <h1 class="hero-headline mb-4">
+              Kelola SDM, Payroll, &amp; Organisasi dalam satu platform modern.
+            </h1>
+            <p class="hero-desc mb-8">
+              Dirancang untuk kecepatan, akurasi data karyawan, dan keamanan
+              multi-tenant 4 lapis tingkat enterprise.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="feature-pill">
+                <i class="fas fa-shield-alt text-indigo-300"></i>
+                <span>4-Layer Security</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fas fa-building text-violet-300"></i>
+                <span>Multi-Tenant SaaS</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fas fa-calculator text-emerald-300"></i>
+                <span>Payroll &amp; Tax Engine</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fas fa-sitemap text-sky-300"></i>
+                <span>Org &amp; MPP Control</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Status Footer -->
+          <div class="left-footer">
+            <span class="status-dot"></span>
+            <span>All HRIS services operational · v2.0 Obsidian</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT -->
+    <!-- RIGHT FORM PANEL -->
     <div class="right-panel">
       <router-view v-slot="{ Component }">
         <transition name="fade-transform" mode="out-in">
@@ -35,238 +70,188 @@
   </section>
 </template>
 
-<script setup lang="ts">
-import bgImage from '@/assets/Container.png';
-</script>
+<script setup lang="ts"></script>
 
 <style scoped>
 .auth-layout {
   display: flex;
   width: 100%;
   min-height: 100vh;
-  padding: 20px;
-  background: #ffffff;
+  padding: 18px;
+  background: var(--color-canvas);
   overflow: hidden;
 }
-
-/* =====================================================
-   LEFT WRAPPER
-===================================================== */
 
 .left-wrapper {
   width: 50%;
-
-  min-height: calc(100vh - 40px);
-
-  box-sizing: border-box;
+  min-height: calc(100vh - 36px);
 }
-
-/* =====================================================
-   LEFT IMAGE PANEL
-===================================================== */
 
 .left-panel {
   position: relative;
-
-  width: 100%;
-  height: calc(100vh - 40px);
-
-  overflow: hidden;
-
-  border-radius: 20px;
-
-  background: #172033;
-}
-
-.background-image {
-  position: absolute;
-
-  inset: 0;
-
   width: 100%;
   height: 100%;
-
-  object-fit: cover;
-
-  z-index: 0;
+  min-height: calc(100vh - 36px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0b1120 0%, #111827 50%, #1e1b4b 100%);
+  box-shadow: var(--shadow-modal);
 }
 
-.left-overlay {
+.mesh-glow {
   position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
 
+.glow-1 {
+  width: 420px;
+  height: 420px;
+  top: -110px;
+  right: -80px;
+  background: rgba(99, 102, 241, 0.42);
+}
+
+.glow-2 {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  left: -80px;
+  background: rgba(124, 58, 237, 0.35);
+}
+
+.grid-pattern {
+  position: absolute;
   inset: 0;
-
-  z-index: 1;
-
-  background: linear-gradient(
-    180deg,
-    rgba(7, 22, 39, 0.05) 0%,
-    rgba(7, 22, 39, 0.18) 40%,
-    rgba(7, 22, 39, 0.82) 100%
-  );
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
 }
 
 .left-content {
   position: relative;
-
   z-index: 2;
-
   display: flex;
   flex-direction: column;
-
   justify-content: space-between;
-
   width: 100%;
   height: 100%;
-
-  padding: 48px;
-
-  box-sizing: border-box;
+  padding: 44px;
 }
 
-/* BRAND */
+.hero-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 10px 25px -6px rgba(99, 102, 241, 0.65);
+}
 
-.brand-title {
-  margin: 0;
-
+.hero-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
   color: #ffffff;
-
-  font-size: 2.4rem;
-
-  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.brand-title span:last-child {
-  margin-left: 6px;
+.hero-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.22);
+  border: 1px solid rgba(165, 180, 252, 0.3);
+  padding: 3px 9px;
+  border-radius: 9999px;
 }
 
-.brand-subtitle {
-  margin-top: 10px;
-
-  color: rgba(255, 255, 255, 0.7);
-
-  font-size: 15px;
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a5b4fc;
 }
 
-/* FOOTER */
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+
+.hero-desc {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
 
 .left-footer {
   display: flex;
   align-items: center;
-
-  gap: 9px;
-
-  color: rgba(255, 255, 255, 0.65);
-
-  font-size: 12px;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 0.75rem;
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
-
-  flex-shrink: 0;
-
-  border-radius: 50%;
-
-  background: #00d1b2;
-
-  box-shadow: 0 0 0 4px rgba(0, 209, 178, 0.12);
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
 }
-
-/* =====================================================
-   RIGHT
-===================================================== */
 
 .right-panel {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
-  width: 50%;
-
-  min-height: calc(100vh - 48px);
-
-  padding: 40px 60px;
-
-  box-sizing: border-box;
-
-  background: #ffffff;
+  flex: 1;
+  min-height: calc(100vh - 36px);
+  padding: 32px;
 }
-
-/* =====================================================
-   TRANSITION
-===================================================== */
 
 .fade-transform-enter-active,
 .fade-transform-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .fade-transform-enter-from {
   opacity: 0;
-
-  transform: translateX(-20px);
+  transform: translateY(10px);
 }
 
 .fade-transform-leave-to {
   opacity: 0;
-
-  transform: translateX(20px);
+  transform: translateY(-10px);
 }
-
-/* =====================================================
-   TABLET
-===================================================== */
 
 @media screen and (max-width: 1023px) {
   .auth-layout {
     padding: 16px;
   }
-
-  .left-wrapper {
-    min-height: calc(100vh - 32px);
-
-    padding-right: 8px;
-  }
-
-  .left-panel {
-    height: calc(100vh - 32px);
-
-    border-radius: 20px;
-  }
-
-  .right-panel {
-    min-height: calc(100vh - 32px);
-
-    padding: 30px;
-  }
-
-  .left-content {
-    padding: 32px;
-  }
-}
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media screen and (max-width: 768px) {
-  .auth-layout {
-    display: block;
-
-    min-height: 100vh;
-
-    padding: 0;
-  }
-
   .right-panel {
     width: 100%;
-
-    min-height: 100vh;
-
-    padding: 30px 24px;
+    padding: 24px 16px;
   }
 }
 </style>

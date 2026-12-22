@@ -5,7 +5,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
   {
     name: 'training',
     path: 'training',
-    component: () => import('@/pages/employee/training/TrainingListPage.vue'),
+    component: () => import('@/pages/Employee/training/TrainingListPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.training.view'),
       moduleKey: 'employee',
@@ -14,7 +14,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
   {
     name: 'training-create',
     path: 'training/create',
-    component: () => import('@/pages/employee/training/TrainingFormPage.vue'),
+    component: () => import('@/pages/Employee/training/TrainingFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.training.create', 'detail'),
       moduleKey: 'employee',
@@ -24,7 +24,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
   {
     name: 'training-detail',
     path: 'training/:id/detail',
-    component: () => import('@/pages/employee/training/TrainingFormPage.vue'),
+    component: () => import('@/pages/Employee/training/TrainingFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.training.view', 'detail'),
       moduleKey: 'employee',
@@ -34,7 +34,7 @@ export const employeeTrainingRoutes: RouteRecordRaw[] = [
   {
     name: 'training-edit',
     path: 'training/:id/edit',
-    component: () => import('@/pages/employee/training/TrainingFormPage.vue'),
+    component: () => import('@/pages/Employee/training/TrainingFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.training.edit', 'detail'),
       moduleKey: 'employee',

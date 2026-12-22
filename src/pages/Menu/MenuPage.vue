@@ -1,97 +1,107 @@
 <template>
-  <div class="portal-container container is-fluid px-0 py-0">
-    <main class="main-content">
-      <!-- Top Section Grid -->
-      <div class="top-section columns is-variable is-4 mb-5">
-        <div class="column">
-          <PortalGreetingBanner
-            class="greeting-banner h-100"
-            @view-detail="handleViewDetail"
-          />
-        </div>
-        <div class="column is-6-desktop is-12-tablet">
-          <PortalAnnouncements
-            class="announcements-section h-100"
-            @view-all="handleViewAllAnnouncements"
-          />
-        </div>
+  <div class="space-y-8">
+    <!-- Top Hero & Announcements Grid -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <PortalGreetingBanner
+          class="h-full"
+          @view-detail="handleViewDetail"
+        />
       </div>
+      <div class="lg:col-span-5">
+        <PortalAnnouncements
+          class="h-full"
+          @view-all="handleViewAllAnnouncements"
+        />
+      </div>
+    </div>
 
-      <!-- Super Admin Quick Banner -->
-      <div
-        v-if="authStore.isSuperAdmin"
-        class="notification is-info is-light is-flex is-justify-content-space-between is-align-items-center mb-4"
-      >
+    <!-- Super Admin Quick Banner -->
+    <div
+      v-if="authStore.isSuperAdmin"
+      class="superadmin-banner flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+    >
+      <div class="flex items-start gap-3.5">
+        <div class="superadmin-icon flex shrink-0 items-center justify-center">
+          <i class="fas fa-shield-alt text-base text-white"></i>
+        </div>
         <div>
-          <p class="has-text-weight-bold mb-1">Mode Platform Super Admin</p>
-          <p class="is-size-7 mb-0">
+          <p class="font-display text-sm font-bold text-ink-primary">
+            Mode Platform Super Admin
+          </p>
+          <p class="mt-0.5 text-xs text-ink-secondary">
             Kelola seluruh perusahaan tenant, paket langganan, kuota karyawan,
             dan onboarding perusahaan baru.
           </p>
         </div>
+      </div>
+      <Button
+        color="primary"
+        size="small"
+        @click="goTo('/superadmin/companies')"
+      >
+        Buka Manajemen Tenant
+      </Button>
+    </div>
+
+    <!-- Modules Grid Section -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display text-lg font-bold text-ink-primary">
+            Workspace Modules
+          </h2>
+          <p class="text-xs text-ink-muted">
+            Pilih modul HRIS untuk mulai mengelola data dan operasional
+          </p>
+        </div>
+
         <button
-          class="button is-info is-small has-text-weight-semibold ml-3"
-          @click="goTo('/superadmin/companies')"
+          type="button"
+          class="see-all-btn inline-flex items-center gap-1.5"
+          @click="handleSeeAllModules"
         >
-          Buka Manajemen Tenant
+          <span>See All</span>
+          <i class="fas fa-arrow-right text-[11px]"></i>
         </button>
       </div>
 
-      <!-- Modules Section -->
-      <section class="modules-section mt-4">
-        <!-- Menu Header -->
+      <div
+        class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
         <div
-          class="menu-header is-flex is-justify-content-space-between is-align-items-center mb-4"
+          v-for="module in modules"
+          :key="module.key"
+          class="module-card group flex flex-col justify-between"
+          @click="goTo(module.basePath)"
         >
-          <h2 class="title is-5 mb-0 has-text-slate">All Modules</h2>
-          <button
-            class="button is-small is-text p-0 btn-see-all"
-            @click="handleSeeAllModules"
-          >
-            <span>See All</span>
-            <span class="icon is-small ml-1">
-              <i class="fas fa-arrow-right"></i>
-            </span>
-          </button>
-        </div>
-
-        <!-- Menu Grid -->
-        <div class="columns is-multiline is-variable is-3">
-          <div
-            v-for="module in modules"
-            :key="module.key"
-            class="column is-12-mobile is-4-tablet is-one-fifth-desktop"
-          >
-            <div
-              class="card module-card h-100 p-4 is-flex is-flex-direction-column is-justify-content-space-between container-card"
-            >
-              <div class="card-body media mb-1">
-                <div class="media-left mr-3">
-                  <span class="icon is-medium icon-wrap">
-                    <component :is="module.icon" :width="20" :height="20" />
-                  </span>
-                </div>
-                <div class="media-content overflow-hidden">
-                  <p class="title is-6 mb-1 line-clamp-1">{{ module.title }}</p>
-                  <p class="subtitle is-7 has-text-grey line-clamp-2">
-                    {{ module.description }}
-                  </p>
-                </div>
+          <div>
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div class="module-icon-badge flex items-center justify-center">
+                <component :is="module.icon" :width="21" :height="21" />
               </div>
-              <hr class="primary" />
-
-              <Button
-                color="primary"
-                size="small"
-                @click="goTo(module.basePath)"
-              >
-                Open
-              </Button>
+              <span class="module-arrow">
+                <i class="fas fa-arrow-right text-xs"></i>
+              </span>
             </div>
+
+            <h3 class="font-display text-[0.95rem] font-bold text-ink-primary line-clamp-1">
+              {{ module.title }}
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-ink-muted line-clamp-2">
+              {{ module.description }}
+            </p>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between border-t border-border/70 pt-3">
+            <span class="text-[11px] font-semibold text-brand-primary">
+              Open Module
+            </span>
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary/60 transition-transform group-hover:scale-150 group-hover:bg-brand-primary"></span>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -127,72 +137,86 @@ const handleSeeAllModules = () => {
 </script>
 
 <style scoped>
-.container-card {
-  background-color: #ffffff;
+.superadmin-banner {
+  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 16px;
+  padding: 16px 20px;
 }
 
-hr.primary {
+.superadmin-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+}
+
+.see-all-btn {
   border: none;
-  height: 1px;
-  background-color: var(--color-primary-200);
-}
-/* Utility Height */
-.h-100 {
-  height: 100%;
-}
-
-.has-text-slate {
-  color: #0f172a;
-}
-
-.font-semibold {
+  background: transparent;
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--color-brand-primary);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
 }
 
-/* Custom Module Card Adjustments */
+.see-all-btn:hover {
+  background: var(--color-brand-soft);
+}
+
 .module-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .module-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-3px);
+  border-color: var(--color-brand-border);
+  box-shadow: var(--shadow-card-hover);
 }
 
-.icon-wrap {
-  color: #334155;
-  font-size: 1.25rem;
+.module-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-primary);
+  border: 1px solid var(--color-brand-border);
+  transition: all 0.2s ease;
 }
 
-/* Button See All Hover */
-.btn-see-all {
-  color: #475569 !important;
-  text-decoration: none !important;
-  font-weight: 600;
-  font-size: 0.8rem;
+.module-card:hover .module-icon-badge {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 16px -6px rgba(79, 70, 229, 0.55);
 }
 
-.btn-see-all:hover {
-  color: #0f172a !important;
+.module-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink-subtle);
+  background: var(--color-surface-subtle);
+  transition: all 0.2s ease;
 }
 
-/* Clamp Text untuk menjaga tinggi kartu konsisten */
-.line-clamp-1 {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.module-card:hover .module-arrow {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-primary);
+  transform: translateX(2px);
 }
 </style>

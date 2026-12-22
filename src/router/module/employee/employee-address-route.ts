@@ -5,7 +5,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
   {
     name: 'address-list',
     path: 'address',
-    component: () => import('@/pages/employee/address/AddressListPage.vue'),
+    component: () => import('@/pages/Employee/address/AddressListPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.address.view'),
       moduleKey: 'employee',
@@ -14,7 +14,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
   {
     name: 'address-create',
     path: 'address/create',
-    component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+    component: () => import('@/pages/Employee/address/AddressFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.address.create', 'detail'),
       moduleKey: 'employee',
@@ -24,7 +24,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
   {
     name: 'address-detail',
     path: 'address/:id',
-    component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+    component: () => import('@/pages/Employee/address/AddressFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.address.view', 'detail'),
       moduleKey: 'employee',
@@ -34,7 +34,7 @@ export const employeeAddressRoutes: RouteRecordRaw[] = [
   {
     name: 'address-edit',
     path: 'address/:id/edit',
-    component: () => import('@/pages/employee/address/AddressFormPage.vue'),
+    component: () => import('@/pages/Employee/address/AddressFormPage.vue'),
     meta: {
       ...adminPermissionMeta('employee.address.edit', 'detail'),
       moduleKey: 'employee',
