@@ -1,51 +1,33 @@
 ﻿<template>
   <section>
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <!-- Page Title & Total Pill -->
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h5 class="title text-h3 mb-0.5">Personal List</h5>
+        <h5 class="title text-h3 mb-0.5 text-brand-primary">Personal List</h5>
         <p class="text-xs text-ink-muted">
-          Kelola direktori profil karyawan, informasi kontak, dan data personal.
+          {{ filterSummary }} &bull;
+          <RelativeTimeFormat :timestamp="lastRefreshedAt" />
         </p>
       </div>
-      <div class="flex items-center gap-2">
-        <Button
-          color="danger"
-          outlined
-          size="small"
-          :icon-left-component="Trash"
-          permission="employee.employee-list.delete"
-          @click="triggerBulkDelete"
-        >
-          Delete
-        </Button>
-        <Button
-          color="primary"
-          size="small"
-          :icon-left-component="Plus"
-          permission="employee.employee-list.create"
-          @click="goCreate"
-        >
-          Add Employee
-        </Button>
+
+      <div
+        v-if="totalEmployees !== null"
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-primary shadow-2xs"
+      >
+        <i class="fas fa-users text-[11px] text-brand-action"></i>
+        <span class="tabular-nums">{{ totalEmployees }} Total Employees</span>
       </div>
     </div>
 
+    <!-- Unified Toolbar Card -->
     <div class="level mb-4">
-      <div class="level-left">
-        <div class="level-item">
-          <span class="inline-flex items-center gap-2 text-xs text-ink-muted">
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
-            <span>
-              {{ filterSummary }} &bull;
-              <RelativeTimeFormat :timestamp="lastRefreshedAt" />
-            </span>
-          </span>
-        </div>
-      </div>
-
-      <div class="level-right">
-        <div class="level-item w-64">
-          <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
+      <div class="level-left flex-1 flex-wrap gap-2">
+        <div class="level-item w-full sm:w-80">
+          <SearchInput
+            v-model="searchKeyword"
+            placeholder="Search name, email, or phone..."
+            @search="triggerTableSearch"
+          />
         </div>
 
         <div class="level-item filter-button-wrapper">
@@ -55,7 +37,7 @@
             :icon-left-component="Filter"
             @click="isFilterOpen = true"
           >
-            Filter
+            {{ activeFilterCount > 0 ? `Filter: ${activeFilterCount}` : 'Filter: All' }}
           </Button>
           <EmployeeFilter
             :open="isFilterOpen"
@@ -76,6 +58,45 @@
           />
         </div>
       </div>
+
+      <div class="level-right">
+        <div class="level-item">
+          <Button
+            color="secondary"
+            size="small"
+            :icon-left-component="CloudUpload"
+            permission="employee.employee-list.create"
+            @click="goImport"
+          >
+            Import
+          </Button>
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="info"
+            size="small"
+            :icon-left-component="Plus"
+            permission="employee.employee-list.create"
+            @click="goCreate"
+          >
+            Add Employee
+          </Button>
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="danger"
+            light
+            size="small"
+            :icon-left-component="Trash"
+            permission="employee.employee-list.delete"
+            @click="triggerBulkDelete"
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
     </div>
 
     <EmployeeTable
@@ -83,6 +104,7 @@
       :search-keyword="searchKeyword"
       :filters="employeeFilters"
       @refreshed="handleTableRefreshed"
+      @total-change="totalEmployees = $event"
     />
   </section>
 </template>
@@ -95,17 +117,18 @@ import EmployeeTable from '@/components/employee/EmployeeTable.vue';
 import EmployeeFilter from '@/components/employee/EmployeeFilter.vue';
 import Button from '@/components/~global/Button.vue';
 import SearchInput from '@/components/~global/SearchInput.vue';
-import type { Employee } from '@/components/employee/Employee';
 import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
-import { Filter, Plus, Refresh, Trash } from '@iconoir/vue';
+import { CloudUpload, Filter, Plus, Refresh, Trash } from '@iconoir/vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-create' });
+const goImport = () => router.push({ name: 'employee-import' });
 
 const searchKeyword = ref('');
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 const lastRefreshedAt = ref<number | null>(null);
+const totalEmployees = ref<number | null>(null);
 const currentTime = ref(Date.now());
 
 let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
@@ -130,9 +153,9 @@ const triggerBulkDelete = () => {
   tableComponentRef.value?.handleBulkDelete();
 };
 
-const filterSummary = computed(() => {
+const activeFiltersList = computed(() => {
   const filters = employeeFilters.value;
-  const activeFilters = [
+  return [
     ...(filters.name.length ? ['Full Name'] : []),
     ...(filters.employeeNo.length ? ['Employee No'] : []),
     ...(filters.email.length ? ['Email'] : []),
@@ -141,10 +164,14 @@ const filterSummary = computed(() => {
     ...(filters.employeeStatus ? ['Active Status'] : []),
     ...(appliedSearchKeyword.value ? ['Search'] : []),
   ];
+});
 
-  return activeFilters.length
-    ? `Filtered by ${activeFilters.join(', ')}`
-    : 'Filtered by All Accounts';
+const activeFilterCount = computed(() => activeFiltersList.value.length);
+
+const filterSummary = computed(() => {
+  return activeFiltersList.value.length
+    ? `Filtered by: ${activeFiltersList.value.join(', ')}`
+    : 'Filtered by: All Employees';
 });
 
 const applyFilters = (filters: EmployeeFilterValues) => {

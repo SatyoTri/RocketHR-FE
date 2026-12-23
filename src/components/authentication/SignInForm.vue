@@ -65,15 +65,17 @@
       <span>{{ errorMessage }}</span>
     </div>
 
-    <button
-      class="login-btn mt-2 flex w-full items-center justify-center gap-2"
+    <Button
       type="submit"
-      :disabled="loading"
+      color="primary"
+      size="large"
+      fullwidth
+      :loading="loading"
+      icon-right="fas fa-arrow-right text-xs"
+      class="mt-2"
     >
-      <i v-if="loading" class="fas fa-circle-notch fa-spin text-sm"></i>
-      <span>{{ loading ? 'Signing in...' : 'Sign In ke RocketHR' }}</span>
-      <i v-if="!loading" class="fas fa-arrow-right text-xs"></i>
-    </button>
+      {{ loading ? 'Signing in...' : 'Sign In ke RocketHR' }}
+    </Button>
 
     <p class="pt-2 text-center text-[11px] leading-relaxed text-ink-muted">
       Dengan melanjutkan, Anda menyetujui
@@ -93,6 +95,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/authentication/auth-store';
+import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -177,29 +180,5 @@ const handleSignIn = async () => {
 
 .eye-toggle:hover {
   color: var(--color-ink-primary);
-}
-
-.login-btn {
-  height: 44px;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  color: #ffffff;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-}
-
-.login-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 22px -6px rgba(79, 70, 229, 0.65);
-  filter: brightness(1.04);
-}
-
-.login-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 </style>

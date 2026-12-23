@@ -4,11 +4,33 @@
       <!-- Brand -->
       <router-link to="/" class="brand-link flex items-center gap-2.5 shrink-0">
         <div class="brand-mark flex items-center justify-center">
-          <i class="fas fa-rocket text-sm text-white"></i>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13.5C6.5 10.5 9.5 10.5 12 13C14.5 15.5 17.5 15.5 20 12.5"
+              stroke="#F5A623"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 9.5C6.5 6.5 9.5 6.5 12 9C14.5 11.5 17.5 11.5 20 8.5"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-opacity="0.92"
+            />
+          </svg>
         </div>
-        <span class="brand-wordmark hidden sm:inline">
-          Rocket<span class="text-brand-primary">HR</span>
-        </span>
+        <div class="hidden sm:block leading-tight">
+          <span class="brand-wordmark block">RocketHR</span>
+          <span class="brand-sub block">Human Capital Portal</span>
+        </div>
       </router-link>
 
       <!-- Search Bar -->
@@ -30,7 +52,7 @@
           v-else-if="authStore.currentCompany"
           class="tenant-pill hidden md:inline-flex items-center gap-1.5"
         >
-          <i class="fas fa-building text-[11px] text-brand-primary"></i>
+          <i class="fas fa-building text-[11px] text-brand-action"></i>
           <span>{{ authStore.currentCompany.name }}</span>
         </span>
 
@@ -44,7 +66,7 @@
             @click.prevent="toggleDropdown"
           >
             <div class="hidden text-right md:block">
-              <span class="block text-xs font-semibold text-ink-primary leading-tight">
+              <span class="block text-xs font-bold text-ink-primary leading-tight">
                 {{ employeeName }}
               </span>
               <span class="block text-[11px] text-ink-muted leading-tight mt-0.5">
@@ -77,7 +99,7 @@
               <button
                 v-if="authStore.isSuperAdmin"
                 type="button"
-                class="popover-item text-brand-primary font-semibold"
+                class="popover-item text-brand-action font-semibold"
                 @click.prevent="goSuperAdmin"
               >
                 <i class="fas fa-building w-4 text-center text-xs"></i>
@@ -163,7 +185,7 @@ const goSuperAdmin = () => {
 
 <style scoped>
 .navbar-wrapper {
-  padding: 14px 16px 6px;
+  padding: 16px 16px 6px;
   display: flex;
   justify-content: center;
   position: sticky;
@@ -177,12 +199,12 @@ const goSuperAdmin = () => {
   justify-content: space-between;
   gap: 16px;
   border-radius: 16px;
-  padding: 10px 18px;
+  padding: 10px 20px;
   width: 100%;
   max-width: 1400px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
@@ -194,23 +216,29 @@ const goSuperAdmin = () => {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45);
+  background: linear-gradient(145deg, #002b5b 0%, #003e80 100%);
+  box-shadow: 0 4px 10px -3px rgba(0, 43, 91, 0.35);
 }
 
 .brand-wordmark {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 800;
-  color: var(--color-ink-primary);
-  letter-spacing: -0.025em;
+  color: var(--color-brand-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-brand-action);
 }
 
 .navbar-search {
   flex: 1;
   display: flex;
   justify-content: center;
-  max-width: 480px;
+  max-width: 440px;
 }
 
 :deep(.custom-global-search) {
@@ -219,19 +247,19 @@ const goSuperAdmin = () => {
 
 :deep(.custom-global-search input),
 :deep(.custom-global-search .input) {
-  border-radius: 12px !important;
+  border-radius: 9999px !important;
   background-color: var(--color-canvas);
   border: 1px solid var(--color-border);
   width: 100%;
   box-shadow: none;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   transition: all 0.15s ease;
 }
 
 :deep(.custom-global-search input:focus),
 :deep(.custom-global-search .input:focus) {
   background-color: var(--color-surface);
-  border-color: var(--color-brand-primary);
+  border-color: var(--color-brand-action);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ring) 16%, transparent);
 }
 
@@ -250,11 +278,11 @@ const goSuperAdmin = () => {
 .superadmin-pill {
   background: var(--color-brand-soft);
   border-color: var(--color-brand-border);
-  color: var(--color-brand-active);
+  color: var(--color-brand-action);
 }
 
 .superadmin-pill:hover {
-  background: #e0e7ff;
+  background: #dbeafe;
 }
 
 .user-action-btn {
@@ -274,23 +302,24 @@ const goSuperAdmin = () => {
 .avatar {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: var(--color-brand-primary);
+  border: 2px solid var(--color-brand-accent);
   color: #ffffff;
-  border-radius: 10px;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .status-dot {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
+  bottom: 0;
+  right: 0;
   width: 10px;
   height: 10px;
-  background-color: #10b981;
+  background-color: #16a34a;
   border: 2px solid #ffffff;
   border-radius: 9999px;
 }

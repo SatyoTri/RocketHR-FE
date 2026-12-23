@@ -1,7 +1,7 @@
 <template>
   <div v-if="canAccess" :class="resolvedColumnClass">
     <div class="mb-1.5">
-      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
+      <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
         {{ label }}
         <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
@@ -11,7 +11,7 @@
           <div class="relative flex items-center">
             <input
               ref="inputRef"
-              class="h-9 w-full rounded-md border bg-surface pl-3 pr-9 text-sm tabular-nums text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted"
+              class="h-9.5 w-full rounded-lg border bg-surface pl-3 pr-9 text-sm font-medium tabular-nums text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-default disabled:border-border/80 disabled:bg-field-readonly disabled:text-ink-primary"
               :class="
                 errorMessage
                   ? 'border-semantic-danger focus:border-semantic-danger focus:ring-2 focus:ring-semantic-danger/20'

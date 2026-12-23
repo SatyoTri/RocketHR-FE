@@ -1,14 +1,21 @@
 <template>
   <section class="w-full">
     <div
-      class="mb-5 flex flex-wrap items-center justify-between gap-3"
+      class="mb-4 flex flex-wrap items-center justify-between gap-3"
     >
-      <div class="flex items-center gap-2">
-        <BackButton :fallback-route="config.backRoute" />
+      <div class="flex items-center gap-3">
+        <BackButton :fallback-route="config.backRoute" size="small" />
 
-        <h1 class="text-xl font-semibold tracking-tight text-ink-primary">
+        <h1 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
           {{ pageTitle }}
         </h1>
+
+        <span
+          v-if="!isCreateMode && !isEditMode"
+          class="hidden sm:inline-flex items-center rounded-full border border-semantic-success-border bg-semantic-success-soft px-2.5 py-0.5 text-[11px] font-semibold text-semantic-success-ink"
+        >
+          Active
+        </span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -24,8 +31,10 @@
 
         <Button
           v-if="canShow(actions.edit)"
-          color="secondary"
+          :color="isEditMode ? 'secondary' : 'primary'"
+          :light="!isEditMode"
           size="small"
+          :icon-left="isEditMode ? 'fas fa-xmark' : 'fas fa-pen'"
           @click="actions.edit?.execute()"
         >
           {{ isEditMode ? 'Cancel' : 'Edit' }}
@@ -34,8 +43,9 @@
         <Button
           v-if="canShow(actions.delete)"
           color="danger"
-          outlined
+          light
           size="small"
+          icon-left="fas fa-trash-can"
           @click="actions.delete?.execute()"
         >
           Delete
@@ -45,6 +55,7 @@
           v-if="canShow(actions.save) && (isEditMode || isCreateMode)"
           color="primary"
           size="small"
+          icon-left="fas fa-check"
           @click="actions.save?.execute()"
         >
           {{ isCreateMode ? 'Create' : 'Save' }}
@@ -54,6 +65,7 @@
           v-if="canShow(actions.clone) && !isEditMode && !isCreateMode"
           color="secondary"
           size="small"
+          icon-left="far fa-copy"
           @click="actions.clone?.execute()"
         >
           Clone

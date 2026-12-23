@@ -1,88 +1,89 @@
 <template>
-  <div
-    class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
-  >
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-left text-sm tabular-nums">
-        <thead>
-          <tr class="border-b border-border bg-surface-subtle/70">
-            <th v-if="selectable" class="w-12 px-4 py-3 text-center align-middle">
-              <input
-                type="checkbox"
-                class="h-4 w-4 cursor-pointer rounded border-border-strong accent-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40"
-                :checked="isAllSelected"
-                @change="toggleAll"
-              />
-            </th>
+  <div class="space-y-3.5">
+    <div
+      class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm tabular-nums">
+          <thead>
+            <tr class="border-b border-border bg-surface-subtle">
+              <th v-if="selectable" class="w-12 px-4 py-3.5 text-center align-middle">
+                <input
+                  type="checkbox"
+                  class="h-4 w-4 cursor-pointer rounded border-border-strong accent-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40"
+                  :checked="isAllSelected"
+                  @change="toggleAll"
+                />
+              </th>
 
-            <th
-              v-for="(col, index) in columns"
-              :key="index"
-              class="whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-ink-muted select-none"
-              :class="col.sortable ? 'cursor-pointer hover:text-ink-primary' : ''"
-              :style="{ width: col.width }"
-              @click="handleSort(col.key, col.sortable)"
-            >
-              <div class="inline-flex items-center gap-1.5">
-                <span>{{ col.label }}</span>
+              <th
+                v-for="(col, index) in columns"
+                :key="index"
+                class="whitespace-nowrap px-4 py-3.5 text-xs font-bold text-ink-primary select-none"
+                :class="col.sortable ? 'cursor-pointer hover:text-brand-action' : ''"
+                :style="{ width: col.width }"
+                @click="handleSort(col.key, col.sortable)"
+              >
+                <div class="inline-flex items-center gap-1.5">
+                  <span>{{ col.label }}</span>
 
-                <span
-                  v-if="col.sortable"
-                  class="inline-flex items-center text-ink-subtle"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
+                  <span
+                    v-if="col.sortable"
+                    class="inline-flex items-center text-ink-subtle"
                   >
-                    <path
-                      d="M7 20V4M7 4L4 7M7 4L10 7"
-                      stroke="currentColor"
-                      :stroke-width="
-                        pagination.sortBy === col.key && !pagination.descending
-                          ? 2.2
-                          : 1.5
-                      "
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      :class="
-                        pagination.sortBy === col.key && !pagination.descending
-                          ? 'text-brand-primary'
-                          : 'opacity-50'
-                      "
-                    />
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M7 20V4M7 4L4 7M7 4L10 7"
+                        stroke="currentColor"
+                        :stroke-width="
+                          pagination.sortBy === col.key && !pagination.descending
+                            ? 2.2
+                            : 1.5
+                        "
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        :class="
+                          pagination.sortBy === col.key && !pagination.descending
+                            ? 'text-brand-action'
+                            : 'opacity-50'
+                        "
+                      />
 
-                    <path
-                      d="M17 4V20M17 20L20 17M17 20L14 17"
-                      stroke="currentColor"
-                      :stroke-width="
-                        pagination.sortBy === col.key && pagination.descending
-                          ? 2.2
-                          : 1.5
-                      "
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      :class="
-                        pagination.sortBy === col.key && pagination.descending
-                          ? 'text-brand-primary'
-                          : 'opacity-50'
-                      "
-                    />
-                  </svg>
-                </span>
-              </div>
-            </th>
+                      <path
+                        d="M17 4V20M17 20L20 17M17 20L14 17"
+                        stroke="currentColor"
+                        :stroke-width="
+                          pagination.sortBy === col.key && pagination.descending
+                            ? 2.2
+                            : 1.5
+                        "
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        :class="
+                          pagination.sortBy === col.key && pagination.descending
+                            ? 'text-brand-action'
+                            : 'opacity-50'
+                        "
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </th>
 
-            <th
-              v-if="hasActions"
-              class="min-w-[100px] whitespace-nowrap px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-ink-muted"
-            >
-              Action
-            </th>
-          </tr>
-        </thead>
+              <th
+                v-if="hasActions"
+                class="min-w-[100px] whitespace-nowrap px-4 py-3.5 text-center text-xs font-bold text-ink-primary"
+              >
+                Actions
+              </th>
+            </tr>
+          </thead>
 
         <tbody class="divide-y divide-border/70 bg-surface">
           <tr v-if="isError">
@@ -205,14 +206,15 @@
         </tbody>
       </table>
     </div>
+    </div>
 
-    <!-- Pagination Footer -->
+    <!-- Separate Floating Pagination Card -->
     <div
-      class="flex flex-col items-center justify-between gap-3 border-t border-border bg-surface-subtle/50 px-5 py-3.5 md:flex-row"
+      class="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-3 shadow-card md:flex-row"
     >
       <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-ink-muted">
         <select
-          class="h-8 cursor-pointer rounded-md border border-border-strong bg-surface px-2.5 pr-7 text-xs font-medium text-ink-primary focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+          class="h-8 cursor-pointer rounded-lg border border-brand-primary bg-brand-primary px-3 pr-7 text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-brand-ring/30"
           :value="pagination.rowsPerPage"
           @change="handleRowsPerPageChange"
         >
@@ -220,16 +222,15 @@
             v-for="size in [5, 10, 25, 50, 100]"
             :key="size"
             :value="size"
+            class="bg-surface text-ink-primary"
           >
-            {{ size }} per page
+            {{ size }} per Page
           </option>
         </select>
 
         <span class="tabular-nums">
           Showing
-          <strong class="font-semibold text-ink-primary">{{ startItem }}</strong>
-          –
-          <strong class="font-semibold text-ink-primary">{{ endItem }}</strong>
+          <strong class="font-semibold text-ink-primary">{{ startItem }}</strong>–<strong class="font-semibold text-ink-primary">{{ endItem }}</strong>
           of
           <strong class="font-semibold text-ink-primary">{{ data.totalElements }}</strong>
         </span>
@@ -240,12 +241,10 @@
           Page {{ pagination.page }} of {{ totalPages }}
         </span>
 
-        <div
-          class="inline-flex overflow-hidden rounded-md border border-border bg-surface shadow-2xs"
-        >
+        <div class="inline-flex items-center gap-1.5">
           <button
             type="button"
-            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="pagination.page === 1 || loading"
             aria-label="First page"
             @click="handlePageChange(1)"
@@ -255,7 +254,7 @@
 
           <button
             type="button"
-            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="pagination.page === 1 || loading"
             aria-label="Previous page"
             @click="handlePageChange(pagination.page - 1)"
@@ -267,11 +266,11 @@
             <button
               v-if="typeof item === 'number'"
               type="button"
-              class="inline-flex h-8 min-w-8 cursor-pointer items-center justify-center border-r border-border px-2.5 text-xs tabular-nums transition-colors"
+              class="inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-lg border px-2.5 text-xs tabular-nums transition-colors"
               :class="
                 pagination.page === item
-                  ? 'bg-brand-primary font-semibold text-white'
-                  : 'text-ink-secondary hover:bg-surface-subtle hover:text-ink-primary'
+                  ? 'border-brand-primary bg-brand-primary font-semibold text-white shadow-xs'
+                  : 'border-border bg-surface text-ink-secondary hover:bg-surface-subtle hover:text-brand-primary'
               "
               @click="handlePageChange(item)"
             >
@@ -280,7 +279,7 @@
 
             <span
               v-else
-              class="inline-flex h-8 min-w-8 select-none items-center justify-center border-r border-border px-2 text-xs text-ink-subtle"
+              class="inline-flex h-8 min-w-8 select-none items-center justify-center px-1.5 text-xs text-ink-subtle"
             >
               …
             </span>
@@ -288,7 +287,7 @@
 
           <button
             type="button"
-            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center border-r border-border text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="data.last || loading || pagination.page === totalPages"
             aria-label="Next page"
             @click="handlePageChange(pagination.page + 1)"
@@ -298,7 +297,7 @@
 
           <button
             type="button"
-            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-primary disabled:cursor-not-allowed disabled:opacity-40"
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-xs text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-40"
             :disabled="data.last || loading || pagination.page === totalPages"
             aria-label="Last page"
             @click="handlePageChange(totalPages)"

@@ -222,70 +222,107 @@
           v-model="form.address"
           :disabled="!isEditMode"
           :rules="[required]"
-          column-class="is-6"
+          column-class="is-12"
         />
 
-        <div class="column is-6">
-          <div class="columns is-multiline is-variable is-1">
-            <CompactField
-              label="City"
-              v-model="form.cityId"
-              label-key="name"
-              value-key="id"
-              column-class="is-12"
-              :disabled="!isEditMode"
-              :rules="[required]"
-              :initial-label="form.cityId"
-            />
-            <CompactField
-              label="Zip Code"
-              v-model="form.zipCode"
-              :disabled="!isEditMode"
-              :rules="[required]"
-              column-class="is-12"
-            />
-          </div>
-        </div>
-
-        <CompactField
-          label="State / Province"
-          v-model="form.stateId"
-          label-key="name"
-          value-key="id"
-          column-class="is-6"
-          :disabled="!isEditMode"
-          :initial-label="form.stateId"
-        />
-
-        <CompactField
+        <SingleSelect
           label="Country"
           v-model="form.countryId"
+          url="/api/hcadmin/countries"
           label-key="name"
           value-key="id"
-          column-class="is-6"
+          placeholder="Select country..."
+          column-class="is-4"
+          :searchable="true"
           :disabled="!isEditMode"
           :rules="[required]"
-          :initial-label="form.countryId"
+          :initial-label="form.country?.name"
+          @update:modelValue="handleCountryChange"
         />
 
-        <CompactField
-          label="District"
-          v-model="form.district"
+        <SingleSelect
+          :key="`state-${form.countryId || 'empty'}`"
+          label="State / Province"
+          v-model="form.stateId"
+          :url="
+            form.countryId
+              ? `/api/hcadmin/states?countryId=${form.countryId}`
+              : '/api/hcadmin/states'
+          "
           label-key="name"
           value-key="id"
-          column-class="is-6"
+          placeholder="Select state / province..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode || !form.countryId"
+          :initial-label="form.state?.name"
+          @update:modelValue="handleStateChange"
+        />
+
+        <SingleSelect
+          :key="`city-${form.stateId || 'empty'}`"
+          label="City"
+          v-model="form.cityId"
+          :url="
+            form.stateId
+              ? `/api/hcadmin/cities?stateId=${form.stateId}`
+              : '/api/hcadmin/cities'
+          "
+          label-key="name"
+          value-key="id"
+          placeholder="Select city..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode || !form.stateId"
+          :rules="[required]"
+          :initial-label="form.city?.name"
+          @update:modelValue="handleCityChange"
+        />
+
+        <SingleSelect
+          :key="`district-${form.cityId || 'all'}`"
+          label="District (Kecamatan)"
+          v-model="form.district"
+          :url="
+            form.cityId
+              ? `/api/hcadmin/districts?cityId=${form.cityId}`
+              : '/api/hcadmin/districts'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select district..."
+          column-class="is-4"
+          :searchable="true"
           :disabled="!isEditMode"
           :initial-label="form.district"
+          @change="handleDistrictChange"
+        />
+
+        <SingleSelect
+          :key="`sub-district-${selectedDistrictId || 'all'}`"
+          label="Sub District (Kelurahan)"
+          v-model="form.subDistrict"
+          :url="
+            selectedDistrictId
+              ? `/api/hcadmin/sub-districts?districtId=${selectedDistrictId}`
+              : '/api/hcadmin/sub-districts'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select sub district..."
+          column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.subDistrict"
+          @change="handleSubDistrictChange"
         />
 
         <CompactField
-          label="Sub District"
-          v-model="form.subDistrict"
-          label-key="name"
-          value-key="id"
-          column-class="is-6"
+          label="Zip Code"
+          v-model="form.zipCode"
           :disabled="!isEditMode"
-          :initial-label="form.subDistrict"
+          :rules="[required]"
+          column-class="is-4"
         />
       </div>
     </CollabsibleSection>
@@ -323,6 +360,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import SystemInfo from '@/components/~global/SystemInfo.vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
@@ -335,7 +373,7 @@ import Dropdown from '@/components/~global/Dropdown.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '@/components/employee/employee-detail/CollabsibleSection.vue';
 
-defineProps<{
+const props = defineProps<{
   form: WorkLocation;
   isEditMode: boolean;
   isCreateMode: boolean;
@@ -344,6 +382,40 @@ defineProps<{
 defineEmits(['submit']);
 
 const { required } = useValidation();
+
+const selectedDistrictId = ref<string | null>(null);
+
+const handleCountryChange = () => {
+  props.form.stateId = null;
+  props.form.cityId = null;
+  props.form.district = null;
+  props.form.subDistrict = null;
+  selectedDistrictId.value = null;
+};
+
+const handleStateChange = () => {
+  props.form.cityId = null;
+  props.form.district = null;
+  props.form.subDistrict = null;
+  selectedDistrictId.value = null;
+};
+
+const handleCityChange = () => {
+  props.form.district = null;
+  props.form.subDistrict = null;
+  selectedDistrictId.value = null;
+};
+
+const handleDistrictChange = (district: { id?: string } | null) => {
+  selectedDistrictId.value = district?.id ?? null;
+  props.form.subDistrict = null;
+};
+
+const handleSubDistrictChange = (subDistrict: { zipCode?: string } | null) => {
+  if (subDistrict?.zipCode) {
+    props.form.zipCode = subDistrict.zipCode;
+  }
+};
 
 const locationType = Object.values(TypeLocation).map((value) => ({
   label: value,

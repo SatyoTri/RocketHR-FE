@@ -11,6 +11,7 @@ import {
   StatsReport,
   Dashboard,
   UserBadgeCheck,
+  CloudUpload,
 } from '@iconoir/vue';
 
 export const employeeModule: ModuleConfig = {
@@ -74,6 +75,12 @@ export const employeeModule: ModuleConfig = {
       icon: DocStar,
       to: '/employee/certification/',
       permission: 'employee.certification.view',
+    },
+    {
+      label: 'Upload',
+      icon: CloudUpload,
+      to: '/employee/import',
+      permission: 'employee.employee-list.create',
     },
   ],
 };

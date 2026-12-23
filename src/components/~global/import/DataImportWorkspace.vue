@@ -192,6 +192,7 @@
         @cancel="handleCancelProcessing"
         @start-new="handleStartNewImport"
         @view-history="switchTab('history')"
+        @review-failed="handleReviewFailedRows"
       />
     </div>
 
@@ -630,11 +631,35 @@ async function handleConfirmImport(): Promise<void> {
 
   try {
     const result = await importStore.confirmImport(jobId);
-    currentStep.value = 3;
     emit('confirmed', jobId);
+
+    const hasConfirmFailures =
+      result.status === 'FAILED' ||
+      (result.status === 'COMPLETED' && result.summary.failedCount > 0);
+
+    if (hasConfirmFailures) {
+      pagination.value.page = 1;
+      if (filterMode.value !== 'ERROR') {
+        skipNextFilterWatch = true;
+        filterMode.value = 'ERROR';
+      }
+      currentStep.value = 2;
+      await loadStagingRows();
+      const partialNote =
+        result.summary.successCount > 0
+          ? ` (${result.summary.successCount} baris berhasil disimpan).`
+          : '.';
+      notify({
+        type: 'warning',
+        message: `${result.summary.failedCount} baris gagal saat confirm${partialNote} Periksa pesan error, perbaiki data, lalu klik Retry Confirm.`,
+      });
+      return;
+    }
+
+    currentStep.value = 3;
     notify({
       type: 'success',
-      message: result.message || 'Proses import ke database telah dimulai.',
+      message: result.message || 'Proses import ke database telah selesai.',
     });
 
     if (result.status === 'PENDING' || result.status === 'PROCESSING') {
@@ -648,8 +673,9 @@ async function handleConfirmImport(): Promise<void> {
       message:
         error instanceof Error
           ? error.message
-          : 'Gagal mengonfirmasi proses import.',
+          : 'Gagal mengonfirmasi proses import. Silakan periksa error dan coba Retry.',
     });
+    await loadStagingRows();
   }
 }
 
@@ -692,6 +718,20 @@ function handleStartNewImport(): void {
   importStore.clearCurrentJob();
   uploadStepRef.value?.clearFile();
   currentStep.value = 1;
+}
+
+async function handleReviewFailedRows(): Promise<void> {
+  if (!importStore.currentJobId) return;
+  stopProgressPolling();
+  searchText.value = '';
+  searchQuery.value = '';
+  pagination.value.page = 1;
+  if (filterMode.value !== 'ERROR') {
+    skipNextFilterWatch = true;
+    filterMode.value = 'ERROR';
+  }
+  currentStep.value = 2;
+  await loadStagingRows();
 }
 
 let progressStream: { close: () => void } | null = null;
@@ -828,12 +868,18 @@ async function handleResumeHistoryJob(item: ImportHistoryItem): Promise<void> {
     const progress = await importStore.resumeJob(item);
     importStore.clearHistoryDetail();
 
-    if (progress.status === 'PENDING') {
+    const hasRetryableErrors =
+      progress.status === 'FAILED' ||
+      (progress.status === 'COMPLETED' && progress.summary.failedCount > 0);
+
+    if (progress.status === 'PENDING' || hasRetryableErrors) {
       searchText.value = '';
       searchQuery.value = '';
       pagination.value.page = 1;
       const nextFilter: StagingFilterMode =
-        progress.summary.errorCount > 0 ? 'ERROR' : 'ALL';
+        progress.summary.errorCount > 0 || progress.summary.failedCount > 0
+          ? 'ERROR'
+          : 'ALL';
       if (filterMode.value !== nextFilter) {
         skipNextFilterWatch = true;
         filterMode.value = nextFilter;
@@ -843,7 +889,9 @@ async function handleResumeHistoryJob(item: ImportHistoryItem): Promise<void> {
       await loadStagingRows();
       notify({
         type: 'info',
-        message: `Melanjutkan staging untuk ${item.fileName}.`,
+        message: hasRetryableErrors
+          ? `Membuka baris gagal untuk ${item.fileName}. Perbaiki lalu klik Retry Confirm.`
+          : `Melanjutkan staging untuk ${item.fileName}.`,
       });
       return;
     }

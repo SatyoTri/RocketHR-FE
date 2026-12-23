@@ -1,5 +1,5 @@
 /* ==========================================================================
- * RocketHR Design System — Obsidian & Indigo Executive Theme
+ * RocketHR Design System — Corporate Navy & Gold Executive Theme
  * Semantic Design Tokens (Tailwind CSS v4 @theme + CSS Custom Properties)
  * ========================================================================== */
 
@@ -10,75 +10,79 @@
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui,
     -apple-system, sans-serif;
 
-  /* Brand / Primary (Royal Indigo + Electric Violet Accent) */
-  --color-brand-primary: #4f46e5;
-  --color-brand-hover: #4338ca;
-  --color-brand-active: #3730a3;
-  --color-brand-accent: #7c3aed;
-  --color-brand-soft: #eef2ff;
-  --color-brand-border: #c7d2fe;
-  --color-brand-ring: #6366f1;
+  /* Brand / Primary (Deep Corporate Navy + Interactive Royal Blue + Gold Accent) */
+  --color-brand-primary: #002b5b;
+  --color-brand-hover: #003b7a;
+  --color-brand-active: #001f42;
+  --color-brand-action: #0056b3;
+  --color-brand-action-hover: #004494;
+  --color-brand-accent: #f5a623;
+  --color-brand-accent-soft: #fef3c7;
+  --color-brand-soft: #ebf3ff;
+  --color-brand-border: #bfdbfe;
+  --color-brand-ring: #1d6fd1;
 
-  /* Sidebar / Obsidian Navigation Rail */
-  --color-sidebar-bg: #0f172a;
-  --color-sidebar-elevated: #1e293b;
-  --color-sidebar-border: rgb(148 163 184 / 0.14);
-  --color-sidebar-ink: #cbd5e1;
-  --color-sidebar-ink-muted: #94a3b8;
+  /* Sidebar / Crisp Light Navigation Rail */
+  --color-sidebar-bg: #ffffff;
+  --color-sidebar-elevated: #f4f7fc;
+  --color-sidebar-border: #e2e8f0;
+  --color-sidebar-ink: #334155;
+  --color-sidebar-ink-muted: #64748b;
   --color-sidebar-ink-active: #ffffff;
 
-  /* Neutrals (Alabaster Canvas + Cool Slate Ink) */
-  --color-canvas: #f5f7fb;
+  /* Neutrals (Cool Alabaster Canvas + Deep Navy-Slate Ink) */
+  --color-canvas: #f3f6fb;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f1f5f9;
-  --color-surface-hover: #f8fafc;
+  --color-surface-subtle: #f1f5fa;
+  --color-surface-hover: #f8fafd;
+  --color-field-readonly: #f4f7fc;
   --color-border: #e2e8f0;
   --color-border-strong: #cbd5e1;
-  --color-ink-primary: #0f172a;
+  --color-ink-primary: #0b2545;
   --color-ink-secondary: #334155;
   --color-ink-muted: #64748b;
   --color-ink-subtle: #94a3b8;
 
   /* Semantic: Success (Emerald) */
-  --color-semantic-success: #10b981;
-  --color-semantic-success-hover: #059669;
-  --color-semantic-success-soft: #ecfdf5;
-  --color-semantic-success-border: #a7f3d0;
-  --color-semantic-success-ink: #065f46;
+  --color-semantic-success: #16a34a;
+  --color-semantic-success-hover: #15803d;
+  --color-semantic-success-soft: #dcfce7;
+  --color-semantic-success-border: #bbf7d0;
+  --color-semantic-success-ink: #15803d;
 
-  /* Semantic: Warning (Amber) */
+  /* Semantic: Warning (Amber / Gold) */
   --color-semantic-warning: #f59e0b;
   --color-semantic-warning-hover: #d97706;
-  --color-semantic-warning-soft: #fffbeb;
+  --color-semantic-warning-soft: #fef3c7;
   --color-semantic-warning-border: #fde68a;
-  --color-semantic-warning-ink: #92400e;
+  --color-semantic-warning-ink: #b45309;
 
-  /* Semantic: Danger (Rose) */
-  --color-semantic-danger: #e11d48;
-  --color-semantic-danger-hover: #be123c;
-  --color-semantic-danger-soft: #fff1f2;
-  --color-semantic-danger-border: #fecdd3;
-  --color-semantic-danger-ink: #9f1239;
+  /* Semantic: Danger (Soft Rose / Crimson) */
+  --color-semantic-danger: #dc2626;
+  --color-semantic-danger-hover: #b91c1c;
+  --color-semantic-danger-soft: #fee2e2;
+  --color-semantic-danger-border: #fecaca;
+  --color-semantic-danger-ink: #dc2626;
 
-  /* Semantic: Info (Sky) */
-  --color-semantic-info: #0284c7;
-  --color-semantic-info-hover: #0369a1;
-  --color-semantic-info-soft: #f0f9ff;
-  --color-semantic-info-border: #bae6fd;
-  --color-semantic-info-ink: #075985;
+  /* Semantic: Info (Corporate Sky Blue) */
+  --color-semantic-info: #0056b3;
+  --color-semantic-info-hover: #004494;
+  --color-semantic-info-soft: #e6f0ff;
+  --color-semantic-info-border: #bfdbfe;
+  --color-semantic-info-ink: #0052a3;
 
   /* Border Radius Scale */
   --radius-control: 0.5rem;
   --radius-card: 1rem;
   --radius-pill: 9999px;
 
-  /* Layered Executive Elevation Shadows */
-  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04),
-    0 4px 12px -2px rgb(15 23 42 / 0.04);
-  --shadow-card-hover: 0 10px 24px -6px rgb(79 70 229 / 0.12),
-    0 4px 10px -4px rgb(15 23 42 / 0.06);
-  --shadow-popover: 0 10px 25px -5px rgb(15 23 42 / 0.1),
-    0 4px 10px -4px rgb(15 23 42 / 0.05);
-  --shadow-modal: 0 24px 48px -12px rgb(15 23 42 / 0.22),
-    0 8px 16px -6px rgb(15 23 42 / 0.08);
+  /* Layered Corporate Elevation Shadows */
+  --shadow-card: 0 1px 2px 0 rgb(11 37 69 / 0.04),
+    0 3px 10px -2px rgb(11 37 69 / 0.04);
+  --shadow-card-hover: 0 10px 24px -6px rgb(0 43 91 / 0.1),
+    0 4px 10px -4px rgb(11 37 69 / 0.05);
+  --shadow-popover: 0 10px 25px -5px rgb(11 37 69 / 0.1),
+    0 4px 10px -4px rgb(11 37 69 / 0.05);
+  --shadow-modal: 0 24px 48px -12px rgb(11 37 69 / 0.2),
+    0 8px 16px -6px rgb(11 37 69 / 0.08);
 }

@@ -237,7 +237,15 @@
         </div>
       </div>
 
-      <div class="mt-2 flex items-center justify-center gap-3">
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <Button
+          v-if="failedCount > 0"
+          color="warning"
+          size="small"
+          @click="$emit('reviewFailed')"
+        >
+          Perbaiki &amp; Retry Baris Gagal
+        </Button>
         <Button color="secondary" size="small" @click="$emit('viewHistory')">
           Lihat Import History
         </Button>
@@ -296,7 +304,15 @@
         </div>
       </div>
 
-      <div class="mt-2 flex items-center justify-center gap-3">
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <Button
+          v-if="failedCount > 0"
+          color="warning"
+          size="small"
+          @click="$emit('reviewFailed')"
+        >
+          Perbaiki &amp; Retry Baris Gagal
+        </Button>
         <Button color="secondary" size="small" @click="$emit('viewHistory')">
           Lihat Import History
         </Button>
@@ -351,11 +367,14 @@
         </div>
       </div>
 
-      <div class="mt-2 flex items-center justify-center gap-3">
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
+        <Button color="primary" size="small" @click="$emit('reviewFailed')">
+          Perbaiki &amp; Retry
+        </Button>
         <Button color="secondary" size="small" @click="$emit('viewHistory')">
           Lihat Import History
         </Button>
-        <Button color="primary" size="small" @click="$emit('startNew')">
+        <Button color="secondary" size="small" @click="$emit('startNew')">
           Upload Ulang
         </Button>
       </div>
@@ -391,6 +410,7 @@ defineEmits<{
   cancel: [];
   startNew: [];
   viewHistory: [];
+  reviewFailed: [];
 }>();
 
 const effectiveStatus = computed<ImportJobStatus>(

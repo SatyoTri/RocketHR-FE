@@ -5,7 +5,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
   {
     name: 'family',
     path: 'family',
-    component: () => import('@/pages/Employee/family/FamilyList.vue'),
+    component: () => import('@/pages/employee/family/FamilyList.vue'),
     meta: {
       ...adminPermissionMeta('employee.family.view'),
       moduleKey: 'employee',
@@ -14,7 +14,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
   {
     name: 'family-create',
     path: 'family/create',
-    component: () => import('@/pages/Employee/family/FamilyForm.vue'),
+    component: () => import('@/pages/employee/family/FamilyForm.vue'),
     meta: {
       ...adminPermissionMeta('employee.family.create', 'detail'),
       moduleKey: 'employee',
@@ -24,7 +24,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
   {
     name: 'family-detail',
     path: 'family/:id',
-    component: () => import('@/pages/Employee/family/FamilyForm.vue'),
+    component: () => import('@/pages/employee/family/FamilyForm.vue'),
     meta: {
       ...adminPermissionMeta('employee.family.view', 'detail'),
       moduleKey: 'employee',
@@ -34,7 +34,7 @@ export const employeeFamilyRoutes: RouteRecordRaw[] = [
   {
     name: 'family-edit',
     path: 'family/:id/edit',
-    component: () => import('@/pages/Employee/family/FamilyForm.vue'),
+    component: () => import('@/pages/employee/family/FamilyForm.vue'),
     meta: {
       ...adminPermissionMeta('employee.family.edit', 'detail'),
       moduleKey: 'employee',

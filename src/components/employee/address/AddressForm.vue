@@ -78,39 +78,94 @@
     </CollabsibleSection>
     <CollabsibleSection title="Location Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
-        <CompactField
+        <SingleSelect
           label="Country"
           v-model="form.country"
-          :disabled="!isEditMode"
+          url="/api/hcadmin/countries"
+          label-key="name"
+          value-key="name"
+          placeholder="Select country..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.country"
+          @change="handleCountryChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`province-${selectedCountryId || 'all'}`"
           label="Province"
           v-model="form.province"
-          :disabled="!isEditMode"
+          :url="
+            selectedCountryId
+              ? `/api/hcadmin/states?countryId=${selectedCountryId}`
+              : '/api/hcadmin/states'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select province..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.province"
+          @change="handleProvinceChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`city-${selectedStateId || 'all'}`"
           label="City"
           v-model="form.city"
-          :disabled="!isEditMode"
+          :url="
+            selectedStateId
+              ? `/api/hcadmin/cities?stateId=${selectedStateId}`
+              : '/api/hcadmin/cities'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select city..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.city"
+          @change="handleCityChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`district-${selectedCityId || 'all'}`"
           label="District (Kecamatan)"
           v-model="form.district"
-          :disabled="!isEditMode"
+          :url="
+            selectedCityId
+              ? `/api/hcadmin/districts?cityId=${selectedCityId}`
+              : '/api/hcadmin/districts'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select district (kecamatan)..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.district"
+          @change="handleDistrictChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`sub-district-${selectedDistrictId || 'all'}`"
           label="Sub District (Kelurahan)"
           v-model="form.subDistrict"
-          :disabled="!isEditMode"
+          :url="
+            selectedDistrictId
+              ? `/api/hcadmin/sub-districts?districtId=${selectedDistrictId}`
+              : '/api/hcadmin/sub-districts'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select sub district (kelurahan)..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.subDistrict"
+          @change="handleSubDistrictChange"
         />
 
         <CompactField
@@ -182,6 +237,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
 import Dropdown from '@/components/~global/Dropdown.vue';
@@ -194,7 +250,7 @@ import SystemInfo from '@/components/~global/SystemInfo.vue';
 import HistoryTable from '@/components/history/HistoryTable.vue';
 import CollabsibleSection from '../employee-detail/CollabsibleSection.vue';
 
-defineProps<{
+const props = defineProps<{
   form: Address;
   isEditMode: boolean;
   isCreateMode: boolean;
@@ -204,6 +260,49 @@ defineProps<{
 defineEmits(['submit']);
 
 const { required } = useValidation();
+
+const selectedCountryId = ref<string | null>(null);
+const selectedStateId = ref<string | null>(null);
+const selectedCityId = ref<string | null>(null);
+const selectedDistrictId = ref<string | null>(null);
+
+const handleCountryChange = (country: { id?: string } | null) => {
+  selectedCountryId.value = country?.id ?? null;
+  selectedStateId.value = null;
+  selectedCityId.value = null;
+  selectedDistrictId.value = null;
+  props.form.province = null;
+  props.form.city = null;
+  props.form.district = null;
+  props.form.subDistrict = null;
+};
+
+const handleProvinceChange = (state: { id?: string } | null) => {
+  selectedStateId.value = state?.id ?? null;
+  selectedCityId.value = null;
+  selectedDistrictId.value = null;
+  props.form.city = null;
+  props.form.district = null;
+  props.form.subDistrict = null;
+};
+
+const handleCityChange = (city: { id?: string } | null) => {
+  selectedCityId.value = city?.id ?? null;
+  selectedDistrictId.value = null;
+  props.form.district = null;
+  props.form.subDistrict = null;
+};
+
+const handleDistrictChange = (district: { id?: string } | null) => {
+  selectedDistrictId.value = district?.id ?? null;
+  props.form.subDistrict = null;
+};
+
+const handleSubDistrictChange = (subDistrict: { zipCode?: string } | null) => {
+  if (subDistrict?.zipCode) {
+    props.form.zipCode = subDistrict.zipCode;
+  }
+};
 
 const addressTypeOptions = Object.values(AddressType).map((value) => ({
   label: value,

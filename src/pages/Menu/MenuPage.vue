@@ -2,13 +2,13 @@
   <div class="space-y-8">
     <!-- Top Hero & Announcements Grid -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-6">
         <PortalGreetingBanner
           class="h-full"
           @view-detail="handleViewDetail"
         />
       </div>
-      <div class="lg:col-span-5">
+      <div class="lg:col-span-6">
         <PortalAnnouncements
           class="h-full"
           @view-all="handleViewAllAnnouncements"
@@ -26,7 +26,7 @@
           <i class="fas fa-shield-alt text-base text-white"></i>
         </div>
         <div>
-          <p class="font-display text-sm font-bold text-ink-primary">
+          <p class="font-display text-sm font-bold text-brand-primary">
             Mode Platform Super Admin
           </p>
           <p class="mt-0.5 text-xs text-ink-secondary">
@@ -44,17 +44,12 @@
       </Button>
     </div>
 
-    <!-- Modules Grid Section -->
+    <!-- All Modules 5-Column Grid Section -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-lg font-bold text-ink-primary">
-            Workspace Modules
-          </h2>
-          <p class="text-xs text-ink-muted">
-            Pilih modul HRIS untuk mulai mengelola data dan operasional
-          </p>
-        </div>
+        <h2 class="font-display text-lg font-bold text-brand-primary">
+          All Modules
+        </h2>
 
         <button
           type="button"
@@ -67,38 +62,41 @@
       </div>
 
       <div
-        class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
       >
         <div
-          v-for="module in modules"
+          v-for="(module, idx) in modules"
           :key="module.key"
           class="module-card group flex flex-col justify-between"
           @click="goTo(module.basePath)"
         >
-          <div>
-            <div class="mb-4 flex items-start justify-between gap-3">
-              <div class="module-icon-badge flex items-center justify-center">
-                <component :is="module.icon" :width="21" :height="21" />
-              </div>
-              <span class="module-arrow">
-                <i class="fas fa-arrow-right text-xs"></i>
-              </span>
+          <div class="flex items-start gap-3">
+            <div
+              class="module-icon-badge flex shrink-0 items-center justify-center"
+              :class="getModuleIconTone(module.key, idx)"
+            >
+              <component :is="module.icon" :width="20" :height="20" />
             </div>
 
-            <h3 class="font-display text-[0.95rem] font-bold text-ink-primary line-clamp-1">
-              {{ module.title }}
-            </h3>
-            <p class="mt-1 text-xs leading-relaxed text-ink-muted line-clamp-2">
-              {{ module.description }}
-            </p>
+            <div class="min-w-0 flex-1">
+              <h3
+                class="font-display text-sm font-bold text-brand-primary line-clamp-1"
+              >
+                {{ module.title }}
+              </h3>
+              <p class="mt-1 text-xs leading-snug text-ink-muted line-clamp-2">
+                {{ module.description }}
+              </p>
+            </div>
           </div>
 
-          <div class="mt-5 flex items-center justify-between border-t border-border/70 pt-3">
-            <span class="text-[11px] font-semibold text-brand-primary">
-              Open Module
-            </span>
-            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary/60 transition-transform group-hover:scale-150 group-hover:bg-brand-primary"></span>
-          </div>
+          <button
+            type="button"
+            class="btn-open-module mt-5 w-full"
+            @click.stop="goTo(module.basePath)"
+          >
+            Open
+          </button>
         </div>
       </div>
     </section>
@@ -119,6 +117,30 @@ const authStore = useAuthStore();
 
 const modules = computed(() => getAccessibleModules());
 
+const MODULE_TONES = [
+  'bg-[#EBF3FF] text-[#0056B3]', // Blue
+  'bg-[#E0F2FE] text-[#0284C7]', // Sky
+  'bg-[#FFEDD5] text-[#C2410C]', // Peach / Amber
+  'bg-[#DCFCE7] text-[#15803D]', // Emerald
+  'bg-[#FEF3C7] text-[#B45309]', // Gold / Yellow
+  'bg-[#F1F5F9] text-[#475569]', // Slate
+  'bg-[#E0E7FF] text-[#3730A3]', // Indigo-Blue
+  'bg-[#FCE7F3] text-[#BE185D]', // Rose
+  'bg-[#CCFBF1] text-[#0F766E]', // Teal
+];
+
+const getModuleIconTone = (key: string, idx: number) => {
+  const k = key.toLowerCase();
+  if (k.includes('dashboard')) return MODULE_TONES[0];
+  if (k.includes('personal') || k.includes('employee')) return MODULE_TONES[1];
+  if (k.includes('employment')) return MODULE_TONES[2];
+  if (k.includes('position')) return MODULE_TONES[3];
+  if (k.includes('payroll')) return MODULE_TONES[4];
+  if (k.includes('setting') || k.includes('role')) return MODULE_TONES[5];
+  if (k.includes('report')) return MODULE_TONES[3];
+  return MODULE_TONES[idx % MODULE_TONES.length];
+};
+
 const goTo = (path: string) => {
   if (path) router.push(path);
 };
@@ -138,7 +160,7 @@ const handleSeeAllModules = () => {
 
 <style scoped>
 .superadmin-banner {
-  background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+  background: linear-gradient(135deg, #ebf3ff 0%, #f8fafd 100%);
   border: 1px solid var(--color-brand-border);
   border-radius: 16px;
   padding: 16px 20px;
@@ -148,7 +170,7 @@ const handleSeeAllModules = () => {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(145deg, #002b5b 0%, #0056b3 100%);
 }
 
 .see-all-btn {
@@ -156,7 +178,7 @@ const handleSeeAllModules = () => {
   background: transparent;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-brand-primary);
+  color: var(--color-brand-action);
   cursor: pointer;
   padding: 6px 10px;
   border-radius: 8px;
@@ -171,7 +193,8 @@ const handleSeeAllModules = () => {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 16px;
-  padding: 20px;
+  padding: 18px;
+  min-height: 148px;
   cursor: pointer;
   box-shadow: var(--shadow-card);
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -180,43 +203,35 @@ const handleSeeAllModules = () => {
 }
 
 .module-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--color-brand-border);
   box-shadow: var(--shadow-card-hover);
 }
 
 .module-icon-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--color-brand-soft);
-  color: var(--color-brand-primary);
-  border: 1px solid var(--color-brand-border);
-  transition: all 0.2s ease;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  transition: transform 0.2s ease;
 }
 
 .module-card:hover .module-icon-badge {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  transform: scale(1.05);
+}
+
+.btn-open-module {
+  background: var(--color-brand-primary);
   color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 8px 16px -6px rgba(79, 70, 229, 0.55);
+  border: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.module-arrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-ink-subtle);
-  background: var(--color-surface-subtle);
-  transition: all 0.2s ease;
-}
-
-.module-card:hover .module-arrow {
-  background: var(--color-brand-soft);
-  color: var(--color-brand-primary);
-  transform: translateX(2px);
+.btn-open-module:hover {
+  background: var(--color-brand-hover);
 }
 </style>

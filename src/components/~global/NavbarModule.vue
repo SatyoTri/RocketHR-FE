@@ -3,7 +3,7 @@
     <div class="breadcrumb-bar">
       <!-- Home -->
       <router-link to="/" class="breadcrumb-link home-link">
-        <HomeSimpleDoor class="home-icon" :width="15" :height="15" />
+        <HomeSimpleDoor class="home-icon" :width="14" :height="14" />
         <span>Home</span>
       </router-link>
 
@@ -64,11 +64,6 @@
           {{ route.meta.breadcrumb ?? 'Detail' }}
         </span>
       </template>
-    </div>
-
-    <div class="header-badge hidden sm:inline-flex items-center gap-2">
-      <span class="badge-dot"></span>
-      <span>{{ moduleTitle }}</span>
     </div>
   </nav>
 </template>
@@ -152,22 +147,17 @@ const moduleListPath = computed(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 60px;
-  padding: 12px 28px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  min-height: 44px;
+  padding: 18px 30px 4px;
+  background: transparent;
 }
 
 .breadcrumb-bar {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.8125rem;
+  gap: 6px;
+  font-size: 0.78rem;
 }
 
 .breadcrumb-link,
@@ -180,47 +170,28 @@ const moduleListPath = computed(() => {
   color: var(--color-ink-muted) !important;
   font-weight: 500;
   text-decoration: none;
-  padding: 3px 6px;
+  padding: 2px 4px;
   border-radius: 6px;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .breadcrumb-link:hover,
 .home-link:hover {
-  color: var(--color-brand-primary) !important;
+  color: var(--color-brand-action) !important;
   background-color: var(--color-brand-soft);
 }
 
 .breadcrumb-current {
   display: inline-flex;
   align-items: center;
-  color: var(--color-ink-primary) !important;
+  color: var(--color-brand-action) !important;
   font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--color-surface-subtle);
+  padding: 2px 4px;
 }
 
 .separator {
-  color: var(--color-border-strong);
+  color: var(--color-ink-subtle);
   font-weight: 400;
   user-select: none;
-}
-
-.header-badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-brand-active);
-  background: var(--color-brand-soft);
-  border: 1px solid var(--color-brand-border);
-  padding: 4px 10px;
-  border-radius: 9999px;
-}
-
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--color-brand-primary);
 }
 </style>

@@ -3,64 +3,86 @@
     class="sidebar-module flex flex-col"
     :class="{ 'is-closed': !localIsOpen }"
   >
-    <!-- Brand & Collapse Header -->
+    <!-- Brand & Header Actions (Search + Collapse) -->
     <header class="sidebar-header flex items-center justify-between px-4 py-4">
       <RouterLink
         v-if="localIsOpen"
         to="/"
-        class="brand-link flex items-center gap-3 min-w-0"
+        class="brand-link flex items-center gap-2.5 min-w-0"
       >
         <div class="brand-mark flex items-center justify-center shrink-0">
-          <i class="fas fa-rocket text-sm text-white"></i>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13.5C6.5 10.5 9.5 10.5 12 13C14.5 15.5 17.5 15.5 20 12.5"
+              stroke="#F5A623"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 9.5C6.5 6.5 9.5 6.5 12 9C14.5 11.5 17.5 11.5 20 8.5"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-opacity="0.92"
+            />
+          </svg>
         </div>
         <div class="min-w-0">
           <p class="brand-name truncate">RocketHR</p>
           <p class="brand-module truncate">
-            {{ moduleTitle || 'Workspace' }}
+            {{ moduleTitle || 'HR Portal' }}
           </p>
         </div>
       </RouterLink>
 
       <div class="header-actions flex items-center gap-1">
         <button
+          v-if="localIsOpen"
+          type="button"
+          class="action-btn flex items-center justify-center"
+          title="Quick Search"
+          @click="onSearchClick"
+        >
+          <Search width="17" height="17" />
+        </button>
+
+        <button
+          type="button"
           class="action-btn flex items-center justify-center"
           @click="toggleSidebar"
           :title="localIsOpen ? 'Collapse Sidebar' : 'Expand Sidebar'"
         >
           <SidebarCollapse
             :class="{ 'is-collapsed': !localIsOpen }"
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             class="icon-svg"
           />
         </button>
       </div>
     </header>
 
-    <!-- Quick Command Search Trigger -->
-    <div class="px-3 pb-3">
+    <!-- Compact Search Icon when Collapsed -->
+    <div v-if="!localIsOpen" class="px-3 pb-2 flex justify-center">
       <button
         type="button"
-        class="search-trigger flex w-full items-center"
-        :class="localIsOpen ? 'justify-between px-3 py-2' : 'justify-center p-2.5'"
-        title="Global Search"
+        class="action-btn flex items-center justify-center"
+        title="Quick Search"
         @click="onSearchClick"
       >
-        <span class="flex items-center gap-2.5 min-w-0">
-          <Search width="16" height="16" class="shrink-0 text-slate-400" />
-          <span v-if="localIsOpen" class="truncate text-xs text-slate-400">
-            Quick search...
-          </span>
-        </span>
-        <kbd v-if="localIsOpen" class="search-kbd">⌘K</kbd>
+        <Search width="17" height="17" />
       </button>
     </div>
 
     <!-- Navigation Tree -->
-    <nav class="sidebar-content flex-1 overflow-y-auto px-3 py-1">
-      <p v-if="localIsOpen" class="nav-section-label px-2.5 pb-2">
-        Navigation
-      </p>
+    <nav class="sidebar-content flex-1 overflow-y-auto px-3 py-2">
       <ul class="space-y-1">
         <SidebarTree
           v-for="item in items"
@@ -72,16 +94,16 @@
     </nav>
 
     <!-- Footer: Notifications & User Profile -->
-    <footer class="sidebar-footer px-3 pb-3 pt-2">
+    <footer class="sidebar-footer px-3 pb-3.5 pt-3">
       <button
         v-if="localIsOpen"
         type="button"
-        class="notification-card mb-2.5 flex w-full items-center justify-between px-3 py-2"
+        class="notification-card mb-2.5 flex w-full items-center justify-between px-3 py-2.5"
         @click="onNotificationClick"
       >
         <span class="flex items-center gap-2.5">
-          <Bell width="17" height="17" class="text-slate-300" />
-          <span class="text-xs font-medium text-slate-200">Notifications</span>
+          <Bell width="16" height="16" class="text-ink-primary" />
+          <span class="text-xs font-semibold text-ink-primary">Notification</span>
         </span>
 
         <span
@@ -128,7 +150,7 @@
       <button
         type="button"
         class="user-profile-card flex w-full items-center text-left"
-        :class="localIsOpen ? 'gap-3 p-2' : 'justify-center p-1.5'"
+        :class="localIsOpen ? 'gap-2.5 p-2' : 'justify-center p-1.5'"
         @click="showUserMenu = !showUserMenu"
       >
         <div class="avatar-wrapper relative shrink-0">
@@ -139,10 +161,10 @@
         </div>
 
         <div v-if="localIsOpen" class="min-w-0 flex-1">
-          <p class="truncate text-xs font-semibold text-white">
+          <p class="truncate text-xs font-bold text-ink-primary">
             {{ employeeName }}
           </p>
-          <p class="truncate text-[11px] text-slate-400">
+          <p class="truncate text-[11px] text-ink-muted">
             {{ jobTitle }}
           </p>
         </div>
@@ -151,7 +173,7 @@
           v-if="localIsOpen"
           width="15"
           height="15"
-          class="arrow-icon shrink-0 text-slate-400"
+          class="arrow-icon shrink-0 text-ink-muted"
           :class="{ 'is-rotated': showUserMenu }"
         />
       </button>
@@ -196,7 +218,7 @@ const employeeName = computed(() => {
 });
 
 const jobTitle = computed(() => {
-  return userStore.user?.jobTitle?.name || 'Member';
+  return userStore.user?.jobTitle?.name || 'Staff · HR Portal';
 });
 
 const userInitials = computed(() => {
@@ -257,20 +279,21 @@ const handleLogout = () => {
 <style scoped>
 .sidebar-module {
   height: 100vh;
-  width: 272px;
+  width: 256px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #131c33 100%);
+  background: var(--color-sidebar-bg);
   border-right: 1px solid var(--color-sidebar-border);
   transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   color: var(--color-sidebar-ink);
 }
 
 .sidebar-module.is-closed {
-  width: 76px;
+  width: 74px;
 }
 
 .sidebar-header {
-  min-height: 70px;
+  min-height: 68px;
+  border-bottom: 1px solid transparent;
 }
 
 .brand-link {
@@ -281,77 +304,45 @@ const handleLogout = () => {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+  background: linear-gradient(145deg, #002b5b 0%, #003e80 100%);
+  box-shadow: 0 4px 10px -3px rgba(0, 43, 91, 0.35);
 }
 
 .brand-name {
   font-family: var(--font-display);
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.2;
+  font-weight: 800;
+  color: var(--color-brand-primary);
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .brand-module {
   font-size: 0.7rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--color-brand-action);
   line-height: 1.2;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .action-btn {
-  height: 34px;
-  width: 34px;
+  height: 32px;
+  width: 32px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
-  color: #94a3b8;
+  color: var(--color-ink-muted);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .action-btn:hover {
-  background: rgba(148, 163, 184, 0.12);
-  color: #ffffff;
+  background: var(--color-surface-subtle);
+  color: var(--color-brand-primary);
 }
 
 .icon-svg.is-collapsed {
   transform: rotate(180deg);
-}
-
-.search-trigger {
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.search-trigger:hover {
-  background: rgba(30, 41, 59, 1);
-  border-color: rgba(99, 102, 241, 0.45);
-}
-
-.search-kbd {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 5px;
-  padding: 1px 6px;
-}
-
-.nav-section-label {
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #64748b;
 }
 
 .sidebar-content::-webkit-scrollbar {
@@ -359,49 +350,54 @@ const handleLogout = () => {
 }
 
 .sidebar-content::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.22);
+  background-color: var(--color-border-strong);
   border-radius: 9999px;
 }
 
 .sidebar-footer {
   position: relative;
-  border-top: 1px solid var(--color-sidebar-border);
+  border-top: 1px solid var(--color-border);
 }
 
 .notification-card {
-  background: rgba(30, 41, 59, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .notification-card:hover {
-  background: rgba(30, 41, 59, 0.95);
-  border-color: rgba(99, 102, 241, 0.4);
+  background: var(--color-surface-hover);
+  border-color: var(--color-brand-border);
 }
 
 .sidebar-notification-badge {
-  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  background: #b45309;
   color: #ffffff;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 2px 7px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 9999px;
-  line-height: 1.2;
+  line-height: 1;
 }
 
 .user-profile-card {
-  background: rgba(30, 41, 59, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--color-sidebar-elevated);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .user-profile-card:hover {
-  background: rgba(30, 41, 59, 0.9);
-  border-color: rgba(148, 163, 184, 0.28);
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-border);
 }
 
 .avatar-wrapper {
@@ -412,22 +408,23 @@ const handleLogout = () => {
 .avatar-initials {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-radius: 9999px;
+  background: var(--color-brand-primary);
+  border: 2px solid var(--color-brand-accent);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .status-indicator {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
+  bottom: 0;
+  right: 0;
   width: 10px;
   height: 10px;
-  background-color: #10b981;
-  border: 2px solid #0f172a;
+  background-color: #16a34a;
+  border: 2px solid #ffffff;
   border-radius: 9999px;
 }
 
@@ -441,17 +438,17 @@ const handleLogout = () => {
 
 .user-popover-container {
   position: absolute;
-  bottom: 72px;
+  bottom: 74px;
   left: 12px;
   right: 12px;
   z-index: 30;
 }
 
 .user-popover {
-  background: #1e293b;
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-popover);
   padding: 6px;
 }
 
@@ -462,28 +459,28 @@ const handleLogout = () => {
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #e2e8f0;
+  color: var(--color-ink-secondary);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .popover-item:hover {
-  background: rgba(148, 163, 184, 0.14);
-  color: #ffffff;
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-primary);
 }
 
 .popover-divider {
   height: 1px;
-  background: rgba(148, 163, 184, 0.15);
+  background: var(--color-border);
 }
 
 .logout-item {
-  color: #fda4af;
+  color: var(--color-semantic-danger);
 }
 
 .logout-item:hover {
-  background: rgba(225, 29, 72, 0.16);
-  color: #fecdd3;
+  background: var(--color-semantic-danger-soft);
+  color: var(--color-semantic-danger-ink);
 }
 
 .popover-fade-enter-active,

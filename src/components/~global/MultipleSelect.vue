@@ -3,7 +3,7 @@
     <div class="mb-1.5">
       <label
         v-if="label"
-        class="mb-1.5 block text-xs font-semibold text-ink-primary"
+        class="mb-1.5 block text-[11px] font-semibold text-ink-muted"
       >
         {{ label }}
         <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
@@ -11,16 +11,18 @@
 
       <div ref="dropdownRef" class="relative w-full">
         <div
-          class="relative flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-md border bg-surface py-1 pl-2.5 pr-8 text-sm transition-colors duration-150"
+          class="relative flex min-h-9.5 w-full flex-wrap items-center gap-1.5 rounded-lg border py-1 pl-2.5 pr-8 text-sm font-medium transition-colors duration-150"
           :class="[
             disabled
-              ? 'cursor-not-allowed border-border bg-surface-subtle text-ink-muted'
-              : 'cursor-pointer hover:border-border-strong',
+              ? 'cursor-default border-border/80 bg-field-readonly text-ink-primary'
+              : 'cursor-pointer bg-surface hover:border-border-strong',
             errorMessage
               ? 'border-semantic-danger ring-1 ring-semantic-danger/25'
               : isOpen
               ? 'border-brand-primary ring-2 ring-brand-ring/20'
-              : 'border-border',
+              : !disabled
+              ? 'border-border'
+              : '',
           ]"
           @click="handleToggle"
         >
@@ -60,7 +62,7 @@
           <div
             v-if="isOpen"
             ref="menuRef"
-            class="fixed z-[1000] pt-1"
+            class="fixed z-[99999] pt-1"
             :style="menuStyle"
           >
             <div

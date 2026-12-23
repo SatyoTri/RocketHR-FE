@@ -1,14 +1,14 @@
 <template>
   <div :class="resolvedColumnClass">
     <div class="mb-1.5">
-      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
+      <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
         {{ label }}
         <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
 
       <div>
         <textarea
-          class="min-h-[84px] w-full resize-y rounded-md border bg-surface px-3 py-2 text-sm text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-ink-muted"
+          class="min-h-[84px] w-full resize-y rounded-lg border bg-surface px-3 py-2 text-sm font-medium text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:outline-none disabled:cursor-default disabled:border-border/80 disabled:bg-field-readonly disabled:text-ink-primary"
           :class="
             errorMessage
               ? 'border-semantic-danger focus:border-semantic-danger focus:ring-2 focus:ring-semantic-danger/20'

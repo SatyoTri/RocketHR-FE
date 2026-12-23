@@ -41,6 +41,7 @@ export function useDropdownMenuPosition(
 
     menuStyle.value = {
       position: 'fixed',
+      zIndex: '99999',
       top: openAbove ? 'auto' : `${rect.bottom + gap}px`,
       bottom: openAbove
         ? `${window.innerHeight - rect.top + gap}px`

@@ -64,6 +64,7 @@
               :style="{
                 transform: `translate(${translateX}px, ${translateY}px) scale(${scale})`,
               }"
+              @load="handleImageLoad"
               @dragstart.prevent
             />
 
@@ -212,6 +213,18 @@ const onZoom = (e: WheelEvent) => {
   scale.value = Math.min(5, Math.max(0.2, nextScale));
 };
 
+const handleImageLoad = () => {
+  const image = imageRef.value;
+  if (!image || !image.offsetWidth || !image.offsetHeight) return;
+
+  const minScaleX = FRAME_WIDTH / image.offsetWidth;
+  const minScaleY = FRAME_HEIGHT / image.offsetHeight;
+  const fitScale = Math.max(1, minScaleX, minScaleY);
+  scale.value = Number(fitScale.toFixed(2));
+  translateX.value = 0;
+  translateY.value = 0;
+};
+
 const createCroppedImage = (): string | null => {
   const image = imageRef.value;
   const container = cropContainerRef.value;
@@ -222,13 +235,11 @@ const createCroppedImage = (): string | null => {
 
   const containerRect = container.getBoundingClientRect();
 
-  // Ukuran asli gambar sebelum transformasi.
   const baseWidth = image.offsetWidth;
   const baseHeight = image.offsetHeight;
 
   if (!baseWidth || !baseHeight) return null;
 
-  // Posisi gambar setelah scale dan translate.
   const renderedWidth = baseWidth * scale.value;
   const renderedHeight = baseHeight * scale.value;
 
@@ -238,29 +249,8 @@ const createCroppedImage = (): string | null => {
   const imageTop =
     containerRect.height / 2 - renderedHeight / 2 + translateY.value;
 
-  // Frame crop harus sama dengan posisi .crop-mask.
   const frameLeft = (containerRect.width - FRAME_WIDTH) / 2;
   const frameTop = (containerRect.height - FRAME_HEIGHT) / 2;
-
-  // Konversi koordinat frame dari tampilan ke gambar asli.
-  const sourceScaleX = image.naturalWidth / renderedWidth;
-  const sourceScaleY = image.naturalHeight / renderedHeight;
-
-  const sourceX = (frameLeft - imageLeft) * sourceScaleX;
-  const sourceY = (frameTop - imageTop) * sourceScaleY;
-
-  const sourceWidth = FRAME_WIDTH * sourceScaleX;
-  const sourceHeight = FRAME_HEIGHT * sourceScaleY;
-
-  // Tolak crop jika sebagian frame berada di luar gambar.
-  if (
-    sourceX < 0 ||
-    sourceY < 0 ||
-    sourceX + sourceWidth > image.naturalWidth ||
-    sourceY + sourceHeight > image.naturalHeight
-  ) {
-    return null;
-  }
 
   const canvas = document.createElement('canvas');
   canvas.width = FRAME_WIDTH;
@@ -269,19 +259,15 @@ const createCroppedImage = (): string | null => {
   const context = canvas.getContext('2d');
   if (!context) return null;
 
-  context.drawImage(
-    image,
-    sourceX,
-    sourceY,
-    sourceWidth,
-    sourceHeight,
-    0,
-    0,
-    FRAME_WIDTH,
-    FRAME_HEIGHT
-  );
+  context.fillStyle = '#F4F7FC';
+  context.fillRect(0, 0, FRAME_WIDTH, FRAME_HEIGHT);
 
-  return canvas.toDataURL('image/png');
+  const drawX = imageLeft - frameLeft;
+  const drawY = imageTop - frameTop;
+
+  context.drawImage(image, drawX, drawY, renderedWidth, renderedHeight);
+
+  return canvas.toDataURL('image/jpeg', 0.9);
 };
 
 const goToPreview = () => {

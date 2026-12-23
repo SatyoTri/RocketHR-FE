@@ -32,11 +32,11 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div class="feature-pill">
-                <i class="fas fa-shield-alt text-indigo-300"></i>
+                <i class="fas fa-shield-alt text-amber-300"></i>
                 <span>4-Layer Security</span>
               </div>
               <div class="feature-pill">
-                <i class="fas fa-building text-violet-300"></i>
+                <i class="fas fa-building text-sky-300"></i>
                 <span>Multi-Tenant SaaS</span>
               </div>
               <div class="feature-pill">
@@ -44,7 +44,7 @@
                 <span>Payroll &amp; Tax Engine</span>
               </div>
               <div class="feature-pill">
-                <i class="fas fa-sitemap text-sky-300"></i>
+                <i class="fas fa-sitemap text-blue-300"></i>
                 <span>Org &amp; MPP Control</span>
               </div>
             </div>
@@ -53,7 +53,7 @@
           <!-- Bottom Status Footer -->
           <div class="left-footer">
             <span class="status-dot"></span>
-            <span>All HRIS services operational · v2.0 Obsidian</span>
+            <span>All HRIS services operational · Corporate Edition</span>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@
   min-height: calc(100vh - 36px);
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(145deg, #0b1120 0%, #111827 50%, #1e1b4b 100%);
+  background: linear-gradient(145deg, #001936 0%, #002b5b 55%, #004080 100%);
   box-shadow: var(--shadow-modal);
 }
 
@@ -110,15 +110,15 @@
   height: 420px;
   top: -110px;
   right: -80px;
-  background: rgba(99, 102, 241, 0.42);
+  background: rgba(0, 119, 204, 0.38);
 }
 
 .glow-2 {
-  width: 360px;
-  height: 360px;
+  width: 340px;
+  height: 340px;
   bottom: -120px;
   left: -80px;
-  background: rgba(124, 58, 237, 0.35);
+  background: rgba(245, 166, 35, 0.24);
 }
 
 .grid-pattern {
@@ -146,8 +146,9 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  box-shadow: 0 10px 25px -6px rgba(99, 102, 241, 0.65);
+  background: linear-gradient(135deg, #003b7a 0%, #0056b3 100%);
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  box-shadow: 0 10px 25px -6px rgba(0, 43, 91, 0.65);
 }
 
 .hero-brand-name {
@@ -161,9 +162,9 @@
 .hero-badge {
   font-size: 0.68rem;
   font-weight: 600;
-  color: #c7d2fe;
-  background: rgba(99, 102, 241, 0.22);
-  border: 1px solid rgba(165, 180, 252, 0.3);
+  color: #fde68a;
+  background: rgba(245, 166, 35, 0.16);
+  border: 1px solid rgba(245, 166, 35, 0.35);
   padding: 3px 9px;
   border-radius: 9999px;
 }
@@ -173,7 +174,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #a5b4fc;
+  color: #fbbf24;
 }
 
 .hero-headline {

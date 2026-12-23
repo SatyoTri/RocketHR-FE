@@ -1,7 +1,7 @@
 <template>
   <div v-if="canAccess" :class="resolvedColumnClass">
     <div class="mb-1.5">
-      <label class="mb-1.5 block text-xs font-semibold text-ink-primary">
+      <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
         {{ label }}
         <span v-if="isRequiredIndicator" class="ml-0.5 text-semantic-danger">*</span>
       </label>
@@ -10,7 +10,12 @@
         <!-- Uploaded / Selected File Card -->
         <div
           v-if="file || filePath"
-          class="flex min-h-10 items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 py-1.5"
+          class="flex min-h-10 items-center justify-between gap-2 rounded-lg border px-3 py-1.5"
+          :class="
+            disabled
+              ? 'border-border/80 bg-field-readonly'
+              : 'border-border bg-surface'
+          "
         >
           <div class="flex min-w-0 items-center gap-2.5">
             <div class="flex shrink-0 items-center text-base">
@@ -69,10 +74,10 @@
         <!-- Empty State -->
         <div
           v-else
-          class="flex min-h-10 items-center justify-between gap-2 rounded-md border px-3 py-1.5"
+          class="flex min-h-10 items-center justify-between gap-2 rounded-lg border px-3 py-1.5"
           :class="
             disabled
-              ? 'border-border bg-surface-subtle'
+              ? 'border-border/80 bg-field-readonly'
               : 'border-dashed border-border-strong bg-canvas'
           "
         >
@@ -232,7 +237,8 @@ const getBlobUrl = async (): Promise<{ url: string; isTemporary: boolean }> => {
   }
 
   const response = await api.get<Blob>(
-    `/api/storage/${path
+    `/api/hcadmin/uploads/${path
+      .replace(/^\/+/, '')
       .split('/')
       .map((segment) => encodeURIComponent(segment))
       .join('/')}`,

@@ -54,6 +54,6 @@ import SignInForm from '@/components/authentication/SignInForm.vue';
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(145deg, #002b5b 0%, #0056b3 100%);
 }
 </style>

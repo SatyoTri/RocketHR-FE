@@ -77,14 +77,28 @@ export const useImportStore = defineStore('import', () => {
   const errorMap = ref<Record<string, Record<string, string>>>({});
   const requestError = ref<string | null>(null);
 
-  const canConfirmImport = computed(
-    () =>
-      currentJobId.value !== null &&
-      currentJob.value?.status === 'PENDING' &&
-      summaryCounts.value.errorCount === 0 &&
-      summaryCounts.value.validCount > 0 &&
-      !loadingStates.value.confirming
-  );
+  const canConfirmImport = computed(() => {
+    if (currentJobId.value === null || loadingStates.value.confirming) {
+      return false;
+    }
+    const status = currentJob.value?.status;
+    if (status === 'PENDING') {
+      return (
+        summaryCounts.value.errorCount === 0 &&
+        summaryCounts.value.validCount > 0
+      );
+    }
+    if (
+      status === 'FAILED' ||
+      (status === 'COMPLETED' && summaryCounts.value.failedCount > 0)
+    ) {
+      return (
+        summaryCounts.value.failedCount > 0 ||
+        summaryCounts.value.validCount > 0
+      );
+    }
+    return false;
+  });
 
   async function downloadTemplate(
     moduleName: string,
@@ -198,6 +212,12 @@ export const useImportStore = defineStore('import', () => {
 
         summaryCounts.value = result.summary;
         if (currentJob.value) {
+          if (
+            currentJob.value.status === 'FAILED' ||
+            currentJob.value.status === 'COMPLETED'
+          ) {
+            currentJob.value.status = 'PENDING';
+          }
           currentJob.value.summary = result.summary;
         }
         if (Object.keys(result.row.errors).length > 0) {

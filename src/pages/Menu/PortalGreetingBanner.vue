@@ -1,79 +1,84 @@
 <template>
-  <div class="flex h-full flex-col justify-between gap-5">
-    <!-- Hero Greeting Card -->
-    <div class="hero-greeting-card">
-      <div class="hero-glow"></div>
-      <div class="relative z-10">
-        <span class="date-pill mb-3 inline-flex items-center gap-1.5">
-          <i class="far fa-calendar-alt text-[11px]"></i>
-          <span>{{ formattedDate }}</span>
-        </span>
-        <h1 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-          {{ greeting }}, {{ employeeName }}!
-        </h1>
-        <p class="mt-1.5 text-sm text-indigo-100/85">
-          Ringkasan aktivitas Human Capital dan metrik tenaga kerja Anda hari ini.
-        </p>
-      </div>
+  <div class="flex h-full flex-col justify-between gap-6">
+    <!-- Open Executive Greeting Header -->
+    <div class="pt-2">
+      <p class="text-xs font-semibold text-brand-action">
+        {{ formattedDate }}
+      </p>
+      <h1
+        class="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-brand-primary sm:text-[2.1rem]"
+      >
+        {{ greeting }}, {{ employeeName }}!
+      </h1>
+      <p class="mt-2 text-sm text-ink-muted">
+        Here's your overview of workforce information and HC activities.
+      </p>
     </div>
 
-    <!-- KPI Stat Card -->
-    <div class="stat-card flex items-center justify-between gap-4">
-      <div class="flex flex-col">
-        <span class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+    <!-- KPI Stat Card (Turnover Rate) -->
+    <div class="stat-card flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+      <div class="flex flex-col items-start">
+        <span class="text-xs font-semibold text-ink-secondary">
           Turnover Rate
         </span>
-        <div class="mt-1 flex items-baseline gap-2.5">
-          <span class="font-display text-4xl font-extrabold tracking-tight text-ink-primary tabular-nums">
-            {{ turnoverRate }}%
-          </span>
-          <span class="trend-badge inline-flex items-center gap-1">
-            <i class="fas fa-arrow-down text-[10px]"></i>
-            <span>{{ trendText }}</span>
-          </span>
-        </div>
+        <span
+          class="mt-1.5 font-display text-4xl font-extrabold tracking-tight text-brand-primary tabular-nums"
+        >
+          {{ turnoverRate }}%
+        </span>
 
-        <div class="mt-4">
-          <button
-            type="button"
-            class="btn-detail inline-flex items-center gap-2"
-            @click="$emit('view-detail')"
-          >
-            <span>View Analytics</span>
-            <i class="fas fa-arrow-right text-[11px]"></i>
-          </button>
-        </div>
+        <span class="trend-badge mt-2.5 inline-flex items-center gap-1.5">
+          <i class="fas fa-arrow-trend-down text-[10px]"></i>
+          <span>{{ trendText }}</span>
+        </span>
+
+        <button
+          type="button"
+          class="btn-detail mt-4 inline-flex items-center gap-2"
+          @click="$emit('view-detail')"
+        >
+          <span>View Detail</span>
+          <i class="fas fa-arrow-right text-[11px]"></i>
+        </button>
       </div>
 
-      <!-- Smooth Gradient Sparkline -->
-      <div class="chart-graphic hidden sm:block">
-        <svg viewBox="0 0 200 100" class="h-full w-full">
+      <!-- Framed Navy & Gold Area Chart -->
+      <div class="chart-panel hidden sm:flex items-center justify-center">
+        <svg viewBox="0 0 210 108" class="h-full w-full">
           <defs>
-            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.0" />
+            <linearGradient id="navySparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0056b3" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#0056b3" stop-opacity="0.01" />
             </linearGradient>
           </defs>
           <path
-            d="M 10 80 Q 60 75 100 66 T 150 22 Q 170 35 190 42 L 190 95 L 10 95 Z"
-            fill="url(#sparkFill)"
+            d="M 12 86 C 55 86, 75 68, 108 42 C 130 25, 146 24, 164 36 C 178 46, 188 58, 198 66 L 198 98 L 12 98 Z"
+            fill="url(#navySparkFill)"
           />
           <path
-            d="M 10 80 Q 60 75 100 66 T 150 22 Q 170 35 190 42"
+            d="M 12 86 C 55 86, 75 68, 108 42 C 130 25, 146 24, 164 36 C 178 46, 188 58, 198 66"
             fill="none"
-            stroke="#4f46e5"
-            stroke-width="2.75"
+            stroke="#002b5b"
+            stroke-width="2.6"
             stroke-linecap="round"
           />
           <line
-            x1="150"
-            y1="22"
-            x2="150"
-            y2="92"
-            stroke="#c7d2fe"
+            x1="146"
+            y1="28"
+            x2="146"
+            y2="96"
+            stroke="#cbd5e1"
+            stroke-width="1.2"
             stroke-dasharray="3 3"
           />
-          <circle cx="150" cy="22" r="5" fill="#4f46e5" stroke="#ffffff" stroke-width="2" />
+          <circle
+            cx="146"
+            cy="28"
+            r="5"
+            fill="#f5a623"
+            stroke="#002b5b"
+            stroke-width="2"
+          />
         </svg>
       </div>
     </div>
@@ -94,7 +99,7 @@ const props = withDefaults(
   {
     userName: '[User Name]',
     turnoverRate: 8.4,
-    trendText: '-1.2% vs Last Month',
+    trendText: '-1.2% vs Previous Month',
   }
 );
 
@@ -129,44 +134,13 @@ defineEmits<{
 </script>
 
 <style scoped>
-.hero-greeting-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-  padding: 26px 28px;
-  background: linear-gradient(135deg, #0f172a 0%, #312e81 58%, #4f46e5 100%);
-  box-shadow: 0 14px 30px -12px rgba(49, 46, 129, 0.55);
-}
-
-.hero-glow {
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  right: -60px;
-  top: -80px;
-  border-radius: 9999px;
-  background: rgba(167, 139, 250, 0.3);
-  filter: blur(50px);
-  pointer-events: none;
-}
-
-.date-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #e0e7ff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 4px 10px;
-  border-radius: 9999px;
-}
-
 .stat-card {
   background: var(--color-surface);
   border-radius: 18px;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
-  padding: 22px 26px;
-  min-height: 168px;
+  padding: 24px 26px;
+  min-height: 190px;
 }
 
 .trend-badge {
@@ -175,18 +149,18 @@ defineEmits<{
   color: var(--color-semantic-success-ink);
   background: var(--color-semantic-success-soft);
   border: 1px solid var(--color-semantic-success-border);
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 9999px;
 }
 
 .btn-detail {
   background: var(--color-brand-soft);
   border: 1px solid var(--color-brand-border);
-  color: var(--color-brand-active);
+  color: var(--color-brand-action);
   font-size: 0.76rem;
   font-weight: 600;
   padding: 7px 14px;
-  border-radius: 9999px;
+  border-radius: 9px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -197,8 +171,12 @@ defineEmits<{
   color: #ffffff;
 }
 
-.chart-graphic {
-  width: 44%;
-  height: 112px;
+.chart-panel {
+  width: 46%;
+  height: 132px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: #f8fafd;
+  padding: 8px 12px;
 }
 </style>

@@ -118,8 +118,8 @@ const toggle = () => {
   border-radius: 10px;
   padding: 9px 12px;
   background-color: transparent;
-  color: #94a3b8;
-  font-size: 0.835rem;
+  color: var(--color-sidebar-ink);
+  font-size: 0.84rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -128,27 +128,55 @@ const toggle = () => {
 }
 
 .item-icon {
-  color: inherit;
+  color: var(--color-ink-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: color 0.15s ease;
 }
 
 .menu-item-link:hover {
-  background-color: rgba(148, 163, 184, 0.1);
-  color: #f8fafc;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-brand-primary);
+}
+
+.menu-item-link:hover .item-icon {
+  color: var(--color-brand-primary);
 }
 
 .menu-item-link.is-parent-active {
-  color: #e0e7ff;
-  background-color: rgba(99, 102, 241, 0.12);
+  color: var(--color-brand-primary);
+  background-color: var(--color-brand-soft);
+  font-weight: 600;
+}
+
+.menu-item-link.is-parent-active .item-icon {
+  color: var(--color-brand-action);
 }
 
 .menu-item-link.is-active {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  background: var(--color-brand-primary);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.65);
+  padding-right: 22px;
+  box-shadow: 0 4px 12px -4px rgba(0, 43, 91, 0.45);
+}
+
+.menu-item-link.is-active .item-icon {
+  color: #ffffff;
+}
+
+/* Signature Gold vertical accent pill on right edge of active nav item */
+.menu-item-link.is-active::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-accent);
 }
 
 .arrow-icon {
@@ -166,6 +194,6 @@ const toggle = () => {
   list-style: none;
   margin-left: 18px;
   padding-left: 10px;
-  border-left: 1px solid rgba(148, 163, 184, 0.18);
+  border-left: 1px solid var(--color-border);
 }
 </style>

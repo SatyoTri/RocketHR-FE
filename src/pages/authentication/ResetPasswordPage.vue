@@ -1,94 +1,106 @@
 <template>
-  <div class="auth-wrapper p-5">
-    <div class="auth-content">
-      <div class="has-text-centered mb-5">
-        <img
-          src="../../assets/mtf-logo 1.png"
-          alt="Logo"
-          class="mb-5"
-          style="max-height: 50px"
-        />
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="mb-6">
+        <div class="mb-4 inline-flex items-center gap-2.5 lg:hidden">
+          <div class="mobile-brand-mark flex items-center justify-center">
+            <i class="fas fa-rocket text-sm text-white"></i>
+          </div>
+          <span class="font-display text-lg font-extrabold text-brand-primary">
+            Rocket<span class="text-brand-action">HR</span>
+          </span>
+        </div>
 
-        <h2 class="title is-4 has-text-weight-bold mb-2">Reset Password</h2>
-        <p class="has-text-grey is-size-6 subtitle-text">
+        <h2 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
+          Reset Password
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
           Masukkan token reset dan password baru minimal 8 karakter.
         </p>
       </div>
 
-      <form @submit.prevent="handleReset">
-        <div class="field mb-3">
-          <div class="control">
-            <input
-              v-model="token"
-              class="input custom-input"
-              type="text"
-              placeholder="Token Reset Password"
-              required
-            />
-          </div>
+      <form @submit.prevent="handleReset" class="space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-ink-secondary">
+            Token Reset Password
+          </label>
+          <input
+            v-model="token"
+            class="h-11 w-full rounded-xl border border-border-strong bg-canvas px-3.5 text-sm text-ink-primary placeholder:text-ink-subtle transition-all focus:border-brand-action focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+            type="text"
+            placeholder="Masukkan token reset"
+            required
+          />
         </div>
 
-        <div class="field mb-3">
-          <div class="control">
-            <input
-              v-model="newPassword"
-              class="input custom-input"
-              type="password"
-              placeholder="Password Baru (min. 8 karakter)"
-              minlength="8"
-              required
-            />
-          </div>
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-ink-secondary">
+            Password Baru
+          </label>
+          <input
+            v-model="newPassword"
+            class="h-11 w-full rounded-xl border border-border-strong bg-canvas px-3.5 text-sm text-ink-primary placeholder:text-ink-subtle transition-all focus:border-brand-action focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+            type="password"
+            placeholder="Minimal 8 karakter"
+            minlength="8"
+            required
+          />
         </div>
 
-        <div class="field mb-4">
-          <div class="control">
-            <input
-              v-model="confirmPassword"
-              class="input custom-input"
-              type="password"
-              placeholder="Konfirmasi Password Baru"
-              minlength="8"
-              required
-            />
-          </div>
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-ink-secondary">
+            Konfirmasi Password Baru
+          </label>
+          <input
+            v-model="confirmPassword"
+            class="h-11 w-full rounded-xl border border-border-strong bg-canvas px-3.5 text-sm text-ink-primary placeholder:text-ink-subtle transition-all focus:border-brand-action focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+            type="password"
+            placeholder="Ulangi password baru"
+            minlength="8"
+            required
+          />
         </div>
 
         <div
           v-if="successMessage"
-          class="notification is-success is-light p-3 mb-4 is-size-7"
+          class="flex items-start gap-2.5 rounded-xl border border-semantic-success-border bg-semantic-success-soft px-3.5 py-2.5 text-xs font-medium text-semantic-success-ink"
         >
-          {{ successMessage }}
+          <i class="fas fa-check-circle mt-0.5 shrink-0"></i>
+          <span>{{ successMessage }}</span>
         </div>
 
         <div
           v-if="errorMessage"
-          class="notification is-danger is-light p-3 mb-4 is-size-7"
+          class="flex items-start gap-2.5 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
         >
-          {{ errorMessage }}
+          <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+          <span>{{ errorMessage }}</span>
         </div>
 
-        <div class="field mt-4">
-          <button
-            class="button is-info is-fullwidth submit-btn has-text-weight-bold"
-            type="submit"
-            :disabled="loading"
+        <Button
+          type="submit"
+          color="primary"
+          size="large"
+          fullwidth
+          :loading="loading"
+        >
+          {{ loading ? 'Menyimpan...' : 'Simpan Password Baru' }}
+        </Button>
+
+        <div class="pt-2 text-center text-xs">
+          <router-link
+            to="/sign-in"
+            class="font-semibold text-brand-action transition-colors hover:underline"
           >
-            {{ loading ? 'Menyimpan...' : 'Simpan Password Baru' }}
-          </button>
-        </div>
-
-        <div class="has-text-centered mt-4 is-size-7">
-          <router-link to="/sign-in" class="has-text-info has-text-weight-semibold">
             &larr; Kembali ke Halaman Login
           </router-link>
         </div>
       </form>
     </div>
 
-    <div class="copyright-text has-text-centered">
-      &copy; 2026 Human Capital Information System. All Rights Reserved.
-    </div>
+    <p class="mt-8 text-center text-xs text-ink-subtle">
+      &copy; 2026 RocketHR · Human Capital Information System. All Rights Reserved.
+    </p>
   </div>
 </template>
 
@@ -96,6 +108,7 @@
 import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/authentication/auth-store';
+import Button from '@/components/~global/Button.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -140,43 +153,25 @@ const handleReset = async () => {
 <style scoped>
 .auth-wrapper {
   width: 100%;
-  height: 100%;
+  max-width: 430px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  position: relative;
 }
 
-.auth-content {
+.auth-card {
   width: 100%;
-  max-width: 400px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-card);
 }
 
-.subtitle-text {
-  line-height: 1.5;
-  font-size: 0.9rem;
-}
-
-.custom-input {
-  border-radius: 6px;
-  box-shadow: none;
-  border-color: #e2e2e2;
-  height: 48px;
-  font-size: 0.9rem;
-}
-
-.submit-btn {
-  height: 44px;
-  border-radius: 6px;
-  background-color: #0088ff;
-}
-
-.copyright-text {
-  position: absolute;
-  bottom: 2rem;
-  font-size: 0.7rem;
-  color: #a0a0a0;
-  width: 100%;
+.mobile-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #002b5b 0%, #0056b3 100%);
 }
 </style>

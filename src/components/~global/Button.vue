@@ -164,10 +164,10 @@ const variantClasses = computed(() => {
 
   if (color === 'danger') {
     if (outlined) {
-      return 'border-semantic-danger-border bg-surface text-semantic-danger-ink hover:bg-semantic-danger-soft hover:border-semantic-danger';
+      return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink hover:bg-semantic-danger-border/60 hover:border-semantic-danger/50';
     }
     if (light) {
-      return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink hover:bg-semantic-danger-border/40';
+      return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink hover:bg-semantic-danger-border/60';
     }
     return 'border-semantic-danger bg-semantic-danger text-white shadow-2xs hover:bg-semantic-danger-hover hover:border-semantic-danger-hover';
   }
@@ -202,14 +202,14 @@ const variantClasses = computed(() => {
     return 'border-semantic-success bg-semantic-success text-white shadow-2xs hover:bg-semantic-success-hover hover:border-semantic-success-hover';
   }
 
-  // Default: Primary (RocketHR Royal Indigo)
+  // Default: Primary (Corporate Deep Navy)
   if (outlined) {
     return 'border-brand-primary bg-surface text-brand-primary hover:bg-brand-soft active:bg-brand-border/40';
   }
   if (light) {
-    return 'border-brand-border bg-brand-soft text-brand-active hover:bg-brand-border/40';
+    return 'border-brand-border/80 bg-brand-soft text-brand-action hover:bg-brand-border/50';
   }
-  return 'border-brand-primary bg-brand-primary text-white shadow-sm shadow-brand-primary/25 hover:bg-brand-hover hover:border-brand-hover hover:-translate-y-px active:translate-y-0 active:bg-brand-active';
+  return 'border-brand-primary bg-brand-primary text-white shadow-xs shadow-brand-primary/20 hover:bg-brand-hover hover:border-brand-hover hover:-translate-y-px active:translate-y-0 active:bg-brand-active';
 });
 
 const buttonClasses = computed(() => [

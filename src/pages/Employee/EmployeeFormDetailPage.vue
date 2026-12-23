@@ -238,7 +238,16 @@ const handleSave = async () => {
 
   try {
     if (isCreateMode.value) {
-      await api.post('/api/hcadmin/employees', form);
+      const response = await api.post<DefaultResponse<Employee>>(
+        '/api/hcadmin/employees',
+        form
+      );
+      const createdId = response?.data?.id || response?.data?.employeeId;
+
+      if (pendingPhotoFile.value && createdId) {
+        await uploadEmployeePhoto(createdId, pendingPhotoFile.value);
+        pendingPhotoFile.value = null;
+      }
 
       notify({
         type: 'success',

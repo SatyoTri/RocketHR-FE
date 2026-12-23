@@ -13,19 +13,47 @@
         @request="onRequest"
         @row-click="handleDetail"
       >
+        <template #cell-name="{ row, value }">
+          <a
+            class="group inline-flex cursor-pointer items-center gap-2.5"
+            @click.stop="handleDetail(row)"
+          >
+            <span
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+              :class="getAvatarTone(String(value ?? ''))"
+            >
+              {{ getInitials(String(value ?? '')) }}
+            </span>
+            <span
+              class="font-semibold text-ink-primary transition-colors group-hover:text-brand-action"
+            >
+              {{ value || '-' }}
+            </span>
+          </a>
+        </template>
+
         <template #cell-gender="{ value }">
           <span
-            class="tag is-light font-weight-bold"
-            :class="value === 'Male' ? 'is-info' : 'is-primary'"
+            v-if="value"
+            class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+            :class="
+              value === 'Male'
+                ? 'bg-[#E6F0FF] text-[#0056B3]'
+                : 'bg-[#FCE7F3] text-[#BE185D]'
+            "
           >
             {{ value }}
           </span>
+          <span v-else class="text-ink-subtle">-</span>
         </template>
 
         <template #actions="{ row }">
-          <div class="buttons are-small">
+          <div class="inline-flex items-center justify-center">
             <Button
-              color="secondary"
+              color="primary"
+              light
+              size="small"
+              :icon-left-component="EditPencil"
               data-testid="btn-edit"
               permission="employee.employee-list.edit"
               @click.stop="handleEdit(row)"
@@ -57,6 +85,7 @@ import type { EmployeeFilterValues } from './EmployeeFilter.vue';
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
+import { EditPencil } from '@iconoir/vue';
 
 const router = useRouter();
 const { notify } = useNotify();
@@ -74,8 +103,33 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   refreshed: [timestamp: number];
+  'total-change': [total: number];
   'selection-change': [selectedRows: Employee[]];
 }>();
+
+const AVATAR_TONES = [
+  'bg-[#EBF3FF] text-[#0056B3]',
+  'bg-[#FFEDD5] text-[#C2410C]',
+  'bg-[#E0F2FE] text-[#0284C7]',
+  'bg-[#DCFCE7] text-[#15803D]',
+  'bg-[#FEF3C7] text-[#B45309]',
+  'bg-[#FCE7F3] text-[#BE185D]',
+];
+
+const getInitials = (name: string) => {
+  if (!name || name === '-') return '?';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+};
+
+const getAvatarTone = (name: string) => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_TONES[Math.abs(hash) % AVATAR_TONES.length];
+};
 
 const tableRef = ref<BaseTableExpose | null>(null);
 const loading = ref(false);
@@ -164,6 +218,7 @@ const onRequest = async (tableProps: TableRequestDto) => {
     );
     employeeData.value = response.data;
     selectedRows.value = []; // Reset pilihan saat fetch data baru
+    emit('total-change', response.data.totalElements ?? 0);
     emit('refreshed', Date.now());
   } catch (error) {
     console.error('Failed to fetch data', error);

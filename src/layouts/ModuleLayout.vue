@@ -226,7 +226,7 @@ const executeSearch = () => {
 }
 
 .content-wrapper.view-detail {
-  background-color: var(--color-surface);
+  background-color: var(--color-canvas);
 }
 
 .module-content {
@@ -234,7 +234,7 @@ const executeSearch = () => {
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
-  padding: 24px 30px 36px;
+  padding: 8px 30px 36px;
 }
 
 /* Unified Workspace Toolbar & Header Styling across all module list pages */
@@ -283,7 +283,7 @@ const executeSearch = () => {
 .search-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.45);
+  background-color: rgba(0, 43, 91, 0.38);
   backdrop-filter: blur(6px);
   z-index: 1000;
   display: flex;

@@ -1,29 +1,38 @@
 <template>
-  <div class="auth-wrapper p-5">
-    <div class="auth-content">
-      <div class="has-text-centered mb-5">
-        <img
-          src="../../assets/mtf-logo 1.png"
-          alt="Logo"
-          class="mb-5"
-          style="max-height: 50px"
-        />
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="mb-6">
+        <div class="mb-4 inline-flex items-center gap-2.5 lg:hidden">
+          <div class="mobile-brand-mark flex items-center justify-center">
+            <i class="fas fa-rocket text-sm text-white"></i>
+          </div>
+          <span class="font-display text-lg font-extrabold text-brand-primary">
+            Rocket<span class="text-brand-action">HR</span>
+          </span>
+        </div>
 
-        <h2 class="title is-4 has-text-weight-bold mb-2">Lupa Password?</h2>
-        <p class="has-text-grey is-size-6 subtitle-text">
-          Masukkan email atau username akun kamu untuk mendapatkan instruksi
-          reset password.
+        <h2 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
+          Lupa Password?
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+          Masukkan email atau username akun Anda untuk mendapatkan instruksi reset password.
         </p>
       </div>
 
-      <form @submit.prevent="handleSubmit">
-        <div class="field mb-4">
-          <div class="control">
+      <form @submit.prevent="handleSubmit" class="space-y-4">
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-ink-secondary">
+            Email atau Username
+          </label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle">
+              <i class="far fa-envelope text-xs"></i>
+            </span>
             <input
               v-model="email"
-              class="input custom-input"
+              class="h-11 w-full rounded-xl border border-border-strong bg-canvas pl-10 pr-3.5 text-sm text-ink-primary placeholder:text-ink-subtle transition-all focus:border-brand-action focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
               type="text"
-              placeholder="Email atau Username"
+              placeholder="nama@perusahaan.com atau username"
               required
             />
           </div>
@@ -31,37 +40,40 @@
 
         <div
           v-if="successMessage"
-          class="notification is-success is-light p-3 mb-4 is-size-7"
+          class="flex items-start gap-2.5 rounded-xl border border-semantic-success-border bg-semantic-success-soft px-3.5 py-2.5 text-xs font-medium text-semantic-success-ink"
         >
-          {{ successMessage }}
+          <i class="fas fa-check-circle mt-0.5 shrink-0"></i>
+          <span>{{ successMessage }}</span>
         </div>
 
         <div
           v-if="errorMessage"
-          class="notification is-danger is-light p-3 mb-4 is-size-7"
+          class="flex items-start gap-2.5 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
         >
-          {{ errorMessage }}
+          <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+          <span>{{ errorMessage }}</span>
         </div>
 
-        <div class="field mt-4">
-          <button
-            class="button is-info is-fullwidth submit-btn has-text-weight-bold"
-            type="submit"
-            :disabled="loading"
+        <Button
+          type="submit"
+          color="primary"
+          size="large"
+          fullwidth
+          :loading="loading"
+        >
+          {{ loading ? 'Mengirim...' : 'Kirim Permintaan Reset' }}
+        </Button>
+
+        <div class="flex items-center justify-between pt-2 text-xs">
+          <router-link
+            to="/sign-in"
+            class="font-medium text-ink-muted transition-colors hover:text-brand-primary"
           >
-            {{ loading ? 'Mengirim...' : 'Kirim Permintaan Reset' }}
-          </button>
-        </div>
-
-        <div
-          class="is-flex is-justify-content-space-between is-align-items-center mt-4 is-size-7"
-        >
-          <router-link to="/sign-in" class="has-text-grey has-text-weight-medium">
             &larr; Kembali ke Login
           </router-link>
           <router-link
             to="/reset-password"
-            class="has-text-info has-text-weight-semibold"
+            class="font-semibold text-brand-action transition-colors hover:underline"
           >
             Sudah punya token?
           </router-link>
@@ -69,15 +81,16 @@
       </form>
     </div>
 
-    <div class="copyright-text has-text-centered">
-      &copy; 2026 Human Capital Information System. All Rights Reserved.
-    </div>
+    <p class="mt-8 text-center text-xs text-ink-subtle">
+      &copy; 2026 RocketHR · Human Capital Information System. All Rights Reserved.
+    </p>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/authentication/auth-store';
+import Button from '@/components/~global/Button.vue';
 
 const authStore = useAuthStore();
 
@@ -108,43 +121,25 @@ const handleSubmit = async () => {
 <style scoped>
 .auth-wrapper {
   width: 100%;
-  height: 100%;
+  max-width: 430px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  position: relative;
 }
 
-.auth-content {
+.auth-card {
   width: 100%;
-  max-width: 400px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-card);
 }
 
-.subtitle-text {
-  line-height: 1.5;
-  font-size: 0.9rem;
-}
-
-.custom-input {
-  border-radius: 6px;
-  box-shadow: none;
-  border-color: #e2e2e2;
-  height: 48px;
-  font-size: 0.9rem;
-}
-
-.submit-btn {
-  height: 44px;
-  border-radius: 6px;
-  background-color: #0088ff;
-}
-
-.copyright-text {
-  position: absolute;
-  bottom: 2rem;
-  font-size: 0.7rem;
-  color: #a0a0a0;
-  width: 100%;
+.mobile-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #002b5b 0%, #0056b3 100%);
 }
 </style>

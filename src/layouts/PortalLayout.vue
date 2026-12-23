@@ -27,12 +27,12 @@ onMounted(() => {
   background:
     radial-gradient(
       900px circle at 15% -10%,
-      rgba(99, 102, 241, 0.08),
+      rgba(0, 86, 179, 0.06),
       transparent 55%
     ),
     radial-gradient(
       700px circle at 85% 0%,
-      rgba(124, 58, 237, 0.06),
+      rgba(245, 166, 35, 0.05),
       transparent 50%
     ),
     var(--color-canvas);

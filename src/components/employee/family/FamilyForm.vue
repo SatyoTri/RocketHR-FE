@@ -247,10 +247,16 @@
     <!-- 3. Address Information -->
     <CollabsibleSection title="Address Information" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
-        <CompactField
+        <SingleSelect
           label="City"
           v-model="form.city"
+          url="/api/hcadmin/cities"
+          label-key="name"
+          value-key="name"
+          placeholder="Select city..."
+          :searchable="true"
           :disabled="!isEditMode"
+          :initial-label="form.city"
           column-class="is-6"
         />
 

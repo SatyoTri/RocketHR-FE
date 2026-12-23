@@ -3,7 +3,7 @@
     <div class="mb-1.5">
       <label
         v-if="label"
-        class="mb-1.5 block text-xs font-semibold text-ink-primary"
+        class="mb-1.5 block text-[11px] font-semibold text-ink-muted"
       >
         {{ label }}
         <span v-if="required" class="ml-0.5 text-semantic-danger">*</span>

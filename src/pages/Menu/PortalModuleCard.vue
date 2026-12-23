@@ -1,89 +1,52 @@
 <template>
-  <div class="module-card">
-    <div class="module-body">
-      <div class="module-icon">
-        <i :class="icon"></i>
+  <div
+    class="flex min-h-[148px] flex-col justify-between rounded-2xl border border-border bg-surface p-4.5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-border hover:shadow-card-hover"
+  >
+    <div class="flex items-start gap-3">
+      <div
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-action"
+      >
+        <component
+          v-if="typeof icon !== 'string'"
+          :is="icon"
+          :width="20"
+          :height="20"
+        />
+        <i v-else :class="icon" class="text-base"></i>
       </div>
-      <div class="module-info">
-        <h3 class="module-name">{{ title }}</h3>
-        <p class="module-desc">{{ description }}</p>
+      <div class="min-w-0 flex-1">
+        <h3 class="font-display text-sm font-bold text-brand-primary line-clamp-1">
+          {{ title }}
+        </h3>
+        <p class="mt-1 text-xs leading-snug text-ink-muted line-clamp-2">
+          {{ description }}
+        </p>
       </div>
     </div>
 
-    <button class="btn-open-module" @click="$emit('open')">Open</button>
+    <Button
+      color="primary"
+      size="small"
+      fullwidth
+      class="mt-5"
+      @click="$emit('open')"
+    >
+      Open
+    </Button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Component } from 'vue';
+import type { Component } from 'vue';
+import Button from '@/components/~global/Button.vue';
 
 defineProps<{
   title: string;
   description: string;
-  icon: Component;
+  icon: Component | string;
 }>();
 
 defineEmits<{
   (e: 'open'): void;
 }>();
 </script>
-
-<style scoped>
-.module-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1.25rem 1rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 140px;
-}
-
-.module-body {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.module-icon {
-  font-size: 1.25rem;
-  color: #334155;
-  margin-top: 2px;
-}
-
-.module-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.module-name {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.module-desc {
-  font-size: 0.68rem;
-  color: #64748b;
-  margin-top: 2px;
-}
-
-.btn-open-module {
-  width: 100%;
-  background: #52525b;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.45rem 0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  margin-top: 1rem;
-}
-
-.btn-open-module:hover {
-  background: #3f3f46;
-}
-</style>
