@@ -56,4 +56,14 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
       ],
     },
   },
+  {
+    name: 'employee-import',
+    path: 'import',
+    component: () => import('@/pages/employee/PersonalImportPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.create'),
+      moduleKey: 'employee',
+      breadcrumb: 'Upload / Import Personal',
+    },
+  },
 ];

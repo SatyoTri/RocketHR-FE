@@ -1,153 +1,175 @@
 <template>
-  <div class="search-page-container p-5">
-    <!-- Header Section (Title & Search Bar) -->
-    <div class="level search-header">
-      <div class="level-left">
-        <div class="is-flex is-align-items-center">
-          <BackButton />
+  <div class="min-h-screen bg-canvas px-6 py-6 sm:px-8">
+    <div class="mx-auto max-w-[1400px] space-y-6">
+      <!-- Header Section (Title & Search Bar) -->
+      <div
+        class="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card md:flex-row md:items-center"
+      >
+        <div class="flex items-center gap-3">
+          <BackButton size="small" />
           <div>
-            <h1 class="title is-4 mb-1">Search Result</h1>
-            <p class="subtitle is-6 has-text-grey">
-              Showing Result for "<strong>{{ currentKeyword }}</strong
-              >"
+            <h1 class="font-display text-xl font-bold tracking-tight text-brand-primary">
+              Search Results
+            </h1>
+            <p class="mt-0.5 text-xs text-ink-muted">
+              Showing results for
+              <strong class="font-semibold text-ink-primary">"{{ currentKeyword }}"</strong>
             </p>
           </div>
         </div>
-      </div>
 
-      <!-- Search Bar -->
-      <div class="level-right">
-        <div class="field has-addons">
-          <div
-            class="control has-icons-left has-icons-right search-input-control"
-          >
-            <input
-              v-model="searchInput"
-              class="input"
-              type="text"
-              placeholder="Search..."
-              @keyup.enter="triggerSearch"
-            />
-            <span class="icon is-small is-left">
-              <i class="fas fa-search"></i>
-            </span>
-            <span
-              v-if="searchInput"
-              class="icon is-small is-right is-clickable"
-              @click="clearSearch"
-            >
-              <i class="fas fa-times"></i>
-            </span>
-          </div>
-          <div class="control">
-            <button class="button is-dark" @click="triggerSearch">
-              Search
-            </button>
-          </div>
+        <div class="w-full md:w-96">
+          <SearchInput
+            v-model="searchInput"
+            placeholder="Search across all modules..."
+            @search="triggerSearch"
+          />
         </div>
       </div>
-    </div>
 
-    <!-- Multiple Tabs (Garis Bawah & Underline Aktif) -->
-    <div
-      v-if="!isLoading && searchResults.length > 0"
-      class="custom-filter-tabs is-flex is-align-items-center"
-    >
-      <!-- Tab "All" -->
+      <!-- Underline Category Tabs -->
       <div
-        class="tab-item"
-        :class="{ 'is-active': selectedCategory === 'ALL' }"
-        @click="selectedCategory = 'ALL'"
+        v-if="!isLoading && searchResults.length > 0"
+        class="flex items-center gap-6 overflow-x-auto border-b border-border"
       >
-        <span class="tab-label">All</span>
-        <span class="badge ml-2">{{ totalAllResults }}</span>
-      </div>
-
-      <!-- Tab Dynamic Menu -->
-      <div
-        v-for="section in searchResults"
-        :key="section.type"
-        class="tab-item"
-        :class="{ 'is-active': selectedCategory === section.type }"
-        @click="selectedCategory = section.type"
-      >
-        <span class="tab-label">{{ section.title }}</span>
-        <span class="badge ml-2">{{ section.count }}</span>
-      </div>
-    </div>
-
-    <!-- Loading State -->
-    <div v-if="isLoading" class="has-text-centered py-6">
-      <span class="icon is-large has-text-info">
-        <i class="fas fa-spinner fa-pulse fa-2x"></i>
-      </span>
-      <p class="mt-2 has-text-grey">Searching globally...</p>
-    </div>
-
-    <!-- Empty State -->
-    <div
-      v-else-if="!isLoading && filteredSections.length === 0"
-      class="notification is-warning is-light mt-4"
-    >
-      No results found across all modules for "{{ currentKeyword }}".
-    </div>
-
-    <!-- Results Section Cards -->
-    <div v-else class="results-wrapper">
-      <div
-        v-for="section in filteredSections"
-        :key="section.type"
-        class="card mb-5 section-card"
-      >
-        <!-- Dark Card Header -->
-        <header class="card-header dark-header">
-          <p class="card-header-title has-text-white is-size-6">
-            <span class="icon mr-2">
-              <i class="fas fa-list"></i>
-            </span>
-            {{ section.title }}
-          </p>
-          <button
-            v-if="entityConfigs[section.type]?.routeName"
-            class="button is-text has-text-white show-more-btn"
-            @click="handleShowMore(section.type)"
+        <button
+          type="button"
+          class="inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 px-1 pb-2.5 pt-1 text-xs transition-all -mb-px"
+          :class="
+            selectedCategory === 'ALL'
+              ? 'border-brand-action font-bold text-brand-action'
+              : 'border-transparent font-medium text-ink-muted hover:border-border-strong hover:text-ink-primary'
+          "
+          @click="selectedCategory = 'ALL'"
+        >
+          <span>All</span>
+          <span
+            class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
+            :class="
+              selectedCategory === 'ALL'
+                ? 'bg-brand-primary text-white'
+                : 'bg-surface-subtle text-ink-muted'
+            "
           >
-            <span>Open table</span>
-            <span class="icon is-small">
-              <i class="fas fa-arrow-right"></i>
-            </span>
-          </button>
-        </header>
+            {{ totalAllResults }}
+          </span>
+        </button>
 
-        <!-- Card Body Content (Dynamic Table Rendering) -->
-        <div class="card-content p-0">
-          <component
-            :is="entityConfigs[section.type]?.component"
-            v-if="entityConfigs[section.type]?.component"
-            :filter-ids="getFilterIds(section.data)"
-          />
+        <button
+          v-for="section in searchResults"
+          :key="section.type"
+          type="button"
+          class="inline-flex shrink-0 cursor-pointer items-center gap-2 border-b-2 px-1 pb-2.5 pt-1 text-xs transition-all -mb-px"
+          :class="
+            selectedCategory === section.type
+              ? 'border-brand-action font-bold text-brand-action'
+              : 'border-transparent font-medium text-ink-muted hover:border-border-strong hover:text-ink-primary'
+          "
+          @click="selectedCategory = section.type"
+        >
+          <span>{{ section.title }}</span>
+          <span
+            class="inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums"
+            :class="
+              selectedCategory === section.type
+                ? 'bg-brand-primary text-white'
+                : 'bg-surface-subtle text-ink-muted'
+            "
+          >
+            {{ section.count }}
+          </span>
+        </button>
+      </div>
 
-          <!-- Fallback Table jika komponen spesifik belum terdaftar -->
-          <div v-else class="table-container">
-            <table class="table is-fullwidth is-hoverable mb-0">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>ID</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="(item, index) in section.data"
-                  :key="`${item.id}-${index}`"
-                >
-                  <td>
-                    {{ item.name || item.employeeNo || item.letterNo || '-' }}
-                  </td>
-                  <td>{{ item.id }}</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- Loading State -->
+      <div
+        v-if="isLoading"
+        class="flex flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface py-16 shadow-card"
+      >
+        <i class="fas fa-circle-notch fa-spin text-2xl text-brand-primary"></i>
+        <p class="text-xs font-medium text-ink-muted">Searching globally...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div
+        v-else-if="!isLoading && filteredSections.length === 0"
+        class="rounded-2xl border border-border bg-surface shadow-card"
+      >
+        <EmptyState
+          title="No Results Found"
+          :description="`No results found across all modules for &quot;${currentKeyword}&quot;.`"
+        />
+      </div>
+
+      <!-- Results Section Cards -->
+      <div v-else class="space-y-6">
+        <div
+          v-for="section in filteredSections"
+          :key="section.type"
+          class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card"
+        >
+          <!-- Corporate Navy Card Header -->
+          <header
+            class="flex items-center justify-between bg-brand-primary px-5 py-3.5 text-white"
+          >
+            <div class="flex items-center gap-2.5">
+              <span
+                class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/12 text-xs text-brand-accent"
+              >
+                <i class="fas fa-list"></i>
+              </span>
+              <h2 class="font-display text-sm font-bold text-white">
+                {{ section.title }}
+              </h2>
+              <span
+                class="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-white"
+              >
+                {{ section.count }}
+              </span>
+            </div>
+
+            <button
+              v-if="entityConfigs[section.type]?.routeName"
+              type="button"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/22"
+              @click="handleShowMore(section.type)"
+            >
+              <span>Open table</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </button>
+          </header>
+
+          <!-- Card Body Content -->
+          <div class="p-4">
+            <component
+              :is="entityConfigs[section.type]?.component"
+              v-if="entityConfigs[section.type]?.component"
+              :filter-ids="getFilterIds(section.data)"
+            />
+
+            <!-- Fallback Table -->
+            <div v-else class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-border bg-surface-subtle">
+                    <th class="px-4 py-3 text-xs font-bold text-ink-primary">Name</th>
+                    <th class="px-4 py-3 text-xs font-bold text-ink-primary">ID</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border/70">
+                  <tr
+                    v-for="(item, index) in section.data"
+                    :key="`${item.id}-${index}`"
+                    class="transition-colors hover:bg-canvas/70"
+                  >
+                    <td class="px-4 py-3 font-medium text-ink-primary">
+                      {{ item.name || item.employeeNo || item.letterNo || '-' }}
+                    </td>
+                    <td class="px-4 py-3 text-xs text-ink-muted">{{ item.id }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -170,6 +192,8 @@ import { GlobalSearchResponseDto, GlobalSearchSection } from '@/types/global';
 import { api } from '@/boot/axios';
 import { DefaultResponse } from '@/types/response';
 import BackButton from '@/components/~global/BackButton.vue';
+import SearchInput from '@/components/~global/SearchInput.vue';
+import EmptyState from '@/components/~global/error/EmptyState.vue';
 
 interface EntityConfig {
   routeName: string;
@@ -412,10 +436,6 @@ const triggerSearch = () => {
   }
 };
 
-const clearSearch = () => {
-  searchInput.value = '';
-};
-
 const handleShowMore = (type: string) => {
   const routeName = entityConfigs[type]?.routeName;
   if (routeName) {
@@ -439,107 +459,3 @@ watch(
   }
 );
 </script>
-
-<style scoped>
-.search-page-container {
-  background-color: #f8f9fa;
-  min-height: 100vh;
-}
-
-.search-input-control {
-  min-width: 280px;
-}
-
-/* Jarak 35px dari Header ke Tabs */
-.search-header {
-  margin-bottom: 35px !important;
-}
-
-/* Container Tabs dengan garis tipis di sepanjang baris */
-.custom-filter-tabs {
-  margin-bottom: 20px;
-  gap: 1rem;
-  white-space: nowrap;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.tab-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  padding: 0.5rem 0.25rem 0.75rem 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #6e6e6e;
-  user-select: none;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
-
-.tab-item:hover {
-  color: #2b2b2b;
-}
-
-.tab-item.is-active {
-  color: #1a1a1a;
-  font-weight: 600;
-}
-
-/* Underline hitam untuk tab yang aktif */
-.tab-item.is-active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: #1a1a1a;
-  border-radius: 2px 2px 0 0;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #9e9e9e;
-  color: #ffffff;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.1rem 0.5rem;
-  min-width: 22px;
-  height: 20px;
-}
-
-.tab-item.is-active .badge {
-  background-color: #4a4a4a;
-}
-
-/* Card Section Styles */
-.section-card {
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.dark-header {
-  background-color: #525252;
-  align-items: center;
-  padding: 0.25rem 0.5rem;
-}
-
-.show-more-btn {
-  text-decoration: none !important;
-  font-size: 0.875rem;
-}
-
-.show-more-btn:hover {
-  opacity: 0.8;
-}
-
-.is-clickable {
-  pointer-events: auto;
-  cursor: pointer;
-}
-</style>

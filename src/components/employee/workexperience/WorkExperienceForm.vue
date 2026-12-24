@@ -133,7 +133,7 @@
           :decimal-places="2"
         />
         <CompactField
-          label="Last Salary"
+          label="Start Salary"
           v-model="form.startSalary"
           :disabled="!isEditMode"
           column-class="is-4"

@@ -48,7 +48,11 @@
       <template #actions="{ row }">
         <div class="inline-flex flex-nowrap items-center justify-center gap-1.5">
           <Button
-            v-if="row.status === 'PENDING'"
+            v-if="
+              row.status === 'PENDING' ||
+              row.status === 'FAILED' ||
+              (row.status === 'COMPLETED' && row.summary.failedCount > 0)
+            "
             color="primary"
             size="small"
             :icon-left-component="EditPencil"
@@ -56,7 +60,7 @@
             :disabled="resumingJobId !== null || loadingDetail"
             @click="$emit('resume', row)"
           >
-            Lanjutkan
+            {{ row.status === 'PENDING' ? 'Lanjutkan' : 'Perbaiki & Retry' }}
           </Button>
           <Button
             color="secondary"

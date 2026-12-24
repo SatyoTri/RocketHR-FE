@@ -1,31 +1,30 @@
 /* ==========================================================================
- * TEMPORARY TRANSITION BRIDGE (Deleted in Phase 5)
- * Keeps legacy --color-*, Bulma HSL tokens, and .text-h1/.text-b* helpers
- * harmonized with Clean Enterprise Emerald while Phases 3 & 4 migrate files.
+ * LEGACY COMPATIBILITY BRIDGE
+ * Harmonizes legacy --color-* variables, Bulma v1 HSL tokens, and .text-*
+ * helpers with the RocketHR Corporate Navy & Gold Design System.
  * ========================================================================== */
 
 :root {
   /* Legacy Radius Tokens */
-  --radius-control: 0.375rem;
-  --radius-container: 0.75rem;
-  --radius-large: 0.75rem;
+  --radius-container: var(--radius-card);
+  --radius-large: var(--radius-card);
 
-  /* Legacy Primitive Palette (remapped to Cool Slate & Emerald) */
+  /* Legacy Primitive Palette (remapped to Corporate Navy & Cool Slate) */
   --color-white-100: #ffffff;
   --color-white-200: #ffffff;
-  --color-primary-50: #f8fafc;
-  --color-primary-100: #f1f5f9;
-  --color-primary-200: #e2e8f0;
-  --color-primary-300: #cbd5e1;
-  --color-primary-400: #94a3b8;
-  --color-primary-500: #059669;
-  --color-primary-600: #475569;
-  --color-primary-700: #334155;
-  --color-primary-800: #0f172a;
-  --color-primary-900: #0f172a;
+  --color-primary-50: #ebf3ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #3b82f6;
+  --color-primary-500: #0056b3;
+  --color-primary-600: #003b7a;
+  --color-primary-700: #002b5b;
+  --color-primary-800: #001f42;
+  --color-primary-900: #0b2545;
 
-  --color-grey-50: #f8fafc;
-  --color-grey-100: #f1f5f9;
+  --color-grey-50: #f8fafd;
+  --color-grey-100: #f1f5fa;
   --color-grey-200: #e2e8f0;
   --color-grey-300: #cbd5e1;
   --color-grey-400: #94a3b8;
@@ -33,35 +32,35 @@
   --color-grey-600: #475569;
   --color-grey-700: #334155;
   --color-grey-800: #1e293b;
-  --color-grey-900: #0f172a;
+  --color-grey-900: #0b2545;
 
-  --color-green-50: #ecfdf5;
-  --color-green-100: #d1fae5;
-  --color-green-200: #a7f3d0;
-  --color-green-500: #10b981;
-  --color-green-600: #059669;
-  --color-green-700: #047857;
+  --color-green-50: #dcfce7;
+  --color-green-100: #bbf7d0;
+  --color-green-200: #86efac;
+  --color-green-500: #16a34a;
+  --color-green-600: #15803d;
+  --color-green-700: #166534;
 
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
+  --color-red-50: #fee2e2;
+  --color-red-100: #fecaca;
+  --color-red-200: #fca5a5;
+  --color-red-500: #dc2626;
+  --color-red-600: #b91c1c;
+  --color-red-700: #991b1b;
 
-  --color-yellow-50: #fffbeb;
-  --color-yellow-100: #fef3c7;
+  --color-yellow-50: #fef3c7;
+  --color-yellow-100: #fde68a;
   --color-yellow-500: #f59e0b;
   --color-yellow-600: #d97706;
   --color-yellow-700: #b45309;
 
-  --color-blue-50: #eff6ff;
+  --color-blue-50: #ebf3ff;
   --color-blue-100: #dbeafe;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
+  --color-blue-500: #0056b3;
+  --color-blue-600: #004494;
+  --color-blue-700: #002b5b;
 
-  /* Legacy Semantic Tokens -> Clean Enterprise Emerald */
+  /* Legacy Semantic Tokens -> Corporate Navy */
   --color-interactive-primary: var(--color-brand-primary);
   --color-interactive-primary-hover: var(--color-brand-hover);
   --color-interactive-primary-pressed: var(--color-brand-active);
@@ -71,8 +70,8 @@
   --color-interactive-secondary: var(--color-surface);
   --color-interactive-secondary-hover: var(--color-brand-soft);
   --color-interactive-secondary-pressed: var(--color-brand-border);
-  --color-interactive-link: var(--color-brand-primary);
-  --color-interactive-link-hover: var(--color-brand-hover);
+  --color-interactive-link: var(--color-brand-action);
+  --color-interactive-link-hover: var(--color-brand-primary);
 
   --color-bg-page: var(--color-canvas);
   --color-bg-surface: var(--color-surface);
@@ -80,7 +79,7 @@
   --color-bg-input: var(--color-surface);
   --color-bg-hover: var(--color-surface-subtle);
   --color-bg-selected: var(--color-brand-soft);
-  --color-bg-disabled: var(--color-surface-subtle);
+  --color-bg-disabled: var(--color-field-readonly);
   --color-bg-success: var(--color-semantic-success-soft);
   --color-bg-warning: var(--color-semantic-warning-soft);
   --color-bg-danger: var(--color-semantic-danger-soft);
@@ -89,10 +88,9 @@
 
   --color-border-default: var(--color-border);
   --color-border-subtle: var(--color-surface-subtle);
-  --color-border-strong: var(--color-border-strong);
   --color-border-disabled: var(--color-border);
-  --color-border-focus: var(--color-brand-primary);
-  --color-border-selected: var(--color-brand-primary);
+  --color-border-focus: var(--color-brand-action);
+  --color-border-selected: var(--color-brand-action);
   --color-border-success: var(--color-semantic-success);
   --color-border-warning: var(--color-semantic-warning);
   --color-border-danger: var(--color-semantic-danger);
@@ -106,8 +104,8 @@
   --color-text-caption: var(--color-ink-muted);
   --color-text-helper: var(--color-ink-muted);
   --color-text-placeholder: var(--color-ink-subtle);
-  --color-text-disabled: var(--color-ink-subtle);
-  --color-text-link: var(--color-brand-primary);
+  --color-text-disabled: var(--color-ink-secondary);
+  --color-text-link: var(--color-brand-action);
   --color-text-success: var(--color-semantic-success-ink);
   --color-text-warning: var(--color-semantic-warning-ink);
   --color-text-danger: var(--color-semantic-danger-ink);
@@ -149,25 +147,25 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Proper Bulma v1 HSL Overrides (Emerald Primary + Cool Slate Canvas) */
-  --bulma-primary-h: 161deg;
-  --bulma-primary-s: 94%;
-  --bulma-primary-l: 30%;
-  --bulma-link-h: 161deg;
-  --bulma-link-s: 94%;
-  --bulma-link-l: 30%;
-  --bulma-success-h: 160deg;
-  --bulma-success-s: 84%;
-  --bulma-success-l: 39%;
+  /* Bulma v1 HSL Overrides (Corporate Navy Primary + Cool Alabaster Canvas) */
+  --bulma-primary-h: 212deg;
+  --bulma-primary-s: 100%;
+  --bulma-primary-l: 18%;
+  --bulma-link-h: 211deg;
+  --bulma-link-s: 100%;
+  --bulma-link-l: 35%;
+  --bulma-success-h: 142deg;
+  --bulma-success-s: 76%;
+  --bulma-success-l: 36%;
   --bulma-warning-h: 38deg;
   --bulma-warning-s: 92%;
   --bulma-warning-l: 50%;
   --bulma-danger-h: 0deg;
-  --bulma-danger-s: 84%;
-  --bulma-danger-l: 60%;
-  --bulma-info-h: 217deg;
-  --bulma-info-s: 91%;
-  --bulma-info-l: 60%;
+  --bulma-danger-s: 72%;
+  --bulma-danger-l: 51%;
+  --bulma-info-h: 211deg;
+  --bulma-info-s: 100%;
+  --bulma-info-l: 35%;
 
   --bulma-body-background-color: var(--color-canvas);
   --bulma-scheme-main: var(--color-surface);
@@ -181,18 +179,17 @@
   --bulma-text-strong: var(--color-ink-primary);
   --bulma-family-primary: var(--font-sans);
   --bulma-family-secondary: var(--font-sans);
-  --bulma-title-family: var(--font-sans);
+  --bulma-title-family: var(--font-display);
   --bulma-radius: var(--radius-control);
   --bulma-radius-large: var(--radius-card);
 }
 
 @layer components {
-  /* Legacy typography utility helpers kept during transition */
-  .text-h1 { font-size: 2rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.02em; }
-  .text-h2 { font-size: 1.75rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
-  .text-h3 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.01em; }
-  .text-h4 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
-  .text-h5 { font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; }
+  .text-h1 { font-family: var(--font-display); font-size: 2rem; line-height: 2.5rem; font-weight: 700; letter-spacing: -0.025em; }
+  .text-h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  .text-h3 { font-family: var(--font-display); font-size: 1.5rem; line-height: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .text-h4 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+  .text-h5 { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; }
   .text-s1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
   .text-s2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
   .text-b1 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
@@ -204,7 +201,6 @@
   .text-c3 { font-size: 0.625rem; line-height: 0.875rem; font-weight: 500; }
   .text-label { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
   .is-max-desktop { max-width: 64rem; }
-  /* Ensure legacy .column children behave cleanly inside migrated Tailwind CSS grids */
   .grid > .column {
     padding: 0;
     width: auto;

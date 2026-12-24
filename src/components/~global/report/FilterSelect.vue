@@ -62,7 +62,7 @@
           <div
             v-if="isOpen"
             ref="menuRef"
-            class="fixed z-[1000] pt-1"
+            class="fixed z-[99999] pt-1"
             :style="menuStyle"
           >
             <div

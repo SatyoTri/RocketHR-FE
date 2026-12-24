@@ -1,80 +1,93 @@
 <template>
-  <form @submit.prevent="handleSignIn">
-    <div class="field mb-4">
-      <div class="control">
+  <form @submit.prevent="handleSignIn" class="space-y-4">
+    <div>
+      <label class="mb-1.5 block text-xs font-semibold text-ink-secondary">
+        Email atau Username
+      </label>
+      <div class="relative">
+        <span class="input-prefix-icon">
+          <i class="far fa-user text-xs"></i>
+        </span>
         <input
-          class="input custom-input"
+          class="modern-input pl-10"
           type="text"
           v-model="username"
-          placeholder="Email atau Username"
+          placeholder="nama@perusahaan.com atau username"
+          autocomplete="username"
           required
         />
       </div>
     </div>
 
-    <div class="field mb-1">
-      <div class="control has-icons-right">
+    <div>
+      <div class="mb-1.5 flex items-center justify-between">
+        <label class="block text-xs font-semibold text-ink-secondary">
+          Password
+        </label>
+        <router-link
+          to="/forgot-password"
+          class="text-xs font-semibold text-brand-primary transition-colors hover:text-brand-hover"
+        >
+          Lupa Password?
+        </router-link>
+      </div>
+      <div class="relative">
+        <span class="input-prefix-icon">
+          <i class="fas fa-lock text-xs"></i>
+        </span>
         <input
-          class="input custom-input"
+          class="modern-input pl-10 pr-10"
           :type="showPassword ? 'text' : 'password'"
           v-model="password"
-          placeholder="Password"
+          placeholder="Masukkan password Anda"
+          autocomplete="current-password"
           required
         />
-        <span
-          class="icon is-right eye-icon"
+        <button
+          type="button"
+          class="eye-toggle"
           @click="showPassword = !showPassword"
+          :aria-label="showPassword ? 'Hide password' : 'Show password'"
         >
           <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
-        </span>
+        </button>
       </div>
-    </div>
-
-    <div
-      class="is-flex is-justify-content-space-between is-align-items-center mb-5"
-    >
-      <p class="help has-text-grey is-size-7 ml-1 mb-0">
-        Perhatikan huruf besar, angka, dan simbolnya ya!
+      <p class="mt-1.5 text-[11px] text-ink-muted">
+        Perhatikan huruf besar, angka, dan simbol pada password Anda.
       </p>
-      <router-link
-        to="/forgot-password"
-        class="is-size-7 has-text-info has-text-weight-semibold"
-      >
-        Lupa Password?
-      </router-link>
     </div>
 
     <div
       v-if="errorMessage"
-      class="notification is-danger is-light p-2 mb-4 is-size-7"
+      class="flex items-start gap-2.5 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
     >
-      {{ errorMessage }}
+      <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+      <span>{{ errorMessage }}</span>
     </div>
 
-    <div class="field mt-5">
-      <div class="control">
-        <button
-          class="button is-info is-fullwidth login-btn has-text-weight-bold"
-          type="submit"
-          :disabled="loading"
-        >
-          {{ loading ? 'Loading...' : 'Login' }}
-        </button>
-      </div>
-    </div>
+    <Button
+      type="submit"
+      color="primary"
+      size="large"
+      fullwidth
+      :loading="loading"
+      icon-right="fas fa-arrow-right text-xs"
+      class="mt-2"
+    >
+      {{ loading ? 'Signing in...' : 'Sign In ke RocketHR' }}
+    </Button>
 
-    <div class="has-text-centered mt-4">
-      <p class="is-size-7 has-text-grey terms-text">
-        Dengan melanjutkan, kamu menyetujui
-        <a href="#" class="has-text-info has-text-weight-semibold"
-          >Ketentuan Penggunaan</a
-        >
-        dan
-        <a href="#" class="has-text-info has-text-weight-semibold"
-          >Kebijakan Privasi</a
-        >.
-      </p>
-    </div>
+    <p class="pt-2 text-center text-[11px] leading-relaxed text-ink-muted">
+      Dengan melanjutkan, Anda menyetujui
+      <a href="#" class="font-semibold text-brand-primary hover:underline">
+        Ketentuan Penggunaan
+      </a>
+      dan
+      <a href="#" class="font-semibold text-brand-primary hover:underline">
+        Kebijakan Privasi
+      </a>
+      .
+    </p>
   </form>
 </template>
 
@@ -82,6 +95,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/authentication/auth-store';
+import Button from '@/components/~global/Button.vue';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -118,43 +132,53 @@ const handleSignIn = async () => {
 </script>
 
 <style scoped>
-.custom-input {
-  border-radius: 6px;
-  box-shadow: none;
-  border-color: #e2e2e2;
-  height: 48px;
-  font-size: 0.9rem;
-}
-
-.custom-input:focus {
-  border-color: #0088ff;
-  box-shadow: 0 0 0 0.125em rgba(0, 136, 255, 0.25);
-}
-
-.eye-icon {
-  cursor: pointer;
-  pointer-events: all !important;
-  height: 48px;
-  color: #b5b5b5;
-  z-index: 5;
-}
-
-.login-btn {
+.modern-input {
+  width: 100%;
   height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font-size: 0.875rem;
+  padding-right: 14px;
+  transition: all 0.15s ease;
+}
+
+.modern-input::placeholder {
+  color: var(--color-ink-subtle);
+}
+
+.modern-input:focus {
+  outline: none;
+  background: var(--color-surface);
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ring) 18%, transparent);
+}
+
+.input-prefix-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  padding: 4px 6px;
   border-radius: 6px;
-  background-color: #0088ff;
+  transition: color 0.15s ease;
 }
 
-.terms-text {
-  line-height: 1.6;
-  margin: 0 auto;
-  max-width: 100%;
-}
-
-@media screen and (max-width: 768px) {
-  .terms-text {
-    font-size: 0.7rem !important;
-    padding: 0 0.5rem;
-  }
+.eye-toggle:hover {
+  color: var(--color-ink-primary);
 }
 </style>

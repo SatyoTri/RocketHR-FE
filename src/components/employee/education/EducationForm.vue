@@ -99,25 +99,55 @@
 
     <CollabsibleSection title="Location" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
-        <CompactField
+        <SingleSelect
           label="Country"
           v-model="form.country"
-          :disabled="!isEditMode"
+          url="/api/hcadmin/countries"
+          label-key="name"
+          value-key="name"
+          placeholder="Select country..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.country"
+          @change="handleCountryChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`state-${selectedCountryId || 'all'}`"
           label="State/Province"
           v-model="form.stateOrProvince"
-          :disabled="!isEditMode"
+          :url="
+            selectedCountryId
+              ? `/api/hcadmin/states?countryId=${selectedCountryId}`
+              : '/api/hcadmin/states'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select state/province..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.stateOrProvince"
+          @change="handleStateChange"
         />
 
-        <CompactField
+        <SingleSelect
+          :key="`city-${selectedStateId || 'all'}`"
           label="City"
           v-model="form.city"
-          :disabled="!isEditMode"
+          :url="
+            selectedStateId
+              ? `/api/hcadmin/cities?stateId=${selectedStateId}`
+              : '/api/hcadmin/cities'
+          "
+          label-key="name"
+          value-key="name"
+          placeholder="Select city..."
           column-class="is-4"
+          :searchable="true"
+          :disabled="!isEditMode"
+          :initial-label="form.city"
         />
       </div>
     </CollabsibleSection>
@@ -248,7 +278,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import CompactField from '@/components/~global/CompactField.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
@@ -280,6 +310,21 @@ const props = withDefaults(
 defineEmits(['submit']);
 
 const { required } = useValidation();
+
+const selectedCountryId = ref<string | null>(null);
+const selectedStateId = ref<string | null>(null);
+
+const handleCountryChange = (country: { id?: string } | null) => {
+  selectedCountryId.value = country?.id ?? null;
+  selectedStateId.value = null;
+  props.form.stateOrProvince = null;
+  props.form.city = null;
+};
+
+const handleStateChange = (state: { id?: string } | null) => {
+  selectedStateId.value = state?.id ?? null;
+  props.form.city = null;
+};
 
 const isEmployeeSelectDisabled = computed(
   () =>

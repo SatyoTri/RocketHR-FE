@@ -1,153 +1,186 @@
 <template>
-  <div class="superadmin-page container is-fluid px-0 py-0">
+  <section class="space-y-5">
     <!-- Header -->
-    <div
-      class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-5"
-    >
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="title is-4 mb-1 has-text-weight-bold">
+        <h1 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
           Manajemen Tenant (Super Admin)
         </h1>
-        <p class="subtitle is-6 has-text-grey mb-0">
-          Kelola perusahaan SaaS, kuota karyawan aktif, paket langganan, dan
-          status akses tenant.
+        <p class="mt-0.5 text-xs text-ink-muted">
+          Kelola perusahaan SaaS, kuota karyawan aktif, paket langganan, dan status akses tenant.
         </p>
       </div>
-      <div class="buttons mt-2">
-        <button
-          class="button is-light"
-          :class="{ 'is-loading': store.loading }"
+      <div class="flex items-center gap-2">
+        <Button
+          color="secondary"
+          size="small"
+          icon-left="fas fa-sync-alt"
+          :loading="store.loading"
           @click="loadCompanies"
         >
-          <span class="icon is-small"><i class="fas fa-sync-alt"></i></span>
-          <span>Refresh</span>
-        </button>
-        <button
-          class="button is-info has-text-weight-semibold"
+          Refresh
+        </Button>
+        <Button
+          color="info"
+          size="small"
+          icon-left="fas fa-plus"
           @click="openCreateModal"
         >
-          <span class="icon is-small"><i class="fas fa-plus"></i></span>
-          <span>Tambah Perusahaan Baru</span>
-        </button>
+          Tambah Perusahaan Baru
+        </Button>
       </div>
     </div>
 
-    <!-- Summary Cards -->
-    <div class="columns is-variable is-3 mb-4">
-      <div class="column">
-        <div class="box summary-card">
-          <p class="is-size-7 has-text-grey">Total Tenant</p>
-          <p class="title is-4 mb-0">{{ store.companies.length }}</p>
-        </div>
+    <!-- Summary KPI Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+        <p class="text-xs font-semibold text-ink-muted">Total Tenant</p>
+        <p class="mt-1.5 font-display text-3xl font-extrabold tabular-nums text-brand-primary">
+          {{ store.companies.length }}
+        </p>
       </div>
-      <div class="column">
-        <div class="box summary-card">
-          <p class="is-size-7 has-text-grey">Aktif / Trial</p>
-          <p class="title is-4 mb-0 has-text-success">{{ activeCount }}</p>
-        </div>
+      <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+        <p class="text-xs font-semibold text-ink-muted">Aktif / Trial</p>
+        <p class="mt-1.5 font-display text-3xl font-extrabold tabular-nums text-semantic-success-ink">
+          {{ activeCount }}
+        </p>
       </div>
-      <div class="column">
-        <div class="box summary-card">
-          <p class="is-size-7 has-text-grey">Suspended</p>
-          <p class="title is-4 mb-0 has-text-danger">{{ suspendedCount }}</p>
-        </div>
+      <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+        <p class="text-xs font-semibold text-ink-muted">Suspended</p>
+        <p class="mt-1.5 font-display text-3xl font-extrabold tabular-nums text-semantic-danger-ink">
+          {{ suspendedCount }}
+        </p>
       </div>
-      <div class="column">
-        <div class="box summary-card">
-          <p class="is-size-7 has-text-grey">Total Karyawan Aktif</p>
-          <p class="title is-4 mb-0 has-text-info">{{ totalEmployees }}</p>
-        </div>
+      <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+        <p class="text-xs font-semibold text-ink-muted">Total Karyawan Aktif</p>
+        <p class="mt-1.5 font-display text-3xl font-extrabold tabular-nums text-brand-action">
+          {{ totalEmployees }}
+        </p>
       </div>
     </div>
 
     <!-- Alert Feedback -->
     <div
       v-if="feedbackMessage"
-      class="notification is-light mb-4"
-      :class="feedbackType === 'error' ? 'is-danger' : 'is-success'"
+      class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium"
+      :class="
+        feedbackType === 'error'
+          ? 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink'
+          : 'border-semantic-success-border bg-semantic-success-soft text-semantic-success-ink'
+      "
     >
-      <button class="delete" @click="feedbackMessage = ''"></button>
-      {{ feedbackMessage }}
+      <div class="flex items-center gap-2">
+        <i
+          :class="
+            feedbackType === 'error'
+              ? 'fas fa-exclamation-circle'
+              : 'fas fa-check-circle'
+          "
+        ></i>
+        <span>{{ feedbackMessage }}</span>
+      </div>
+      <button
+        type="button"
+        class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100"
+        @click="feedbackMessage = ''"
+      >
+        <i class="fas fa-times"></i>
+      </button>
     </div>
 
-    <!-- Tenant Table -->
-    <div class="box p-4">
-      <div v-if="store.loading" class="has-text-centered py-6">
-        <span class="icon is-large has-text-info">
-          <i class="fas fa-spinner fa-spin fa-2x"></i>
-        </span>
-        <p class="mt-2 has-text-grey is-size-7">Memuat daftar perusahaan...</p>
+    <!-- Tenant Table Card -->
+    <div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+      <div
+        v-if="store.loading"
+        class="flex flex-col items-center justify-center gap-2.5 py-14 text-ink-muted"
+      >
+        <i class="fas fa-circle-notch fa-spin text-2xl text-brand-primary"></i>
+        <p class="text-xs font-medium">Memuat daftar perusahaan...</p>
       </div>
 
-      <div v-else-if="store.companies.length === 0" class="has-text-centered py-6">
-        <p class="has-text-grey">Belum ada perusahaan tenant yang terdaftar.</p>
-      </div>
+      <EmptyState
+        v-else-if="store.companies.length === 0"
+        title="Belum Ada Tenant"
+        description="Belum ada perusahaan tenant yang terdaftar. Klik Tambah Perusahaan Baru untuk onboarding."
+      />
 
-      <div v-else class="table-container">
-        <table class="table is-fullwidth is-hoverable is-striped is-vcentered">
+      <div v-else class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm tabular-nums">
           <thead>
-            <tr>
-              <th>Perusahaan</th>
-              <th>Kode</th>
-              <th>Paket</th>
-              <th>Kuota Karyawan</th>
-              <th>Status</th>
-              <th class="has-text-right">Aksi</th>
+            <tr class="border-b border-border bg-surface-subtle">
+              <th class="px-5 py-3.5 text-xs font-bold text-ink-primary">Perusahaan</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Kode</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Paket</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Kuota Karyawan</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Status</th>
+              <th class="px-5 py-3.5 text-right text-xs font-bold text-ink-primary">Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr v-for="company in store.companies" :key="company.id">
-              <td>
-                <p class="has-text-weight-semibold mb-0">{{ company.name }}</p>
-                <p class="is-size-7 has-text-grey">{{ company.id }}</p>
+          <tbody class="divide-y divide-border/70">
+            <tr
+              v-for="company in store.companies"
+              :key="company.id"
+              class="transition-colors hover:bg-canvas/70"
+            >
+              <td class="px-5 py-3.5">
+                <p class="font-semibold text-ink-primary">{{ company.name }}</p>
+                <p class="text-[11px] text-ink-muted">{{ company.id }}</p>
               </td>
-              <td>
-                <span class="tag is-light has-text-weight-semibold">
+              <td class="px-4 py-3.5">
+                <span class="inline-flex rounded-md border border-border bg-surface-subtle px-2.5 py-0.5 text-xs font-semibold text-ink-primary">
                   {{ company.code }}
                 </span>
               </td>
-              <td>
-                <span class="tag is-info is-light">
+              <td class="px-4 py-3.5">
+                <span class="inline-flex rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-action">
                   {{ company.planName || company.planCode || 'Default' }}
                 </span>
               </td>
-              <td style="min-width: 180px">
-                <div class="is-flex is-justify-content-space-between is-size-7 mb-1">
-                  <span>
-                    <strong>{{ company.activeEmployeeCount }}</strong> /
-                    {{ company.maxEmployees }}
+              <td class="min-w-[190px] px-4 py-3.5">
+                <div class="mb-1.5 flex items-center justify-between text-xs">
+                  <span class="text-ink-secondary">
+                    <strong class="font-semibold text-ink-primary">{{ company.activeEmployeeCount }}</strong>
+                    / {{ company.maxEmployees }}
                   </span>
-                  <span>{{ quotaPercent(company) }}%</span>
+                  <span class="font-semibold text-ink-muted">{{ quotaPercent(company) }}%</span>
                 </div>
-                <progress
-                  class="progress is-small mb-0"
-                  :class="quotaBarClass(company)"
-                  :value="company.activeEmployeeCount"
-                  :max="Math.max(company.maxEmployees, 1)"
-                ></progress>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
+                  <div
+                    class="h-full rounded-full transition-all duration-300"
+                    :class="quotaBarClass(company)"
+                    :style="{ width: `${quotaPercent(company)}%` }"
+                  ></div>
+                </div>
               </td>
-              <td>
-                <span class="tag has-text-weight-semibold" :class="statusTagClass(company.status)">
+              <td class="px-4 py-3.5">
+                <span
+                  class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  :class="statusBadgeClass(company.status)"
+                >
                   {{ company.status }}
                 </span>
               </td>
-              <td class="has-text-right">
-                <button
+              <td class="px-5 py-3.5 text-right">
+                <Button
                   v-if="company.status !== 'SUSPENDED'"
-                  class="button is-small is-danger is-light"
+                  color="danger"
+                  light
+                  size="small"
                   :disabled="store.submitting"
                   @click="handleToggleStatus(company, 'SUSPENDED')"
                 >
                   Suspend
-                </button>
-                <button
+                </Button>
+                <Button
                   v-else
-                  class="button is-small is-success is-light"
+                  color="success"
+                  light
+                  size="small"
                   :disabled="store.submitting"
                   @click="handleToggleStatus(company, 'ACTIVE')"
                 >
                   Aktifkan
-                </button>
+                </Button>
               </td>
             </tr>
           </tbody>
@@ -156,166 +189,181 @@
     </div>
 
     <!-- Modal: Onboarding Perusahaan Baru -->
-    <div class="modal" :class="{ 'is-active': showCreateModal }">
-      <div class="modal-background" @click="closeCreateModal"></div>
-      <div class="modal-card">
-        <header class="modal-card-head">
-          <p class="modal-card-title is-size-5 has-text-weight-bold">
-            Onboarding Perusahaan Baru
-          </p>
-          <button
-            class="delete"
-            aria-label="close"
-            @click="closeCreateModal"
-          ></button>
-        </header>
-
-        <form @submit.prevent="handleCreateCompany">
-          <section class="modal-card-body">
-            <div
-              v-if="modalError"
-              class="notification is-danger is-light is-size-7 p-3 mb-4"
-            >
-              {{ modalError }}
+    <Teleport to="body">
+      <div
+        v-if="showCreateModal"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-brand-primary/35 p-4 backdrop-blur-xs"
+        @click.self="closeCreateModal"
+      >
+        <div
+          class="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-modal"
+        >
+          <header class="flex items-center justify-between border-b border-border px-6 py-4">
+            <div>
+              <h2 class="font-display text-base font-bold text-brand-primary">
+                Onboarding Perusahaan Baru
+              </h2>
+              <p class="mt-0.5 text-xs text-ink-muted">
+                Buat tenant baru beserta akun Admin HR awal
+              </p>
             </div>
-
-            <p class="is-size-7 has-text-weight-bold has-text-info mb-3">
-              1. INFORMASI PERUSAHAAN
-            </p>
-            <div class="columns is-variable is-2 mb-0">
-              <div class="column is-7">
-                <div class="field">
-                  <label class="label is-small">Nama Perusahaan *</label>
-                  <input
-                    v-model="form.name"
-                    class="input is-small"
-                    type="text"
-                    placeholder="PT Maju Bersama"
-                    required
-                  />
-                </div>
-              </div>
-              <div class="column is-5">
-                <div class="field">
-                  <label class="label is-small">Kode Unik *</label>
-                  <input
-                    v-model="form.code"
-                    class="input is-small"
-                    type="text"
-                    placeholder="MAJU"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="columns is-variable is-2 mb-3">
-              <div class="column is-4">
-                <div class="field">
-                  <label class="label is-small">Paket Langganan</label>
-                  <div class="select is-small is-fullwidth">
-                    <select v-model="form.planCode">
-                      <option value="STARTER">STARTER</option>
-                      <option value="ENTERPRISE">ENTERPRISE</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div class="column is-4">
-                <div class="field">
-                  <label class="label is-small">Status Awal</label>
-                  <div class="select is-small is-fullwidth">
-                    <select v-model="form.status">
-                      <option value="ACTIVE">ACTIVE</option>
-                      <option value="TRIAL">TRIAL</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div class="column is-4">
-                <div class="field">
-                  <label class="label is-small">Kuota Karyawan</label>
-                  <input
-                    v-model.number="form.maxEmployees"
-                    class="input is-small"
-                    type="number"
-                    min="1"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-
-            <hr class="my-3" />
-            <p class="is-size-7 has-text-weight-bold has-text-info mb-3">
-              2. AKUN ADMIN HR PERTAMA
-            </p>
-
-            <div class="columns is-variable is-2 mb-0">
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label is-small">Username Admin HR *</label>
-                  <input
-                    v-model="form.adminUsername"
-                    class="input is-small"
-                    type="text"
-                    placeholder="hradmin.maju"
-                    required
-                  />
-                </div>
-              </div>
-              <div class="column is-6">
-                <div class="field">
-                  <label class="label is-small">Email Admin HR *</label>
-                  <input
-                    v-model="form.adminEmail"
-                    class="input is-small"
-                    type="email"
-                    placeholder="hr@maju.co.id"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="label is-small">Password Awal (min. 8 karakter) *</label>
-              <input
-                v-model="form.adminPassword"
-                class="input is-small"
-                type="password"
-                minlength="8"
-                placeholder="Minimal 8 karakter"
-                required
-              />
-            </div>
-          </section>
-
-          <footer class="modal-card-foot is-justify-content-flex-end">
             <button
               type="button"
-              class="button is-small"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+              aria-label="close"
               @click="closeCreateModal"
             >
-              Batal
+              <i class="fas fa-times text-sm"></i>
             </button>
-            <button
-              type="submit"
-              class="button is-small is-info has-text-weight-semibold"
-              :class="{ 'is-loading': store.submitting }"
-              :disabled="store.submitting"
-            >
-              Buat Perusahaan &amp; Seed Data Default
-            </button>
-          </footer>
-        </form>
+          </header>
+
+          <form @submit.prevent="handleCreateCompany" class="flex flex-1 flex-col overflow-hidden">
+            <section class="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+              <div
+                v-if="modalError"
+                class="flex items-start gap-2 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
+              >
+                <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+                <span>{{ modalError }}</span>
+              </div>
+
+              <div class="space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-action">
+                  1. Informasi Perusahaan
+                </p>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
+                  <div class="sm:col-span-7">
+                    <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                      Nama Perusahaan <span class="text-semantic-danger">*</span>
+                    </label>
+                    <input
+                      v-model="form.name"
+                      class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink-primary placeholder:text-ink-subtle focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                      type="text"
+                      placeholder="PT Maju Bersama"
+                      required
+                    />
+                  </div>
+                  <div class="sm:col-span-5">
+                    <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                      Kode Unik <span class="text-semantic-danger">*</span>
+                    </label>
+                    <input
+                      v-model="form.code"
+                      class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink-primary placeholder:text-ink-subtle focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                      type="text"
+                      placeholder="MAJU"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div>
+                    <Dropdown
+                      label="Paket Langganan"
+                      v-model="form.planCode"
+                      :options="planOptions"
+                    />
+                  </div>
+                  <div>
+                    <Dropdown
+                      label="Status Awal"
+                      v-model="form.status"
+                      :options="statusOptions"
+                    />
+                  </div>
+                  <div>
+                    <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                      Kuota Karyawan
+                    </label>
+                    <input
+                      v-model.number="form.maxEmployees"
+                      class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium tabular-nums text-ink-primary focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                      type="number"
+                      min="1"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="h-px bg-border"></div>
+
+              <div class="space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-action">
+                  2. Akun Admin HR Pertama
+                </p>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                      Username Admin HR <span class="text-semantic-danger">*</span>
+                    </label>
+                    <input
+                      v-model="form.adminUsername"
+                      class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink-primary placeholder:text-ink-subtle focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                      type="text"
+                      placeholder="hradmin.maju"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                      Email Admin HR <span class="text-semantic-danger">*</span>
+                    </label>
+                    <input
+                      v-model="form.adminEmail"
+                      class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink-primary placeholder:text-ink-subtle focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                      type="email"
+                      placeholder="hr@maju.co.id"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                    Password Awal (min. 8 karakter) <span class="text-semantic-danger">*</span>
+                  </label>
+                  <input
+                    v-model="form.adminPassword"
+                    class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium text-ink-primary placeholder:text-ink-subtle focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                    type="password"
+                    minlength="8"
+                    placeholder="Minimal 8 karakter"
+                    required
+                  />
+                </div>
+              </div>
+            </section>
+
+            <footer class="flex items-center justify-end gap-2 border-t border-border bg-canvas px-6 py-3.5">
+              <Button color="secondary" size="small" @click="closeCreateModal">
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                color="primary"
+                size="small"
+                :loading="store.submitting"
+              >
+                Buat Perusahaan &amp; Seed Data Default
+              </Button>
+            </footer>
+          </form>
+        </div>
       </div>
-    </div>
-  </div>
+    </Teleport>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue';
+import Button from '@/components/~global/Button.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
+import EmptyState from '@/components/~global/error/EmptyState.vue';
 import {
   CompanyStatus,
   SuperAdminCompanyDto,
@@ -328,6 +376,16 @@ const showCreateModal = ref(false);
 const modalError = ref('');
 const feedbackMessage = ref('');
 const feedbackType = ref<'success' | 'error'>('success');
+
+const planOptions = [
+  { value: 'STARTER', label: 'STARTER' },
+  { value: 'ENTERPRISE', label: 'ENTERPRISE' },
+];
+
+const statusOptions = [
+  { value: 'ACTIVE', label: 'ACTIVE' },
+  { value: 'TRIAL', label: 'TRIAL' },
+];
 
 const form = reactive({
   name: '',
@@ -426,25 +484,22 @@ const quotaPercent = (company: SuperAdminCompanyDto) => {
 
 const quotaBarClass = (company: SuperAdminCompanyDto) => {
   const pct = quotaPercent(company);
-  if (pct >= 90) return 'is-danger';
-  if (pct >= 75) return 'is-warning';
-  return 'is-info';
+  if (pct >= 90) return 'bg-semantic-danger';
+  if (pct >= 75) return 'bg-semantic-warning';
+  return 'bg-brand-action';
 };
 
-const statusTagClass = (status: CompanyStatus) => {
-  if (status === 'ACTIVE') return 'is-success is-light';
-  if (status === 'TRIAL') return 'is-warning is-light';
-  return 'is-danger is-light';
+const statusBadgeClass = (status: CompanyStatus) => {
+  if (status === 'ACTIVE') {
+    return 'bg-semantic-success-soft text-semantic-success-ink';
+  }
+  if (status === 'TRIAL') {
+    return 'bg-semantic-warning-soft text-semantic-warning-ink';
+  }
+  return 'bg-semantic-danger-soft text-semantic-danger-ink';
 };
 
 onMounted(() => {
   loadCompanies();
 });
 </script>
-
-<style scoped>
-.summary-card {
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
-}
-</style>

@@ -22,18 +22,26 @@
     line-height: 1.5;
   }
 
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
   /* Crisp aligned numerals for tables, payroll figures, and dates */
   table {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Accessible Emerald focus ring baseline */
+  /* Accessible Indigo focus ring baseline */
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-brand-ring);
     outline-offset: 2px;
   }
 
-  /* Subtle enterprise scrollbars */
+  /* Subtle modern scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;

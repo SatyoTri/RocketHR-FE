@@ -1,97 +1,105 @@
 <template>
-  <div class="portal-container container is-fluid px-0 py-0">
-    <main class="main-content">
-      <!-- Top Section Grid -->
-      <div class="top-section columns is-variable is-4 mb-5">
-        <div class="column">
-          <PortalGreetingBanner
-            class="greeting-banner h-100"
-            @view-detail="handleViewDetail"
-          />
-        </div>
-        <div class="column is-6-desktop is-12-tablet">
-          <PortalAnnouncements
-            class="announcements-section h-100"
-            @view-all="handleViewAllAnnouncements"
-          />
-        </div>
+  <div class="space-y-8">
+    <!-- Top Hero & Announcements Grid -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <PortalGreetingBanner
+          class="h-full"
+          @view-detail="handleViewDetail"
+        />
       </div>
+      <div class="lg:col-span-6">
+        <PortalAnnouncements
+          class="h-full"
+          @view-all="handleViewAllAnnouncements"
+        />
+      </div>
+    </div>
 
-      <!-- Super Admin Quick Banner -->
-      <div
-        v-if="authStore.isSuperAdmin"
-        class="notification is-info is-light is-flex is-justify-content-space-between is-align-items-center mb-4"
-      >
+    <!-- Super Admin Quick Banner -->
+    <div
+      v-if="authStore.isSuperAdmin"
+      class="superadmin-banner flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+    >
+      <div class="flex items-start gap-3.5">
+        <div class="superadmin-icon flex shrink-0 items-center justify-center">
+          <i class="fas fa-shield-alt text-base text-white"></i>
+        </div>
         <div>
-          <p class="has-text-weight-bold mb-1">Mode Platform Super Admin</p>
-          <p class="is-size-7 mb-0">
+          <p class="font-display text-sm font-bold text-brand-primary">
+            Mode Platform Super Admin
+          </p>
+          <p class="mt-0.5 text-xs text-ink-secondary">
             Kelola seluruh perusahaan tenant, paket langganan, kuota karyawan,
             dan onboarding perusahaan baru.
           </p>
         </div>
+      </div>
+      <Button
+        color="primary"
+        size="small"
+        @click="goTo('/superadmin/companies')"
+      >
+        Buka Manajemen Tenant
+      </Button>
+    </div>
+
+    <!-- All Modules 5-Column Grid Section -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-lg font-bold text-brand-primary">
+          All Modules
+        </h2>
+
         <button
-          class="button is-info is-small has-text-weight-semibold ml-3"
-          @click="goTo('/superadmin/companies')"
+          type="button"
+          class="see-all-btn inline-flex items-center gap-1.5"
+          @click="handleSeeAllModules"
         >
-          Buka Manajemen Tenant
+          <span>See All</span>
+          <i class="fas fa-arrow-right text-[11px]"></i>
         </button>
       </div>
 
-      <!-- Modules Section -->
-      <section class="modules-section mt-4">
-        <!-- Menu Header -->
+      <div
+        class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+      >
         <div
-          class="menu-header is-flex is-justify-content-space-between is-align-items-center mb-4"
+          v-for="(module, idx) in modules"
+          :key="module.key"
+          class="module-card group flex flex-col justify-between"
+          @click="goTo(module.basePath)"
         >
-          <h2 class="title is-5 mb-0 has-text-slate">All Modules</h2>
-          <button
-            class="button is-small is-text p-0 btn-see-all"
-            @click="handleSeeAllModules"
-          >
-            <span>See All</span>
-            <span class="icon is-small ml-1">
-              <i class="fas fa-arrow-right"></i>
-            </span>
-          </button>
-        </div>
-
-        <!-- Menu Grid -->
-        <div class="columns is-multiline is-variable is-3">
-          <div
-            v-for="module in modules"
-            :key="module.key"
-            class="column is-12-mobile is-4-tablet is-one-fifth-desktop"
-          >
+          <div class="flex items-start gap-3">
             <div
-              class="card module-card h-100 p-4 is-flex is-flex-direction-column is-justify-content-space-between container-card"
+              class="module-icon-badge flex shrink-0 items-center justify-center"
+              :class="getModuleIconTone(module.key, idx)"
             >
-              <div class="card-body media mb-1">
-                <div class="media-left mr-3">
-                  <span class="icon is-medium icon-wrap">
-                    <component :is="module.icon" :width="20" :height="20" />
-                  </span>
-                </div>
-                <div class="media-content overflow-hidden">
-                  <p class="title is-6 mb-1 line-clamp-1">{{ module.title }}</p>
-                  <p class="subtitle is-7 has-text-grey line-clamp-2">
-                    {{ module.description }}
-                  </p>
-                </div>
-              </div>
-              <hr class="primary" />
+              <component :is="module.icon" :width="20" :height="20" />
+            </div>
 
-              <Button
-                color="primary"
-                size="small"
-                @click="goTo(module.basePath)"
+            <div class="min-w-0 flex-1">
+              <h3
+                class="font-display text-sm font-bold text-brand-primary line-clamp-1"
               >
-                Open
-              </Button>
+                {{ module.title }}
+              </h3>
+              <p class="mt-1 text-xs leading-snug text-ink-muted line-clamp-2">
+                {{ module.description }}
+              </p>
             </div>
           </div>
+
+          <button
+            type="button"
+            class="btn-open-module mt-5 w-full"
+            @click.stop="goTo(module.basePath)"
+          >
+            Open
+          </button>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -108,6 +116,30 @@ const router = useRouter();
 const authStore = useAuthStore();
 
 const modules = computed(() => getAccessibleModules());
+
+const MODULE_TONES = [
+  'bg-[#EBF3FF] text-[#0056B3]', // Blue
+  'bg-[#E0F2FE] text-[#0284C7]', // Sky
+  'bg-[#FFEDD5] text-[#C2410C]', // Peach / Amber
+  'bg-[#DCFCE7] text-[#15803D]', // Emerald
+  'bg-[#FEF3C7] text-[#B45309]', // Gold / Yellow
+  'bg-[#F1F5F9] text-[#475569]', // Slate
+  'bg-[#E0E7FF] text-[#3730A3]', // Indigo-Blue
+  'bg-[#FCE7F3] text-[#BE185D]', // Rose
+  'bg-[#CCFBF1] text-[#0F766E]', // Teal
+];
+
+const getModuleIconTone = (key: string, idx: number) => {
+  const k = key.toLowerCase();
+  if (k.includes('dashboard')) return MODULE_TONES[0];
+  if (k.includes('personal') || k.includes('employee')) return MODULE_TONES[1];
+  if (k.includes('employment')) return MODULE_TONES[2];
+  if (k.includes('position')) return MODULE_TONES[3];
+  if (k.includes('payroll')) return MODULE_TONES[4];
+  if (k.includes('setting') || k.includes('role')) return MODULE_TONES[5];
+  if (k.includes('report')) return MODULE_TONES[3];
+  return MODULE_TONES[idx % MODULE_TONES.length];
+};
 
 const goTo = (path: string) => {
   if (path) router.push(path);
@@ -127,72 +159,79 @@ const handleSeeAllModules = () => {
 </script>
 
 <style scoped>
-.container-card {
-  background-color: #ffffff;
+.superadmin-banner {
+  background: linear-gradient(135deg, #ebf3ff 0%, #f8fafd 100%);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 16px;
+  padding: 16px 20px;
 }
 
-hr.primary {
+.superadmin-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #002b5b 0%, #0056b3 100%);
+}
+
+.see-all-btn {
   border: none;
-  height: 1px;
-  background-color: var(--color-primary-200);
-}
-/* Utility Height */
-.h-100 {
-  height: 100%;
-}
-
-.has-text-slate {
-  color: #0f172a;
-}
-
-.font-semibold {
+  background: transparent;
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--color-brand-action);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
 }
 
-/* Custom Module Card Adjustments */
+.see-all-btn:hover {
+  background: var(--color-brand-soft);
+}
+
 .module-card {
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 18px;
+  min-height: 148px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .module-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: var(--color-brand-border);
+  box-shadow: var(--shadow-card-hover);
 }
 
-.icon-wrap {
-  color: #334155;
-  font-size: 1.25rem;
+.module-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  transition: transform 0.2s ease;
 }
 
-/* Button See All Hover */
-.btn-see-all {
-  color: #475569 !important;
-  text-decoration: none !important;
+.module-card:hover .module-icon-badge {
+  transform: scale(1.05);
+}
+
+.btn-open-module {
+  background: var(--color-brand-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
   font-weight: 600;
-  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.btn-see-all:hover {
-  color: #0f172a !important;
-}
-
-/* Clamp Text untuk menjaga tinggi kartu konsisten */
-.line-clamp-1 {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.btn-open-module:hover {
+  background: var(--color-brand-hover);
 }
 </style>

@@ -1,11 +1,9 @@
 <template>
-  <div class="layout-root">
+  <div class="portal-layout-root min-h-screen">
     <NavbarComponent />
 
-    <main class="section">
-      <div class="container">
-        <router-view />
-      </div>
+    <main class="mx-auto w-full max-w-[1400px] px-4 pb-14 pt-6 sm:px-8">
+      <router-view />
     </main>
   </div>
 </template>
@@ -25,7 +23,18 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.layout-root {
-  max-height: 100vh;
+.portal-layout-root {
+  background:
+    radial-gradient(
+      900px circle at 15% -10%,
+      rgba(0, 86, 179, 0.06),
+      transparent 55%
+    ),
+    radial-gradient(
+      700px circle at 85% 0%,
+      rgba(245, 166, 35, 0.05),
+      transparent 50%
+    ),
+    var(--color-canvas);
 }
 </style>

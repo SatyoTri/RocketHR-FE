@@ -1,133 +1,132 @@
 <template>
   <div class="navbar-wrapper">
-    <nav class="floating-navbar navbar">
-      <div class="navbar-brand">
-        <router-link to="/" class="navbar-item px-0">
-          <img
-            src="../../assets/mtf-logo 1.png"
-            alt="Logo"
-            class="navbar-logo"
-          />
-        </router-link>
-      </div>
+    <nav class="floating-navbar">
+      <!-- Brand -->
+      <router-link to="/" class="brand-link flex items-center gap-2.5 shrink-0">
+        <div class="brand-mark flex items-center justify-center">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13.5C6.5 10.5 9.5 10.5 12 13C14.5 15.5 17.5 15.5 20 12.5"
+              stroke="#F5A623"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 9.5C6.5 6.5 9.5 6.5 12 9C14.5 11.5 17.5 11.5 20 8.5"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-opacity="0.92"
+            />
+          </svg>
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <span class="brand-wordmark block">RocketHR</span>
+          <span class="brand-sub block">Human Capital Portal</span>
+        </div>
+      </router-link>
 
       <!-- Search Bar -->
       <div class="navbar-search">
         <GlobalSearch class="custom-global-search" />
       </div>
 
-      <!-- User Menu & Dropdown -->
-      <div class="navbar-end is-flex is-align-items-center">
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3 shrink-0">
         <router-link
           v-if="authStore.isSuperAdmin"
           to="/superadmin/companies"
-          class="tag is-info is-light has-text-weight-semibold mr-3 is-hidden-mobile"
+          class="tenant-pill superadmin-pill hidden md:inline-flex items-center gap-1.5"
         >
-          <span class="icon is-small mr-1">
-            <i class="fas fa-shield-alt"></i>
-          </span>
+          <i class="fas fa-shield-alt text-[11px]"></i>
           <span>Super Admin</span>
         </router-link>
         <span
           v-else-if="authStore.currentCompany"
-          class="tag is-light has-text-weight-semibold mr-3 is-hidden-mobile"
+          class="tenant-pill hidden md:inline-flex items-center gap-1.5"
         >
-          <span class="icon is-small mr-1">
-            <i class="fas fa-building"></i>
-          </span>
+          <i class="fas fa-building text-[11px] text-brand-action"></i>
           <span>{{ authStore.currentCompany.name }}</span>
         </span>
 
-        <div
-          class="user-dropdown dropdown is-right"
-          :class="{ 'is-active': dropdownActive }"
-        >
-          <div class="dropdown-trigger">
-            <button
-              class="button is-white user-action-btn is-flex is-align-items-center"
-              aria-haspopup="true"
-              aria-controls="dropdown-menu"
-              @click.prevent="toggleDropdown"
-            >
-              <!-- User Info (Disembunyikan di HP) -->
-              <div class="user-info mr-3 has-text-right is-hidden-mobile">
-                <span
-                  class="user-name is-block has-text-weight-bold has-text-grey-dark is-size-7 mb-0"
-                >
-                  {{ employeeName }}
-                </span>
-                <span class="user-role is-block has-text-grey">
-                  {{ jobTitle }}
-                </span>
-              </div>
-
-              <!-- Avatar Wrapper -->
-              <div class="avatar-wrapper mr-2">
-                <div class="avatar">{{ userInitials }}</div>
-                <div class="status-dot"></div>
-              </div>
-
-              <!-- Arrow Icon -->
-              <span
-                class="icon is-small has-text-grey arrow-icon"
-                :class="{ 'is-rotated': dropdownActive }"
-              >
-                <NavArrowDown width="16" height="16" />
+        <!-- User Dropdown -->
+        <div class="relative">
+          <button
+            type="button"
+            class="user-action-btn flex items-center gap-2.5"
+            aria-haspopup="true"
+            :aria-expanded="dropdownActive"
+            @click.prevent="toggleDropdown"
+          >
+            <div class="hidden text-right md:block">
+              <span class="block text-xs font-bold text-ink-primary leading-tight">
+                {{ employeeName }}
               </span>
-            </button>
-          </div>
+              <span class="block text-[11px] text-ink-muted leading-tight mt-0.5">
+                {{ jobTitle }}
+              </span>
+            </div>
 
-          <!-- Dropdown Content (Diselaraskan dengan Popover Sidebar) -->
-          <div class="dropdown-menu" id="dropdown-menu" role="menu">
-            <div class="dropdown-content user-popover has-background-white">
-              <!-- Profil info untuk versi mobile -->
-              <div
-                class="mobile-user-header is-hidden-tablet px-3 py-2 mb-1 has-text-left"
-              >
-                <p
-                  class="has-text-weight-bold has-text-grey-dark is-size-7 mb-0 line-height-tight"
-                >
+            <div class="avatar-wrapper relative">
+              <div class="avatar">{{ userInitials }}</div>
+              <div class="status-dot"></div>
+            </div>
+
+            <NavArrowDown
+              width="15"
+              height="15"
+              class="arrow-icon text-ink-muted"
+              :class="{ 'is-rotated': dropdownActive }"
+            />
+          </button>
+
+          <Transition name="dropdown-fade">
+            <div v-if="dropdownActive" class="user-popover-menu" role="menu">
+              <div class="mb-1 border-b border-border px-3 py-2 md:hidden">
+                <p class="text-xs font-semibold text-ink-primary">
                   {{ employeeName }}
                 </p>
-                <p class="user-role has-text-grey line-height-tight">
-                  {{ jobTitle }}
-                </p>
+                <p class="text-[11px] text-ink-muted">{{ jobTitle }}</p>
               </div>
-              <hr class="dropdown-divider is-hidden-tablet my-1" />
 
-              <!-- Menu Super Admin -->
-              <a
+              <button
                 v-if="authStore.isSuperAdmin"
-                class="dropdown-item popover-item is-flex is-align-items-center has-text-info has-text-weight-semibold is-size-7"
-                @click.prevent="router.push('/superadmin/companies')"
+                type="button"
+                class="popover-item text-brand-action font-semibold"
+                @click.prevent="goSuperAdmin"
               >
-                <span class="icon is-small mr-2">
-                  <i class="fas fa-building"></i>
-                </span>
+                <i class="fas fa-building w-4 text-center text-xs"></i>
                 <span>Manajemen Tenant</span>
-              </a>
+              </button>
 
-              <!-- Menu Detail Profile -->
-              <a
-                class="dropdown-item popover-item is-flex is-align-items-center has-text-grey-dark has-text-weight-medium is-size-7"
+              <button
+                type="button"
+                class="popover-item"
                 @click.prevent="goProfile"
               >
-                <User width="16" height="16" class="mr-2" />
+                <User width="15" height="15" />
                 <span>Detail Profile</span>
-              </a>
+              </button>
 
-              <hr class="dropdown-divider my-1" />
+              <div class="my-1 h-px bg-border"></div>
 
-              <!-- Menu Logout -->
-              <a
-                class="dropdown-item popover-item logout-item is-flex is-align-items-center has-text-danger has-text-weight-medium is-size-7"
+              <button
+                type="button"
+                class="popover-item logout-item"
                 @click.prevent="handleLogout"
               >
-                <LogOut width="16" height="16" class="mr-2" />
-                <span>Logout</span>
-              </a>
+                <LogOut width="15" height="15" />
+                <span>Sign Out</span>
+              </button>
             </div>
-          </div>
+          </Transition>
         </div>
       </div>
     </nav>
@@ -149,14 +148,13 @@ const router = useRouter();
 const dropdownActive = ref(false);
 
 const employeeName = computed(() => {
-  return userStore.user?.employee?.name || userStore.user?.username || '-';
+  return userStore.user?.employee?.name || userStore.user?.username || 'User';
 });
 
 const jobTitle = computed(() => {
-  return userStore.user?.jobTitle?.name || '-';
+  return userStore.user?.jobTitle?.name || 'Member';
 });
 
-// Mengambil 1-2 huruf inisial dari nama user
 const userInitials = computed(() => {
   const name = employeeName.value;
   if (!name || name === '-') return 'U';
@@ -178,12 +176,16 @@ const goProfile = () => {
   dropdownActive.value = false;
   router.push({ name: 'profile' });
 };
+
+const goSuperAdmin = () => {
+  dropdownActive.value = false;
+  router.push('/superadmin/companies');
+};
 </script>
 
 <style scoped>
-/* Wrapper untuk floating effect */
 .navbar-wrapper {
-  padding: 0.5rem 1rem;
+  padding: 16px 16px 6px;
   display: flex;
   justify-content: center;
   position: sticky;
@@ -191,60 +193,135 @@ const goProfile = () => {
   z-index: 30;
 }
 
-/* Base Floating Pill Navbar */
 .floating-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 50px;
-  padding: 0.5rem 1rem;
+  gap: 16px;
+  border-radius: 16px;
+  padding: 10px 20px;
   width: 100%;
   max-width: 1400px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--color-grey-100);
-  background-color: var(--color-white-100);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
-.navbar-logo {
-  max-height: 2.5rem;
+.brand-link {
+  text-decoration: none;
 }
 
-/* Search Container */
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #002b5b 0%, #003e80 100%);
+  box-shadow: 0 4px 10px -3px rgba(0, 43, 91, 0.35);
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--color-brand-primary);
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-brand-action);
+}
+
 .navbar-search {
   flex: 1;
   display: flex;
   justify-content: center;
-  padding: 0 0.5rem;
+  max-width: 440px;
 }
 
-/* Styling pencarian Bulma */
+:deep(.custom-global-search) {
+  width: 100%;
+}
+
 :deep(.custom-global-search input),
 :deep(.custom-global-search .input) {
-  border-radius: 20px !important;
-  background-color: var(--color-grey-50);
-  border: 1px solid var(--color-grey-200);
+  border-radius: 9999px !important;
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-border);
   width: 100%;
-  min-width: 120px;
   box-shadow: none;
+  font-size: 0.82rem;
+  transition: all 0.15s ease;
 }
 
-/* Tombol Dropdown User */
+:deep(.custom-global-search input:focus),
+:deep(.custom-global-search .input:focus) {
+  background-color: var(--color-surface);
+  border-color: var(--color-brand-action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-ring) 16%, transparent);
+}
+
+.tenant-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink-secondary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.superadmin-pill {
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-border);
+  color: var(--color-brand-action);
+}
+
+.superadmin-pill:hover {
+  background: #dbeafe;
+}
+
 .user-action-btn {
-  border: none;
-  height: auto;
+  border: 1px solid transparent;
   padding: 4px 8px;
-  border-radius: var(--radius-large);
+  border-radius: 12px;
   background: transparent;
-  transition: background-color 0.2s ease;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .user-action-btn:hover {
-  background-color: var(--color-grey-50);
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border);
 }
 
-.user-action-btn:focus,
-.user-action-btn:active {
-  box-shadow: none !important;
+.avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--color-brand-primary);
+  border: 2px solid var(--color-brand-accent);
+  color: #ffffff;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #16a34a;
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
 }
 
 .arrow-icon {
@@ -255,97 +332,64 @@ const goProfile = () => {
   transform: rotate(180deg);
 }
 
-/* Avatar Custom & Status Indicator */
-.avatar-wrapper {
-  position: relative;
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  background-color: var(--color-grey-700);
-  color: var(--color-white-100);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-b1);
-}
-
-.status-dot {
+.user-popover-menu {
   position: absolute;
-  bottom: 0;
   right: 0;
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-green-500);
-  border: 2px solid var(--color-white-100);
-  border-radius: 50%;
-}
-
-.line-height-tight,
-.user-name {
-  line-height: 1.2;
-}
-
-.user-role {
-  font-size: var(--font-size-c3);
-  line-height: 1.2;
-}
-
-/* --- Styling Popover Dropdown (Konsisten dengan Sidebar) --- */
-.dropdown-menu {
-  padding-top: 10px;
-  min-width: 210px;
-}
-
-.user-popover {
-  border-radius: var(--radius-large);
-  border: 1px solid var(--color-grey-200);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  top: calc(100% + 10px);
+  min-width: 215px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-popover);
   padding: 6px;
+  z-index: 40;
 }
 
 .popover-item {
-  background-color: transparent !important;
-  padding: 8px 12px !important;
-  border-radius: 8px;
-  transition: background-color 0.15s ease;
+  display: flex;
   width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .popover-item:hover {
-  background-color: var(--color-grey-100) !important;
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-primary);
+}
+
+.logout-item {
+  color: var(--color-semantic-danger);
 }
 
 .logout-item:hover {
-  background-color: #fff5f5 !important;
+  background: var(--color-semantic-danger-soft);
+  color: var(--color-semantic-danger-ink);
 }
 
-/* --- Media Queries untuk layar Tablet & Desktop --- */
+.dropdown-fade-enter-active,
+.dropdown-fade-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.dropdown-fade-enter-from,
+.dropdown-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
 @media screen and (min-width: 769px) {
   .navbar-wrapper {
-    padding: 0.5rem 2rem;
-  }
-  .floating-navbar {
-    padding: 0.5rem 1.5rem;
-  }
-  .navbar-search {
-    padding: 0 2rem;
-  }
-  :deep(.custom-global-search input),
-  :deep(.custom-global-search .input) {
-    min-width: 300px;
-  }
-  .avatar {
-    width: 40px;
-    height: 40px;
-    font-size: var(--font-size-b1);
-  }
-  .status-dot {
-    width: 12px;
-    height: 12px;
+    padding: 16px 32px 6px;
   }
 }
 </style>

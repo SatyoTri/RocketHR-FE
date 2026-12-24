@@ -34,9 +34,15 @@
       <section class="modal-card-body custom-dialog-body">
         <div class="columns is-multiline">
           <!-- Letter City -->
-          <CompactField
+          <SingleSelect
             label="Letter City"
-            v-model.trim="form.letterCity"
+            v-model="form.letterCity"
+            url="/api/hcadmin/cities"
+            label-key="name"
+            value-key="name"
+            placeholder="Select city..."
+            :searchable="true"
+            :initial-label="form.letterCity"
             column-class="is-12"
             :rules="[requiredRule]"
           />
@@ -151,6 +157,7 @@
 import { reactive, ref, watch } from 'vue';
 import Button from '@/components/~global/Button.vue';
 import CompactField from '@/components/~global/CompactField.vue';
+import SingleSelect from '@/components/~global/SingleSelect.vue';
 import type { LetterResultDTO } from './LetterResultTable.vue';
 import DatePicker from '@/components/~global/DatePicker.vue';
 

@@ -1,58 +1,89 @@
 <template>
   <aside
-    class="sidebar-module has-background-white is-flex is-flex-direction-column"
+    class="sidebar-module flex flex-col"
     :class="{ 'is-closed': !localIsOpen }"
   >
-    <!-- Header -->
-    <header
-      class="sidebar-header is-flex is-align-items-center is-justify-content-space-between px-4 py-3"
-    >
+    <!-- Brand & Header Actions (Search + Collapse) -->
+    <header class="sidebar-header flex items-center justify-between px-4 py-4">
       <RouterLink
         v-if="localIsOpen"
         to="/"
-        class="logo-container is-flex is-align-items-center"
+        class="brand-link flex items-center gap-2.5 min-w-0"
       >
-        <img
-          src="../../assets/mtf-logo 1.png"
-          alt="Mandiri Tunas Finance"
-          class="brand-logo"
-        />
+        <div class="brand-mark flex items-center justify-center shrink-0">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13.5C6.5 10.5 9.5 10.5 12 13C14.5 15.5 17.5 15.5 20 12.5"
+              stroke="#F5A623"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M4 9.5C6.5 6.5 9.5 6.5 12 9C14.5 11.5 17.5 11.5 20 8.5"
+              stroke="#FFFFFF"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-opacity="0.92"
+            />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="brand-name truncate">RocketHR</p>
+          <p class="brand-module truncate">
+            {{ moduleTitle || 'HR Portal' }}
+          </p>
+        </div>
       </RouterLink>
 
-      <div class="header-actions is-flex is-align-items-center">
-        <!-- Tombol Search -->
+      <div class="header-actions flex items-center gap-1">
         <button
           v-if="localIsOpen"
-          class="button is-ghost action-btn p-1 mr-1 is-flex is-align-items-center is-justify-content-center"
-          title="Search"
+          type="button"
+          class="action-btn flex items-center justify-center"
+          title="Quick Search"
           @click="onSearchClick"
         >
-          <Search class="icon-svg" width="20" height="20" />
+          <Search width="17" height="17" />
         </button>
 
-        <!-- Tombol Toggle Sidebar -->
         <button
-          class="button is-ghost action-btn toggle-btn p-1 is-flex is-align-items-center is-justify-content-center"
+          type="button"
+          class="action-btn flex items-center justify-center"
           @click="toggleSidebar"
           :title="localIsOpen ? 'Collapse Sidebar' : 'Expand Sidebar'"
         >
-          <span
-            class="icon is-flex is-align-items-center is-justify-content-center"
-          >
-            <SidebarCollapse
-              :class="{ 'is-collapsed': !localIsOpen }"
-              width="22"
-              height="22"
-              class="icon-svg"
-            />
-          </span>
+          <SidebarCollapse
+            :class="{ 'is-collapsed': !localIsOpen }"
+            width="18"
+            height="18"
+            class="icon-svg"
+          />
         </button>
       </div>
     </header>
 
-    <!-- Content (Menu List) -->
-    <nav class="sidebar-content px-4 py-2">
-      <ul class="menu-list">
+    <!-- Compact Search Icon when Collapsed -->
+    <div v-if="!localIsOpen" class="px-3 pb-2 flex justify-center">
+      <button
+        type="button"
+        class="action-btn flex items-center justify-center"
+        title="Quick Search"
+        @click="onSearchClick"
+      >
+        <Search width="17" height="17" />
+      </button>
+    </div>
+
+    <!-- Navigation Tree -->
+    <nav class="sidebar-content flex-1 overflow-y-auto px-3 py-2">
+      <ul class="space-y-1">
         <SidebarTree
           v-for="item in items"
           :key="item.to || item.label"
@@ -62,21 +93,22 @@
       </ul>
     </nav>
 
-    <!-- Footer -->
-    <footer class="sidebar-footer p-4">
-      <div
+    <!-- Footer: Notifications & User Profile -->
+    <footer class="sidebar-footer px-3 pb-3.5 pt-3">
+      <button
         v-if="localIsOpen"
-        class="notification-card mb-3 p-2 is-flex is-align-items-center"
+        type="button"
+        class="notification-card mb-2.5 flex w-full items-center justify-between px-3 py-2.5"
         @click="onNotificationClick"
       >
-        <span class="icon mr-2">
-          <Bell width="18" height="18" />
+        <span class="flex items-center gap-2.5">
+          <Bell width="16" height="16" class="text-ink-primary" />
+          <span class="text-xs font-semibold text-ink-primary">Notification</span>
         </span>
-        <span class="is-size-7">Notification</span>
 
         <span
           v-if="notificationStore.unreadCount > 0"
-          class="sidebar-notification-badge ml-auto"
+          class="sidebar-notification-badge"
         >
           {{
             notificationStore.unreadCount > 99
@@ -84,74 +116,67 @@
               : notificationStore.unreadCount
           }}
         </span>
-      </div>
+      </button>
 
-      <!-- Dropdown / Popover User Menu -->
-      <div
-        v-if="localIsOpen && showUserMenu"
-        class="user-popover-container mb-2"
-      >
-        <div class="user-popover has-background-white">
-          <ul class="menu-list is-size-7">
-            <li>
-              <a
-                class="popover-item is-flex is-align-items-center has-text-grey-dark has-text-weight-medium"
-                @click="onDetailProfile"
-              >
-                <User width="16" height="16" class="mr-2" />
-                <span>Detail Profile</span>
-              </a>
-            </li>
-            <li class="my-1">
-              <hr class="dropdown-divider my-1" />
-            </li>
-            <li>
-              <a
-                class="popover-item logout-item is-flex is-align-items-center has-text-danger has-text-weight-medium"
-                @click="handleLogout"
-              >
-                <LogOut width="16" height="16" class="mr-2" />
-                <span>Logout</span>
-              </a>
-            </li>
-          </ul>
+      <!-- User Popover -->
+      <Transition name="popover-fade">
+        <div
+          v-if="localIsOpen && showUserMenu"
+          class="user-popover-container"
+        >
+          <div class="user-popover">
+            <button
+              type="button"
+              class="popover-item flex w-full items-center gap-2.5"
+              @click="onDetailProfile"
+            >
+              <User width="16" height="16" />
+              <span>Detail Profile</span>
+            </button>
+            <div class="popover-divider my-1"></div>
+            <button
+              type="button"
+              class="popover-item logout-item flex w-full items-center gap-2.5"
+              @click="handleLogout"
+            >
+              <LogOut width="16" height="16" />
+              <span>Sign Out</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </Transition>
 
-      <!-- User Profile Card Trigger -->
-      <div
-        class="user-profile-card is-flex is-align-items-center p-2"
-        :class="{ 'is-justify-content-center': !localIsOpen }"
+      <!-- User Profile Card -->
+      <button
+        type="button"
+        class="user-profile-card flex w-full items-center text-left"
+        :class="localIsOpen ? 'gap-2.5 p-2' : 'justify-center p-1.5'"
         @click="showUserMenu = !showUserMenu"
       >
-        <div class="avatar-wrapper is-relative">
-          <img
-            src="https://ui-avatars.com/api/?name=Ujang+Maman&background=random"
-            alt="User Avatar"
-            class="avatar"
-          />
+        <div class="avatar-wrapper relative shrink-0">
+          <div class="avatar-initials flex items-center justify-center">
+            {{ userInitials }}
+          </div>
           <span class="status-indicator"></span>
         </div>
 
-        <div v-if="localIsOpen" class="user-details ml-3 is-flex-grow-1">
-          <p
-            class="has-text-weight-bold has-text-grey-dark is-size-7 mb-0 line-height-tight"
-          >
+        <div v-if="localIsOpen" class="min-w-0 flex-1">
+          <p class="truncate text-xs font-bold text-ink-primary">
             {{ employeeName }}
           </p>
-          <p class="user-role has-text-grey line-height-tight">
+          <p class="truncate text-[11px] text-ink-muted">
             {{ jobTitle }}
           </p>
         </div>
 
-        <span
+        <NavArrowDown
           v-if="localIsOpen"
-          class="icon is-small has-text-grey arrow-icon"
+          width="15"
+          height="15"
+          class="arrow-icon shrink-0 text-ink-muted"
           :class="{ 'is-rotated': showUserMenu }"
-        >
-          <NavArrowDown width="16" height="16" />
-        </span>
-      </div>
+        />
+      </button>
     </footer>
   </aside>
 </template>
@@ -189,11 +214,19 @@ const userStore = useUserStore();
 const notificationStore = useNotificationStore();
 
 const employeeName = computed(() => {
-  return userStore.user?.employee?.name || userStore.user?.username || '-';
+  return userStore.user?.employee?.name || userStore.user?.username || 'User';
 });
 
 const jobTitle = computed(() => {
-  return userStore.user?.jobTitle?.name || '-';
+  return userStore.user?.jobTitle?.name || 'Staff · HR Portal';
+});
+
+const userInitials = computed(() => {
+  const name = employeeName.value;
+  if (!name || name === '-') return 'U';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
 });
 
 const emit = defineEmits([
@@ -234,7 +267,7 @@ const onNotificationClick = () => {
 
 const onDetailProfile = () => {
   showUserMenu.value = false;
-  router.push('/profile'); // Sesuaikan dengan route halaman profile Anda
+  router.push('/profile');
 };
 
 const authStore = useAuthStore();
@@ -244,71 +277,72 @@ const handleLogout = () => {
 </script>
 
 <style scoped>
-.sidebar-notification-badge {
-  background-color: var(--color-red-500);
-  color: white;
-  font-size: 10px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .sidebar-module {
   height: 100vh;
-  width: 317px;
-  border-right: 1px solid var(--color-grey-200);
-  transition: width 0.3s ease;
+  width: 256px;
+  flex-shrink: 0;
+  background: var(--color-sidebar-bg);
+  border-right: 1px solid var(--color-sidebar-border);
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--color-sidebar-ink);
 }
 
 .sidebar-module.is-closed {
-  width: 72px;
+  width: 74px;
 }
 
 .sidebar-header {
-  min-height: 72px;
+  min-height: 68px;
+  border-bottom: 1px solid transparent;
 }
 
-.logo-container {
-  margin-left: 14px;
+.brand-link {
+  text-decoration: none;
 }
 
-.brand-logo {
-  max-height: 36px;
-  object-fit: contain;
-  display: block;
-}
-
-.header-actions .action-btn {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  height: 36px;
+.brand-mark {
   width: 36px;
-  border-radius: var(--radius-container);
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #002b5b 0%, #003e80 100%);
+  box-shadow: 0 4px 10px -3px rgba(0, 43, 91, 0.35);
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-brand-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.brand-module {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-brand-action);
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+.action-btn {
+  height: 32px;
+  width: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink-muted);
   cursor: pointer;
-  transition: all 0.2s ease;
-  color: var(--color-grey-500);
+  transition: all 0.15s ease;
 }
 
-.header-actions .action-btn .icon-svg {
-  color: var(--color-grey-500);
-  transition: color 0.2s ease;
+.action-btn:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-brand-primary);
 }
 
-.header-actions .action-btn:hover {
-  background-color: var(--color-grey-100);
-}
-
-.header-actions .action-btn:hover .icon-svg {
-  color: var(--color-primary-800);
-}
-
-.sidebar-content {
-  overflow-y: auto;
-  flex-grow: 1;
+.icon-svg.is-collapsed {
+  transform: rotate(180deg);
 }
 
 .sidebar-content::-webkit-scrollbar {
@@ -316,32 +350,82 @@ const handleLogout = () => {
 }
 
 .sidebar-content::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.1);
-  border-radius: var(--radius-control);
+  background-color: var(--color-border-strong);
+  border-radius: 9999px;
 }
 
-/* Tambahkan position: relative agar popover terikat pada footer */
 .sidebar-footer {
   position: relative;
+  border-top: 1px solid var(--color-border);
 }
 
 .notification-card {
-  border: 1px solid var(--color-grey-200);
-  border-radius: 20px;
-  color: var(--color-grey-500);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
   cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.notification-card:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-brand-border);
+}
+
+.sidebar-notification-badge {
+  background: #b45309;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  line-height: 1;
 }
 
 .user-profile-card {
-  border: 1px solid var(--color-grey-200);
-  border-radius: var(--radius-large);
+  background: var(--color-sidebar-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.2s;
-  user-select: none;
+  transition: all 0.15s ease;
 }
 
 .user-profile-card:hover {
-  background-color: var(--color-grey-50);
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand-border);
+}
+
+.avatar-wrapper {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar-initials {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: var(--color-brand-primary);
+  border: 2px solid var(--color-brand-accent);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #16a34a;
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
 }
 
 .arrow-icon {
@@ -352,86 +436,71 @@ const handleLogout = () => {
   transform: rotate(180deg);
 }
 
-.avatar-wrapper {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.status-indicator {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
-  background-color: var(--color-green-500);
-  border: 2px solid var(--color-white-100);
-  border-radius: 50%;
-}
-
-.line-height-tight {
-  line-height: 1.2;
-}
-
-.user-role {
-  font-size: var(--font-size-c3);
-}
-
-/* Positioning Popover tepat di atas user-profile-card */
 .user-popover-container {
   position: absolute;
-  bottom: 72px; /* Sesuaikan tinggi card + padding footer */
-  left: 16px;
-  right: 16px;
-  z-index: 20;
+  bottom: 74px;
+  left: 12px;
+  right: 12px;
+  z-index: 30;
 }
 
 .user-popover {
-  border-radius: var(--radius-large);
-  border: 1px solid var(--color-grey-200);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-popover);
   padding: 6px;
 }
 
 .popover-item {
-  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
   border-radius: 8px;
-  transition: background-color 0.15s ease;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .popover-item:hover {
-  background-color: var(--color-grey-100);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink-primary);
+}
+
+.popover-divider {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.logout-item {
+  color: var(--color-semantic-danger);
 }
 
 .logout-item:hover {
-  background-color: #fff5f5;
+  background: var(--color-semantic-danger-soft);
+  color: var(--color-semantic-danger-ink);
 }
 
-/* Closed State Overrides */
+.popover-fade-enter-active,
+.popover-fade-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.popover-fade-enter-from,
+.popover-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
 .is-closed .sidebar-header {
   justify-content: center;
   padding: 1rem 0.5rem;
 }
 
-.is-closed .header-actions {
-  width: 100%;
-  justify-content: center;
-}
-
-.is-closed .sidebar-content {
-  padding-left: 8px !important;
-  padding-right: 8px !important;
-}
-
 .is-closed .user-profile-card {
-  padding: 0.5rem;
+  background: transparent;
   border-color: transparent;
 }
 </style>

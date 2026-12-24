@@ -46,10 +46,16 @@
         column-class="is-4"
       />
 
-      <CompactField
+      <SingleSelect
         label="Bank City"
         v-model="form.bankCity"
+        url="/api/hcadmin/cities"
+        label-key="name"
+        value-key="name"
+        placeholder="Select city..."
+        :searchable="true"
         :disabled="!isEditMode"
+        :initial-label="form.bankCity"
         column-class="is-4"
       />
 

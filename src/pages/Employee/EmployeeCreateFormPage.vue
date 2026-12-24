@@ -43,6 +43,7 @@ import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
 import type { Employee } from '@/components/employee/Employee';
 
 import { api } from '@/boot/axios';
+import type { DefaultResponse } from '@/types/response';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import { uploadEmployeePhoto } from '@/components/employee/uploadEmployeePhoto';
@@ -178,11 +179,15 @@ const handleSave = async () => {
   let createdEmployee: Employee | null = null;
 
   try {
-    const response = await api.post<Employee>('/api/hcadmin/employees', form);
-    createdEmployee = response;
+    const response = await api.post<DefaultResponse<Employee>>(
+      '/api/hcadmin/employees',
+      form
+    );
+    createdEmployee = response?.data ?? (response as unknown as Employee);
 
     if (pendingPhotoFile.value) {
-      if (!response.id) {
+      const createdId = createdEmployee?.id || createdEmployee?.employeeId;
+      if (!createdId) {
         notify({
           type: 'error',
           message:
@@ -192,7 +197,7 @@ const handleSave = async () => {
         return;
       }
 
-      await uploadEmployeePhoto(response.id, pendingPhotoFile.value);
+      await uploadEmployeePhoto(createdId, pendingPhotoFile.value);
       pendingPhotoFile.value = null;
     }
 

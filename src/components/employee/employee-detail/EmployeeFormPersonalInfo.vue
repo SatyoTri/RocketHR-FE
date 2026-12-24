@@ -358,7 +358,8 @@ const handleCropSuccess = async (finalCroppedUrl: string) => {
     const imageBytes = Uint8Array.from(atob(encodedImage), (character) =>
       character.charCodeAt(0)
     );
-    const photoFile = new File([imageBytes], 'profile-photo.png', {
+    const ext = contentType === 'image/jpeg' ? 'jpg' : 'png';
+    const photoFile = new File([imageBytes], `profile-photo.${ext}`, {
       type: contentType,
     });
 

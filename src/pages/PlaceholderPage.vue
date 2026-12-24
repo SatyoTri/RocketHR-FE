@@ -1,15 +1,25 @@
 <template>
-  <div class="placeholder-page">
-    <div class="placeholder-card">
-      <div class="placeholder-icon">
-        <i class="fas fa-hammer"></i>
+  <div class="flex min-h-[60vh] items-center justify-center px-4">
+    <div
+      class="w-full max-w-md rounded-2xl border border-dashed border-brand-border bg-surface px-10 py-12 text-center shadow-card"
+    >
+      <div
+        class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand-action"
+      >
+        <i class="fas fa-hammer text-xl"></i>
       </div>
-      <h2 class="placeholder-title">Under Construction</h2>
-      <p class="placeholder-desc">
+      <h2 class="font-display text-lg font-bold text-brand-primary">
+        Under Construction
+      </h2>
+      <p class="mt-2 text-xs leading-relaxed text-ink-muted">
         This page is not yet implemented.<br />
         Create
-        <code>src/pages/{{ capModule }}/{{ capPage }}Page.vue</code> to get
-        started.
+        <code
+          class="rounded bg-brand-soft px-1.5 py-0.5 text-[11px] font-semibold text-brand-action"
+        >
+          src/pages/{{ capModule }}/{{ capPage }}Page.vue
+        </code>
+        to get started.
       </p>
     </div>
   </div>
@@ -30,62 +40,3 @@ const capModule = computed(() =>
 );
 const capPage = computed(() => capitalize(route.path.split('/').pop() ?? ''));
 </script>
-
-<style scoped>
-.placeholder-page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60vh;
-}
-
-.placeholder-card {
-  text-align: center;
-  padding: 48px 40px;
-  background: #fff;
-  border-radius: 16px;
-  border: 1.5px dashed #e8eaf0;
-  max-width: 480px;
-}
-
-.placeholder-icon {
-  width: 64px;
-  height: 64px;
-  background: linear-gradient(135deg, #89b4fa22, #cba6f722);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-}
-
-.placeholder-icon i {
-  font-size: 26px;
-  background: linear-gradient(135deg, #89b4fa, #cba6f7);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.placeholder-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #1e1e2e;
-  margin: 0 0 10px;
-}
-
-.placeholder-desc {
-  font-size: 13.5px;
-  color: #6c7086;
-  line-height: 1.6;
-  margin: 0;
-}
-
-code {
-  background: #f0f2f8;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 12px;
-  color: #89b4fa;
-}
-</style>

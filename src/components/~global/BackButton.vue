@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent bg-transparent font-medium transition-colors duration-150 hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40 cursor-pointer"
+    class="inline-flex items-center justify-center gap-1.5 rounded-full border border-border bg-surface font-medium shadow-2xs transition-colors duration-150 hover:border-brand-border hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ring/40 cursor-pointer"
     :class="[colorClass, sizeClass]"
     @click="navigateBack"
   >

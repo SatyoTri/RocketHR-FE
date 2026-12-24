@@ -13,7 +13,7 @@
         v-model="searchQuery"
         class="h-9 w-full rounded-full border border-border bg-canvas pl-9 pr-4 text-sm text-ink-primary placeholder:text-ink-subtle transition-colors duration-150 focus:border-brand-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
         type="text"
-        placeholder="Press Enter to search..."
+        placeholder="Search modules, employees, or announcements"
         @input="handleInput"
         @focus="openDropdown"
         @keyup.enter="goToFullSearch"

@@ -1,32 +1,50 @@
 <template>
-  <div class="data-scope-page p-4">
-    <div
-      class="is-flex is-justify-content-space-between is-align-items-center is-flex-wrap-wrap mb-4"
-    >
+  <section class="space-y-5">
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="title is-5 mb-1 has-text-weight-bold">
-          Manajemen Data Scope (Row-Level Security — Lapisan 3)
+        <h1 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
+          Manajemen Data Scope
         </h1>
-        <p class="subtitle is-7 has-text-grey mb-0">
-          Atur batasan baris data karyawan yang boleh diakses oleh setiap user
-          (ALL, ORG_SUBTREE, LOCATION, DIRECT_REPORTS, SELF).
+        <p class="mt-0.5 text-xs text-ink-muted">
+          Atur batasan baris data karyawan (Row-Level Security) yang boleh diakses oleh setiap user (ALL, ORG_SUBTREE, LOCATION, DIRECT_REPORTS, SELF).
         </p>
       </div>
     </div>
 
+    <!-- Feedback Alert -->
     <div
       v-if="feedbackMessage"
-      class="notification is-light is-size-7 mb-4"
-      :class="feedbackType === 'error' ? 'is-danger' : 'is-success'"
+      class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium"
+      :class="
+        feedbackType === 'error'
+          ? 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink'
+          : 'border-semantic-success-border bg-semantic-success-soft text-semantic-success-ink'
+      "
     >
-      <button class="delete" @click="feedbackMessage = ''"></button>
-      {{ feedbackMessage }}
+      <div class="flex items-center gap-2">
+        <i
+          :class="
+            feedbackType === 'error'
+              ? 'fas fa-exclamation-circle'
+              : 'fas fa-check-circle'
+          "
+        ></i>
+        <span>{{ feedbackMessage }}</span>
+      </div>
+      <button
+        type="button"
+        class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100"
+        @click="feedbackMessage = ''"
+      >
+        <i class="fas fa-times"></i>
+      </button>
     </div>
 
-    <!-- User Selector -->
-    <div class="box p-4 mb-4">
-      <div class="columns is-vcentered is-variable is-3">
-        <div class="column is-6">
+    <!-- User Selector Card -->
+    <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="w-full sm:max-w-md">
           <SingleSelect
             label="Pilih User"
             v-model="selectedUserId"
@@ -34,79 +52,99 @@
             label-key="username"
             value-key="id"
             placeholder="Ketik untuk mencari username..."
-            column-class="is-12"
             :searchable="true"
           />
         </div>
-        <div class="column is-6 has-text-right">
-          <button
-            v-permission="'security:data-scope:manage'"
-            class="button is-info is-small has-text-weight-semibold mt-4"
-            :disabled="!selectedUserId"
-            @click="openAddModal"
-          >
-            <span class="icon is-small"><i class="fas fa-plus"></i></span>
-            <span>Tambah Data Scope</span>
-          </button>
-        </div>
+
+        <Button
+          color="info"
+          size="small"
+          icon-left="fas fa-plus"
+          permission="security:data-scope:manage"
+          :disabled="!selectedUserId"
+          @click="openAddModal"
+        >
+          Tambah Data Scope
+        </Button>
       </div>
     </div>
 
-    <!-- Scope Table -->
-    <div class="box p-4">
-      <div v-if="!selectedUserId" class="has-text-centered py-5 has-text-grey is-size-7">
-        Silakan pilih user terlebih dahulu untuk melihat dan mengelola Data Scope.
-      </div>
-
-      <div v-else-if="store.loading" class="has-text-centered py-5">
-        <span class="icon has-text-info"><i class="fas fa-spinner fa-spin"></i></span>
-        <span class="ml-2 is-size-7 has-text-grey">Memuat data scope...</span>
-      </div>
-
-      <div v-else-if="store.scopes.length === 0" class="has-text-centered py-5">
-        <p class="has-text-grey is-size-7 mb-1">
-          Belum ada Data Scope eksplisit untuk user ini.
-        </p>
-        <p class="is-size-7 has-text-grey-light">
-          Default sistem: HR Admin = ALL (dalam tenant), user non-admin = SELF.
+    <!-- Scope Table Card -->
+    <div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+      <div
+        v-if="!selectedUserId"
+        class="flex flex-col items-center justify-center gap-2 py-14 text-center text-ink-muted"
+      >
+        <i class="fas fa-user-shield text-2xl text-ink-subtle"></i>
+        <p class="text-xs font-medium">
+          Silakan pilih user terlebih dahulu untuk melihat dan mengelola Data Scope.
         </p>
       </div>
 
-      <div v-else class="table-container">
-        <table class="table is-fullwidth is-striped is-hoverable is-vcentered is-size-7">
+      <div
+        v-else-if="store.loading"
+        class="flex flex-col items-center justify-center gap-2 py-14 text-ink-muted"
+      >
+        <i class="fas fa-circle-notch fa-spin text-2xl text-brand-primary"></i>
+        <span class="text-xs font-medium">Memuat data scope...</span>
+      </div>
+
+      <EmptyState
+        v-else-if="store.scopes.length === 0"
+        title="Belum Ada Data Scope Eksplisit"
+        description="Default sistem: HR Admin = ALL (dalam tenant), user non-admin = SELF."
+      />
+
+      <div v-else class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
           <thead>
-            <tr>
-              <th>Modul</th>
-              <th>Tipe Scope</th>
-              <th>Target ID (Org / Lokasi)</th>
-              <th class="has-text-right">Aksi</th>
+            <tr class="border-b border-border bg-surface-subtle">
+              <th class="px-5 py-3.5 text-xs font-bold text-ink-primary">Modul</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Tipe Scope</th>
+              <th class="px-4 py-3.5 text-xs font-bold text-ink-primary">Target ID (Org / Lokasi)</th>
+              <th class="px-5 py-3.5 text-right text-xs font-bold text-ink-primary">Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr v-for="scope in store.scopes" :key="scope.id">
-              <td>
-                <span class="tag is-info is-light has-text-weight-semibold">
+          <tbody class="divide-y divide-border/70">
+            <tr
+              v-for="scope in store.scopes"
+              :key="scope.id"
+              class="transition-colors hover:bg-canvas/70"
+            >
+              <td class="px-5 py-3.5">
+                <span class="inline-flex rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand-action">
                   {{ scope.module }}
                 </span>
               </td>
-              <td>
-                <span class="tag is-light has-text-weight-semibold" :class="scopeBadgeClass(scope.scopeType)">
+              <td class="px-4 py-3.5">
+                <span
+                  class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  :class="scopeBadgeClass(scope.scopeType)"
+                >
                   {{ scope.scopeType }}
                 </span>
               </td>
-              <td>
-                <code v-if="scope.targetId">{{ scope.targetId }}</code>
-                <span v-else class="has-text-grey-light">-</span>
+              <td class="px-4 py-3.5">
+                <code
+                  v-if="scope.targetId"
+                  class="rounded bg-surface-subtle px-2 py-0.5 text-xs font-medium text-ink-primary"
+                >
+                  {{ scope.targetId }}
+                </code>
+                <span v-else class="text-ink-subtle">-</span>
               </td>
-              <td class="has-text-right">
-                <button
-                  v-permission="'security:data-scope:manage'"
-                  class="button is-small is-danger is-light"
+              <td class="px-5 py-3.5 text-right">
+                <Button
+                  color="danger"
+                  light
+                  size="small"
+                  icon-left="fas fa-trash-can"
+                  permission="security:data-scope:manage"
                   :disabled="store.submitting"
                   @click="handleDelete(scope.id)"
                 >
                   Hapus
-                </button>
+                </Button>
               </td>
             </tr>
           </tbody>
@@ -115,96 +153,99 @@
     </div>
 
     <!-- Modal Add Scope -->
-    <div class="modal" :class="{ 'is-active': showAddModal }">
-      <div class="modal-background" @click="showAddModal = false"></div>
-      <div class="modal-card">
-        <header class="modal-card-head">
-          <p class="modal-card-title is-size-6 has-text-weight-bold">
-            Tambah Data Scope Baru
-          </p>
-          <button class="delete" @click="showAddModal = false"></button>
-        </header>
+    <Teleport to="body">
+      <div
+        v-if="showAddModal"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-brand-primary/35 p-4 backdrop-blur-xs"
+        @click.self="showAddModal = false"
+      >
+        <div
+          class="flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-modal"
+        >
+          <header class="flex items-center justify-between border-b border-border px-6 py-4">
+            <h2 class="font-display text-base font-bold text-brand-primary">
+              Tambah Data Scope Baru
+            </h2>
+            <button
+              type="button"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+              @click="showAddModal = false"
+            >
+              <i class="fas fa-times text-sm"></i>
+            </button>
+          </header>
 
-        <form @submit.prevent="handleCreate">
-          <section class="modal-card-body">
-            <div v-if="modalError" class="notification is-danger is-light is-size-7 p-2 mb-3">
-              {{ modalError }}
-            </div>
-
-            <div class="field">
-              <label class="label is-small">Modul</label>
-              <div class="select is-small is-fullwidth">
-                <select v-model="form.module">
-                  <option value="ALL">ALL (Semua Modul)</option>
-                  <option value="EMPLOYEE">EMPLOYEE</option>
-                  <option value="EMPLOYMENT">EMPLOYMENT</option>
-                  <option value="PAYROLL">PAYROLL</option>
-                </select>
+          <form @submit.prevent="handleCreate">
+            <section class="space-y-4 px-6 py-5">
+              <div
+                v-if="modalError"
+                class="flex items-start gap-2 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
+              >
+                <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+                <span>{{ modalError }}</span>
               </div>
-            </div>
 
-            <div class="field">
-              <label class="label is-small">Tipe Scope *</label>
-              <div class="select is-small is-fullwidth">
-                <select v-model="form.scopeType">
-                  <option value="ALL">ALL — Semua karyawan dalam perusahaan</option>
-                  <option value="ORG_SUBTREE">ORG_SUBTREE — Organisasi &amp; seluruh sub-unit</option>
-                  <option value="LOCATION">LOCATION — Lokasi kerja tertentu</option>
-                  <option value="DIRECT_REPORTS">DIRECT_REPORTS — Bawahan langsung</option>
-                  <option value="SELF">SELF — Hanya data diri sendiri</option>
-                </select>
-              </div>
-            </div>
+              <Dropdown
+                label="Modul"
+                v-model="form.module"
+                :options="moduleOptions"
+              />
 
-            <div v-if="form.scopeType === 'ORG_SUBTREE'" class="field">
+              <Dropdown
+                label="Tipe Scope"
+                v-model="form.scopeType"
+                :options="scopeTypeOptions"
+              />
+
               <SingleSelect
+                v-if="form.scopeType === 'ORG_SUBTREE'"
                 label="Target Organisasi *"
                 v-model="form.targetId"
                 url="/api/hcadmin/organizations"
                 label-key="name"
                 value-key="id"
                 placeholder="Pilih organisasi..."
-                column-class="is-12"
                 :searchable="true"
               />
-            </div>
 
-            <div v-if="form.scopeType === 'LOCATION'" class="field">
               <SingleSelect
+                v-if="form.scopeType === 'LOCATION'"
                 label="Target Lokasi Kerja *"
                 v-model="form.targetId"
                 url="/api/hcadmin/work-locations"
                 label-key="name"
                 value-key="id"
                 placeholder="Pilih lokasi kerja..."
-                column-class="is-12"
                 :searchable="true"
               />
-            </div>
-          </section>
+            </section>
 
-          <footer class="modal-card-foot is-justify-content-flex-end">
-            <button type="button" class="button is-small" @click="showAddModal = false">
-              Batal
-            </button>
-            <button
-              type="submit"
-              class="button is-small is-info has-text-weight-semibold"
-              :class="{ 'is-loading': store.submitting }"
-              :disabled="store.submitting"
-            >
-              Simpan Scope
-            </button>
-          </footer>
-        </form>
+            <footer class="flex items-center justify-end gap-2 border-t border-border bg-canvas px-6 py-3.5">
+              <Button color="secondary" size="small" @click="showAddModal = false">
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                color="primary"
+                size="small"
+                :loading="store.submitting"
+              >
+                Simpan Scope
+              </Button>
+            </footer>
+          </form>
+        </div>
       </div>
-    </div>
-  </div>
+    </Teleport>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue';
+import Button from '@/components/~global/Button.vue';
+import Dropdown from '@/components/~global/Dropdown.vue';
 import SingleSelect from '@/components/~global/SingleSelect.vue';
+import EmptyState from '@/components/~global/error/EmptyState.vue';
 import {
   DataScopeType,
   useDataScopeStore,
@@ -217,6 +258,21 @@ const showAddModal = ref(false);
 const modalError = ref('');
 const feedbackMessage = ref('');
 const feedbackType = ref<'success' | 'error'>('success');
+
+const moduleOptions = [
+  { value: 'ALL', label: 'ALL (Semua Modul)' },
+  { value: 'EMPLOYEE', label: 'EMPLOYEE' },
+  { value: 'EMPLOYMENT', label: 'EMPLOYMENT' },
+  { value: 'PAYROLL', label: 'PAYROLL' },
+];
+
+const scopeTypeOptions = [
+  { value: 'ALL', label: 'ALL — Semua karyawan dalam perusahaan' },
+  { value: 'ORG_SUBTREE', label: 'ORG_SUBTREE — Organisasi & seluruh sub-unit' },
+  { value: 'LOCATION', label: 'LOCATION — Lokasi kerja tertentu' },
+  { value: 'DIRECT_REPORTS', label: 'DIRECT_REPORTS — Bawahan langsung' },
+  { value: 'SELF', label: 'SELF — Hanya data diri sendiri' },
+];
 
 const form = reactive({
   module: 'ALL',
@@ -292,15 +348,15 @@ const handleDelete = async (id: string) => {
 const scopeBadgeClass = (type: DataScopeType) => {
   switch (type) {
     case 'ALL':
-      return 'is-primary';
+      return 'bg-brand-soft text-brand-action';
     case 'ORG_SUBTREE':
-      return 'is-link';
+      return 'bg-[#E0F2FE] text-[#0284C7]';
     case 'LOCATION':
-      return 'is-warning';
+      return 'bg-semantic-warning-soft text-semantic-warning-ink';
     case 'DIRECT_REPORTS':
-      return 'is-info';
+      return 'bg-semantic-success-soft text-semantic-success-ink';
     default:
-      return 'is-dark';
+      return 'bg-surface-subtle text-ink-secondary';
   }
 };
 </script>

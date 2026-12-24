@@ -1,72 +1,84 @@
 <template>
-  <div
-    class="left-banner is-flex is-flex-direction-column is-justify-content-space-between h-100"
-  >
-    <!-- Header Greeting -->
-    <div class="greeting-header mb-2">
-      <p class="is-size-7 has-text-grey font-medium mb-1">
+  <div class="flex h-full flex-col justify-between gap-6">
+    <!-- Open Executive Greeting Header -->
+    <div class="pt-2">
+      <p class="text-xs font-semibold text-brand-action">
         {{ formattedDate }}
       </p>
-      <h1 class="title is-3 has-text-weight-extrabold mb-2 text-slate">
+      <h1
+        class="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-brand-primary sm:text-[2.1rem]"
+      >
         {{ greeting }}, {{ employeeName }}!
       </h1>
-      <p class="subtitle is-6 has-text-grey">
+      <p class="mt-2 text-sm text-ink-muted">
         Here's your overview of workforce information and HC activities.
       </p>
     </div>
 
-    <!-- Stat Card (Tinggi Ditingkatkan) -->
-    <div
-      class="card stat-card p-5 is-flex is-justify-content-space-between is-align-items-center"
-    >
-      <div class="stat-info is-flex is-flex-direction-column">
-        <span class="is-size-7 font-semibold text-slate mb-1"
-          >Turnover Rate</span
+    <!-- KPI Stat Card (Turnover Rate) -->
+    <div class="stat-card flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+      <div class="flex flex-col items-start">
+        <span class="text-xs font-semibold text-ink-secondary">
+          Turnover Rate
+        </span>
+        <span
+          class="mt-1.5 font-display text-4xl font-extrabold tracking-tight text-brand-primary tabular-nums"
         >
-        <div class="is-size-1 has-text-weight-bold text-slate my-1">
           {{ turnoverRate }}%
-        </div>
+        </span>
 
-        <div
-          class="stat-trend is-flex is-align-items-center has-text-danger is-size-7 mb-4"
-        >
-          <span class="icon is-small mr-1">
-            <i class="fas fa-arrow-down"></i>
-          </span>
+        <span class="trend-badge mt-2.5 inline-flex items-center gap-1.5">
+          <i class="fas fa-arrow-trend-down text-[10px]"></i>
           <span>{{ trendText }}</span>
-        </div>
+        </span>
 
-        <div>
-          <button
-            class="button is-small is-rounded is-light btn-detail font-semibold"
-            @click="$emit('view-detail')"
-          >
-            <span>View Detail</span>
-            <span class="icon is-small ml-1">
-              <i class="fas fa-arrow-right"></i>
-            </span>
-          </button>
-        </div>
+        <button
+          type="button"
+          class="btn-detail mt-4 inline-flex items-center gap-2"
+          @click="$emit('view-detail')"
+        >
+          <span>View Detail</span>
+          <i class="fas fa-arrow-right text-[11px]"></i>
+        </button>
       </div>
 
-      <!-- Decorative Line Chart Graphic -->
-      <div class="chart-graphic">
-        <svg viewBox="0 0 200 100" class="sparkline-svg">
+      <!-- Framed Navy & Gold Area Chart -->
+      <div class="chart-panel hidden sm:flex items-center justify-center">
+        <svg viewBox="0 0 210 108" class="h-full w-full">
+          <defs>
+            <linearGradient id="navySparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0056b3" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#0056b3" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
           <path
-            d="M 10 80 Q 60 75 100 70 T 150 20 Q 170 35 190 45"
+            d="M 12 86 C 55 86, 75 68, 108 42 C 130 25, 146 24, 164 36 C 178 46, 188 58, 198 66 L 198 98 L 12 98 Z"
+            fill="url(#navySparkFill)"
+          />
+          <path
+            d="M 12 86 C 55 86, 75 68, 108 42 C 130 25, 146 24, 164 36 C 178 46, 188 58, 198 66"
             fill="none"
-            stroke="#475569"
-            stroke-width="2.5"
+            stroke="#002b5b"
+            stroke-width="2.6"
+            stroke-linecap="round"
           />
           <line
-            x1="150"
-            y1="20"
-            x2="150"
-            y2="90"
+            x1="146"
+            y1="28"
+            x2="146"
+            y2="96"
             stroke="#cbd5e1"
+            stroke-width="1.2"
             stroke-dasharray="3 3"
           />
-          <circle cx="150" cy="20" r="4" fill="#334155" />
+          <circle
+            cx="146"
+            cy="28"
+            r="5"
+            fill="#f5a623"
+            stroke="#002b5b"
+            stroke-width="2"
+          />
         </svg>
       </div>
     </div>
@@ -105,24 +117,14 @@ const formattedDate = computed(() => {
 });
 
 const employeeName = computed(() => {
-  return userStore.user?.employee?.name || userStore.user?.username || '-';
+  return userStore.user?.employee?.name || userStore.user?.username || 'User';
 });
 
 const greeting = computed(() => {
   const hour = new Date().getHours();
-
-  if (hour >= 5 && hour < 11) {
-    return 'Good Morning';
-  }
-
-  if (hour >= 11 && hour < 15) {
-    return 'Good Afternoon';
-  }
-
-  if (hour >= 15 && hour < 18) {
-    return 'Good Evening';
-  }
-
+  if (hour >= 5 && hour < 11) return 'Good Morning';
+  if (hour >= 11 && hour < 15) return 'Good Afternoon';
+  if (hour >= 15 && hour < 18) return 'Good Evening';
   return 'Good Night';
 });
 
@@ -132,58 +134,49 @@ defineEmits<{
 </script>
 
 <style scoped>
-.h-100 {
-  height: 100%;
-}
-
-.font-medium {
-  font-weight: 500;
-}
-
-.font-semibold {
-  font-weight: 600;
-}
-
-.has-text-weight-extrabold {
-  font-weight: 800;
-}
-
-.text-slate {
-  color: #0f172a;
-}
-
-/* Custom Stat Card styling dengan Bulma override */
 .stat-card {
-  background-color: #ffffff;
-  border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  background: var(--color-surface);
+  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  padding: 24px 26px;
   min-height: 190px;
-  position: relative;
-  overflow: hidden;
 }
 
-/* Detail Button styling */
+.trend-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-semantic-success-ink);
+  background: var(--color-semantic-success-soft);
+  border: 1px solid var(--color-semantic-success-border);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
 .btn-detail {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #334155;
-  transition: all 0.2s ease;
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand-action);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
 .btn-detail:hover {
-  background-color: #e2e8f0;
-  color: #0f172a;
+  background: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  color: #ffffff;
 }
 
-/* Graphic area sizing */
-.chart-graphic {
-  width: 45%;
-  height: 120px; /* Ditingkatkan selaras dengan tinggi kartu */
-}
-
-.sparkline-svg {
-  width: 100%;
-  height: 100%;
+.chart-panel {
+  width: 46%;
+  height: 132px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: #f8fafd;
+  padding: 8px 12px;
 }
 </style>

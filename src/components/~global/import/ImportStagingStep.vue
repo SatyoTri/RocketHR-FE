@@ -1,7 +1,48 @@
 <template>
   <div class="flex flex-col gap-5 pb-6">
-    <!-- Staging Warning Banner -->
+    <!-- Staging / Retry Banner -->
     <div
+      v-if="isRetryMode"
+      class="flex items-start gap-3 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-4 py-3.5"
+    >
+      <span class="mt-0.5 shrink-0 text-semantic-danger" aria-hidden="true">
+        <WarningCircle :width="20" :height="20" />
+      </span>
+      <div>
+        <p
+          class="mb-0.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-semantic-danger-ink"
+        >
+          <span>
+            Terdapat Error Saat Proses Confirm — Silakan Perbaiki &amp; Retry
+          </span>
+          <span
+            v-if="fileName"
+            class="inline-flex items-center rounded-full border border-semantic-danger-border bg-surface px-2.5 py-0.5 text-xs font-medium text-semantic-danger-ink"
+          >
+            {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
+          </span>
+        </p>
+        <p class="text-xs text-semantic-danger-ink/90">
+          {{ formatNumber(summaryCounts.failedCount || summaryCounts.errorCount) }} baris gagal disimpan ke database<template v-if="summaryCounts.successCount > 0"> ({{ formatNumber(summaryCounts.successCount) }} baris sudah berhasil tersimpan dan tidak akan diduplikasi)</template>. Periksa pesan error di tabel, edit baris yang gagal jika diperlukan, lalu klik <strong>Retry Confirm &amp; Import</strong>.
+        </p>
+        <ul
+          v-if="visibleErrorSummaries.length > 0"
+          class="mt-2 space-y-1 border-t border-semantic-danger-border/50 pt-2 text-xs text-semantic-danger-ink"
+        >
+          <li
+            v-for="item in visibleErrorSummaries"
+            :key="item.rowId"
+            class="flex items-baseline gap-1.5"
+          >
+            <span class="shrink-0 font-semibold">Baris {{ item.rowNumber }}:</span>
+            <span class="break-words">{{ item.summary }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      v-else
       class="flex items-start gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft px-4 py-3.5"
     >
       <span class="mt-0.5 shrink-0 text-semantic-warning" aria-hidden="true">
@@ -324,6 +365,13 @@
           </button>
         </template>
 
+        <!-- Row Number Column -->
+        <template #cell-rowNumber="{ row }">
+          <span class="text-xs font-semibold tabular-nums text-ink-muted">
+            #{{ row.rowNumber }}
+          </span>
+        </template>
+
         <!-- Status Column -->
         <template #cell-status="{ row }">
           <span
@@ -335,7 +383,11 @@
             {{ formatImportStatus(row.status) }}
           </span>
           <span
-            v-if="row.status === 'ERROR' || Object.keys(row.errors).length > 0"
+            v-if="
+              row.status === 'ERROR' ||
+              row.status === 'FAILED' ||
+              Object.keys(row.errors).length > 0
+            "
             class="row-error-marker hidden"
             aria-hidden="true"
           />
@@ -397,7 +449,7 @@
                 class="inline-flex items-center gap-1.5 text-xs font-medium text-brand-primary"
               >
                 <CheckCircle :width="15" :height="15" />
-                <span>Valid</span>
+                <span>{{ row.status === 'COMPLETED' ? 'Tersimpan' : 'Valid' }}</span>
               </span>
             </template>
           </div>
@@ -410,7 +462,12 @@
       class="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4"
     >
       <p class="text-xs text-ink-muted">
-        <template v-if="summaryCounts.errorCount > 0">
+        <template v-if="isRetryMode">
+          Terdapat
+          <strong class="font-semibold text-semantic-danger">{{ formatNumber(summaryCounts.failedCount || summaryCounts.errorCount) }} baris gagal</strong>.
+          Edit baris yang bermasalah lalu klik <strong>Retry Confirm &amp; Import</strong> (baris yang sudah tersimpan akan dilewati otomatis).
+        </template>
+        <template v-else-if="summaryCounts.errorCount > 0">
           Masih terdapat
           <strong class="font-semibold text-ink-primary">{{ summaryCounts.errorCount }} baris error</strong>.
           Perbaiki seluruh error terlebih dahulu sebelum melakukan import ke database.
@@ -434,12 +491,12 @@
         <Button
           color="primary"
           size="small"
-          :icon-left-component="CloudUpload"
+          :icon-left-component="isRetryMode ? Refresh : CloudUpload"
           :loading="confirming"
           :disabled="!canConfirmImport"
           @click="$emit('confirm')"
         >
-          Confirm &amp; Import to Database
+          {{ isRetryMode ? 'Retry Confirm & Import' : 'Confirm & Import to Database' }}
         </Button>
       </div>
     </div>
@@ -565,6 +622,20 @@ const dataColumnKeys = computed(() => {
 });
 
 const tableColumns = computed<TableColumn<StagingRow>[]>(() => [
+  {
+    key: 'rowNumber',
+    label: 'Row',
+    width: '68px',
+    sortable: false,
+    field: (row: StagingRow) => `#${row.rowNumber}`,
+  },
+  { key: 'status', label: 'Status', width: '115px', sortable: false },
+  {
+    key: 'validateMessage',
+    label: 'Validate Message & Action',
+    width: '300px',
+    sortable: false,
+  },
   ...dataColumnKeys.value.map((key) => ({
     key,
     label: formatImportColumnLabel(key, props.columns),
@@ -572,14 +643,18 @@ const tableColumns = computed<TableColumn<StagingRow>[]>(() => [
     sortable: props.columns?.[key]?.sortable ?? false,
     field: (row: StagingRow) => formatCellDisplay(key, row),
   })),
-  { key: 'status', label: 'Status', width: '115px', sortable: false },
-  {
-    key: 'validateMessage',
-    label: 'Validate Message & Action',
-    width: '280px',
-    sortable: false,
-  },
 ]);
+
+const visibleErrorSummaries = computed(() =>
+  props.rows
+    .filter((row) => Object.keys(row.errors).length > 0)
+    .slice(0, 5)
+    .map((row) => ({
+      rowId: row.rowId,
+      rowNumber: row.rowNumber,
+      summary: Object.values(row.errors).join('; '),
+    }))
+);
 
 const hasDraftChanges = computed(
   () =>
@@ -614,10 +689,21 @@ function formatCellDisplay(key: string, row: StagingRow): string {
   return formatImportCellValue(row.data[key]);
 }
 
+const isRetryMode = computed(
+  () =>
+    props.jobStatus === 'FAILED' ||
+    (props.jobStatus === 'COMPLETED' && props.summaryCounts.failedCount > 0) ||
+    props.rows.some((r) => r.status === 'FAILED')
+);
+
 function isRowEditable(row: StagingRow): boolean {
+  const canEditJob =
+    props.jobStatus === 'PENDING' ||
+    props.jobStatus === 'FAILED' ||
+    (props.jobStatus === 'COMPLETED' && props.summaryCounts.failedCount > 0);
   return (
-    row.status === 'ERROR' &&
-    props.jobStatus === 'PENDING' &&
+    (row.status === 'ERROR' || row.status === 'FAILED') &&
+    canEditJob &&
     props.updatingRowId === null
   );
 }
