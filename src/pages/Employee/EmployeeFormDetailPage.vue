@@ -1,30 +1,27 @@
 <template>
   <div>
-    <div
+    <AlertBanner
       v-if="!loading && !isCreateMode && !isEditMode && hasEmployment === false"
-      class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft px-4 py-3 text-xs text-semantic-warning-ink"
+      variant="warning"
+      icon="fas fa-info-circle"
+      class="mb-4"
     >
-      <div class="flex items-center gap-2">
-        <i class="fas fa-info-circle"></i>
-        <span>
-          Karyawan ini belum memiliki data <strong>Employment</strong> aktif (NIP, kontrak, &amp; penempatan).
-        </span>
-      </div>
-      <button
-        type="button"
-        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
-        @click="router.push('/employment/employment-list/create')"
-      >
-        Buat Employment Sekarang
-        <i class="fas fa-arrow-right text-[10px]"></i>
-      </button>
-    </div>
+      <span>
+        Karyawan ini belum memiliki data <strong>Employment</strong> aktif (NIP, kontrak, &amp; penempatan).
+      </span>
+      <template #action>
+        <button
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+          @click="router.push('/employment/employment-list/create')"
+        >
+          Buat Employment Sekarang
+          <i class="fas fa-arrow-right text-[10px]"></i>
+        </button>
+      </template>
+    </AlertBanner>
 
-    <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">
-        Loading data...
-      </button>
-    </div>
+    <LoadingState v-if="loading" />
 
     <!-- <EmployeeFormDetail
       ref="employeeFormDetailRef"
@@ -47,6 +44,8 @@
 import { computed, reactive, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
+import AlertBanner from '@/components/~global/AlertBanner.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
 import type { Employee } from '@/components/employee/Employee';
 import { api } from '@/boot/axios';
 import type { DefaultResponse } from '@/types/response';

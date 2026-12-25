@@ -1,70 +1,29 @@
 <template>
   <section>
-    <div class="mb-4"></div>
-
-    <div class="level mb-4">
-      <div class="level-left">
-        <div class="level-item">
-          <span class="is-size-7 has-text-grey">
-            {{ filterSummary }} &bull;
-            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
-          </span>
-        </div>
-      </div>
-
-      <div class="level-right">
-        <div class="level-item">
-          <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
-        </div>
-
-        <div class="level-item filter-button-wrapper">
-          <Button
-            size="small"
-            :icon-left-component="Filter"
-            @click="isFilterOpen = true"
-          >
-            Filter
-          </Button>
-          <AddressFilter
-            :open="isFilterOpen"
-            :filters="addressFilters"
-            :employee-id="String(route.params.id)"
-            @close="isFilterOpen = false"
-            @apply="applyFilters"
-            @clear="clearFilters"
-          />
-        </div>
-
-        <div class="level-item">
-          <Button
-            size="small"
-            :icon-left-component="Refresh"
-            @click="triggerTableSearch"
-          />
-        </div>
-
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            permission="employee.address.create"
-            @click="goCreate"
-          >
-            Add Address
-          </Button>
-        </div>
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            @click="triggerBulkDelete"
-            permission="employee.address.delete"
-          >
-            Delete
-          </Button>
-        </div>
-      </div>
-    </div>
+    <ListPageToolbar
+      v-model:search-keyword="searchKeyword"
+      v-model:is-filter-open="isFilterOpen"
+      :filter-summary="filterSummary"
+      :last-refreshed-at="lastRefreshedAt"
+      create-label="Add Address"
+      create-permission="employee.address.create"
+      delete-permission="employee.address.delete"
+      @search="triggerTableSearch"
+      @refresh="triggerTableSearch"
+      @create="goCreate"
+      @delete="triggerBulkDelete"
+    >
+      <template #filter-popover>
+        <AddressFilter
+          :open="isFilterOpen"
+          :filters="addressFilters"
+          :employee-id="String(route.params.id)"
+          @close="isFilterOpen = false"
+          @apply="applyFilters"
+          @clear="clearFilters"
+        />
+      </template>
+    </ListPageToolbar>
 
     <AddressTable
       ref="tableComponentRef"
@@ -76,15 +35,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { AddressFilterValues } from '@/components/employee/address/AddressFilter.vue';
 import AddressTable from '@/components/employee/address/AddressTable.vue';
 import AddressFilter from '@/components/employee/address/AddressFilter.vue';
-import Button from '@/components/~global/Button.vue';
-import SearchInput from '@/components/~global/SearchInput.vue';
-import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
-import { Filter, Refresh } from '@iconoir/vue';
+import ListPageToolbar from '@/components/~global/ListPageToolbar.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -94,9 +50,6 @@ const searchKeyword = ref('');
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 const lastRefreshedAt = ref<number | null>(null);
-const currentTime = ref(Date.now());
-
-let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyAddressFilters = (): AddressFilterValues => ({
   addressCode: [],
@@ -146,26 +99,9 @@ const clearFilters = () => {
 
 const handleTableRefreshed = (timestamp: number) => {
   lastRefreshedAt.value = timestamp;
-  currentTime.value = Date.now();
 };
 
 const triggerBulkDelete = () => {
   tableComponentRef.value?.handleBulkDelete();
 };
-
-onMounted(() => {
-  relativeTimeTimer = setInterval(() => {
-    currentTime.value = Date.now();
-  }, 1000);
-});
-
-onBeforeUnmount(() => {
-  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
-});
 </script>
-
-<style scoped>
-.filter-button-wrapper {
-  position: relative;
-}
-</style>

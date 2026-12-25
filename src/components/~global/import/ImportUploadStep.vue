@@ -1,50 +1,44 @@
 <template>
-  <div class="mx-auto mt-2 mb-8 w-full max-w-[960px]">
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_1.15fr]">
+  <div class="w-full">
+    <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1fr_1.15fr]">
       <!-- Left Card: Module Description & Staging Info -->
       <div
-        class="rounded-xl border border-border bg-surface p-6 shadow-card"
+        class="rounded-2xl border border-border bg-surface p-6 shadow-card"
       >
-        <h2 class="mb-2 text-base font-semibold text-ink-primary">
+        <h2 class="mb-2 font-display text-base font-bold text-ink-primary">
           {{ infoTitle }}
         </h2>
-        <p class="mb-5 text-sm leading-relaxed text-ink-secondary">
+        <p class="mb-5 text-xs leading-relaxed text-ink-secondary">
           {{ infoDescription }}
         </p>
 
         <slot name="info-extra" />
 
-        <div
-          class="flex items-start gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft p-4"
+        <AlertBanner
+          variant="warning"
+          icon="fas fa-shield-alt"
+          :title="stagingNoticeTitle"
         >
-          <span class="mt-0.5 shrink-0 text-semantic-warning" aria-hidden="true">
-            <ShieldCheck :width="20" :height="20" />
-          </span>
-          <div class="flex flex-col gap-1">
-            <p class="text-sm font-semibold text-semantic-warning-ink">
-              {{ stagingNoticeTitle }}
-            </p>
-            <p class="text-xs leading-relaxed text-semantic-warning-ink/90">
-              <slot name="staging-notice">
-                File yang kamu unggah
-                <strong class="font-semibold">tidak langsung masuk ke database</strong>.
-                Kamu dapat melihat ringkasan, memfilter baris error, dan
-                memperbaikinya langsung di layar sebelum konfirmasi akhir.
-              </slot>
-            </p>
-          </div>
-        </div>
+          <p class="text-xs leading-relaxed text-semantic-warning-ink/90">
+            <slot name="staging-notice">
+              File yang kamu unggah
+              <strong class="font-semibold">tidak langsung masuk ke database</strong>.
+              Kamu dapat melihat ringkasan, memfilter baris error, dan
+              memperbaikinya langsung di layar sebelum konfirmasi akhir.
+            </slot>
+          </p>
+        </AlertBanner>
       </div>
 
       <!-- Right Card: File Upload Dropzone -->
       <div
-        class="flex flex-col rounded-xl border border-border bg-surface shadow-card"
+        class="flex flex-col rounded-2xl border border-border bg-surface shadow-card"
       >
         <div
           class="flex items-start justify-between gap-4 border-b border-border px-6 py-5"
         >
           <div>
-            <h2 class="mb-1 text-base font-semibold text-ink-primary">
+            <h2 class="mb-1 font-display text-base font-bold text-ink-primary">
               {{ uploadTitle }}
             </h2>
             <p class="text-xs text-ink-muted">{{ computedUploadSubtitle }}</p>
@@ -174,13 +168,12 @@
             </template>
           </div>
 
-          <p
+          <AlertBanner
             v-if="displayError"
-            class="mt-3 flex items-center gap-2 rounded-md border border-semantic-danger-border bg-semantic-danger-soft px-3 py-2 text-xs font-medium text-semantic-danger-ink"
-          >
-            <WarningCircle :width="16" :height="16" class="shrink-0" />
-            <span>{{ displayError }}</span>
-          </p>
+            variant="danger"
+            :message="displayError"
+            class="mt-3"
+          />
         </div>
 
         <div class="flex items-center justify-end gap-2.5 px-6 pb-5">
@@ -209,13 +202,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import {
-  Page,
-  ShieldCheck,
-  Upload,
-  WarningCircle,
-  Xmark,
-} from '@iconoir/vue';
+import { Page, Upload, Xmark } from '@iconoir/vue';
+import AlertBanner from '@/components/~global/AlertBanner.vue';
 import Button from '@/components/~global/Button.vue';
 import type { ImportMode } from '@/types/import/import.types';
 

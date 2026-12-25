@@ -1,71 +1,29 @@
 <template>
   <section>
-    <div class="mb-4">
-      <h5 class="title text-h3 mb-0">Education List</h5>
-    </div>
-
-    <div class="level mb-4">
-      <div class="level-left">
-        <div class="level-item">
-          <span class="is-size-7 has-text-grey">
-            {{ filterSummary }} &bull;
-            <RelativeTimeFormat :timestamp="lastRefreshedAt" />
-          </span>
-        </div>
-      </div>
-
-      <div class="level-right">
-        <div class="level-item">
-          <SearchInput v-model="searchKeyword" @search="triggerTableSearch" />
-        </div>
-
-        <div class="level-item filter-button-wrapper">
-          <Button
-            size="small"
-            :icon-left-component="Filter"
-            @click="isFilterOpen = true"
-          >
-            Filter
-          </Button>
-          <EducationFilter
-            :open="isFilterOpen"
-            :filters="educationFilters"
-            @close="isFilterOpen = false"
-            @apply="applyFilters"
-            @clear="clearFilters"
-          />
-        </div>
-
-        <div class="level-item">
-          <Button
-            size="small"
-            :icon-left-component="Refresh"
-            @click="triggerTableSearch"
-          />
-        </div>
-
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            @click="goCreate"
-            permission="employee.education.create"
-          >
-            Add
-          </Button>
-        </div>
-        <div class="level-item">
-          <Button
-            color="secondary"
-            size="small"
-            @click="triggerBulkDelete"
-            permission="employee.education.delete"
-          >
-            Delete
-          </Button>
-        </div>
-      </div>
-    </div>
+    <ListPageToolbar
+      v-model:search-keyword="searchKeyword"
+      v-model:is-filter-open="isFilterOpen"
+      title="Education List"
+      :filter-summary="filterSummary"
+      :last-refreshed-at="lastRefreshedAt"
+      create-label="Add"
+      create-permission="employee.education.create"
+      delete-permission="employee.education.delete"
+      @search="triggerTableSearch"
+      @refresh="triggerTableSearch"
+      @create="goCreate"
+      @delete="triggerBulkDelete"
+    >
+      <template #filter-popover>
+        <EducationFilter
+          :open="isFilterOpen"
+          :filters="educationFilters"
+          @close="isFilterOpen = false"
+          @apply="applyFilters"
+          @clear="clearFilters"
+        />
+      </template>
+    </ListPageToolbar>
 
     <EducationTable
       ref="tableComponentRef"
@@ -77,15 +35,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { EducationFilterValues } from '@/components/employee/education/EducationFilter.vue';
 import EducationTable from '@/components/employee/education/EducationTable.vue';
 import EducationFilter from '@/components/employee/education/EducationFilter.vue';
-import Button from '@/components/~global/Button.vue';
-import SearchInput from '@/components/~global/SearchInput.vue';
-import RelativeTimeFormat from '@/components/~global/RelativeTimeFormat.vue';
-import { Filter, Refresh } from '@iconoir/vue';
+import ListPageToolbar from '@/components/~global/ListPageToolbar.vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-education-create' });
@@ -94,9 +49,6 @@ const searchKeyword = ref('');
 const appliedSearchKeyword = ref('');
 const isFilterOpen = ref(false);
 const lastRefreshedAt = ref<number | null>(null);
-const currentTime = ref(Date.now());
-
-let relativeTimeTimer: ReturnType<typeof setInterval> | undefined;
 
 const emptyEducationFilters = (): EducationFilterValues => ({
   educationCode: [],
@@ -142,26 +94,9 @@ const clearFilters = () => {
 
 const handleTableRefreshed = (timestamp: number) => {
   lastRefreshedAt.value = timestamp;
-  currentTime.value = Date.now();
 };
 
 const triggerBulkDelete = () => {
   tableComponentRef.value?.handleBulkDelete();
 };
-
-onMounted(() => {
-  relativeTimeTimer = setInterval(() => {
-    currentTime.value = Date.now();
-  }, 1000);
-});
-
-onBeforeUnmount(() => {
-  if (relativeTimeTimer) clearInterval(relativeTimeTimer);
-});
 </script>
-
-<style scoped>
-.filter-button-wrapper {
-  position: relative;
-}
-</style>

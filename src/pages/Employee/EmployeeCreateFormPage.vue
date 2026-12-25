@@ -1,26 +1,16 @@
 <template>
   <section>
-    <div class="level mb-5">
-      <div class="level-left">
-        <BackButton></BackButton>
-        <div>
-          <h1 class="title is-4 mb-1">Create Employee</h1>
-        </div>
-      </div>
-
-      <div class="level-right">
-        <Button
-          color="secondary"
-          size="small"
-          :loading="saving"
-          type="submit"
-          form="employee-form"
-          permission="employee.employee-list.create"
-        >
-          Create
-        </Button>
-      </div>
-    </div>
+    <FormPageHeader
+      title="Create Employee"
+      form-id="employee-form"
+      :is-create-mode="true"
+      :is-edit-mode="true"
+      :saving="saving"
+      :show-edit="false"
+      :show-delete="false"
+      :show-clone="false"
+      :permissions="{ create: 'employee.employee-list.create' }"
+    />
 
     <EmployeeFormDetail
       ref="employeeFormDetailRef"
@@ -36,8 +26,7 @@
 import { reactive, ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 
-import Button from '@/components/~global/Button.vue';
-import BackButton from '@/components/~global/BackButton.vue';
+import FormPageHeader from '@/components/~global/FormPageHeader.vue';
 
 import EmployeeFormDetail from '@/components/employee/EmployeeFormDetail.vue';
 import type { Employee } from '@/components/employee/Employee';

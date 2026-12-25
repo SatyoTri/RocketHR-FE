@@ -36,13 +36,9 @@
       </template>
 
       <template #cell-status="{ row }">
-        <span
-          class="inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-          :class="statusClass(row.status)"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-current" />
+        <StatusBadge :variant="statusVariant(row.status)" size="xs">
           {{ formatImportStatus(row.status) }}
-        </span>
+        </StatusBadge>
       </template>
 
       <template #actions="{ row }">
@@ -76,228 +72,186 @@
     </BaseTable>
 
     <!-- History Detail Modal -->
-    <Teleport to="body">
-      <div
-        v-if="selectedDetail"
-        class="fixed inset-0 z-[1000] flex items-center justify-center bg-ink-primary/40 p-4 backdrop-blur-xs"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="import-history-detail-title"
-        @click.self="$emit('closeDetail')"
-      >
-        <div
-          class="flex max-h-[calc(100vh-2rem)] w-full max-w-[760px] flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-modal"
-        >
-          <header
-            class="flex items-start justify-between gap-4 border-b border-border px-6 py-4"
-          >
-            <div>
-              <p
-                id="import-history-detail-title"
-                class="text-base font-semibold text-ink-primary"
-              >
-                Import Details
-              </p>
-              <p class="mt-0.5 text-xs text-ink-muted">
-                {{ selectedDetail.item.fileName }}
-              </p>
-            </div>
-            <button
-              type="button"
-              class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
-              aria-label="Close details"
-              @click="$emit('closeDetail')"
+    <BaseModal
+      :open="Boolean(selectedDetail)"
+      title="Import Details"
+      :subtitle="selectedDetail?.item.fileName ?? ''"
+      size="xl"
+      scrollable
+      @close="$emit('closeDetail')"
+    >
+      <section v-if="selectedDetail" class="px-6 py-5">
+        <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+              Mode
+            </span>
+            <span class="text-sm font-medium text-ink-primary">
+              {{ selectedDetail.item.mode }}
+            </span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+              Status
+            </span>
+            <StatusBadge
+              :variant="statusVariant(selectedDetail.item.status)"
+              size="xs"
+              class="w-fit"
             >
-              <i class="fas fa-times text-sm"></i>
-            </button>
-          </header>
-
-          <section class="flex-1 overflow-y-auto px-6 py-5">
-            <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div class="flex flex-col gap-1">
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Mode
-                </span>
-                <span class="text-sm font-medium text-ink-primary">
-                  {{ selectedDetail.item.mode }}
-                </span>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Status
-                </span>
-                <span
-                  class="inline-flex w-fit items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-                  :class="statusClass(selectedDetail.item.status)"
-                >
-                  <span class="h-1.5 w-1.5 rounded-full bg-current" />
-                  {{ formatImportStatus(selectedDetail.item.status) }}
-                </span>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Uploaded By
-                </span>
-                <span class="text-sm font-medium text-ink-primary">
-                  {{ selectedDetail.item.uploadedBy || '-' }}
-                </span>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Imported At
-                </span>
-                <span class="text-sm font-medium tabular-nums text-ink-primary">
-                  {{ formatImportDateTime(selectedDetail.item.createdDate) }}
-                </span>
-              </div>
-            </div>
-
-            <div class="mb-5 grid grid-cols-3 gap-3">
-              <div
-                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
-              >
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Total
-                </span>
-                <span class="text-lg font-bold tabular-nums text-ink-primary">
-                  {{ selectedDetail.item.summary.totalRows }}
-                </span>
-              </div>
-              <div
-                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
-              >
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Success
-                </span>
-                <span class="text-lg font-bold tabular-nums text-brand-primary">
-                  {{ selectedDetail.item.summary.successCount }}
-                </span>
-              </div>
-              <div
-                class="flex flex-col gap-1 rounded-lg border border-border bg-canvas px-4 py-3"
-              >
-                <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                  Failed
-                </span>
-                <span class="text-lg font-bold tabular-nums text-semantic-danger">
-                  {{ selectedDetail.item.summary.failedCount }}
-                </span>
-              </div>
-            </div>
-
-            <div
-              v-if="
-                selectedDetail.item.resultFileUrl ||
-                selectedDetail.item.errorReportUrl
-              "
-              class="mb-5 flex flex-wrap gap-2"
-            >
-              <Button
-                v-if="selectedDetail.item.resultFileUrl"
-                color="secondary"
-                size="small"
-                :icon-left-component="Download"
-                :loading="downloadingReport === 'result'"
-                :disabled="downloadingReport !== null"
-                @click="
-                  $emit('downloadReport', {
-                    url: selectedDetail.item.resultFileUrl,
-                    type: 'result',
-                  })
-                "
-              >
-                Download Result
-              </Button>
-              <Button
-                v-if="selectedDetail.item.errorReportUrl"
-                color="secondary"
-                size="small"
-                :icon-left-component="Download"
-                :loading="downloadingReport === 'error'"
-                :disabled="downloadingReport !== null"
-                @click="
-                  $emit('downloadReport', {
-                    url: selectedDetail.item.errorReportUrl,
-                    type: 'error',
-                  })
-                "
-              >
-                Download Error Report
-              </Button>
-            </div>
-
-            <h3 class="mb-3 text-sm font-semibold text-ink-primary">
-              Processing Log
-            </h3>
-            <div v-if="selectedDetail.logs.length" class="flex flex-col gap-2.5">
-              <article
-                v-for="entry in selectedDetail.logs"
-                :key="entry.logId"
-                class="rounded-lg border px-4 py-3"
-                :class="
-                  entry.level === 'ERROR'
-                    ? 'border-semantic-danger-border bg-semantic-danger-soft'
-                    : 'border-border bg-canvas'
-                "
-              >
-                <div class="flex items-center justify-between gap-2">
-                  <span
-                    class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold"
-                    :class="logLevelClass(entry.level)"
-                  >
-                    {{ entry.level }}
-                  </span>
-                  <time class="text-xs tabular-nums text-ink-muted">
-                    {{ formatImportDateTime(entry.timestamp) }}
-                  </time>
-                </div>
-                <p class="mt-2 text-xs text-ink-primary">{{ entry.message }}</p>
-                <p
-                  v-if="entry.rowNumber || entry.columnName"
-                  class="mt-1 text-xs text-ink-muted"
-                >
-                  <span v-if="entry.rowNumber">Row {{ entry.rowNumber }}</span>
-                  <span v-if="entry.rowNumber && entry.columnName"> · </span>
-                  <span v-if="entry.columnName">
-                    {{ formatImportColumnLabel(entry.columnName, columns) }}
-                  </span>
-                </p>
-              </article>
-            </div>
-            <p v-else class="text-xs text-ink-muted">
-              Belum ada log pemrosesan untuk riwayat import ini.
-            </p>
-          </section>
-
-          <footer
-            class="flex items-center justify-end gap-2 border-t border-border bg-canvas px-6 py-3.5"
-          >
-            <Button
-              v-if="selectedDetail.item.status === 'PENDING'"
-              color="primary"
-              size="small"
-              :icon-left-component="EditPencil"
-              :loading="resumingJobId === selectedDetail.item.jobId"
-              :disabled="resumingJobId !== null"
-              @click="$emit('resume', selectedDetail.item)"
-            >
-              Lanjutkan ke Perbaikan
-            </Button>
-            <Button color="secondary" size="small" @click="$emit('closeDetail')">
-              Close
-            </Button>
-          </footer>
+              {{ formatImportStatus(selectedDetail.item.status) }}
+            </StatusBadge>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+              Uploaded By
+            </span>
+            <span class="text-sm font-medium text-ink-primary">
+              {{ selectedDetail.item.uploadedBy || '-' }}
+            </span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
+              Imported At
+            </span>
+            <span class="text-sm font-medium tabular-nums text-ink-primary">
+              {{ formatImportDateTime(selectedDetail.item.createdDate) }}
+            </span>
+          </div>
         </div>
-      </div>
-    </Teleport>
+
+        <div class="mb-5 grid grid-cols-3 gap-3">
+          <StatCard
+            label="Total"
+            :value="selectedDetail.item.summary.totalRows"
+            tone="primary"
+            size="md"
+          />
+          <StatCard
+            label="Success"
+            :value="selectedDetail.item.summary.successCount"
+            tone="success"
+            size="md"
+          />
+          <StatCard
+            label="Failed"
+            :value="selectedDetail.item.summary.failedCount"
+            tone="danger"
+            size="md"
+          />
+        </div>
+
+        <div
+          v-if="
+            selectedDetail.item.resultFileUrl ||
+            selectedDetail.item.errorReportUrl
+          "
+          class="mb-5 flex flex-wrap gap-2"
+        >
+          <Button
+            v-if="selectedDetail.item.resultFileUrl"
+            color="secondary"
+            size="small"
+            :icon-left-component="Download"
+            :loading="downloadingReport === 'result'"
+            :disabled="downloadingReport !== null"
+            @click="
+              $emit('downloadReport', {
+                url: selectedDetail.item.resultFileUrl,
+                type: 'result',
+              })
+            "
+          >
+            Download Result
+          </Button>
+          <Button
+            v-if="selectedDetail.item.errorReportUrl"
+            color="secondary"
+            size="small"
+            :icon-left-component="Download"
+            :loading="downloadingReport === 'error'"
+            :disabled="downloadingReport !== null"
+            @click="
+              $emit('downloadReport', {
+                url: selectedDetail.item.errorReportUrl,
+                type: 'error',
+              })
+            "
+          >
+            Download Error Report
+          </Button>
+        </div>
+
+        <h3 class="mb-3 font-display text-sm font-bold text-ink-primary">
+          Processing Log
+        </h3>
+        <div v-if="selectedDetail.logs.length" class="flex flex-col gap-2.5">
+          <article
+            v-for="entry in selectedDetail.logs"
+            :key="entry.logId"
+            class="rounded-xl border px-4 py-3"
+            :class="
+              entry.level === 'ERROR'
+                ? 'border-semantic-danger-border bg-semantic-danger-soft'
+                : 'border-border bg-canvas'
+            "
+          >
+            <div class="flex items-center justify-between gap-2">
+              <StatusBadge :variant="logLevelVariant(entry.level)" size="xs">
+                {{ entry.level }}
+              </StatusBadge>
+              <time class="text-xs tabular-nums text-ink-muted">
+                {{ formatImportDateTime(entry.timestamp) }}
+              </time>
+            </div>
+            <p class="mt-2 text-xs text-ink-primary">{{ entry.message }}</p>
+            <p
+              v-if="entry.rowNumber || entry.columnName"
+              class="mt-1 text-xs text-ink-muted"
+            >
+              <span v-if="entry.rowNumber">Row {{ entry.rowNumber }}</span>
+              <span v-if="entry.rowNumber && entry.columnName"> · </span>
+              <span v-if="entry.columnName">
+                {{ formatImportColumnLabel(entry.columnName, columns) }}
+              </span>
+            </p>
+          </article>
+        </div>
+        <p v-else class="text-xs text-ink-muted">
+          Belum ada log pemrosesan untuk riwayat import ini.
+        </p>
+      </section>
+
+      <template #footer>
+        <Button
+          v-if="selectedDetail?.item.status === 'PENDING'"
+          color="primary"
+          size="small"
+          :icon-left-component="EditPencil"
+          :loading="resumingJobId === selectedDetail.item.jobId"
+          :disabled="resumingJobId !== null"
+          @click="$emit('resume', selectedDetail.item)"
+        >
+          Lanjutkan ke Perbaikan
+        </Button>
+        <Button color="secondary" size="small" @click="$emit('closeDetail')">
+          Close
+        </Button>
+      </template>
+    </BaseModal>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Download, EditPencil, Refresh } from '@iconoir/vue';
+import BaseModal from '@/components/~global/BaseModal.vue';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import StatCard from '@/components/~global/StatCard.vue';
+import StatusBadge, {
+  type StatusBadgeVariant,
+} from '@/components/~global/StatusBadge.vue';
 import type {
   ImportHistoryDetail,
   ImportHistoryItem,
@@ -381,30 +335,20 @@ const historyColumns: TableColumn<ImportHistoryItem>[] = [
   { key: 'status', label: 'Status', width: '130px', sortable: false },
 ];
 
-function statusClass(status: ImportJobStatus): string {
-  if (status === 'COMPLETED') {
-    return 'border-semantic-success-border bg-semantic-success-soft text-semantic-success-ink';
-  }
-  if (status === 'FAILED') {
-    return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink';
-  }
-  if (status === 'PENDING') {
-    return 'border-semantic-warning-border bg-semantic-warning-soft text-semantic-warning-ink';
-  }
-  if (status === 'CANCELLED') {
-    return 'border-border bg-surface-subtle text-ink-secondary';
-  }
-  return 'border-semantic-info-border bg-semantic-info-soft text-semantic-info-ink';
+function statusVariant(status: ImportJobStatus): StatusBadgeVariant {
+  if (status === 'COMPLETED') return 'success';
+  if (status === 'FAILED') return 'danger';
+  if (status === 'PENDING') return 'warning';
+  if (status === 'CANCELLED') return 'neutral';
+  return 'brand';
 }
 
-function logLevelClass(level: 'INFO' | 'WARNING' | 'ERROR'): string {
-  if (level === 'ERROR') {
-    return 'border-semantic-danger-border bg-semantic-danger-soft text-semantic-danger-ink';
-  }
-  if (level === 'WARNING') {
-    return 'border-semantic-warning-border bg-semantic-warning-soft text-semantic-warning-ink';
-  }
-  return 'border-semantic-info-border bg-semantic-info-soft text-semantic-info-ink';
+function logLevelVariant(
+  level: 'INFO' | 'WARNING' | 'ERROR'
+): StatusBadgeVariant {
+  if (level === 'ERROR') return 'danger';
+  if (level === 'WARNING') return 'warning';
+  return 'brand';
 }
 
 function requestServerInteraction(): void {

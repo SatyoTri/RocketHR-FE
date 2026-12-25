@@ -1,131 +1,90 @@
 <template>
   <div class="flex flex-col gap-5 pb-6">
     <!-- Staging / Retry Banner -->
-    <div
-      v-if="isRetryMode"
-      class="flex items-start gap-3 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-4 py-3.5"
-    >
-      <span class="mt-0.5 shrink-0 text-semantic-danger" aria-hidden="true">
-        <WarningCircle :width="20" :height="20" />
-      </span>
-      <div>
-        <p
-          class="mb-0.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-semantic-danger-ink"
+    <AlertBanner v-if="isRetryMode" variant="danger">
+      <p class="mb-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span>
+          Terdapat Error Saat Proses Confirm — Silakan Perbaiki &amp; Retry
+        </span>
+        <StatusBadge v-if="fileName" variant="danger" size="xs">
+          {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
+        </StatusBadge>
+      </p>
+      <p class="text-xs opacity-90">
+        {{ formatNumber(summaryCounts.failedCount || summaryCounts.errorCount) }} baris gagal disimpan ke database<template v-if="summaryCounts.successCount > 0"> ({{ formatNumber(summaryCounts.successCount) }} baris sudah berhasil tersimpan dan tidak akan diduplikasi)</template>. Periksa pesan error di tabel, edit baris yang gagal jika diperlukan, lalu klik <strong>Retry Confirm &amp; Import</strong>.
+      </p>
+      <ul
+        v-if="visibleErrorSummaries.length > 0"
+        class="mt-2 space-y-1 border-t border-semantic-danger-border/50 pt-2 text-xs"
+      >
+        <li
+          v-for="item in visibleErrorSummaries"
+          :key="item.rowId"
+          class="flex items-baseline gap-1.5"
         >
-          <span>
-            Terdapat Error Saat Proses Confirm — Silakan Perbaiki &amp; Retry
-          </span>
-          <span
-            v-if="fileName"
-            class="inline-flex items-center rounded-full border border-semantic-danger-border bg-surface px-2.5 py-0.5 text-xs font-medium text-semantic-danger-ink"
-          >
-            {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
-          </span>
-        </p>
-        <p class="text-xs text-semantic-danger-ink/90">
-          {{ formatNumber(summaryCounts.failedCount || summaryCounts.errorCount) }} baris gagal disimpan ke database<template v-if="summaryCounts.successCount > 0"> ({{ formatNumber(summaryCounts.successCount) }} baris sudah berhasil tersimpan dan tidak akan diduplikasi)</template>. Periksa pesan error di tabel, edit baris yang gagal jika diperlukan, lalu klik <strong>Retry Confirm &amp; Import</strong>.
-        </p>
-        <ul
-          v-if="visibleErrorSummaries.length > 0"
-          class="mt-2 space-y-1 border-t border-semantic-danger-border/50 pt-2 text-xs text-semantic-danger-ink"
-        >
-          <li
-            v-for="item in visibleErrorSummaries"
-            :key="item.rowId"
-            class="flex items-baseline gap-1.5"
-          >
-            <span class="shrink-0 font-semibold">Baris {{ item.rowNumber }}:</span>
-            <span class="break-words">{{ item.summary }}</span>
-          </li>
-        </ul>
-      </div>
-    </div>
+          <span class="shrink-0 font-semibold">Baris {{ item.rowNumber }}:</span>
+          <span class="break-words">{{ item.summary }}</span>
+        </li>
+      </ul>
+    </AlertBanner>
 
-    <div
-      v-else
-      class="flex items-start gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft px-4 py-3.5"
-    >
-      <span class="mt-0.5 shrink-0 text-semantic-warning" aria-hidden="true">
-        <ShieldCheck :width="20" :height="20" />
-      </span>
-      <div>
-        <p
-          class="mb-0.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-semantic-warning-ink"
-        >
-          <span>
-            Mode Pertinjau &amp; Validasi (Staging) - Data belum disimpan ke
-            database
-          </span>
-          <span
-            v-if="fileName"
-            class="inline-flex items-center rounded-full border border-semantic-warning-border bg-surface px-2.5 py-0.5 text-xs font-medium text-semantic-warning-ink"
-          >
-            {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
-          </span>
-        </p>
-        <p class="text-xs text-semantic-warning-ink/90">
-          Periksa ringkasan dibawah. Anda dapat mengedit sel yang ditandai merah
-          secara langsung di tabel sebelum melakukan import final.
-        </p>
-      </div>
-    </div>
+    <AlertBanner v-else variant="warning" icon="fas fa-shield-alt">
+      <p class="mb-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span>
+          Mode Pertinjau &amp; Validasi (Staging) - Data belum disimpan ke database
+        </span>
+        <StatusBadge v-if="fileName" variant="warning" size="xs">
+          {{ fileName }}<template v-if="importMode"> · {{ importMode }}</template>
+        </StatusBadge>
+      </p>
+      <p class="text-xs opacity-90">
+        Periksa ringkasan dibawah. Anda dapat mengedit sel yang ditandai merah
+        secara langsung di tabel sebelum melakukan import final.
+      </p>
+    </AlertBanner>
 
     <!-- 4 KPI Summary Cards -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div
-        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
-      >
-        <p class="text-xs font-medium text-ink-muted">Total Rows Parsed</p>
-        <p class="my-1.5 text-3xl leading-tight font-bold tabular-nums text-ink-primary">
-          {{ formatNumber(summaryCounts.totalRows) }}
-        </p>
-        <p class="text-xs text-ink-subtle">Baris terbaca dari file</p>
-      </div>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <StatCard
+        label="Total Rows Parsed"
+        :value="formatNumber(summaryCounts.totalRows)"
+        hint="Baris terbaca dari file"
+        tone="primary"
+        size="md"
+      />
 
-      <div
-        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
-      >
-        <p class="text-xs font-medium text-ink-muted">Valid / Ready to Import</p>
-        <p class="my-1.5 text-3xl leading-tight font-bold tabular-nums text-brand-primary">
-          {{ formatNumber(summaryCounts.validCount) }}
-        </p>
-        <p class="text-xs text-ink-subtle">Memenuhi seluruh aturan</p>
-      </div>
+      <StatCard
+        label="Valid / Ready to Import"
+        :value="formatNumber(summaryCounts.validCount)"
+        hint="Memenuhi seluruh aturan"
+        tone="success"
+        size="md"
+      />
 
-      <div
-        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
-      >
-        <p class="text-xs font-medium text-ink-muted">Needs Attention (Error)</p>
-        <p
-          class="my-1.5 text-3xl leading-tight font-bold tabular-nums"
-          :class="
-            summaryCounts.errorCount > 0
-              ? 'text-semantic-danger'
-              : 'text-ink-primary'
-          "
-        >
-          {{ formatNumber(summaryCounts.errorCount) }}
-        </p>
-        <p class="text-xs text-ink-subtle">Perlu diperbaiki sebelum import</p>
-      </div>
+      <StatCard
+        label="Needs Attention (Error)"
+        :value="formatNumber(summaryCounts.errorCount)"
+        hint="Perlu diperbaiki sebelum import"
+        :tone="summaryCounts.errorCount > 0 ? 'danger' : 'primary'"
+        size="md"
+      />
 
-      <div
-        class="flex min-h-[112px] flex-col justify-between rounded-xl border border-border bg-surface p-5 shadow-card"
+      <StatCard
+        label="Data Readiness"
+        :value="`${readinessPercentage}%`"
+        hint="Target 100% valid untuk import penuh"
+        tone="action"
+        size="md"
       >
-        <p class="text-xs font-medium text-ink-muted">Data Readiness</p>
-        <div class="my-2 flex items-center gap-2.5">
-          <span class="min-w-[36px] text-sm font-bold tabular-nums text-ink-primary">
-            {{ readinessPercentage }}%
-          </span>
-          <div class="h-2 flex-1 overflow-hidden rounded-full bg-surface-subtle">
+        <template #footer>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
             <div
-              class="h-full rounded-full bg-brand-primary transition-all duration-300"
+              class="h-full rounded-full bg-brand-action transition-all duration-300"
               :style="{ width: `${readinessPercentage}%` }"
             />
           </div>
-        </div>
-        <p class="text-xs text-ink-subtle">Target 100% valid untuk import penuh</p>
-      </div>
+        </template>
+      </StatCard>
     </div>
 
     <!-- Filter & Search Bar -->
@@ -512,12 +471,14 @@ import {
   EditPencil,
   Refresh,
   Search,
-  ShieldCheck,
   WarningCircle,
   Xmark,
 } from '@iconoir/vue';
+import AlertBanner from '@/components/~global/AlertBanner.vue';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
+import StatCard from '@/components/~global/StatCard.vue';
+import StatusBadge from '@/components/~global/StatusBadge.vue';
 import type {
   ImportJobStatus,
   ImportRowData,

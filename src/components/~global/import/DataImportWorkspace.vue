@@ -1,117 +1,42 @@
 <template>
-  <section class="flex w-full flex-col">
+  <section class="space-y-5">
     <!-- Top Page Header -->
-    <header
-      class="mb-5 flex flex-wrap items-start justify-between gap-4"
-    >
-      <div class="flex flex-col gap-1">
-        <h1 class="text-xl font-semibold tracking-tight text-ink-primary">
-          {{ title }}
-        </h1>
-        <p v-if="subtitle" class="text-sm text-ink-muted">{{ subtitle }}</p>
-      </div>
-
-      <div class="flex items-center gap-2">
+    <PageHeader :title="title" :subtitle="subtitle">
+      <template #actions>
         <slot name="header-actions" />
 
-        <div ref="templateDropdownRef" class="relative">
-          <Button
-            color="secondary"
-            size="small"
-            :icon-left-component="Download"
-            :icon-right-component="NavArrowDown"
-            :loading="importStore.loadingStates.downloadingTemplate"
-            :disabled="importStore.loadingStates.downloadingTemplate"
-            @click="toggleTemplateMenu"
-          >
-            Download Template
-          </Button>
-
-          <div
-            v-if="isTemplateMenuOpen"
-            class="absolute top-[calc(100%+6px)] right-0 z-40 min-w-[200px] rounded-xl border border-border bg-surface p-1.5 shadow-popover"
-            role="menu"
-          >
-            <div
-              v-if="enableModeSelection"
-              class="mb-1 border-b border-border px-2.5 py-1.5 text-xs text-ink-muted"
-            >
-              Template Mode:
-              <strong class="font-semibold text-ink-primary">{{
-                selectedMode
-              }}</strong>
-            </div>
-            <button
-              type="button"
-              class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
-              role="menuitem"
-              @click="handleDownloadTemplate('xlsx')"
-            >
-              <Download :width="15" :height="15" class="text-brand-primary" />
-              <span>Excel (.xlsx)</span>
-            </button>
-            <button
-              type="button"
-              class="flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm font-medium text-ink-primary transition-colors hover:bg-surface-subtle"
-              role="menuitem"
-              @click="handleDownloadTemplate('csv')"
-            >
-              <Download :width="15" :height="15" class="text-brand-primary" />
-              <span>CSV (.csv)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
+        <Button
+          color="secondary"
+          size="small"
+          icon-left="fas fa-file-excel"
+          :loading="importStore.loadingStates.downloadingTemplate"
+          :disabled="importStore.loadingStates.downloadingTemplate"
+          @click="handleDownloadTemplate('xlsx')"
+        >
+          Template .xlsx
+        </Button>
+        <Button
+          color="secondary"
+          size="small"
+          icon-left="fas fa-file-csv"
+          :loading="importStore.loadingStates.downloadingTemplate"
+          :disabled="importStore.loadingStates.downloadingTemplate"
+          @click="handleDownloadTemplate('csv')"
+        >
+          Template .csv
+        </Button>
+      </template>
+    </PageHeader>
 
     <!-- Workspace / History Tabs -->
-    <div
-      class="mb-4 flex items-center gap-6 border-b border-border"
-      role="tablist"
-    >
-      <button
-        type="button"
-        role="tab"
-        class="relative inline-flex cursor-pointer items-center gap-2 pb-3 text-sm transition-colors"
-        :class="
-          activeTab === 'workspace'
-            ? 'font-semibold text-brand-primary'
-            : 'font-medium text-ink-muted hover:text-ink-primary'
-        "
-        :aria-selected="activeTab === 'workspace'"
-        @click="switchTab('workspace')"
-      >
-        <UploadDataWindow :width="17" :height="17" />
-        <span>Import Workspace</span>
-        <span
-          v-if="activeTab === 'workspace'"
-          class="absolute right-0 -bottom-px left-0 h-0.5 rounded-t-full bg-brand-primary"
-        ></span>
-      </button>
-
-      <button
-        type="button"
-        role="tab"
-        class="relative inline-flex cursor-pointer items-center gap-2 pb-3 text-sm transition-colors"
-        :class="
-          activeTab === 'history'
-            ? 'font-semibold text-brand-primary'
-            : 'font-medium text-ink-muted hover:text-ink-primary'
-        "
-        :aria-selected="activeTab === 'history'"
-        @click="switchTab('history')"
-      >
-        <ClockRotateRight :width="17" :height="17" />
-        <span>Import History</span>
-        <span
-          v-if="activeTab === 'history'"
-          class="absolute right-0 -bottom-px left-0 h-0.5 rounded-t-full bg-brand-primary"
-        ></span>
-      </button>
-    </div>
+    <BaseTabs
+      :tabs="workspaceTabs"
+      :active-tab="activeTab"
+      @change="handleTabChange"
+    />
 
     <!-- Tab 1: Import Workspace -->
-    <div v-if="activeTab === 'workspace'" class="w-full">
+    <div v-if="activeTab === 'workspace'" class="space-y-5">
       <ImportStepper
         :current-step="currentStep"
         :steps="steps"
@@ -228,13 +153,11 @@ import {
   useSlots,
   watch,
 } from 'vue';
-import {
-  ClockRotateRight,
-  Download,
-  NavArrowDown,
-  UploadDataWindow,
-} from '@iconoir/vue';
+import { CloudUpload, Clock } from '@iconoir/vue';
+import BaseTabs from '@/components/~global/BaseTabs.vue';
 import Button from '@/components/~global/Button.vue';
+import PageHeader from '@/components/~global/PageHeader.vue';
+import type { TabItem } from '@/config/detail-tabs/types';
 import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import { useNotify } from '@/composables/notify';
 import { importService } from '@/services/import/import.service';
@@ -320,9 +243,24 @@ const importStore = useImportStore();
 
 const activeTab = ref<'workspace' | 'history'>('workspace');
 const currentStep = ref<ImportWizardStep>(1);
-const isTemplateMenuOpen = ref(false);
-const templateDropdownRef = ref<HTMLElement | null>(null);
 const uploadStepRef = ref<{ clearFile(): void } | null>(null);
+
+const workspaceTabs = computed<TabItem[]>(() => [
+  {
+    id: 'workspace',
+    label: 'Import Workspace',
+    iconComponent: CloudUpload,
+  },
+  {
+    id: 'history',
+    label: 'Import History',
+    iconComponent: Clock,
+  },
+]);
+
+function handleTabChange(tab: TabItem): void {
+  switchTab(tab.id === 'history' ? 'history' : 'workspace');
+}
 const stagingStepRef = ref<{
   requestServerInteraction(): void;
   cancelEdit(): void;
@@ -427,21 +365,6 @@ function syncInitialJobState(): void {
   }
 }
 
-function toggleTemplateMenu(): void {
-  isTemplateMenuOpen.value = !isTemplateMenuOpen.value;
-}
-
-function handleOutsideClick(event: MouseEvent): void {
-  const target = event.target as Node;
-  if (
-    isTemplateMenuOpen.value &&
-    templateDropdownRef.value &&
-    !templateDropdownRef.value.contains(target)
-  ) {
-    isTemplateMenuOpen.value = false;
-  }
-}
-
 function switchTab(tab: 'workspace' | 'history'): void {
   activeTab.value = tab;
   if (tab === 'history') {
@@ -453,7 +376,6 @@ function switchTab(tab: 'workspace' | 'history'): void {
 async function handleDownloadTemplate(
   format: ImportTemplateFormat
 ): Promise<void> {
-  isTemplateMenuOpen.value = false;
   try {
     const blob = await importStore.downloadTemplate(props.moduleName, format);
     const objectUrl = URL.createObjectURL(blob);
@@ -978,12 +900,10 @@ function buildReportFileName(
 }
 
 onMounted(() => {
-  document.addEventListener('click', handleOutsideClick);
   syncInitialJobState();
 });
 
 onBeforeUnmount(() => {
-  document.removeEventListener('click', handleOutsideClick);
   stopProgressPolling();
 });
 </script>

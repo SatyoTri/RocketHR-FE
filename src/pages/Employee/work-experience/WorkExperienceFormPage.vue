@@ -1,70 +1,18 @@
 <template>
   <div>
-    <div class="level mb-5">
-      <div class="level-left">
-        <BackButton></BackButton>
-        <div>
-          <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
-        </div>
-      </div>
+    <FormPageHeader
+      :title="pageTitle"
+      form-id="work-experience-form"
+      :is-create-mode="isCreateMode"
+      :is-edit-mode="isEditMode"
+      :saving="saving"
+      :permissions="permissions"
+      @toggle-edit="toggleEditMode"
+      @delete="handleDelete"
+      @clone="handleClone"
+    />
 
-      <div class="level-right">
-        <div class="is-flex" style="gap: 5px">
-          <Button
-            v-if="!isCreateMode"
-            color="secondary"
-            size="small"
-            @click="toggleEditMode"
-            permission="employee.work-experience.edit"
-          >
-            {{ isEditMode ? 'Cancel' : 'Edit' }}
-          </Button>
-
-          <Button
-            v-if="!isCreateMode"
-            color="secondary"
-            size="small"
-            @click="handleDelete"
-            permission="employee.work-experience.delete"
-          >
-            Delete
-          </Button>
-
-          <Button
-            v-if="isEditMode"
-            color="secondary"
-            size="small"
-            :loading="saving"
-            type="submit"
-            form="work-experience-form"
-            :permission="
-              isCreateMode
-                ? 'employee.work-experience.create'
-                : 'employee.work-experience.edit'
-            "
-          >
-            {{ isCreateMode ? 'Create' : 'Save' }}
-          </Button>
-
-          <Button
-            v-if="!isEditMode"
-            color="secondary"
-            size="small"
-            :loading="saving"
-            @click="handleClone"
-            permission="employee.work-experience.clone"
-          >
-            Clone
-          </Button>
-        </div>
-      </div>
-    </div>
-
-    <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">
-        Loading data...
-      </button>
-    </div>
+    <LoadingState v-if="loading" />
 
     <WorkExperienceForm
       v-else
@@ -78,10 +26,16 @@
 
 <script setup lang="ts">
 import WorkExperienceForm from '@/components/employee/workexperience/WorkExperienceForm.vue';
-import Button from '@/components/~global/Button.vue';
-import BackButton from '@/components/~global/BackButton.vue';
-
+import FormPageHeader from '@/components/~global/FormPageHeader.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
 import { useWorkExperienceFormPage } from '@/composables/employee/workexperience/useWorkExperienceFormPage';
+
+const permissions = {
+  create: 'employee.work-experience.create',
+  edit: 'employee.work-experience.edit',
+  delete: 'employee.work-experience.delete',
+  clone: 'employee.work-experience.clone',
+};
 
 const {
   loading,

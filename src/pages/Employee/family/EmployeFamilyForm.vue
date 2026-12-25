@@ -1,68 +1,18 @@
 <template>
   <div>
-    <div class="level mb-5">
-      <div class="level-left">
-        <BackButton></BackButton>
-        <div>
-          <h1 class="title is-4 mb-1">{{ pageTitle }}</h1>
-        </div>
-      </div>
+    <FormPageHeader
+      :title="pageTitle"
+      form-id="family-form"
+      :is-create-mode="isCreateMode"
+      :is-edit-mode="isEditMode"
+      :saving="saving"
+      :permissions="permissions"
+      @toggle-edit="toggleEditMode"
+      @delete="handleDelete"
+      @clone="handleClone"
+    />
 
-      <div class="level-right">
-        <div class="is-flex" style="gap: 5px">
-          <Button
-            v-if="!isCreateMode"
-            color="secondary"
-            size="small"
-            @click="toggleEditMode"
-            permission="employee.family.edit"
-          >
-            {{ isEditMode ? 'Cancel' : 'Edit' }}
-          </Button>
-
-          <Button
-            v-if="!isCreateMode"
-            color="secondary"
-            size="small"
-            @click="handleDelete"
-            permission="employee.family.delete"
-          >
-            Delete
-          </Button>
-
-          <Button
-            v-if="isEditMode"
-            color="secondary"
-            size="small"
-            :loading="saving"
-            type="submit"
-            form="family-form"
-            :permission="
-              isCreateMode ? 'employee.family.create' : 'employee.family.edit'
-            "
-          >
-            {{ isCreateMode ? 'Create' : 'Save' }}
-          </Button>
-
-          <Button
-            v-if="!isEditMode"
-            color="secondary"
-            size="small"
-            :loading="saving"
-            @click="handleClone"
-            permission="employee.family.clone"
-          >
-            Clone
-          </Button>
-        </div>
-      </div>
-    </div>
-
-    <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">
-        Loading data...
-      </button>
-    </div>
+    <LoadingState v-if="loading" />
 
     <FamilyFormDetail
       v-else
@@ -77,9 +27,16 @@
 
 <script setup lang="ts">
 import FamilyFormDetail from '@/components/employee/family/FamilyForm.vue';
-import Button from '@/components/~global/Button.vue';
-import BackButton from '@/components/~global/BackButton.vue';
+import FormPageHeader from '@/components/~global/FormPageHeader.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
 import { useFamilyFormPage } from '@/composables/employee/family/useFamilyFormPage';
+
+const permissions = {
+  create: 'employee.family.create',
+  edit: 'employee.family.edit',
+  delete: 'employee.family.delete',
+  clone: 'employee.family.clone',
+};
 
 const {
   loading,

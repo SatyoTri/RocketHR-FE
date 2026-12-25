@@ -1,32 +1,28 @@
 <template>
   <section class="space-y-4">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h2 class="font-display text-lg font-bold text-ink-primary">
-          Career Timeline
-        </h2>
-        <p class="text-xs text-ink-muted">
-          Linimasa kronologis riwayat karir, penempatan, pengajuan mutasi/promosi, dan catatan disiplin.
-        </p>
-      </div>
-      <Button
-        color="secondary"
-        size="small"
-        icon-left="fas fa-sync-alt"
-        :loading="loading"
-        @click="loadTimeline"
-      >
-        Refresh
-      </Button>
-    </div>
-
-    <div
-      v-if="loading"
-      class="flex flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-surface py-12 text-ink-muted shadow-card"
+    <PageHeader
+      title="Career Timeline"
+      subtitle="Linimasa kronologis riwayat karir, penempatan, pengajuan mutasi/promosi, dan catatan disiplin."
+      size="md"
     >
-      <i class="fas fa-circle-notch fa-spin text-xl text-brand-primary"></i>
-      <span class="text-xs">Memuat linimasa karir...</span>
-    </div>
+      <template #actions>
+        <Button
+          color="secondary"
+          size="small"
+          icon-left="fas fa-sync-alt"
+          :loading="loading"
+          @click="loadTimeline"
+        >
+          Refresh
+        </Button>
+      </template>
+    </PageHeader>
+
+    <LoadingState
+      v-if="loading"
+      variant="card"
+      message="Memuat linimasa karir..."
+    />
 
     <EmptyState
       v-else-if="items.length === 0"
@@ -50,12 +46,13 @@
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span
-                  class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-                  :class="badgePillClass(item.eventType)"
+                <StatusBadge
+                  :variant="badgeVariant(item.eventType)"
+                  size="xs"
+                  uppercase
                 >
                   {{ item.eventType.replace('_', ' ') }}
-                </span>
+                </StatusBadge>
                 <span class="text-xs font-semibold tabular-nums text-ink-muted">
                   {{ item.eventDate }}
                 </span>
@@ -90,6 +87,11 @@ import { useRoute, useRouter } from 'vue-router';
 import { api } from '@/boot/axios';
 import Button from '@/components/~global/Button.vue';
 import EmptyState from '@/components/~global/error/EmptyState.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
+import PageHeader from '@/components/~global/PageHeader.vue';
+import StatusBadge, {
+  type StatusBadgeVariant,
+} from '@/components/~global/StatusBadge.vue';
 import type { DefaultResponse } from '@/types/response';
 
 interface CareerTimelineItem {
@@ -156,17 +158,17 @@ const badgeDotClass = (type: string) => {
   }
 };
 
-const badgePillClass = (type: string) => {
+const badgeVariant = (type: string): StatusBadgeVariant => {
   switch (type) {
     case 'HIRE':
-      return 'bg-semantic-success-soft text-semantic-success-ink';
+      return 'success';
     case 'DISCIPLINE':
     case 'TERMINATION':
-      return 'bg-semantic-danger-soft text-semantic-danger-ink';
+      return 'danger';
     case 'ASSIGNMENT_REQUEST':
-      return 'bg-semantic-warning-soft text-semantic-warning-ink';
+      return 'warning';
     default:
-      return 'bg-brand-soft text-brand-action';
+      return 'brand';
   }
 };
 

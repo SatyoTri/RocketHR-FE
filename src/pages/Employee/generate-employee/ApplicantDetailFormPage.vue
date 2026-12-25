@@ -1,54 +1,36 @@
 <template>
   <div>
-    <div class="level mb-5">
-      <div class="level-left">
-        <BackButton />
-        <div>
-          <h1 class="title is-4 mb-1">Applicant Detail</h1>
-        </div>
-      </div>
+    <FormPageHeader title="Applicant Detail">
+      <template #actions>
+        <Button
+          v-if="!isAlreadyGenerated"
+          color="secondary"
+          size="small"
+          type="submit"
+          form="applicant-detail-form"
+          icon-left="fas fa-user-plus"
+          :loading="generating"
+          permission="employee.employee-list.create"
+        >
+          Generate Employee
+        </Button>
+      </template>
+    </FormPageHeader>
 
-      <div class="level-right">
-        <div class="is-flex" style="gap: 5px">
-          <Button
-            v-if="!isAlreadyGenerated"
-            color="secondary"
-            size="small"
-            type="submit"
-            form="applicant-detail-form"
-            icon-left="fas fa-user-plus"
-            :loading="generating"
-            permission="employee.employee-list.create"
-          >
-            Generate Employee
-          </Button>
-        </div>
-      </div>
-    </div>
-
-    <div
+    <AlertBanner
       v-if="keycloakSyncFailed"
-      class="notification is-warning is-light mb-4"
+      variant="warning"
+      class="mb-4"
+      :title="`Employee ${generatedEmployeeNo ? `(${generatedEmployeeNo})` : ''} berhasil digenerate, namun gagal create akun HCEazy.`"
     >
-      <p class="has-text-weight-semibold mb-1">
-        Employee
-        {{ generatedEmployeeNo ? `(${generatedEmployeeNo})` : '' }} berhasil
-        digenerate, namun gagal create akun HCEazy.
-      </p>
-      <p v-if="keycloakErrorMessage" class="is-size-7 mb-1">
-        {{ keycloakErrorMessage }}
-      </p>
-      <p class="is-size-7 mb-0">
+      <p v-if="keycloakErrorMessage">{{ keycloakErrorMessage }}</p>
+      <p>
         Silakan lakukan retry pada menu Generate Employee tab
         <strong>Retry Generate</strong>.
       </p>
-    </div>
+    </AlertBanner>
 
-    <div v-if="loading" class="has-text-centered py-6">
-      <button class="button is-loading is-text is-large">
-        Loading data...
-      </button>
-    </div>
+    <LoadingState v-if="loading" />
 
     <div v-else>
       <BaseTabs
@@ -103,9 +85,11 @@
 import { ref, onMounted, reactive, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import AlertBanner from '@/components/~global/AlertBanner.vue';
 import Button from '@/components/~global/Button.vue';
-import BackButton from '@/components/~global/BackButton.vue';
 import BaseTabs from '@/components/~global/BaseTabs.vue';
+import FormPageHeader from '@/components/~global/FormPageHeader.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
 import type { TabItem } from '@/config/detail-tabs/types';
 
 import { api } from '@/boot/axios';

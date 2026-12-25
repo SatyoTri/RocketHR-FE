@@ -1,16 +1,11 @@
 ﻿<template>
   <section class="space-y-5">
     <!-- Header -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="font-display text-2xl font-bold tracking-tight text-brand-primary">
-          Personal Dashboard
-        </h1>
-        <p class="mt-0.5 text-xs text-ink-muted">
-          Ringkasan demografi karyawan, status kontrak &amp; probation, serta kelengkapan data personal.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
+    <PageHeader
+      title="Personal Dashboard"
+      subtitle="Ringkasan demografi karyawan, status kontrak & probation, serta kelengkapan data personal."
+    >
+      <template #actions>
         <Button
           color="secondary"
           size="small"
@@ -44,108 +39,76 @@
         >
           Tambah Karyawan
         </Button>
-      </div>
-    </div>
+      </template>
+    </PageHeader>
 
     <!-- Error state -->
-    <div
+    <AlertBanner
       v-if="errorMessage"
-      class="flex items-center justify-between gap-3 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-4 py-3 text-xs font-medium text-semantic-danger-ink"
-    >
-      <div class="flex items-center gap-2">
-        <i class="fas fa-exclamation-circle"></i>
-        <span>{{ errorMessage }}</span>
-      </div>
-      <button type="button" class="cursor-pointer opacity-70 hover:opacity-100" @click="errorMessage = ''">
-        <i class="fas fa-times"></i>
-      </button>
-    </div>
+      variant="danger"
+      :message="errorMessage"
+      dismissible
+      @dismiss="errorMessage = ''"
+    />
 
     <!-- Loading skeleton -->
-    <div
+    <LoadingState
       v-if="loading && !summary"
-      class="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-border bg-surface py-16 text-ink-muted shadow-card"
-    >
-      <i class="fas fa-circle-notch fa-spin text-2xl text-brand-primary"></i>
-      <p class="text-xs font-medium">Memuat ringkasan data personal...</p>
-    </div>
+      variant="card"
+      size="lg"
+      message="Memuat ringkasan data personal..."
+    />
 
     <template v-else-if="summary">
       <!-- KPI Cards -->
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div
-          class="cursor-pointer rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors hover:border-brand-primary/40"
+        <StatCard
+          label="Total Personal"
+          :value="summary.totalEmployees"
+          :hint="`${summary.activeEmployments} aktif di Employment • ${summary.newHiresThisMonth} baru bulan ini`"
+          icon="fas fa-users"
+          tone="primary"
+          clickable
           @click="router.push('/employee/list')"
-        >
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-ink-muted">Total Personal</p>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand-action">
-              <i class="fas fa-users text-sm"></i>
-            </span>
-          </div>
-          <p class="mt-2 font-display text-3xl font-extrabold tabular-nums text-brand-primary">
-            {{ summary.totalEmployees }}
-          </p>
-          <p class="mt-1 text-[11px] text-ink-muted">
-            {{ summary.activeEmployments }} aktif di Employment &bull; {{ summary.newHiresThisMonth }} baru bulan ini
-          </p>
-        </div>
+        />
 
-        <div
-          class="cursor-pointer rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors hover:border-brand-primary/40"
+        <StatCard
+          label="Tetap vs Kontrak"
+          :value="summary.permanentCount"
+          :secondary-value="`/ ${summary.contractCount}`"
+          hint="Karyawan Tetap vs Kontrak (PKWT)"
+          icon="fas fa-id-badge"
+          tone="success"
+          clickable
           @click="router.push('/employment/employment-list')"
-        >
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-ink-muted">Tetap vs Kontrak</p>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-semantic-success-soft text-semantic-success-ink">
-              <i class="fas fa-id-badge text-sm"></i>
-            </span>
-          </div>
-          <p class="mt-2 font-display text-3xl font-extrabold tabular-nums text-semantic-success-ink">
-            {{ summary.permanentCount }}
-            <span class="text-lg font-bold text-ink-subtle">/ {{ summary.contractCount }}</span>
-          </p>
-          <p class="mt-1 text-[11px] text-ink-muted">
-            Karyawan Tetap vs Kontrak (PKWT)
-          </p>
-        </div>
+        />
 
-        <div
-          class="cursor-pointer rounded-2xl border border-border bg-surface p-5 shadow-card transition-colors hover:border-brand-primary/40"
+        <StatCard
+          label="Posisi Vacant"
+          :value="summary.vacantPositions"
+          :secondary-value="`/ ${summary.totalPositions}`"
+          :hint="`${summary.totalOrganizations} unit organisasi terdaftar`"
+          icon="fas fa-briefcase"
+          tone="warning"
+          clickable
           @click="router.push('/position/positions')"
-        >
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-ink-muted">Posisi Vacant</p>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-semantic-warning-soft text-semantic-warning-ink">
-              <i class="fas fa-briefcase text-sm"></i>
-            </span>
-          </div>
-          <p class="mt-2 font-display text-3xl font-extrabold tabular-nums text-semantic-warning-ink">
-            {{ summary.vacantPositions }}
-            <span class="text-sm font-semibold text-ink-subtle">/ {{ summary.totalPositions }}</span>
-          </p>
-          <p class="mt-1 text-[11px] text-ink-muted">
-            {{ summary.totalOrganizations }} unit organisasi terdaftar
-          </p>
-        </div>
+        />
 
-        <div class="rounded-2xl border border-border bg-surface p-5 shadow-card">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-ink-muted">Kelengkapan Profil</p>
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand-primary">
-              <i class="fas fa-check-double text-sm"></i>
-            </span>
-          </div>
-          <p class="mt-2 font-display text-3xl font-extrabold tabular-nums text-brand-action">
-            {{ summary.profileCompletenessAvg }}%
-          </p>
-          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
-            <div
-              class="h-full rounded-full bg-brand-action transition-all duration-300"
-              :style="{ width: `${summary.profileCompletenessAvg}%` }"
-            ></div>
-          </div>
-        </div>
+        <StatCard
+          label="Kelengkapan Profil"
+          :value="`${summary.profileCompletenessAvg}%`"
+          icon="fas fa-check-double"
+          tone="action"
+        >
+          <template #footer>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
+              <div
+                class="h-full rounded-full bg-brand-action transition-all duration-300"
+                :style="{ width: `${summary.profileCompletenessAvg}%` }"
+              ></div>
+            </div>
+          </template>
+        </StatCard>
       </div>
 
       <!-- Breakdown Row: Gender & Division -->
@@ -230,9 +193,7 @@
             <h2 class="font-display text-sm font-bold text-ink-primary">
               Kontrak &amp; Probation Berakhir
             </h2>
-            <span class="rounded-full bg-semantic-warning-soft px-2 py-0.5 text-[11px] font-semibold text-semantic-warning-ink">
-              &le; 90 hari
-            </span>
+            <StatusBadge variant="warning">&le; 90 hari</StatusBadge>
           </div>
 
           <div v-if="summary.expiringContracts.length === 0" class="py-8 text-center text-xs text-ink-muted">
@@ -256,16 +217,12 @@
                 </p>
               </div>
               <div class="flex shrink-0 items-center gap-1.5">
-                <span
-                  class="rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums"
-                  :class="
-                    item.daysRemaining <= 14
-                      ? 'bg-semantic-danger-soft text-semantic-danger-ink'
-                      : 'bg-semantic-warning-soft text-semantic-warning-ink'
-                  "
+                <StatusBadge
+                  :variant="item.daysRemaining <= 14 ? 'danger' : 'warning'"
+                  tabular-nums
                 >
                   {{ item.daysRemaining < 0 ? 'Lewat' : `${item.daysRemaining}h` }}
-                </span>
+                </StatusBadge>
                 <button
                   type="button"
                   class="cursor-pointer rounded-md border border-border bg-canvas px-2 py-0.5 text-[11px] font-semibold text-brand-primary hover:border-brand-primary"
@@ -285,9 +242,7 @@
             <h2 class="font-display text-sm font-bold text-ink-primary">
               Sertifikasi Akan Kedaluwarsa
             </h2>
-            <span class="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-semibold text-brand-action">
-              &le; 180 hari
-            </span>
+            <StatusBadge variant="brand">&le; 180 hari</StatusBadge>
           </div>
 
           <div v-if="summary.expiringCertifications.length === 0" class="py-8 text-center text-xs text-ink-muted">
@@ -308,9 +263,9 @@
                   {{ item.employeeName }} &bull; Exp: {{ item.expiryDate }}
                 </p>
               </div>
-              <span class="shrink-0 rounded-full bg-semantic-warning-soft px-2 py-0.5 text-[11px] font-semibold tabular-nums text-semantic-warning-ink">
+              <StatusBadge variant="warning" tabular-nums class="shrink-0">
                 {{ item.daysRemaining < 0 ? 'Expired' : `${item.daysRemaining}h` }}
-              </span>
+              </StatusBadge>
             </li>
           </ul>
         </div>
@@ -321,9 +276,9 @@
             <h2 class="font-display text-sm font-bold text-ink-primary">
               Ulang Tahun Bulan Ini
             </h2>
-            <span class="rounded-full bg-semantic-success-soft px-2 py-0.5 text-[11px] font-semibold text-semantic-success-ink">
+            <StatusBadge variant="success">
               {{ summary.upcomingBirthdays.length }} orang
-            </span>
+            </StatusBadge>
           </div>
 
           <div v-if="summary.upcomingBirthdays.length === 0" class="py-8 text-center text-xs text-ink-muted">
@@ -352,96 +307,86 @@
     </template>
 
     <!-- Modal: Quick Contract / Probation Action -->
-    <Teleport to="body">
-      <div
-        v-if="showContractModal && selectedContract"
-        class="fixed inset-0 z-[9999] flex items-center justify-center bg-brand-primary/35 p-4 backdrop-blur-xs"
-        @click.self="showContractModal = false"
-      >
-        <div class="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-surface shadow-modal">
-          <header class="flex items-center justify-between border-b border-border px-5 py-4">
-            <div>
-              <h2 class="font-display text-base font-bold text-brand-primary">
-                Tindak Lanjut Kontrak / Probation
-              </h2>
-              <p class="text-xs text-ink-muted">
-                {{ selectedContract.employeeName }} ({{ selectedContract.employeeNo }})
-              </p>
-            </div>
-            <button
-              type="button"
-              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-surface-subtle"
-              @click="showContractModal = false"
-            >
-              <i class="fas fa-times text-sm"></i>
-            </button>
-          </header>
-
-          <form @submit.prevent="submitContractAction" class="space-y-4 px-5 py-4">
-            <div>
-              <label class="mb-1 block text-xs font-semibold text-ink-muted">Pilih Aksi</label>
-              <select
-                v-model="contractForm.action"
-                class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink-primary"
-              >
-                <option value="EXTEND_CONTRACT">Perpanjang Kontrak (PKWT)</option>
-                <option value="CONVERT_PERMANENT">Angkat Karyawan Tetap (PKWTT)</option>
-              </select>
-            </div>
-
-            <div v-if="contractForm.action === 'EXTEND_CONTRACT'" class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="mb-1 block text-xs font-semibold text-ink-muted">Status Kontrak</label>
-                <input
-                  v-model="contractForm.employeeStatus"
-                  type="text"
-                  class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
-                  placeholder="Contract 2"
-                />
-              </div>
-              <div>
-                <label class="mb-1 block text-xs font-semibold text-ink-muted">Berakhir Baru *</label>
-                <input
-                  v-model="contractForm.endDateContract"
-                  type="date"
-                  required
-                  class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label class="mb-1 block text-xs font-semibold text-ink-muted">No. Surat / SK</label>
-              <input
-                v-model="contractForm.letterNo"
-                type="text"
-                class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
-                placeholder="SK-HR/2026/..."
-              />
-            </div>
-
-            <div>
-              <label class="mb-1 block text-xs font-semibold text-ink-muted">Catatan</label>
-              <textarea
-                v-model="contractForm.remark"
-                rows="2"
-                class="w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-ink-primary"
-                placeholder="Catatan perpanjangan / pengangkatan..."
-              ></textarea>
-            </div>
-
-            <footer class="flex items-center justify-end gap-2 border-t border-border pt-3">
-              <Button color="secondary" size="small" @click="showContractModal = false">
-                Batal
-              </Button>
-              <Button type="submit" color="primary" size="small" :loading="submittingContract">
-                Simpan Perubahan
-              </Button>
-            </footer>
-          </form>
+    <BaseModal
+      :open="showContractModal && Boolean(selectedContract)"
+      title="Tindak Lanjut Kontrak / Probation"
+      :subtitle="
+        selectedContract
+          ? `${selectedContract.employeeName} (${selectedContract.employeeNo})`
+          : ''
+      "
+      size="md"
+      @update:open="showContractModal = $event"
+    >
+      <form id="contract-action-form" @submit.prevent="submitContractAction" class="space-y-4 px-5 py-4">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-ink-muted">Pilih Aksi</label>
+          <select
+            v-model="contractForm.action"
+            class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink-primary"
+          >
+            <option value="EXTEND_CONTRACT">Perpanjang Kontrak (PKWT)</option>
+            <option value="CONVERT_PERMANENT">Angkat Karyawan Tetap (PKWTT)</option>
+          </select>
         </div>
-      </div>
-    </Teleport>
+
+        <div v-if="contractForm.action === 'EXTEND_CONTRACT'" class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-ink-muted">Status Kontrak</label>
+            <input
+              v-model="contractForm.employeeStatus"
+              type="text"
+              class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
+              placeholder="Contract 2"
+            />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-ink-muted">Berakhir Baru *</label>
+            <input
+              v-model="contractForm.endDateContract"
+              type="date"
+              required
+              class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-ink-muted">No. Surat / SK</label>
+          <input
+            v-model="contractForm.letterNo"
+            type="text"
+            class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-xs text-ink-primary"
+            placeholder="SK-HR/2026/..."
+          />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-ink-muted">Catatan</label>
+          <textarea
+            v-model="contractForm.remark"
+            rows="2"
+            class="w-full rounded-lg border border-border bg-surface p-2.5 text-xs text-ink-primary"
+            placeholder="Catatan perpanjangan / pengangkatan..."
+          ></textarea>
+        </div>
+      </form>
+
+      <template #footer>
+        <Button color="secondary" size="small" @click="showContractModal = false">
+          Batal
+        </Button>
+        <Button
+          type="submit"
+          form="contract-action-form"
+          color="primary"
+          size="small"
+          :loading="submittingContract"
+        >
+          Simpan Perubahan
+        </Button>
+      </template>
+    </BaseModal>
   </section>
 </template>
 
@@ -450,7 +395,13 @@ import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { api } from '@/boot/axios';
 import { useNotify } from '@/composables/notify';
+import AlertBanner from '@/components/~global/AlertBanner.vue';
+import BaseModal from '@/components/~global/BaseModal.vue';
 import Button from '@/components/~global/Button.vue';
+import LoadingState from '@/components/~global/LoadingState.vue';
+import PageHeader from '@/components/~global/PageHeader.vue';
+import StatCard from '@/components/~global/StatCard.vue';
+import StatusBadge from '@/components/~global/StatusBadge.vue';
 import type { DefaultResponse } from '@/types/response';
 
 interface LabelCountDto {

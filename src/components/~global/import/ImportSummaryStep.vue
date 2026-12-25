@@ -1,9 +1,9 @@
 <template>
-  <div class="flex flex-col gap-8 pb-8">
+  <div class="space-y-6 rounded-2xl border border-border bg-surface p-6 shadow-card">
     <!-- Top Summary Header & Progress Bar -->
-    <div class="flex flex-wrap items-start justify-between gap-6">
+    <div class="flex flex-wrap items-start justify-between gap-6 border-b border-border pb-5">
       <div>
-        <h2 class="mb-0.5 text-base font-semibold text-ink-primary">
+        <h2 class="mb-0.5 font-display text-base font-bold text-ink-primary">
           Import Summary
         </h2>
         <p class="text-xs text-ink-muted">Result of the latest import.</p>
@@ -203,38 +203,25 @@
         telah selesai diproses ke database.
       </p>
 
-      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-4 sm:grid-cols-3">
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Total Baris</span>
-          <span class="text-xl font-bold tabular-nums text-ink-primary">{{
-            formatNumber(totalProcessed)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Berhasil</span>
-          <span class="text-xl font-bold tabular-nums text-brand-primary">{{
-            formatNumber(successCount)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Gagal</span>
-          <span
-            class="text-xl font-bold tabular-nums"
-            :class="
-              summaryCounts.failedCount > 0
-                ? 'text-semantic-danger'
-                : 'text-ink-primary'
-            "
-          >
-            {{ formatNumber(summaryCounts.failedCount) }}
-          </span>
-        </div>
+      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-3 text-left sm:grid-cols-3">
+        <StatCard
+          label="Total Baris"
+          :value="formatNumber(totalProcessed)"
+          tone="primary"
+          size="md"
+        />
+        <StatCard
+          label="Berhasil"
+          :value="formatNumber(successCount)"
+          tone="success"
+          size="md"
+        />
+        <StatCard
+          label="Gagal"
+          :value="formatNumber(summaryCounts.failedCount)"
+          :tone="summaryCounts.failedCount > 0 ? 'danger' : 'primary'"
+          size="md"
+        />
       </div>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
@@ -277,31 +264,25 @@
         Import History.
       </p>
 
-      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-4 sm:grid-cols-3">
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Total Baris</span>
-          <span class="text-xl font-bold tabular-nums text-ink-primary">{{
-            formatNumber(totalProcessed)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Berhasil</span>
-          <span class="text-xl font-bold tabular-nums text-brand-primary">{{
-            formatNumber(successCount)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Gagal</span>
-          <span class="text-xl font-bold tabular-nums text-semantic-danger">{{
-            formatNumber(failedCount)
-          }}</span>
-        </div>
+      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-3 text-left sm:grid-cols-3">
+        <StatCard
+          label="Total Baris"
+          :value="formatNumber(totalProcessed)"
+          tone="primary"
+          size="md"
+        />
+        <StatCard
+          label="Berhasil"
+          :value="formatNumber(successCount)"
+          tone="success"
+          size="md"
+        />
+        <StatCard
+          label="Gagal"
+          :value="formatNumber(failedCount)"
+          tone="danger"
+          size="md"
+        />
       </div>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
@@ -340,31 +321,25 @@
         }}</strong>. Silakan cek detail di tab Import History atau coba unggah ulang.
       </p>
 
-      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-4 sm:grid-cols-3">
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Total Baris</span>
-          <span class="text-xl font-bold tabular-nums text-ink-primary">{{
-            formatNumber(totalProcessed)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Berhasil</span>
-          <span class="text-xl font-bold tabular-nums text-brand-primary">{{
-            formatNumber(successCount)
-          }}</span>
-        </div>
-        <div
-          class="flex flex-col gap-1 rounded-xl border border-border bg-surface p-4 shadow-card"
-        >
-          <span class="text-xs text-ink-muted">Gagal</span>
-          <span class="text-xl font-bold tabular-nums text-semantic-danger">{{
-            formatNumber(summaryCounts.failedCount)
-          }}</span>
-        </div>
+      <div class="mt-1 grid w-full max-w-[460px] grid-cols-1 gap-3 text-left sm:grid-cols-3">
+        <StatCard
+          label="Total Baris"
+          :value="formatNumber(totalProcessed)"
+          tone="primary"
+          size="md"
+        />
+        <StatCard
+          label="Berhasil"
+          :value="formatNumber(successCount)"
+          tone="success"
+          size="md"
+        />
+        <StatCard
+          label="Gagal"
+          :value="formatNumber(summaryCounts.failedCount)"
+          tone="danger"
+          size="md"
+        />
       </div>
 
       <div class="mt-2 flex flex-wrap items-center justify-center gap-3">
@@ -386,6 +361,7 @@
 import { computed } from 'vue';
 import { CheckCircle, WarningTriangle } from '@iconoir/vue';
 import Button from '@/components/~global/Button.vue';
+import StatCard from '@/components/~global/StatCard.vue';
 import type {
   ImportJobStatus,
   ImportProgress,
