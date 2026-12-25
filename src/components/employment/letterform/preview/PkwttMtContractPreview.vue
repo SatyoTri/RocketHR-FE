@@ -21,12 +21,11 @@
           <strong>I.</strong>
           <div>
             <p>
-              <strong>PT. MANDIRI TUNAS FINANCE</strong>, suatu Perseroan
+              <strong>{{ companyNameUpper }}</strong>, suatu Perseroan
               Terbatas yang didirikan berdasarkan hukum Negara Republik
-              Indonesia, berkedudukan di Jakarta, Graha Mandiri Lantai 3A, Jalan
-              Imam Bonjol No.61, Kelurahan Menteng, Kecamatan Menteng, Jakarta
-              Pusat (selanjutnya disebut <strong>“Perusahaan”</strong>), dalam
-              hal ini diwakili oleh:
+              Indonesia, berkedudukan di {{ companyAddress }} (selanjutnya
+              disebut <strong>“Perusahaan”</strong>), dalam hal ini diwakili
+              oleh:
             </p>
             <dl class="party-details">
               <dt>Nama</dt>
@@ -477,7 +476,7 @@
             <dt>No. Rekening</dt>
             <dd><strong>070-0001165104</strong></dd>
             <dt>Atas Nama</dt>
-            <dd><strong>PT Mandiri Tunas Finance</strong></dd>
+            <dd><strong>{{ companyName }}</strong></dd>
           </dl>
         </NumberedClause>
 
@@ -691,6 +690,7 @@
 import { computed, defineComponent, h } from 'vue';
 import rahasiaLogo from '@/assets/Rahasia.png';
 import { useDateFormat } from '@/composables/useDateFormat';
+import { useAuthStore } from '@/stores/authentication/auth-store';
 
 interface SalaryItem {
   element?: string;
@@ -703,7 +703,21 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+const authStore = useAuthStore();
 const f = computed(() => props.fields || {});
+
+const companyName = computed(() =>
+  display(
+    f.value.companyName || authStore.currentCompany?.name,
+    'Perusahaan'
+  )
+);
+
+const companyNameUpper = computed(() => companyName.value.toUpperCase());
+
+const companyAddress = computed(() =>
+  display(f.value.companyAddress, 'Jakarta')
+);
 
 const salaryList = computed<SalaryItem[]>(() => {
   return Array.isArray(f.value.salaryList) ? f.value.salaryList : [];

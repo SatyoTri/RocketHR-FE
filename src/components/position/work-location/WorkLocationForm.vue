@@ -65,7 +65,7 @@
           column-class="is-6"
           :searchable="true"
           :disabled="!isEditMode"
-          :initial-label="form.branchClass?.name"
+          :initial-label="form.branchClassEntity?.name || form.branchClass?.name"
           redirect-route-name="branch-class-detail"
         />
 

@@ -23,6 +23,9 @@ export interface AuthCompanySummary {
   logoUrl?: string | null;
   status: string;
   maxEmployees: number;
+  planCode?: string | null;
+  planName?: string | null;
+  enabledModules?: string[];
 }
 
 export interface AuthMeUser {

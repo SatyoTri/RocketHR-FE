@@ -210,7 +210,7 @@ const handleSave = async () => {
         message: 'Work Location created successfully.',
       });
 
-      router.back();
+      router.push({ name: 'work-location' });
     } else {
       const id = route.params.id as string;
 

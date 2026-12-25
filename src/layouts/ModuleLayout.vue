@@ -35,6 +35,33 @@
             </div>
           </div>
 
+          <div
+            v-else-if="isPlanLocked"
+            class="mx-auto my-12 max-w-lg rounded-2xl border border-border bg-surface p-8 text-center shadow-card"
+          >
+            <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-semantic-warning-soft text-semantic-warning-ink">
+              <i class="fas fa-crown text-2xl"></i>
+            </div>
+            <h2 class="font-display text-lg font-bold text-ink-primary">
+              Fitur Khusus Paket Enterprise
+            </h2>
+            <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+              Modul <strong>{{ lockedModuleName }}</strong> tidak tersedia pada paket langganan Anda saat ini
+              (<strong>{{ authStore.currentCompany?.planName || 'Starter Plan' }}</strong>).
+              Hubungi Super Admin atau upgrade ke <strong>Enterprise Plan</strong> untuk mengaktifkan fitur ini.
+            </p>
+            <div class="mt-5 flex items-center justify-center gap-2">
+              <button
+                type="button"
+                class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-brand-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+                @click="router.push('/')"
+              >
+                <i class="fas fa-arrow-left text-[11px]"></i>
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+
           <router-view v-else />
         </main>
       </div>
@@ -82,13 +109,36 @@ import { Search, Xmark } from '@iconoir/vue';
 import SidebarModule from '@/components/~global/SidebarModule.vue';
 import { getModuleByKey, ModuleMenuItem } from '@/config/modules';
 import { useUserStore } from '@/stores/user/user-store';
+import { useAuthStore } from '@/stores/authentication/auth-store';
 import ReportBuilderSidebar from '@/components/report/report-builder/ReportBuilderSidebar.vue';
 import NavbarModule from '@/components/~global/NavbarModule.vue';
 import NotificationBell from '@/components/~global/NotificationBell.vue';
 
 const userStore = useUserStore();
+const authStore = useAuthStore();
 const route = useRoute();
 const router = useRouter();
+
+const lockedModuleName = computed<string | null>(() => {
+  const p = route.path.toLowerCase();
+  if (p.startsWith('/payroll')) return 'PAYROLL';
+  if (
+    p.includes('/job-title') ||
+    p.includes('/job-family') ||
+    p.includes('/position-group') ||
+    p.includes('/mpp') ||
+    p.includes('/fkp') ||
+    p.includes('/positions')
+  ) {
+    return 'POSITION';
+  }
+  return null;
+});
+
+const isPlanLocked = computed(() => {
+  if (!lockedModuleName.value) return false;
+  return !authStore.hasPlanModule(lockedModuleName.value);
+});
 
 const moduleConfig = computed(() => {
   const key = route.meta.moduleKey as string | undefined;
@@ -247,6 +297,7 @@ const executeSearch = () => {
   box-shadow: var(--shadow-card);
   margin-bottom: 16px !important;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .module-content :deep(> section > div:first-child h5.title),
@@ -261,6 +312,7 @@ const executeSearch = () => {
 
 .module-content :deep(.level-right) {
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .module-content :deep(.level-right .level-item) {

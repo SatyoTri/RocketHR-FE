@@ -20,7 +20,7 @@ export const employmentDetailTabs: DetailTabsConfig = {
     },
     {
       id: 'assignment',
-      label: 'Assigment',
+      label: 'Assignment',
       route: 'employment-assignment',
       permission: 'employment.assignment.view',
     },
@@ -44,7 +44,7 @@ export const employmentDetailTabs: DetailTabsConfig = {
     },
     {
       id: 'employeElement',
-      label: 'Employee Elemeent',
+      label: 'Employee Element',
       route: 'employment-employee-element',
       permission: 'employment.employee-element.view',
     },

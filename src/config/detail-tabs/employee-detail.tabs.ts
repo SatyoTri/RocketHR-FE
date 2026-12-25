@@ -61,5 +61,19 @@ export const employeeDetailTabs: DetailTabsConfig = {
       icon: 'fas fa-certificate',
       permission: 'employee.certification.view',
     },
+    {
+      id: 'documents',
+      label: 'Documents',
+      route: 'employee-documents',
+      icon: 'fas fa-folder-open',
+      permission: 'employee.employee-list.view',
+    },
+    {
+      id: 'career-timeline',
+      label: 'Career Timeline',
+      route: 'employee-career-timeline',
+      icon: 'fas fa-stream',
+      permission: 'employee.employee-list.view',
+    },
   ],
 };

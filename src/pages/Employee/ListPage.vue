@@ -66,21 +66,33 @@
             size="small"
             :icon-left-component="CloudUpload"
             permission="employee.employee-list.create"
-            @click="goImport"
+            @click="goBulkOnboarding"
           >
-            Import
+            Bulk Onboarding
           </Button>
         </div>
 
         <div class="level-item">
           <Button
-            color="info"
+            color="primary"
+            size="small"
+            icon-left="fas fa-magic"
+            permission="employee.employee-list.create"
+            @click="goOnboarding"
+          >
+            Onboarding Karyawan
+          </Button>
+        </div>
+
+        <div class="level-item">
+          <Button
+            color="secondary"
             size="small"
             :icon-left-component="Plus"
             permission="employee.employee-list.create"
             @click="goCreate"
           >
-            Add Employee
+            Add Personal
           </Button>
         </div>
 
@@ -122,7 +134,9 @@ import { CloudUpload, Filter, Plus, Refresh, Trash } from '@iconoir/vue';
 
 const router = useRouter();
 const goCreate = () => router.push({ name: 'employee-create' });
-const goImport = () => router.push({ name: 'employee-import' });
+const goOnboarding = () => router.push({ name: 'employee-onboarding' });
+const goBulkOnboarding = () =>
+  router.push({ name: 'employee-bulk-onboarding' });
 
 const searchKeyword = ref('');
 const appliedSearchKeyword = ref('');

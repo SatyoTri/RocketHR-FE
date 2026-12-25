@@ -108,11 +108,11 @@ const columns: TableColumn<WorkLocation>[] = [
     key: 'branchClassId',
     label: 'Branch Class',
     sortable: false,
-    field: (row) => row.branchClass?.name ?? '',
+    field: (row) => row.branchClassEntity?.name ?? row.branchClass?.name ?? '',
     redirect: {
       routeName: 'branch-class-detail',
       params: (row) => ({
-        id: row.branchClass?.id,
+        id: row.branchClassEntity?.id ?? row.branchClass?.id ?? row.branchClassId,
       }),
     },
   },
@@ -120,6 +120,7 @@ const columns: TableColumn<WorkLocation>[] = [
     key: 'isNotVisible',
     label: 'Is Visible',
     sortable: true,
+    field: (row) => !row.isNotVisible,
   },
 ];
 

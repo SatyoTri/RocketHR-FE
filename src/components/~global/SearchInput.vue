@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick } from 'vue';
 import { Search, Xmark } from '@iconoir/vue';
 
 withDefaults(
@@ -61,7 +62,7 @@ const updateValue = (event: Event) => {
 
 const clearSearch = () => {
   emit('update:modelValue', '');
-  emit('search');
+  nextTick(() => emit('search'));
 };
 
 const handleSearch = () => {

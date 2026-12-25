@@ -175,12 +175,12 @@
             label="No. FKP"
             v-model="form.fkpRequestId"
             :disabled="!isEditMode"
-            url="/api/hcadmin/fkp-requests"
-            label-key="name"
+            url="/api/hcadmin/fkp-headers"
+            label-key="requestNo"
             value-key="id"
             placeholder="Type to search fkp..."
             column-class="is-6"
-            :searchable="false"
+            :searchable="true"
             :initial-label="form.fkpRequestName"
           />
         </div>

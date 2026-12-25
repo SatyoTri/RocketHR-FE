@@ -118,6 +118,30 @@ export const employeeDetailRoutes: RouteRecordRaw[] = [
           breadcrumbParents: personalDetailParents,
         },
       },
+      {
+        name: 'employee-documents',
+        path: 'documents',
+        component: () =>
+          import('@/pages/employee/EmployeeDocumentListPage.vue'),
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Document Vault',
+          breadcrumbParents: personalDetailParents,
+        },
+      },
+      {
+        name: 'employee-career-timeline',
+        path: 'career-timeline',
+        component: () =>
+          import('@/pages/employee/EmployeeCareerTimelinePage.vue'),
+        meta: {
+          moduleKey: 'employee',
+          ...adminPermissionMeta('employee.employee-list.view', 'detail'),
+          breadcrumb: 'Career Timeline',
+          breadcrumbParents: personalDetailParents,
+        },
+      },
     ],
   },
   {

@@ -2,7 +2,7 @@
   <div class="pkwt-document">
     <article class="letter-page">
       <header class="letter-header">
-        <img :src="mtfLogo" alt="Mandiri Tunas Finance" />
+        <img :src="rahasiaLogo" alt="RAHASIA" />
       </header>
 
       <main class="letter-body page-one">
@@ -21,11 +21,9 @@
           <strong>I.</strong>
           <div>
             <p>
-              <strong>PT. MANDIRI TUNAS FINANCE</strong>, suatu Perseroan
-              Terbatas yang didirikan berdasarkan hukum Negara Republik
-              Indonesia, berkedudukan di Jakarta, Graha Mandiri Lantai 3A, Jalan
-              Imam Bonjol No. 61, Kelurahan Menteng, Kecamatan Menteng,
-              Kotamadya Jakarta Pusat, dalam hal ini diwakili oleh:
+              <strong>{{ companyNameUpper }}</strong>, suatu Perseroan Terbatas
+              yang didirikan berdasarkan hukum Negara Republik Indonesia,
+              berkedudukan di {{ companyAddress }}, dalam hal ini diwakili oleh:
             </p>
             <dl class="party-details">
               <dt>Nama</dt>
@@ -45,7 +43,7 @@
               <em>{{ field('suratKuasaPosition') }}</em
               >, dengan nomor {{ field('letterNoKuasa') }} tanggal
               {{ formatDate(field('letterTglKuasa')) }} oleh karena itu sah
-              bertindak untuk dan atas nama PT Mandiri Tunas Finance, untuk
+              bertindak untuk dan atas nama {{ companyName }}, untuk
               selanjutnya disebut <strong>“PIHAK PERTAMA”</strong>.
             </p>
           </div>
@@ -112,7 +110,7 @@
 
     <article class="letter-page">
       <header class="letter-header">
-        <img :src="mtfLogo" alt="Mandiri Tunas Finance" />
+        <img :src="rahasiaLogo" alt="RAHASIA" />
       </header>
 
       <main class="letter-body">
@@ -215,7 +213,7 @@
 
     <article class="letter-page">
       <header class="letter-header">
-        <img :src="mtfLogo" alt="Mandiri Tunas Finance" />
+        <img :src="rahasiaLogo" alt="RAHASIA" />
       </header>
 
       <main class="letter-body">
@@ -323,7 +321,7 @@
 
     <article class="letter-page">
       <header class="letter-header">
-        <img :src="mtfLogo" alt="Mandiri Tunas Finance" />
+        <img :src="rahasiaLogo" alt="RAHASIA" />
       </header>
 
       <main class="letter-body">
@@ -490,7 +488,7 @@
 
     <article class="letter-page">
       <header class="letter-header">
-        <img :src="mtfLogo" alt="Mandiri Tunas Finance" />
+        <img :src="rahasiaLogo" alt="RAHASIA" />
       </header>
 
       <main class="letter-body">
@@ -586,8 +584,9 @@
 <script setup lang="ts">
 import { computed, defineComponent, h } from 'vue';
 
-import mtfLogo from '@/assets/Rahasia.png';
+import rahasiaLogo from '@/assets/Rahasia.png';
 import { useDateFormat } from '@/composables/useDateFormat';
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
 
 interface SalaryItem {
   element: string;
@@ -597,6 +596,10 @@ interface SalaryItem {
 const props = defineProps<{
   fields: Record<string, unknown>;
 }>();
+
+const fieldsRef = computed(() => (props.fields || {}) as Record<string, any>);
+const { companyName, companyNameUpper, companyAddress } =
+  useLetterCompanyInfo(fieldsRef);
 
 const salaryItems = computed<SalaryItem[]>(() => {
   const rows = props.fields.salaryList;

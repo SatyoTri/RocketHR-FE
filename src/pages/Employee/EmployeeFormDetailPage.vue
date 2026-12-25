@@ -1,5 +1,25 @@
 <template>
   <div>
+    <div
+      v-if="!loading && !isCreateMode && !isEditMode && hasEmployment === false"
+      class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-semantic-warning-border bg-semantic-warning-soft px-4 py-3 text-xs text-semantic-warning-ink"
+    >
+      <div class="flex items-center gap-2">
+        <i class="fas fa-info-circle"></i>
+        <span>
+          Karyawan ini belum memiliki data <strong>Employment</strong> aktif (NIP, kontrak, &amp; penempatan).
+        </span>
+      </div>
+      <button
+        type="button"
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+        @click="router.push('/employment/employment-list/create')"
+      >
+        Buat Employment Sekarang
+        <i class="fas fa-arrow-right text-[10px]"></i>
+      </button>
+    </div>
+
     <div v-if="loading" class="has-text-centered py-6">
       <button class="button is-loading is-text is-large">
         Loading data...
@@ -44,6 +64,7 @@ const loading = ref(false);
 const saving = ref(false);
 const generatingCv = ref(false);
 const pendingPhotoFile = ref<File | null>(null);
+const hasEmployment = ref<boolean | null>(null);
 
 const isCreateMode = computed(() => route.name === 'employee-create');
 const isEditMode = computed(() => route.name === 'employee-edit');
@@ -441,6 +462,18 @@ onMounted(() => {
 
   if (employeeId) {
     fetchEmployeeDetail(employeeId);
+    checkEmploymentExists(employeeId);
   }
 });
+
+const checkEmploymentExists = async (employeeId: string) => {
+  try {
+    const res = await api.get<any, DefaultResponse<{ totalElements?: number }>>(
+      `/api/hcadmin/employments/employee/${employeeId}?page=0&size=1`
+    );
+    hasEmployment.value = (res?.data?.totalElements ?? 0) > 0;
+  } catch {
+    hasEmployment.value = null;
+  }
+};
 </script>

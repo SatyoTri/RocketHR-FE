@@ -231,7 +231,7 @@ const handleSave = async () => {
         message: 'MPP Transaction created successfully.',
       });
 
-      router.back();
+      router.push({ name: 'mpp-transaction' });
     } else {
       const idParam = route.params.id as string;
 
@@ -244,10 +244,10 @@ const handleSave = async () => {
 
       router.back();
     }
-  } catch (e) {
+  } catch (e: any) {
     notify({
       type: 'error',
-      message: 'Failed to save data.',
+      message: e?.message || 'Failed to save data.',
     });
 
     console.error(e);

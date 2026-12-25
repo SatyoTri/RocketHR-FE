@@ -146,6 +146,20 @@ const createEmptyForm = (): Company => ({
 
 const form = reactive<Company>(createEmptyForm());
 
+const toDateInputValue = (value?: string | Date | null): string | null => {
+  if (!value) return null;
+  if (typeof value === 'string') {
+    const match = value.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (match) return match[1];
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 const fetchDetail = async (id: string) => {
   loading.value = true;
 
@@ -154,7 +168,11 @@ const fetchDetail = async (id: string) => {
       `/api/hcadmin/companies/${id}`
     );
 
-    Object.assign(form, response.data);
+    const data = response.data;
+    Object.assign(form, data, {
+      companyStartDate: toDateInputValue(data?.companyStartDate),
+      companyEndDate: toDateInputValue(data?.companyEndDate),
+    });
   } catch (e) {
     notify({
       type: 'error',
@@ -236,7 +254,7 @@ const handleSave = async () => {
         message: 'Company created successfully.',
       });
 
-      router.back();
+      router.push({ name: 'company' });
     } else {
       const id = route.params.id as string;
 

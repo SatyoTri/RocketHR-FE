@@ -5,7 +5,7 @@
         <!-- HEADER JUDUL -->
         <header class="sk-header">
           <h1><u>SURAT KEPUTUSAN</u></h1>
-          <p class="sk-company">PT. MANDIRI TUNAS FINANCE</p>
+          <p class="sk-company">{{ companyNameUpper }}</p>
           <p class="sk-number">No. : {{ display(f.currentLetterNo) }}</p>
           <p class="sk-subject">Tentang : Rangkap Jabatan Karyawan</p>
         </header>
@@ -150,7 +150,10 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
+
 const f = computed(() => props.fields || {});
+const { companyNameUpper } = useLetterCompanyInfo(f);
 
 const reminders = computed<string[]>(() =>
   [

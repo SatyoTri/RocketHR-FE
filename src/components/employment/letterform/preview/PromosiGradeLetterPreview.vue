@@ -10,7 +10,7 @@
         </header>
 
         <p class="company-lead">
-          <strong>Manajemen PT. Mandiri Tunas Finance,</strong>
+          <strong>Manajemen {{ companyName }},</strong>
         </p>
 
         <!-- KONSIDERAN (MENIMBANG & MENGINGAT) -->
@@ -28,7 +28,7 @@
                   </li>
                   <li>
                     Adanya kesetaraan internal untuk seluruh jabatan yang ada di
-                    dalam PT. Mandiri Tunas Finance yang dihubungkan dengan
+                    dalam {{ companyName }} yang dihubungkan dengan
                     sistem penggolongan.
                   </li>
                 </ol>
@@ -166,7 +166,10 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
+
 const f = computed(() => props.fields || {});
+const { companyName } = useLetterCompanyInfo(f);
 
 const reminders = computed<string[]>(() =>
   [f.value.SKReminder, f.value.SKReminder2].map((val) =>

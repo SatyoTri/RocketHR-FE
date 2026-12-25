@@ -119,7 +119,7 @@ const columns: TableColumn<FkpHeader>[] = [
   },
   {
     key: 'nbrNeed',
-    label: 'Number Of Need Need',
+    label: 'Number Of Need',
     sortable: true,
   },
   {

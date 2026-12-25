@@ -161,26 +161,37 @@
                 </span>
               </td>
               <td class="px-5 py-3.5 text-right">
-                <Button
-                  v-if="company.status !== 'SUSPENDED'"
-                  color="danger"
-                  light
-                  size="small"
-                  :disabled="store.submitting"
-                  @click="handleToggleStatus(company, 'SUSPENDED')"
-                >
-                  Suspend
-                </Button>
-                <Button
-                  v-else
-                  color="success"
-                  light
-                  size="small"
-                  :disabled="store.submitting"
-                  @click="handleToggleStatus(company, 'ACTIVE')"
-                >
-                  Aktifkan
-                </Button>
+                <div class="inline-flex items-center justify-end gap-2">
+                  <Button
+                    color="secondary"
+                    size="small"
+                    icon-left="fas fa-layer-group"
+                    :disabled="store.submitting"
+                    @click="openPlanModal(company)"
+                  >
+                    Ubah Paket
+                  </Button>
+                  <Button
+                    v-if="company.status !== 'SUSPENDED'"
+                    color="danger"
+                    light
+                    size="small"
+                    :disabled="store.submitting"
+                    @click="handleToggleStatus(company, 'SUSPENDED')"
+                  >
+                    Suspend
+                  </Button>
+                  <Button
+                    v-else
+                    color="success"
+                    light
+                    size="small"
+                    :disabled="store.submitting"
+                    @click="handleToggleStatus(company, 'ACTIVE')"
+                  >
+                    Aktifkan
+                  </Button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -355,6 +366,84 @@
           </form>
         </div>
       </div>
+
+      <!-- Modal: Ubah Paket Langganan -->
+      <div
+        v-if="showPlanModal && selectedCompany"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-brand-primary/35 p-4 backdrop-blur-xs"
+        @click.self="closePlanModal"
+      >
+        <div
+          class="flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-modal"
+        >
+          <header class="flex items-center justify-between border-b border-border px-6 py-4">
+            <div>
+              <h2 class="font-display text-base font-bold text-brand-primary">
+                Ubah Paket Langganan
+              </h2>
+              <p class="mt-0.5 text-xs text-ink-muted">
+                {{ selectedCompany.name }} ({{ selectedCompany.code }})
+              </p>
+            </div>
+            <button
+              type="button"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink-primary"
+              aria-label="close"
+              @click="closePlanModal"
+            >
+              <i class="fas fa-times text-sm"></i>
+            </button>
+          </header>
+
+          <form @submit.prevent="handleUpdatePlan" class="flex flex-1 flex-col overflow-hidden">
+            <section class="flex-1 space-y-4 overflow-y-auto px-6 py-5">
+              <div
+                v-if="planModalError"
+                class="flex items-start gap-2 rounded-xl border border-semantic-danger-border bg-semantic-danger-soft px-3.5 py-2.5 text-xs font-medium text-semantic-danger-ink"
+              >
+                <i class="fas fa-exclamation-circle mt-0.5 shrink-0"></i>
+                <span>{{ planModalError }}</span>
+              </div>
+
+              <div>
+                <Dropdown
+                  label="Paket Langganan"
+                  v-model="planForm.planCode"
+                  :options="planOptions"
+                  @update:modelValue="onPlanCodeChange"
+                />
+              </div>
+
+              <div>
+                <label class="mb-1.5 block text-[11px] font-semibold text-ink-muted">
+                  Kuota Maksimal Karyawan
+                </label>
+                <input
+                  v-model.number="planForm.maxEmployees"
+                  class="h-9.5 w-full rounded-lg border border-border bg-surface px-3 text-sm font-medium tabular-nums text-ink-primary focus:border-brand-action focus:outline-none focus:ring-2 focus:ring-brand-ring/20"
+                  type="number"
+                  min="1"
+                  required
+                />
+              </div>
+            </section>
+
+            <footer class="flex items-center justify-end gap-2 border-t border-border bg-canvas px-6 py-3.5">
+              <Button color="secondary" size="small" @click="closePlanModal">
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                color="primary"
+                size="small"
+                :loading="store.submitting"
+              >
+                Simpan Paket
+              </Button>
+            </footer>
+          </form>
+        </div>
+      </div>
     </Teleport>
   </section>
 </template>
@@ -374,8 +463,16 @@ const store = useSuperAdminCompanyStore();
 
 const showCreateModal = ref(false);
 const modalError = ref('');
+const showPlanModal = ref(false);
+const planModalError = ref('');
+const selectedCompany = ref<SuperAdminCompanyDto | null>(null);
 const feedbackMessage = ref('');
 const feedbackType = ref<'success' | 'error'>('success');
+
+const planForm = reactive({
+  planCode: 'STARTER',
+  maxEmployees: 50,
+});
 
 const planOptions = [
   { value: 'STARTER', label: 'STARTER' },
@@ -433,6 +530,46 @@ const openCreateModal = () => {
 
 const closeCreateModal = () => {
   showCreateModal.value = false;
+};
+
+const openPlanModal = (company: SuperAdminCompanyDto) => {
+  planModalError.value = '';
+  selectedCompany.value = company;
+  planForm.planCode = company.planCode || 'STARTER';
+  planForm.maxEmployees = company.maxEmployees || (planForm.planCode === 'ENTERPRISE' ? 10000 : 50);
+  showPlanModal.value = true;
+};
+
+const closePlanModal = () => {
+  showPlanModal.value = false;
+  selectedCompany.value = null;
+};
+
+const onPlanCodeChange = (nextPlan: string) => {
+  if (nextPlan === 'ENTERPRISE' && planForm.maxEmployees <= 50) {
+    planForm.maxEmployees = 10000;
+  } else if (nextPlan === 'STARTER' && planForm.maxEmployees >= 10000) {
+    planForm.maxEmployees = 50;
+  }
+};
+
+const handleUpdatePlan = async () => {
+  if (!selectedCompany.value) return;
+  planModalError.value = '';
+  try {
+    const updated = await store.updateCompanyPlan(
+      selectedCompany.value.id,
+      planForm.planCode,
+      planForm.maxEmployees
+    );
+    showPlanModal.value = false;
+    feedbackType.value = 'success';
+    feedbackMessage.value = `Paket perusahaan "${selectedCompany.value.name}" berhasil diubah ke ${updated?.planName || planForm.planCode}.`;
+    selectedCompany.value = null;
+  } catch (error: any) {
+    planModalError.value =
+      error?.message || 'Gagal mengubah paket langganan perusahaan.';
+  }
 };
 
 const handleCreateCompany = async () => {

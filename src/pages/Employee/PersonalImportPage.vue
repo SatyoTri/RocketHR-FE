@@ -1,14 +1,15 @@
 <template>
   <DataImportWorkspace
     module-name="PERSONAL_COMPLETE"
-    title="Personal & Employee Complete Import"
-    subtitle="Unggah 1 file Excel/CSV untuk membuat data Personal beserta Address, Education, Work Experience, Family, Training, dan Certification sekaligus."
-    info-title="Apa yang otomatis terbentuk dari sekali import?"
-    info-description="Setiap baris yang valid akan otomatis membentuk/memperbarui profil Personal (Employee) sekaligus data relasinya apabila kolom terkait diisi: Address, Education, Work Experience, Family, Training, dan Certification. Anda juga dapat memasukkan lebih dari satu baris dengan NIK (nircNo) atau Email yang sama untuk menambahkan beberapa riwayat Pendidikan, Pengalaman Kerja, Keluarga, atau Pelatihan untuk satu karyawan."
-    upload-title="Unggah File Personal Complete ke Staging Area"
-    confirm-dialog-title="Confirm & Import Personal Complete"
-    confirm-dialog-message="Seluruh baris staging telah valid. Lanjutkan untuk menyimpan data Personal beserta seluruh data relasinya ke database?"
-    template-file-prefix="Template_Import_PERSONAL_COMPLETE"
+    title="Bulk Update Personal"
+    subtitle="Lengkapi atau perbarui biodata Personal karyawan yang sudah terdaftar beserta Address, Education, Work Experience, Family, Training, dan Certification secara massal. Untuk migrasi karyawan baru lengkap (Employment, Assignment, Bank & ESS), gunakan menu Bulk Onboarding."
+    info-title="Cara kerja Bulk Update Personal (Mode UPDATE)"
+    info-description="Template mode UPDATE mencocokkan karyawan existing menggunakan Employee ID, NIK (nircNo), atau Email, lalu memperbarui kolom biodata yang diisi sekaligus menambahkan/memperbarui relasi Address, Education, Work Experience, Family, Training, dan Certification. Anda dapat memasukkan beberapa baris untuk karyawan yang sama guna menambah riwayat Pendidikan, Keluarga, atau Sertifikasi."
+    upload-title="Unggah File Bulk Update Personal ke Staging Area"
+    confirm-dialog-title="Konfirmasi Bulk Update Personal"
+    confirm-dialog-message="Seluruh baris staging telah valid. Lanjutkan untuk memperbarui data Personal dan relasinya ke database?"
+    template-file-prefix="Template_Bulk_Update_PERSONAL"
+    default-mode="UPDATE"
     :columns="personalImportColumns"
     :column-order="personalColumnOrder"
   />
