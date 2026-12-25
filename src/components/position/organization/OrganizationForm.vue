@@ -150,11 +150,10 @@
 
         <CompactField
           label="Organization Order"
-          v-model="form.organizationSubLevel"
+          v-model="form.organizationOrder"
           :disabled="!isEditMode"
           column-class="is-6"
           :rules="[required]"
-          :inital-label="form.organizationSubLevel"
         />
       </div>
     </CollabsibleSection>
@@ -170,7 +169,7 @@
         />
 
         <ToggleButton
-          label="Is Acitve"
+          label="Is Active"
           v-model="form.isActive"
           :disabled="!isEditMode"
           column-class="is-3"

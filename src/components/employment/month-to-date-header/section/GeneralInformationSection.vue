@@ -1,7 +1,7 @@
 <template>
   <div class="column is-12">
     <CollabsibleSection
-      title="Employee Element Header Detail"
+      title="Month To Date Header Detail"
       :default-open="true"
     >
       <div class="columns is-multiline is-variable is-1">

@@ -94,5 +94,31 @@ export const useSuperAdminCompanyStore = defineStore('superAdminCompany', {
         this.submitting = false;
       }
     },
+
+    async updateCompanyPlan(
+      companyId: string,
+      planCode: string,
+      maxEmployees?: number
+    ) {
+      this.submitting = true;
+      try {
+        const res = await api.patch<
+          any,
+          DefaultResponse<SuperAdminCompanyDto>
+        >(`/api/superadmin/companies/${companyId}/plan`, {
+          planCode,
+          maxEmployees,
+        });
+        if (res?.data) {
+          const idx = this.companies.findIndex((c) => c.id === companyId);
+          if (idx !== -1) {
+            this.companies[idx] = res.data;
+          }
+        }
+        return res?.data;
+      } finally {
+        this.submitting = false;
+      }
+    },
   },
 });

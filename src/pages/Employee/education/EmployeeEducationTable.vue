@@ -123,7 +123,7 @@ const filterSummary = computed(() => {
 
   return activeFilters.length
     ? `Filtered by ${activeFilters.join(', ')}`
-    : 'Filtered by All Addresses';
+    : 'Filtered by All Education Records';
 });
 
 const applyFilters = (filters: EducationFilterValues) => {

@@ -196,7 +196,7 @@
       </div>
     </CollabsibleSection>
 
-    <CollabsibleSection title="Aggreement Letter" :default-open="true">
+    <CollabsibleSection title="Agreement Letter" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <CompactField
           label="Letter No"

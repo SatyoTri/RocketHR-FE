@@ -10,7 +10,7 @@
         </header>
 
         <p class="company-lead">
-          <strong>Manajemen PT. Mandiri Tunas Finance,</strong>
+          <strong>Manajemen {{ companyName }},</strong>
         </p>
 
         <!-- MENIMBANG -->
@@ -179,7 +179,10 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
+
 const f = computed(() => props.fields || {});
+const { companyName } = useLetterCompanyInfo(f);
 
 const reminders = computed<string[]>(() =>
   [

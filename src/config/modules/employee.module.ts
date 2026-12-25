@@ -35,6 +35,18 @@ export const employeeModule: ModuleConfig = {
       permission: 'employee.employee-list.view',
     },
     {
+      label: 'Onboarding Wizard',
+      icon: UserBadgeCheck,
+      to: '/employee/onboarding',
+      permission: 'employee.employee-list.create',
+    },
+    {
+      label: 'Bulk Onboarding',
+      icon: CloudUpload,
+      to: '/employee/bulk-onboarding',
+      permission: 'employee.employee-list.create',
+    },
+    {
       label: 'Generate Employee',
       icon: UserBadgeCheck,
       to: '/employee/applicants/not-generated',
@@ -77,7 +89,7 @@ export const employeeModule: ModuleConfig = {
       permission: 'employee.certification.view',
     },
     {
-      label: 'Upload',
+      label: 'Bulk Update Personal',
       icon: CloudUpload,
       to: '/employee/import',
       permission: 'employee.employee-list.create',

@@ -27,11 +27,9 @@
         <ol class="roman-party-list">
           <li>
             <p class="justify-text">
-              <strong>PT. MANDIRI TUNAS FINANCE,</strong> suatu Perseroan
-              Terbatas yang didirikan berdasarkan hukum Negara Republik
-              Indonesia, berkedudukan di Jakarta, Graha Mandiri Lantai 3A, Jalan
-              Imam Bonjol No. 61, Kelurahan Menteng, Kecamatan Menteng,
-              Kotamadya Jakarta Pusat (selanjutnya disebut
+              <strong>{{ companyNameUpper }},</strong> suatu Perseroan Terbatas
+              yang didirikan berdasarkan hukum Negara Republik Indonesia,
+              berkedudukan di {{ companyAddress }} (selanjutnya disebut
               <strong>”Perusahaan”</strong>), dalam hal ini diwakili oleh :
             </p>
 
@@ -344,7 +342,10 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
+
 const f = computed(() => props.fields || {});
+const { companyNameUpper, companyAddress } = useLetterCompanyInfo(f);
 
 const isAddendum = computed<boolean>(() => {
   if (typeof f.value.isAddendumItem === 'boolean') {

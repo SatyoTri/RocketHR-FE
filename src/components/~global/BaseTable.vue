@@ -166,13 +166,17 @@
 
                 <!-- Normal Cell -->
                 <template v-else>
-                  <a
-                    v-if="col.redirect"
+                  <router-link
+                    v-if="col.redirect && buildRedirectLocation(col, row)"
+                    :to="buildRedirectLocation(col, row)!"
                     class="cursor-pointer font-medium text-ink-primary underline decoration-border-strong underline-offset-2 transition-colors hover:text-brand-primary hover:decoration-brand-primary"
-                    @click.stop="handleRedirect(col, row)"
                   >
                     {{ getCellValue(row, col) ?? '-' }}
-                  </a>
+                  </router-link>
+
+                  <span v-else-if="col.redirect">
+                    {{ getCellValue(row, col) ?? '-' }}
+                  </span>
 
                   <a
                     v-else-if="col.onClick"
@@ -318,7 +322,6 @@ import type {
   PaginationDto,
   TableRequestDto,
 } from '@/types/pagination/pagination';
-import { useRouter } from 'vue-router';
 import EmptyState from './error/EmptyState.vue';
 import ErrorState from './error/ErrorState.vue';
 
@@ -487,26 +490,30 @@ const endItem = computed(() =>
   )
 );
 
-const router = useRouter();
-
-const handleRedirect = (col: TableColumn<T>, row: T) => {
-  if (!col.redirect) return;
+const buildRedirectLocation = (col: TableColumn<T>, row: T) => {
+  if (!col.redirect) return null;
 
   const { routeName, params } = col.redirect;
 
   if (typeof params !== 'function') {
     const paramValue = row[params as keyof T];
     if (paramValue === null || paramValue === undefined || paramValue === '') {
-      return;
+      return null;
     }
+    return { name: routeName, params: { id: String(paramValue) } };
   }
 
-  const routeParams =
-    typeof params === 'function'
-      ? params(row)
-      : { id: String(row[params as keyof T]) };
+  const routeParams = params(row);
+  if (
+    !routeParams ||
+    Object.values(routeParams).some(
+      (v) => v === null || v === undefined || v === ''
+    )
+  ) {
+    return null;
+  }
 
-  router.push({ name: routeName, params: routeParams });
+  return { name: routeName, params: routeParams };
 };
 
 const getCellValue = (row: T, col: TableColumn<T>) => {

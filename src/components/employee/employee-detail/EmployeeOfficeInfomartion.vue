@@ -37,8 +37,8 @@
         column-class="is-4"
       />
       <DatePicker
-        label="Pension Date"
-        :v-mode="form.prePensionDate"
+        label="Pre-Pension Date"
+        v-model="form.prePensionDate"
         :disabled="!isEditMode"
         column-class="is-4"
       />

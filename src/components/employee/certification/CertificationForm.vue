@@ -68,7 +68,7 @@
     <CollabsibleSection title="Certification Validity" :default-open="true">
       <div class="columns is-multiline is-variable is-1">
         <DatePicker
-          label="Certication Date"
+          label="Certification Date"
           v-model="form.date"
           :disabled="!isEditMode"
           column-class="is-6"

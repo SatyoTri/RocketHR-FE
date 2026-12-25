@@ -44,6 +44,32 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    name: 'employee-onboarding',
+    path: 'onboarding',
+    component: () => import('@/pages/employee/EmployeeOnboardingPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.create', 'detail'),
+      moduleKey: 'employee',
+      breadcrumb: 'Onboarding Wizard',
+      breadcrumbParents: [
+        { label: 'Personal List', routeName: 'employee-list' },
+      ],
+    },
+  },
+  {
+    name: 'employee-bulk-onboarding',
+    path: 'bulk-onboarding',
+    component: () => import('@/pages/employee/EmployeeBulkOnboardingPage.vue'),
+    meta: {
+      ...adminPermissionMeta('employee.employee-list.create'),
+      moduleKey: 'employee',
+      breadcrumb: 'Bulk Onboarding',
+      breadcrumbParents: [
+        { label: 'Personal List', routeName: 'employee-list' },
+      ],
+    },
+  },
+  {
     name: 'employee-create',
     path: 'create',
     component: () => import('@/pages/employee/EmployeeCreateFormPage.vue'),
@@ -63,7 +89,7 @@ export const employeeCoreRoutes: RouteRecordRaw[] = [
     meta: {
       ...adminPermissionMeta('employee.employee-list.create'),
       moduleKey: 'employee',
-      breadcrumb: 'Upload / Import Personal',
+      breadcrumb: 'Bulk Update Personal',
     },
   },
 ];

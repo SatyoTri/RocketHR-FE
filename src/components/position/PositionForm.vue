@@ -181,7 +181,7 @@
         column-class="is-6"
       />
       <ToggleButton
-        label="Is Commision Used"
+        label="Is Commission Used"
         v-model="form.isCommission"
         :disabled="!isEditMode"
         column-class="is-6"

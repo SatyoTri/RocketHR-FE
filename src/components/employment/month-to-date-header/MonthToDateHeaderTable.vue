@@ -60,6 +60,7 @@ import { useConfirmDialog } from '@/composables/useGlobalConfirmation';
 import BaseTable from '@/components/~global/BaseTable.vue';
 import Button from '@/components/~global/Button.vue';
 import { useNumber } from '@/composables/number';
+import { useDateFormat } from '@/composables/useDateFormat';
 
 const router = useRouter();
 const route = useRoute();
@@ -150,6 +151,7 @@ const columns = computed<TableColumn<MonthToDateHeader>[]>(() => [
     key: 'periodDate',
     label: 'Period Date',
     sortable: true,
+    field: (row) => useDateFormat(row.periodDate, 'DD MMM YYYY'),
   },
   {
     key: 'organizationId',

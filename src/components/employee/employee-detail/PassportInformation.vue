@@ -2,14 +2,14 @@
   <CollabsibleSection title="Passport Information" :default-open="true">
     <div class="columns is-multiline is-variable is-1">
       <CompactField
-        label="Passpor ID"
+        label="Passport ID"
         v-model="form.passportId"
         :disabled="!isEditMode"
         column-class="is-6"
       />
 
       <CompactField
-        label="Passpor No"
+        label="Passport No"
         v-model="form.passportNo"
         :disabled="!isEditMode"
         column-class="is-6"

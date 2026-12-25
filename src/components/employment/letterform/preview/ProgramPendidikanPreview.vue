@@ -23,16 +23,14 @@
         <div class="party">
           <strong>I.</strong>
           <p>
-            <strong>PT. MANDIRI TUNAS FINANCE</strong>, suatu Perseroan Terbatas
+            <strong>{{ companyNameUpper }}</strong>, suatu Perseroan Terbatas
             yang didirikan berdasarkan hukum Negara Republik Indonesia,
-            berkedudukan di Jakarta, Graha Mandiri Lantai 3A, Jalan Imam Bonjol
-            No. 61, Kelurahan Menteng, Kecamatan Menteng, Jakarta Pusat, dalam
-            hal ini diwakili oleh
+            berkedudukan di {{ companyAddress }}, dalam hal ini diwakili oleh
             <strong>{{ display(f.picName, '-') }}</strong> selaku
             <strong>{{ display(f.jabatan, '-') }}</strong
             >, oleh karenanya sah bertindak untuk dan atas nama
-            <strong>PT. Mandiri Tunas Finance</strong>, untuk selanjutnya
-            disebut sebagai <strong>“PIHAK PERTAMA”</strong>.
+            <strong>{{ companyName }}</strong>, untuk selanjutnya disebut
+            sebagai <strong>“PIHAK PERTAMA”</strong>.
           </p>
         </div>
 
@@ -250,7 +248,11 @@ const props = defineProps<{
   fields: Record<string, any>;
 }>();
 
+import { useLetterCompanyInfo } from '@/composables/useLetterCompanyInfo';
+
 const f = computed(() => props.fields || {});
+const { companyName, companyNameUpper, companyAddress } =
+  useLetterCompanyInfo(f);
 
 function display(val: unknown, fallback = '...............'): string {
   if (val === null || val === undefined || val === '' || val === 'null')

@@ -42,6 +42,7 @@ export interface WorkLocation {
   companyOffice?: WorkLocation;
   attendanceGroup?: AttendanceGroup;
   branchClass?: BranchClass;
+  branchClassEntity?: BranchClass;
   taxLocation?: TaxLocation;
   state?: State;
   country?: Country;

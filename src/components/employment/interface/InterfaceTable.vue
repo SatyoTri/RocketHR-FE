@@ -107,7 +107,7 @@ const interfaceData = ref<PageDto<InterfaceDTO>>({
 const columns = computed<TableColumn<InterfaceDTO>[]>(() => [
   {
     key: 'name',
-    label: 'name',
+    label: 'Name',
     sortable: true,
     redirect: {
       routeName: isEmploymentDetail.value

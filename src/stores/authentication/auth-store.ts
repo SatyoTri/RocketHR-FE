@@ -50,6 +50,12 @@ export const useAuthStore = defineStore('auth', {
     getCurrentUser: (state) => state.currentUser,
     isSuperAdmin: (state) => state.currentUser?.superAdmin === true,
     currentCompany: (state) => state.currentUser?.company ?? null,
+    hasPlanModule: (state) => (moduleCode: string) => {
+      if (state.currentUser?.superAdmin) return true;
+      const enabled = state.currentUser?.company?.enabledModules;
+      if (!enabled || enabled.length === 0) return true;
+      return enabled.includes(moduleCode.toUpperCase());
+    },
   },
 
   actions: {
